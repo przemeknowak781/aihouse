@@ -27,7 +27,25 @@ Działka nr **412/189**, obręb Mostki, gm. Lubrza (MPZP: MN1). Budynek mieszkal
 ## Wyniki
 * `rysunki/` — 8 arkuszy (DXF + PDF + PNG) i `tom_widoki.pdf`: rzut parteru, rzut dachu, przekroje A-A i B-B, 4 elewacje (1:50).
 * `model_3D/krzemowa_dolina.glb` (podgląd 3D), `obj/`, `krzemowa_dolina.ifc` (IFC4 do ArchiCAD/Revit/BlenderBIM,
-  georeferencja PL-2000/5), `rendery/`.
+  georeferencja PL-2000/5), `rendery/` (szybkie rendery robocze).
+* `wizualizacja/` — wizualizacje fotorealistyczne (poniżej).
+
+## Wizualizacja fotorealistyczna (`wizualizacja/`)
+Blender 5 (moduł `bpy`, `pip install bpy`), Cycles CPU, niebo fizyczne ze Słońcem w położeniu astronomicznym dla daty i
+godziny widoku (z uwzględnieniem obrotu budynku na działce), teren z mapy DXF.
+* `wiz_01_ogrod_SW_wieczor.jpg` — od ogrodu (SW), wrzesień, ok. 16:45, światła we wnętrzu;
+* `wiz_02_weranda.jpg` — weranda od południa, sierpień, 10:00;
+* `wiz_03_dron_SE.jpg` — z lotu ptaka od SE, czerwiec, 11:30.
+
+Skrypt: `tools/krzemowa_dolina/wizualizacja.py` (tekstury proceduralne: `tekstury.py`). Elementy dodane tylko w
+wizualizacji (nie ma ich w modelu rysunkowym): zastrzały słup–belka werandy (wg szkicu), rynny i rury spustowe, meble
+(wg `wyposazenie.yaml`) i fotele na werandzie, opaska żwirowa 50 cm, ścieżka z płyt, trawa i las sosnowy w tle
+(aranżacja poglądowa — otoczenie działki wg mapy topograficznej: łąki i lasy).
+
+```bash
+python3 tools/krzemowa_dolina/wizualizacja.py --out projekt/krzemowa_dolina/wizualizacja --podglad      # podgląd ~2 min
+python3 tools/krzemowa_dolina/wizualizacja.py --out projekt/krzemowa_dolina/wizualizacja --size 2400x1500 --samples 128
+```
 
 ## Odtworzenie
 ```bash

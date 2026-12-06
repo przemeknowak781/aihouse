@@ -261,7 +261,6 @@ def budynek() -> dict:
     stropy = [{"id": "ST1", "nad": "P0", "wierzch": r3(Z_SUFIT + 0.05), "grubosc": 0.05,
                "obrys": R([(ui0, v_s), (ui1, v_s), (ui1, v_n), (ui0, v_n)]), "mat": "DESKA_WEW"}]
 
-    zw = r3(Z_KAL)
     pol = [
         {"id": "N", "obrys": R([(-OKAP, LY / 2), (LX + OKAP, LY / 2), (LX + OKAP, LY + OKAP), (-OKAP, LY + OKAP)]),
          "okap": R([(LX + OKAP, LY + OKAP), (-OKAP, LY + OKAP)]), "z_okap": Z_OKAP, "kat": KAT},

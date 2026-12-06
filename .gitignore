@@ -9,3 +9,7 @@ tools/__pycache__/
 src/lamela/**/__pycache__/
 **/__pycache__/
 build/
+
+# wizualizacja: tekstury generowane i pełne PNG (w repo tylko JPG)
+projekt/krzemowa_dolina/wizualizacja/_tekstury/
+projekt/krzemowa_dolina/wizualizacja/*.png
