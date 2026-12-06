@@ -293,6 +293,7 @@ class _Builder:
         self._floors_on_ground()
         self._stropy()
         self._dachy()
+        self._dachy_spadziste()
         self._wsporniki()
         self._slupy()
         self._belki()
@@ -355,6 +356,91 @@ class _Builder:
                         if oid:
                             meta["opening"] = oid
                         self.add(w.id, kind, poly, z0, z1, lay.mat, w.kond, **meta)
+                if w.profil_gorny:
+                    self._wall_gable(w, lay, kind)
+
+    def _wall_gable(self, w: Sciana, lay, kind):
+        """Ściana szczytowa (``profil_gorny``): część ponad ``z_do`` do łamanej korony — siatka (bryła o pochyłym
+        wierzchu, podział rzutu warstwy w punktach załamania profilu)."""
+        from .dach_spadzisty import solid_between, split_by_lines
+        prof = w.profil_gorny
+        z1 = lay.z1
+        if max(z for _s, z in prof) - z1 < 1e-4:
+            return
+        cuts = []
+        for sb, _z in prof:
+            a, b = w.pt(sb, -50.0), w.pt(sb, 50.0)
+            cuts.append(LineString([tuple(a), tuple(b)]))
+        for part in iter_polys(lay.polygon):
+            for piece in split_by_lines(part, cuts):
+                def ztop(x, y, w=w):
+                    return max(z1, w.z_korony(w.st((x, y))[0]))
+                c = np.asarray(piece.exterior.coords)
+                if max(ztop(x, y) for x, y in c) - z1 < 1e-4:
+                    continue
+                V, Fc = solid_between(piece, ztop, lambda x, y: z1)
+                self.add_mesh(w.id, kind, V, Fc, lay.mat, level=w.kond, group=self.group_of_level(w.kond),
+                              layer=lay.mat, wall=w.id, klasa=lay.klasa, part="szczyt", strona=lay.strona)
+
+    def _dachy_spadziste(self):
+        """Dachy spadziste (SCHEMAT §11): połacie warstwami (siatki), szczyty pod połaciami."""
+        from .dach_spadzisty import dachy_spadziste, solid_between, split_by_lines
+        m = self.m
+        for D in dachy_spadziste(m):
+            for P in D.polacie:
+                for poly, prz, strefa in P.strefy:
+                    for j, (mat, o0, o1, w) in enumerate(P.warstwy_pion(prz)):
+                        if o1 - o0 < 1e-5:
+                            continue
+                        V, Fc = solid_between(poly, lambda x, y, P=P, o=o0: P.z_top(x, y) - o,
+                                              lambda x, y, P=P, o=o1: P.z_top(x, y) - o)
+                        self.add_mesh(f"{D.id}", "roof", V, Fc, mat, level=None, group="dach", layer=mat,
+                                      dach=D.id, polac=P.id, strefa=strefa, warstwa=j,
+                                      part="pokrycie" if j == 0 else ("konstrukcja" if w.konstrukcyjna else "warstwa"),
+                                      kat=P.kat, normal=[float(v) for v in P.normal()])
+            for k, sz in enumerate(D.szczyty):
+                try:
+                    a = np.asarray(sz["linia"][0], float)
+                    b = np.asarray(sz["linia"][1], float)
+                    t = float(sz["grubosc"])
+                    z0 = float(sz["z_od"])
+                except Exception:  # noqa: BLE001
+                    continue
+                L = float(np.hypot(*(b - a)))
+                if L < 1e-3:
+                    continue
+                u = (b - a) / L
+                n = np.array([-u[1], u[0]])
+                band = Polygon([tuple(a - n * t / 2), tuple(b - n * t / 2), tuple(b + n * t / 2), tuple(a + n * t / 2)])
+                # punkty załamania spodu dachu wzdłuż linii: przecięcia z granicami stref połaci
+                ln = LineString([tuple(a), tuple(b)])
+                ss = {0.0, L}
+                for P in D.polacie:
+                    for g, _prz, _nm in P.strefy:
+                        x = ln.intersection(g.boundary)
+                        for q in getattr(x, "geoms", [x]):
+                            if q.is_empty:
+                                continue
+                            for c in np.asarray(q.coords) if hasattr(q, "coords") else []:
+                                ss.add(float((np.asarray(c[:2]) - a) @ u))
+                ss = sorted(v for v in ss if -1e-6 <= v <= L + 1e-6)
+                prof = []
+                for v in ss:
+                    p = a + u * min(max(v, 1e-4), L - 1e-4)
+                    zz = D.z_spod(*p)
+                    if zz is not None:
+                        prof.append((v, zz))
+                if len(prof) < 2:
+                    continue
+                pv = [q[0] for q in prof]
+                pz = [q[1] for q in prof]
+                cuts = [LineString([tuple(a + u * v - n * 5), tuple(a + u * v + n * 5)]) for v in pv]
+                for piece in split_by_lines(band, cuts):
+                    def ztop(x, y, a=a, u=u, pv=pv, pz=pz):
+                        return max(z0, float(np.interp((np.asarray((x, y)) - a) @ u, pv, pz)))
+                    V, Fc = solid_between(piece, ztop, lambda x, y: z0)
+                    self.add_mesh(f"{D.id}-{sz.get('id', k + 1)}", "wall", V, Fc, str(sz["mat"]), level=None,
+                                  group="dach", layer=str(sz["mat"]), part="szczyt_dachu", dach=D.id)
 
     def _split_by_openings(self, w: Sciana, lay, part: Polygon):
         ops = [o for o in w.otwory if min(o.z1, lay.z1) - max(o.z0, lay.z0) > 1e-6]

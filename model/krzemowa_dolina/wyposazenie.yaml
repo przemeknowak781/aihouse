@@ -1,0 +1,85 @@
+# Dom w Krzemowej Dolinie — PLIK GENEROWANY: tools/krzemowa_dolina/buduj_model.py (NIE EDYTOWAĆ RĘCZNIE).
+# Schemat: docs/SCHEMAT_MODELU.md (dachy spadziste: §11). Układ: x→E, y→N, z↑; (0,0) = oś A × oś 2; m.
+wyposazenie:
+- kond: P0
+  typ: blat
+  linia:
+  - [3.121, 5.901]
+  - [0.091, 5.901]
+  gl: 0.6
+  strona: 1
+  gorne: true
+- kond: P0
+  typ: blat
+  linia:
+  - [0.091, 5.301]
+  - [0.091, 4.571]
+  gl: 0.6
+  strona: 1
+  gorne: false
+- kond: P0
+  typ: zlew
+  xy: [1.621, 5.901]
+  obrot: -90
+  wym: [0.8, 0.5]
+- kond: P0
+  typ: lodowka
+  xy: [2.791, 5.901]
+  obrot: -90
+  wym: [0.6, 0.65]
+- kond: P0
+  typ: plyta
+  xy: [0.091, 4.971]
+  obrot: 0
+  wym: [0.6, 0.52]
+- kond: P0
+  typ: stol
+  xy: [3.821, 2.271]
+  obrot: 90
+  wym: [1.6, 0.9]
+  krzesla: 6
+- kond: P0
+  typ: sofa
+  xy: [0.091, 3.171]
+  obrot: 0
+  wym: [2.0, 0.9]
+- kond: P0
+  typ: prysznic
+  xy: [3.721, 5.901]
+  obrot: -90
+  wym: [0.9, 0.9]
+- kond: P0
+  typ: umywalka
+  xy: [4.971, 5.901]
+  obrot: -90
+  wym: [0.6, 0.45]
+- kond: P0
+  typ: wc
+  xy: [3.181, 4.721]
+  obrot: 0
+  wym: [0.38, 0.6]
+- kond: P0
+  typ: pralka
+  xy: [5.561, 5.371]
+  obrot: 180
+  wym: [0.6, 0.6]
+- kond: P0
+  typ: lozko
+  xy: [7.171, 5.901]
+  obrot: -90
+  wym: [1.6, 2.0]
+- kond: P0
+  typ: szafa
+  xy: [5.621, 4.921]
+  obrot: 0
+  wym: [1.2, 0.6]
+- kond: P0
+  typ: lozko
+  xy: [7.271, 0.091]
+  obrot: 90
+  wym: [1.4, 2.0]
+- kond: P0
+  typ: szafa
+  xy: [5.621, 0.871]
+  obrot: 0
+  wym: [1.2, 0.6]

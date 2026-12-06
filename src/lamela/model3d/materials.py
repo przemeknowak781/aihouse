@@ -74,6 +74,7 @@ FIXED: dict[str, PBR] = {
 RULES: list[tuple[str, PBR]] = [
     (r"PUSTK|SZCZELIN|POWIETRZ|^AIR", PBR("#ffffff", 1.0, visible=False)),
     (r"SZKL|GLASS|SZYB", FIXED["SZKLO"]),
+    (r"DACHOW|DACHÓW|KARPIOW", PBR("#8e3b2c", 0.72, texture="plyty", uv=0.4)),
     (r"^TYNK.*(SIL|ZEW|ELEW|AKR|MINER)|ELEWAC", PBR("#f3f2ee", 0.92, texture="tynk", uv=2.0)),
     (r"TYNK|GLAD|GŁAD|GK|FARB|MALOW", PBR("#f4f2ee", 0.9)),
     (r"TERMO_?(DREW|JES|SOSN|WOOD)|DREWNO|LAMEL|MODRZ|TIMBER|WOOD|JESION", PBR("#9b6a40", 0.68, texture="drewno", uv=1.0)),

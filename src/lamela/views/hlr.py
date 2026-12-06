@@ -41,6 +41,7 @@ class Group:
     poly: object = None       # suma (s,z) lub (x,y)
     vis: object = None        # część widoczna (obszar)
     lines: object = None      # widoczne krawędzie
+    tie: float = 0.0          # rozstrzyganie remisu głębokości (siatki: warstwy równoległe — wyższa bliżej)
 
     def finish(self):
         if self.poly is None:
@@ -164,7 +165,7 @@ def top_groups(prisms, *, looking: str = "down", z_cut: float | None = None, key
 def hidden_lines(groups: list[Group], occluder=None, tol: float = 2e-4, min_len: float = 1e-3) -> list[Group]:
     """Usuwanie linii niewidocznych: grupy od najbliższej; ``occluder`` — obszar zasłaniający od początku
     (np. elementy przecięte, grunt). Uzupełnia ``g.vis`` i ``g.lines``. Zwraca grupy w kolejności przetwarzania."""
-    order = sorted(groups, key=lambda g: (g.depth, g.key))
+    order = sorted(groups, key=lambda g: (round(g.depth, 5), g.tie, str(g.key)))
     occ = []
     if occluder is not None and not occluder.is_empty:
         occ.extend([pg for pg in polygons_of(occluder) if pg.area > 0])
@@ -224,3 +225,149 @@ def silhouette(groups: list[Group]):
     """Obrys sumy wszystkich grup (sylweta)."""
     u = unary_union([g.poly for g in groups if g.poly is not None and not g.poly.is_empty])
     return u
+
+
+# ================================================================================================ siatki (dachy spadziste)
+def _clip_poly3(P, o, L, dmin, dmax):
+    """Przycięcie wieloboku 3D do pasa głębokości dmin ≤ (p − o)·L ≤ dmax (Sutherland–Hodgman)."""
+    def clip(pts, f):
+        out = []
+        n = len(pts)
+        for i in range(n):
+            a, b = pts[i], pts[(i + 1) % n]
+            fa, fb = f(a), f(b)
+            if fa >= 0:
+                out.append(a)
+            if (fa >= 0) != (fb >= 0):
+                t = fa / (fa - fb)
+                out.append(a + (b - a) * t)
+        return out
+    pts = [np.asarray(p, float) for p in P]
+    if dmin is not None:
+        pts = clip(pts, lambda p: float((p[:2] - o) @ L) - dmin)
+    if dmax is not None and len(pts) >= 3:
+        pts = clip(pts, lambda p: dmax - float((p[:2] - o) @ L))
+    return pts
+
+
+def _face_normals(V, F):
+    t = V[F]
+    n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+    ln = np.linalg.norm(n, axis=1)
+    ok = ln > 1e-12
+    n[ok] /= ln[ok, None]
+    return n, ok
+
+
+def mesh_side_groups(meshes, o, L, *, depth_min=None, depth_max=None, key_fn=None) -> list[Group]:
+    """Jak :func:`side_groups`, dla siatek trójkątowych (połacie dachów spadzistych, szczyty): trójkąty zwrócone do
+    obserwatora rzutowane na (s, z); grupy = płaszczyzna × materiał."""
+    o = np.asarray(o, float)
+    L = np.asarray(L, float)
+    L = L / np.hypot(*L)
+    R = np.array([L[1], -L[0]])
+    L3 = np.array([L[0], L[1], 0.0])
+    groups: dict = {}
+    for m in meshes:
+        mk = key_fn(m) if key_fn else (m.material, m.kind)
+        if mk is None:
+            continue
+        V = np.asarray(m.vertices, float)
+        Fc = np.asarray(m.faces, int)
+        if not len(Fc):
+            continue
+        N, ok = _face_normals(V, Fc)
+        front = ok & ((N @ L3) < -1e-6)
+        for i in np.nonzero(front)[0]:
+            tri = V[Fc[i]]
+            pts = _clip_poly3(tri, o, L, depth_min, depth_max) if (depth_min is not None or depth_max is not None) \
+                else list(tri)
+            if len(pts) < 3:
+                continue
+            P = np.asarray(pts)
+            sz = np.column_stack([(P[:, :2] - o) @ R, P[:, 2]])
+            pg = Polygon(_q(sz))
+            if not pg.is_valid:
+                pg = pg.buffer(0)
+            if pg.is_empty or pg.area < 1e-9:
+                continue
+            nrm = N[i]
+            off = float(nrm @ tri[0])
+            key = ("m", round(float(nrm[0]), 3), round(float(nrm[1]), 3), round(float(nrm[2]), 3), round(off, 3)) + tuple(mk)
+            dep = float(((P[:, :2] - o) @ L).min())
+            gr = groups.get(key)
+            if gr is None:
+                gr = Group(key, [], dep, mk[0], mk[1], m.element, dict(m.meta))
+                groups[key] = gr
+            gr.depth = min(gr.depth, dep)
+            gr.tie = min(gr.tie, -float(P[:, 2].mean()))
+            gr.polys.append(pg)
+    out = list(groups.values())
+    for g in out:
+        g.finish()
+    return out
+
+
+def mesh_top_groups(meshes, *, key_fn=None) -> list[Group]:
+    """Widok z góry siatek: trójkąty o normalnej w górę rzutowane na (x, y); głębokość = −(najwyższe z płaszczyzny)."""
+    groups: dict = {}
+    for m in meshes:
+        mk = key_fn(m) if key_fn else (m.material, m.kind)
+        if mk is None:
+            continue
+        V = np.asarray(m.vertices, float)
+        Fc = np.asarray(m.faces, int)
+        if not len(Fc):
+            continue
+        N, ok = _face_normals(V, Fc)
+        up = ok & (N[:, 2] > 1e-6)
+        for i in np.nonzero(up)[0]:
+            tri = V[Fc[i]]
+            pg = Polygon(_q(tri[:, :2]))
+            if not pg.is_valid:
+                pg = pg.buffer(0)
+            if pg.is_empty or pg.area < 1e-9:
+                continue
+            nrm = N[i]
+            off = float(nrm @ tri[0])
+            key = ("m", round(float(nrm[0]), 3), round(float(nrm[1]), 3), round(float(nrm[2]), 3), round(off, 3)) + tuple(mk)
+            gr = groups.get(key)
+            dep = -float(tri[:, 2].max())
+            if gr is None:
+                gr = Group(key, [], dep, mk[0], mk[1], m.element, dict(m.meta))
+                groups[key] = gr
+            gr.depth = min(gr.depth, dep)
+            gr.polys.append(pg)
+    out = list(groups.values())
+    for g in out:
+        g.finish()
+    return out
+
+
+def mesh_cut(mesh, o, L, R):
+    """Przekrój bryły (zamkniętej siatki) płaszczyzną pionową przez ``o`` o normalnej ``L`` → wieloboki (s, z)."""
+    from shapely.geometry import MultiLineString
+    from shapely.ops import polygonize
+    V = np.asarray(mesh.vertices, float)
+    Fc = np.asarray(mesh.faces, int)
+    d = (V[:, :2] - o) @ L
+    segs = []
+    for f in Fc:
+        dd = d[f]
+        if (dd > 1e-9).all() or (dd < -1e-9).all():
+            continue
+        pts = []
+        for a, b in ((0, 1), (1, 2), (2, 0)):
+            da, db = dd[a], dd[b]
+            if (da > 0) != (db > 0) and abs(da - db) > 1e-12:
+                t = da / (da - db)
+                p = V[f[a]] + (V[f[b]] - V[f[a]]) * t
+                pts.append(p)
+        if len(pts) == 2:
+            s2 = [(float((p[:2] - o) @ R), float(p[2])) for p in pts]
+            if abs(s2[0][0] - s2[1][0]) + abs(s2[0][1] - s2[1][1]) > 1e-7:
+                segs.append(tuple(map(tuple, _q(s2))))
+    if not segs:
+        return []
+    polys = list(polygonize(unary_union(MultiLineString(segs))))
+    return [p for p in polys if p.area > 1e-8]

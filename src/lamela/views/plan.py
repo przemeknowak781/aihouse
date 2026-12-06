@@ -1278,6 +1278,8 @@ def draw_roof_plan(vp, ctx: ViewContext, opts: dict | None = None) -> PlanResult
     prisms = [p for p in ctx.building_prisms if p.kind not in ("furniture",) and p.meta.get("group") != "fundamenty"]
     groups = hlr.top_groups(prisms, looking="down", key_fn=lambda p: (p.material, p.kind if p.kind in (
         "roof", "parapet", "canopy", "terrace") else "x"))
+    groups += hlr.mesh_top_groups([q for q in ctx.building_meshes if q.meta.get("group") != "fundamenty"],
+                                  key_fn=lambda p: (p.material, p.kind if p.kind in ("roof",) else "x"))
     order = hlr.hidden_lines(groups, occluder=None, tol=5e-4, min_len=0.01)
     allg = []
     for g in order:

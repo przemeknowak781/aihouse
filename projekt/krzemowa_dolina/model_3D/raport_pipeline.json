@@ -1,0 +1,40 @@
+{
+ "budynek": "model/krzemowa_dolina/budynek.yaml",
+ "dzialka": "model/krzemowa_dolina/dzialka.yaml",
+ "etapy": {},
+ "walidacja": {
+  "bledy": 0,
+  "ostrzezenia": 0,
+  "problemy": []
+ },
+ "glb": {
+  "plik": "projekt/krzemowa_dolina/model_3D/krzemowa_dolina.glb",
+  "bajty": 1030004,
+  "siatki": 114,
+  "trojkaty": 12076,
+  "wezly": 170,
+  "grupy": [
+   "budynek",
+   "fundamenty",
+   "P0",
+   "dach",
+   "teren",
+   "otoczenie"
+  ],
+  "materialy": 32
+ },
+ "obj": "projekt/krzemowa_dolina/model_3D/obj/krzemowa_dolina.obj",
+ "rendery": {
+  "pliki": [
+   "projekt/krzemowa_dolina/model_3D/rendery/a_lotniczy_SE.png",
+   "projekt/krzemowa_dolina/model_3D/rendery/b_lotniczy_SW.png",
+   "projekt/krzemowa_dolina/model_3D/rendery/c_ogrod_S_poziom_oczu.png",
+   "projekt/krzemowa_dolina/model_3D/rendery/d_ulica_N.png",
+   "projekt/krzemowa_dolina/model_3D/rendery/e_aksonometria_rozwarstwiona.png"
+  ],
+  "bledy_konsoli": [],
+  "czas_s": 70.0
+ },
+ "czas_s": 72.3,
+ "status": "ok"
+}

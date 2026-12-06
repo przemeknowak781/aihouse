@@ -1,0 +1,143 @@
+{
+ "rodzaje": {
+  "beam": 3,
+  "column": 6,
+  "door_leaf": 5,
+  "footing": 15,
+  "frame": 45,
+  "glass": 6,
+  "insulation": 87,
+  "mesh:insulation": 32,
+  "mesh:roof": 60,
+  "mesh:wall": 49,
+  "slab": 18,
+  "terrace": 4,
+  "terrain_triangles": 6474,
+  "wall": 162
+ },
+ "meta": {
+  "dzialka": {
+   "obrys": [
+    [
+     -23.584,
+     -9.251
+    ],
+    [
+     19.473,
+     -9.252
+    ],
+    [
+     19.571,
+     2.062
+    ],
+    [
+     15.493,
+     19.55
+    ],
+    [
+     9.487,
+     23.282
+    ],
+    [
+     -22.434,
+     15.844
+    ]
+   ],
+   "teren_z_budynek": -0.35
+  },
+  "nazwa": "Dom w Krzemowej Dolinie",
+  "wersja": "0.1",
+  "zero_abs": 81.55,
+  "azymut_osi_y": 0.0,
+  "kondygnacje": [
+   {
+    "id": "P0",
+    "nazwa": "Parter",
+    "rzedna": 0.0
+   }
+  ],
+  "grupy": [
+   "P0",
+   "dach",
+   "fundamenty",
+   "teren",
+   "otoczenie"
+  ],
+  "bbox_budynku": [
+   -0.129,
+   -2.769,
+   -0.51,
+   8.911,
+   6.161,
+   3.95
+  ],
+  "pomieszczenia": [
+   {
+    "id": "0.01",
+    "nazwa": "Pokój dzienny z holem",
+    "kond": "P0",
+    "xy": [
+     2.826,
+     2.126
+    ],
+    "z": 0.0,
+    "wys": 2.69,
+    "pow": 22.55,
+    "kategoria": "podstawowa"
+   },
+   {
+    "id": "0.02",
+    "nazwa": "Kuchnia",
+    "kond": "P0",
+    "xy": [
+     1.606,
+     5.079
+    ],
+    "z": 0.0,
+    "wys": 2.7,
+    "pow": 4.98,
+    "kategoria": "podstawowa"
+   },
+   {
+    "id": "0.03",
+    "nazwa": "Łazienka",
+    "kond": "P0",
+    "xy": [
+     4.371,
+     5.061
+    ],
+    "z": 0.0,
+    "wys": 2.7,
+    "pow": 4.0,
+    "kategoria": "pomocnicza"
+   },
+   {
+    "id": "0.04",
+    "nazwa": "Pokój 1",
+    "kond": "P0",
+    "xy": [
+     7.136,
+     4.466
+    ],
+    "z": 0.0,
+    "wys": 2.69,
+    "pow": 8.7,
+    "kategoria": "podstawowa"
+   },
+   {
+    "id": "0.05",
+    "nazwa": "Pokój 2",
+    "kond": "P0",
+    "xy": [
+     7.136,
+     1.531
+    ],
+    "z": 0.0,
+    "wys": 2.69,
+    "pow": 8.73,
+    "kategoria": "podstawowa"
+   }
+  ],
+  "uklad": "x→E, y→N, z↑ (układ budynku, m); glTF: X=x, Y=z, Z=−y"
+ }
+}

@@ -231,6 +231,15 @@ class ViewContext:
             self._bp = [p for p in self.ir.prisms if p.kind not in kinds_out and p.meta.get("group") != "otoczenie"]
         return self._bp
 
+    @property
+    def building_meshes(self):
+        """Siatki budynku (dachy spadziste, części szczytowe ścian) — bez otoczenia."""
+        if not hasattr(self, "_bm"):
+            kinds_out = {"vegetation", "context", "vehicle", "road", "fence", "pavement", "terrain"}
+            self._bm = [m for m in getattr(self.ir, "meshes", []) if m.kind not in kinds_out
+                        and m.meta.get("group") != "otoczenie"]
+        return self._bm
+
 
 def load_furniture(path) -> list:
     """Wyposażenie z ``model/wyposazenie.yaml``: lista {kond, typ, xy, obrot, wym, …} (klucz główny ``wyposazenie``

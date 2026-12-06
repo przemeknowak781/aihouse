@@ -88,6 +88,8 @@ class ElevationBuilder:
         vp, m = self.vp, self.m
         prisms = [p for p in self.ctx.building_prisms if p.kind not in EL_EXCL and p.meta.get("group") != "fundamenty"]
         groups = hlr.side_groups(prisms, self.o, self.L, key_fn=lambda p: (p.material, _cls(p)))
+        meshes = [q for q in self.ctx.building_meshes if q.kind not in EL_EXCL and q.meta.get("group") != "fundamenty"]
+        groups += hlr.mesh_side_groups(meshes, self.o, self.L, key_fn=lambda p: (p.material, _cls(p)))
         if not groups:
             self.ctx.note(f"elewacja {self.side}", "brak elementów budynku")
             self.s_min = self.s_max = 0.0

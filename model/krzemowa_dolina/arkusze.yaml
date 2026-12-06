@@ -1,0 +1,32 @@
+# Dom w Krzemowej Dolinie — PLIK GENEROWANY: tools/krzemowa_dolina/buduj_model.py (NIE EDYTOWAĆ RĘCZNIE).
+# Schemat: docs/SCHEMAT_MODELU.md (dachy spadziste: §11). Układ: x→E, y→N, z↑; (0,0) = oś A × oś 2; m.
+wspolne:
+  obiekt: Dom w Krzemowej Dolinie — budynek mieszkalny jednorodzinny parterowy
+  adres: dz. nr 412/189, obręb Mostki, gm. Lubrza
+  inwestor: (do uzupełnienia)
+  kategoria: I
+  stadium: KONCEPCJA
+  branza: ARCHITEKTURA (AR)
+  prefiks_nr: KD-AR
+  data: '2026-12-06'
+  rewizja: '0'
+  rewizje:
+  - ['0', Model 3D z koncepcji Inwestora — rysunki z modelu, '2026-12-06']
+  skala: 50
+  format: auto
+  numeracja_pomieszczen: iso
+  wysokosc_ciecia: 1.1
+  uwagi: ['Rysunki wygenerowane z modelu 3D (model/krzemowa_dolina) — stadium koncepcji, do weryfikacji.', 'Wymiary w metrach, rzędne względne;
+      ±0,00 = 81,55 m n.p.m. (przyjęto z mapy DXF).']
+przekroje:
+- {id: A, x: 1.621, patrz: W}
+- {id: B, y: 1.671, patrz: N}
+arkusze:
+- {nr: KD-AR-01, tytul: RZUT PARTERU, typ: rzut, kond: P0}
+- {nr: KD-AR-02, tytul: RZUT DACHU, typ: dach}
+- {nr: KD-AR-03, tytul: PRZEKRÓJ A-A, typ: przekroj, przekroj: A}
+- {nr: KD-AR-04, tytul: PRZEKRÓJ B-B, typ: przekroj, przekroj: B}
+- {nr: KD-AR-05, tytul: ELEWACJA POŁUDNIOWA, typ: elewacja, strona: S}
+- {nr: KD-AR-06, tytul: ELEWACJA PÓŁNOCNA, typ: elewacja, strona: N}
+- {nr: KD-AR-07, tytul: ELEWACJA WSCHODNIA, typ: elewacja, strona: E}
+- {nr: KD-AR-08, tytul: ELEWACJA ZACHODNIA, typ: elewacja, strona: W}

@@ -1,0 +1,88 @@
+{
+ "glb": "/home/user/aihouse/projekt/krzemowa_dolina/model_3D/krzemowa_dolina.glb",
+ "widoki": [
+  {
+   "plik": "projekt/krzemowa_dolina/model_3D/rendery/a_lotniczy_SE.png",
+   "widok": "a",
+   "slonce": {
+    "az": 180.18,
+    "el": 37.95,
+    "data": "2026-03-21",
+    "godz": "12:00"
+   },
+   "czas_s": 16.9
+  },
+  {
+   "plik": "projekt/krzemowa_dolina/model_3D/rendery/b_lotniczy_SW.png",
+   "widok": "b",
+   "slonce": {
+    "az": 231.76,
+    "el": 52.44,
+    "data": "2026-06-21",
+    "godz": "15:00"
+   },
+   "czas_s": 15.7
+  },
+  {
+   "plik": "projekt/krzemowa_dolina/model_3D/rendery/c_ogrod_S_poziom_oczu.png",
+   "widok": "c",
+   "slonce": {
+    "az": 231.76,
+    "el": 52.44,
+    "data": "2026-06-21",
+    "godz": "15:00"
+   },
+   "czas_s": 11.6
+  },
+  {
+   "plik": "projekt/krzemowa_dolina/model_3D/rendery/d_ulica_N.png",
+   "widok": "d",
+   "slonce": {
+    "az": 291.44,
+    "el": 13.25,
+    "data": "2026-06-21",
+    "godz": "19:30"
+   },
+   "czas_s": 11.3
+  },
+  {
+   "plik": "projekt/krzemowa_dolina/model_3D/rendery/e_aksonometria_rozwarstwiona.png",
+   "widok": "e",
+   "slonce": {
+    "az": 200.0,
+    "el": 48.0,
+    "data": "2026-03-21",
+    "godz": "12:00"
+   },
+   "czas_s": 13.2
+  }
+ ],
+ "info": {
+  "groups": [
+   "budynek",
+   "fundamenty",
+   "P0",
+   "dach",
+   "teren",
+   "otoczenie"
+  ],
+  "bbox_budynek": [
+   -0.5889999866485596,
+   -2.8289999961853027,
+   -0.5099999904632568,
+   9.331000328063965,
+   6.580999851226807,
+   3.950000047683716
+  ],
+  "bbox_all": [
+   -48.58409881591797,
+   -37.517799377441406,
+   -1.159999966621399,
+   47.23270034790039,
+   48.28200149536133,
+   4.249996662139893
+  ]
+ },
+ "konsola_bledy": [],
+ "czas_s": 70.0
+}

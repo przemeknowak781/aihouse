@@ -282,6 +282,24 @@ class SectionBuilder:
                 axis = ((sa, zm), (sb, zm)) if horiz else ((sm, p.z0), (sm, p.z1))
                 cs.add(rect, hc, kind, axis=axis)
                 self.items.append(dict(p=p, s0=sa, s1=sb, z0=p.z0, z1=p.z1, hc=hc, kind=kind, elem=p.element))
+        # siatki (dachy spadziste, części szczytowe ścian): przekrój bryły płaszczyzną
+        self.meshes = [q for q in self.ctx.building_meshes if q.kind not in SEC_EXCL]
+        for q in self.meshes:
+            for pg in hlr.mesh_cut(q, o, self.L, R):
+                hc = hatch_code(m, q.material)
+                kind = _cut_kind_for(self.ctx, q, hc)
+                mrr = pg.minimum_rotated_rectangle
+                cc = list(mrr.exterior.coords)[:4] if hasattr(mrr, "exterior") else list(pg.exterior.coords)[:4]
+                e1 = np.subtract(cc[1], cc[0])
+                e2 = np.subtract(cc[2], cc[1])
+                ax = e1 if np.hypot(*e1) >= np.hypot(*e2) else e2
+                c = np.asarray(pg.centroid.coords[0])
+                axis = (tuple(c - ax / 2), tuple(c + ax / 2))
+                if hc == "DREWNO_POPRZ" and abs(ax[1]) < abs(ax[0]):
+                    hc = "DREWNO_WZDL"
+                cs.add(pg, hc, kind, axis=axis)
+                b = pg.bounds
+                self.items.append(dict(p=q, s0=b[0], s1=b[2], z0=b[1], z1=b[3], hc=hc, kind=kind, elem=q.element))
         if not self.items:
             self.ctx.note(f"przekrój {self.sec['id']}", "płaszczyzna nie przecina budynku")
         bb = [(it["s0"], it["z0"], it["s1"], it["z1"]) for it in self.items] or [(0, 0, 1, 1)]
@@ -315,6 +333,9 @@ class SectionBuilder:
         prisms = [p for p in self.prisms if p.meta.get("group") != "fundamenty"]
         groups = hlr.side_groups(prisms, self.o, self.L, depth_min=0.0, depth_max=float(dep) if dep else None,
                                  key_fn=lambda p: (p.material, _cls(p)))
+        meshes = [q for q in getattr(self, "meshes", []) if q.meta.get("group") != "fundamenty"]
+        groups += hlr.mesh_side_groups(meshes, self.o, self.L, depth_min=0.0, depth_max=float(dep) if dep else None,
+                                       key_fn=lambda p: (p.material, _cls(p)))
         occ = unary_union([self.cut_region, self.ground])
         order = hlr.hidden_lines(groups, occluder=occ, tol=4e-4, min_len=0.01)
         allg = []

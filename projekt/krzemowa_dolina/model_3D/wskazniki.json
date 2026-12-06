@@ -1,0 +1,105 @@
+{
+ "nazwa": "Dom w Krzemowej Dolinie",
+ "kondygnacje": [
+  {
+   "id": "P0",
+   "nazwa": "Parter",
+   "rzedna": 0.0
+  }
+ ],
+ "pow_zabudowy_m2": 56.25,
+ "pow_zabudowy_z_plytami_m2": 56.25,
+ "pow_brutto_kondygnacji_m2": {
+  "P0": 56.25
+ },
+ "kubatura_brutto_m3": {
+  "razem": 189.6,
+  "skladniki": {
+   "dach_spadzisty": 33.72,
+   "P0": 153.84,
+   "plyta ST1": 2.04
+  }
+ },
+ "zestawienie_powierzchni": {
+  "pomieszczenia": [
+   {
+    "id": "0.01",
+    "kond": "P0",
+    "nazwa": "Pokój dzienny z holem",
+    "kategoria": "podstawowa",
+    "pow_netto": 22.55,
+    "wysokosc": 2.69,
+    "wsp": 1.0,
+    "pow_zaliczona": 22.55,
+    "obwod": 19.27,
+    "pobyt_ludzi": true
+   },
+   {
+    "id": "0.02",
+    "kond": "P0",
+    "nazwa": "Kuchnia",
+    "kategoria": "podstawowa",
+    "pow_netto": 4.98,
+    "wysokosc": 2.7,
+    "wsp": 1.0,
+    "pow_zaliczona": 4.98,
+    "obwod": 9.35,
+    "pobyt_ludzi": false
+   },
+   {
+    "id": "0.03",
+    "kond": "P0",
+    "nazwa": "Łazienka",
+    "kategoria": "pomocnicza",
+    "pow_netto": 4.0,
+    "wysokosc": 2.7,
+    "wsp": 1.0,
+    "pow_zaliczona": 4.0,
+    "obwod": 8.12,
+    "pobyt_ludzi": false
+   },
+   {
+    "id": "0.04",
+    "kond": "P0",
+    "nazwa": "Pokój 1",
+    "kategoria": "podstawowa",
+    "pow_netto": 8.7,
+    "wysokosc": 2.69,
+    "wsp": 1.0,
+    "pow_zaliczona": 8.7,
+    "obwod": 11.8,
+    "pobyt_ludzi": true
+   },
+   {
+    "id": "0.05",
+    "kond": "P0",
+    "nazwa": "Pokój 2",
+    "kategoria": "podstawowa",
+    "pow_netto": 8.73,
+    "wysokosc": 2.69,
+    "wsp": 1.0,
+    "pow_zaliczona": 8.73,
+    "obwod": 11.82,
+    "pobyt_ludzi": true
+   }
+  ],
+  "sumy_kategorii": {
+   "podstawowa": 44.96,
+   "pomocnicza": 4.0,
+   "ruchu": 0.0,
+   "techniczna": 0.0
+  },
+  "pow_uzytkowa_PU": 48.96,
+  "pow_ruchu": 0.0,
+  "pow_techniczna": 0.0,
+  "pow_netto_razem": 48.96,
+  "per_kondygnacja": {
+   "P0": 48.96
+  }
+ },
+ "liczba": {
+  "sciany": 8,
+  "otwory": 10,
+  "pomieszczenia": 5
+ }
+}

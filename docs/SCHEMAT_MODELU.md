@@ -294,3 +294,30 @@ rysują je jak balustrady/lamele; PZT — linia kratownicy (zieleń) i osłona z
 * Płyta fundamentowa z żebrami (`fundamenty.typ: plyta`, elementy z `obrys` i z `os`): pozycje obliczeń z MES płyty na podłożu
   sprężystym (płyta, żebra, pogrubienia — `pozycje._fundament_plytowy`); żebro krawędziowe licowane z krawędzią płyty (oś przesunięta
   do wnętrza o b/2 − 0,10 m); element z `os` krótszą od `b` — pogrubienie (stopa).
+
+## 11. Dachy spadziste i ściany szczytowe (rozszerzenie 06.12.2026 — model „Dom w Krzemowej Dolinie”)
+Rdzeń: `lamela.model` (walidacja: `F["dachy_spadziste"]`, `F_POLAC`, `F_SZCZYT`, `sciany[].profil_gorny`), geometria:
+`lamela.dach_spadzisty`, IR: `IR._dachy_spadziste`, `IR._wall_gable` (siatki `Mesh` — kind `roof` / `wall`, grupa `dach`
+lub kondygnacji), rysunki: `hlr.mesh_side_groups` (elewacje, widok za przekrojem), `hlr.mesh_cut` (przekroje),
+`hlr.mesh_top_groups` (rzut dachu); wskaźniki: kalenica w `punkty_najwyzsze`, `wysokosc_WT6`, `kat_dachu`; kubatura brutto
+— bryła nad koroną ścian w obrysie (`kubatura_brutto().skladniki.dach_spadzisty`); eksport IFC: `tools/eksport_ifc.py`.
+```yaml
+przegrody:
+  DSP1: {typ: dach_spadzisty, warstwy: [...]}    # od GÓRY do DOŁU, grubości prostopadle do połaci
+dachy_spadziste:
+  - id: DS1
+    przegroda: DSP1               # strefa ciepła (nad przestrzenią ogrzewaną)
+    przegroda_okapu: DSP2         # okapy, zadaszenia (poza obrys_cieply); brak = przegroda
+    obrys_cieply: [[x, y], ...]   # rzut strefy ciepłej (zwykle obrys ścian po licach zewn.)
+    polacie:                      # płaskie połacie; wspólne krawędzie = kalenice / kosze / naroża (wyznaczane)
+      - {id: N, obrys: [[x, y], ...], okap: [[x1, y1], [x2, y2]], z_okap: 2.51, kat: 16}
+        # z_okap — wierzch POKRYCIA na linii okapu; wierzch połaci rośnie prostopadle od okapu w głąb obrysu
+    szczyty:                      # pionowe wypełnienia pod połaciami (np. deskowanie szczytu werandy)
+      - {id: SZ-WER, linia: [[x1, y1], [x2, y2]], z_od: 2.28, grubosc: 0.025, mat: DESKA_ELEW}
+sciany:
+  - {id: S0-04, ..., z_do: 2.338, profil_gorny: [[s, z], ...]}   # ściana szczytowa: korona wg łamanej (s — od p1 osi);
+                                                               # ponad z_do bryła o pochyłym wierzchu
+```
+Ograniczenia: otwory w trójkątnej części ściany szczytowej nie są obsługiwane; połacie muszą być płaskie i wypukłe lub
+wklęsłe bez samoprzecięć (triangulacja z ograniczeniami); kolejność zasłaniania na elewacjach — „od najbliższych” wg
+najbliższego punktu grupy (dla prostych brył wystarczające; złożone dachy wielospadowe sprawdzić wizualnie).

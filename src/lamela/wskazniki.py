@@ -212,6 +212,9 @@ def punkty_najwyzsze(model, ir=None) -> list[tuple]:
         if att:
             out.append((zsr + float(att.get("wys_nad_pokryciem", 0.0)), f"attyka dachu {d.get('id')}",
                         "budynek.yaml: dachy[].attyka", False))
+    from .dach_spadzisty import dachy_spadziste
+    for D in dachy_spadziste(model):
+        out.append((D.z_max(), f"kalenica dachu {D.id} (wierzch pokrycia)", "budynek.yaml: dachy_spadziste", False))
     for w in model.wsporniki():
         if w.get("wierzch") is not None:
             out.append((float(w["wierzch"]), f"{w.get('id')} (płyta/świetlik/wyłaz)", "budynek.yaml: wsporniki_plyty",
@@ -405,7 +408,9 @@ def _wskazniki_cd(model, ir, g, out, A, z0) -> dict:
         q = g["P"](c)
         h, _a, _b = T.nizsza(q)
         wej.append((float(h[0]), o.id, o.typ))
-    zs = max(((_pokrycie(model, d)[2], str(d.get("id"))) for d in model.dachy()), default=(None, None))
+    from .dach_spadzisty import dachy_spadziste
+    zs = max([(_pokrycie(model, d)[2], str(d.get("id"))) for d in model.dachy()] +
+             [(D.z_max(), D.id) for D in dachy_spadziste(model)], default=(None, None))
     if wej and zs[0] is not None:
         h_we, o_we, t_we = min(wej)
         Hwt = z0 + zs[0] - h_we
@@ -419,9 +424,10 @@ def _wskazniki_cd(model, ir, g, out, A, z0) -> dict:
     out["miejsca_postojowe"] = _poz(len(mp), "szt.", POD["WT18"], "stanowiska z dzialka.yaml: miejsca_postojowe",
                                     garaz=sum(1 for x in mp if str(x.get("typ")) in ("garaz", "wiata")),
                                     zewn=sum(1 for x in mp if str(x.get("typ")) == "zewn"))
-    sp = [float(d.get("spadek") or 0.0) for d in model.dachy()]
-    out["kat_dachu"] = _poz(math.degrees(math.atan(max(sp))) if sp else None, "°", "MPZP (geometria dachu)",
-                            "atan(maks. spadku dachów z budynek.yaml)")
+    sp = [math.degrees(math.atan(float(d.get("spadek") or 0.0))) for d in model.dachy()]
+    sp += [P.kat for D in dachy_spadziste(model) for P in D.polacie]
+    out["kat_dachu"] = _poz(max(sp) if sp else None, "°", "MPZP (geometria dachu)",
+                            "maks. nachylenie: atan(spadku dachów płaskich) i kąty połaci dachów spadzistych")
     out["_geom"] = dict(footprint=g["footprint"], p0=g["p0"], cover=g["cover"], pbc=g["pbc"],
                         plyty=g["plyty"], zbiornik=g["zbiornik_poly"], teren=T, obwod=Q)
     return out

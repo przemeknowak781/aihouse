@@ -45,7 +45,7 @@ Z_TOL = 0.05             # [m] tolerancja dopasowania rzędnych (płyta ↔ ści
 SUFIT_D_DOMYSLNA = 0.01  # [m] grubość wykończenia sufitu, gdy podano sam kod materiału
 
 TYPY_PRZEGROD = ("sciana_zewn", "sciana_wewn_nosna", "scianka_dzialowa", "strop", "stropodach",
-                 "podloga_na_gruncie", "plyta_fund", "taras", "attyka")
+                 "podloga_na_gruncie", "plyta_fund", "taras", "attyka", "dach_spadzisty")
 TYPY_SCIAN = ("sciana_zewn", "sciana_wewn_nosna", "scianka_dzialowa", "attyka")
 TYPY_OTWOROW = ("okno", "fix", "drzwi", "drzwi_przesuwne_HS", "drzwi_zewn", "brama", "otwor")
 KATEGORIE_POM = ("podstawowa", "pomocnicza", "ruchu", "techniczna")
@@ -88,6 +88,14 @@ def _is_num(v) -> bool:
 
 def _is_pt(v, dim=2) -> bool:
     return isinstance(v, (list, tuple)) and len(v) == dim and all(_is_num(c) for c in v)
+
+
+def _profil(v):
+    """Łamana [[s, z], ...] (rosnące s) → lista krotek; None, gdy brak lub niepoprawna."""
+    if not isinstance(v, (list, tuple)) or len(v) < 2 or not all(_is_pt(q) for q in v):
+        return None
+    out = sorted((float(q[0]), float(q[1])) for q in v)
+    return out
 
 
 def _is_ring(v, dim=2) -> bool:
@@ -308,6 +316,7 @@ class Sciana:
         self.n = np.array([-self.u[1], self.u[0]])     # normalna lewa
         self.wnetrze = raw.get("wnetrze", "srodek")
         self.sgn_int = -1 if self.wnetrze == "prawa" else 1
+        self.profil_gorny = _profil(raw.get("profil_gorny"))   # [(s, z), ...] — korona ściany szczytowej
         self.z_od_raw = raw.get("z_od")
         self.z_do_raw = raw.get("z_do")
         self.z_od = 0.0
@@ -316,6 +325,14 @@ class Sciana:
         self._build_layers()
         self.otwory: list[Otwor] = []
         self.polaczenia: dict[int, dict] = {}
+
+    def z_korony(self, s: float) -> float:
+        """Rzędna korony ściany w punkcie s osi (ściana szczytowa: łamana ``profil_gorny``; inaczej ``z_do``)."""
+        if not self.profil_gorny:
+            return self.z_do
+        ss = [q[0] for q in self.profil_gorny]
+        zz = [q[1] for q in self.profil_gorny]
+        return float(np.interp(s, ss, zz))
 
     # --- geometria lokalna ---
     def pt(self, s: float, t: float) -> np.ndarray:
@@ -540,7 +557,8 @@ F = {
                "wnetrze": (1, "enum:" + ",".join(WNETRZE)), "z_od": (0, "num?"), "z_do": (0, "num?"),
                "tarcza": (0, "any"),    # obliczenia konstrukcyjne: ściana-tarcza żelbetowa (bool lub słownik opcji)
                "oparta_na": (0, "list?"),        # konstrukcja: ściana stojąca na belkach (id belek) — obciążenie → belka
-               "belka_w_koronie": (0, "list?")},  # konstrukcja: belki w koronie ściany — odcinek pod belką nie podpiera płyty
+               "belka_w_koronie": (0, "list?"),   # konstrukcja: belki w koronie ściany — odcinek pod belką nie podpiera płyty
+               "profil_gorny": (0, "list?")},     # ściana szczytowa: korona wg łamanej [[s, z], ...] (s — od p1 wzdłuż osi)
     "otwory": {"id": (1, "str"), "sciana": (1, "str"), "symbol": (0, "str?"), "typ": (1, "enum:" + ",".join(TYPY_OTWOROW)),
                "odl": (1, "num"), "szer": (1, "num"), "wys": (1, "num"), "parapet": (1, "num"),
                "otwieranie": (0, "dict?"), "oslona": (0, "str?"), "kwatery": (0, "num?")},
@@ -575,14 +593,21 @@ F = {
                       "odsuniecie": (0, "num?"), "oczko": (0, "num?"), "pret": (0, "num?"), "rama": (0, "num?"),
                       "rozstaw": (0, "num?"), "b": (0, "num?"), "h": (0, "num?"), "konsole": (0, "dict?"),
                       "pnacza": (0, "dict?"), "urzadzenie": (0, "dict?"), "obiekt": (0, "str?"), "uwagi": (0, "str?")},
+    # dachy spadziste (połacie płaskie o dowolnym nachyleniu; SCHEMAT §11) — rdzeń: walidacja, IR (siatki), rysunki
+    "dachy_spadziste": {"id": (1, "str"), "przegroda": (1, "str"), "polacie": (1, "list"), "nazwa": (0, "str?"),
+                        "przegroda_okapu": (0, "str?"), "obrys_cieply": (0, "ring?"), "szczyty": (0, "list?"),
+                        "pokrycie": (0, "str?"), "rynny": (0, "list?"), "uwagi": (0, "str?")},
 }
+F_POLAC = {"id": (1, "str"), "obrys": (1, "ring"), "okap": (1, "seg"), "z_okap": (1, "num"), "kat": (1, "num")}
+F_SZCZYT = {"id": (0, "str"), "linia": (1, "seg"), "z_od": (1, "num"), "grubosc": (1, "num"), "mat": (1, "str")}
 SEKCJE_BUDYNEK = {"meta": "dict", "uklad": "dict", "osie": "dict", "kondygnacje": "list", "materialy": "dict",
                   "przegrody": "dict", "sciany": "list", "otwory": "list", "pomieszczenia": "list", "stropy": "list",
                   "dachy": "list", "wsporniki_plyty": "list", "slupy": "list", "belki": "list", "fundamenty": "dict",
-                  "schody": "list", "balustrady": "list", "lamele": "list", "tarasy": "list", "elementy_zewn": "list"}
+                  "schody": "list", "balustrady": "list", "lamele": "list", "tarasy": "list", "elementy_zewn": "list",
+                  "dachy_spadziste": "list"}
 WYMAGANE_BUDYNEK = ("uklad", "kondygnacje", "materialy", "przegrody", "sciany")
 ID_WZORCE = {"sciany": r"^S\d+-\d+[A-Za-z]?$", "otwory": r"^O\d+-\d+[A-Za-z]?$", "pomieszczenia": r"^\d+\.\d+[A-Za-z]?$",
-             "stropy": r"^ST\d+", "dachy": r"^D\d+", "slupy": r"^SL\d+", "belki": r"^(B|N|W)\d+", "schody": r"^SCH\d+"}
+             "stropy": r"^ST\d+", "dachy": r"^D\d+", "dachy_spadziste": r"^DS\d+", "slupy": r"^SL\d+", "belki": r"^(B|N|W)\d+", "schody": r"^SCH\d+"}
 
 SEKCJE_DZIALKA = {"uklad": "dict", "dzialka": "dict", "sasiedzi": "list", "droga": "dict", "linia_zabudowy": "list",
                   "teren": "dict", "utwardzenia": "list", "zielen": "list", "drzewa": "list", "ogrodzenie": "list",
@@ -924,12 +949,13 @@ class Model:
 
         # pozostałe sekcje — walidacja pól i odwołań
         for sek in ("stropy", "dachy", "wsporniki_plyty", "slupy", "belki", "schody", "balustrady", "lamele", "tarasy",
-                    "elementy_zewn"):
+                    "elementy_zewn", "dachy_spadziste"):
             lst = r.get(sek) or []
             if not isinstance(lst, list):
                 continue
             for i, it in enumerate(lst):
                 self._check_fields(sek, i, it, F[sek])
+        self._validate_dachy_spadziste()
         self._validate_refs()
 
         # ściany
@@ -1216,6 +1242,35 @@ class Model:
                 if best is None or sl["spod"] < best["spod"]:
                     best = sl
         return best
+
+    def _validate_dachy_spadziste(self):
+        """Dachy spadziste: odwołania do przegród/materiałów, połacie (obrys, okap, nachylenie), szczyty; ściany
+        z ``profil_gorny`` (łamana [[s, z], ...])."""
+        r = self.raw
+        for i, d in enumerate(r.get("dachy_spadziste") or []):
+            if not isinstance(d, dict):
+                continue
+            loc = self._loc("dachy_spadziste", i, d)
+            for pole in ("przegroda", "przegroda_okapu"):
+                if d.get(pole) is not None and str(d[pole]) not in self._prz:
+                    self._err(loc, f"odwołanie do nieistniejącej przegrody '{d[pole]}' ({pole})")
+            for j, pc in enumerate(d.get("polacie") or []):
+                lj = f"{loc}.polacie[{j}]"
+                if not self._check_fields("dachy_spadziste.polacie", j, pc, F_POLAC, loc=lj):
+                    continue
+                if not (0.0 < float(pc["kat"]) < 80.0):
+                    self._err(lj, f"nachylenie połaci {pc['kat']}° poza zakresem (0°, 80°)")
+                (x1, y1), (x2, y2) = pc["okap"]
+                if math.hypot(x2 - x1, y2 - y1) < 0.01:
+                    self._err(lj, "linia okapu ma zerową długość")
+                self._check_poly(lj, "obrys", pc["obrys"])
+            for j, sz in enumerate(d.get("szczyty") or []):
+                lj = f"{loc}.szczyty[{j}]"
+                if self._check_fields("dachy_spadziste.szczyty", j, sz, F_SZCZYT, loc=lj) and str(sz["mat"]) not in self._mat:
+                    self._err(lj, f"odwołanie do nieistniejącego materiału '{sz['mat']}'")
+        for i, w in enumerate(r.get("sciany") or []):
+            if isinstance(w, dict) and w.get("profil_gorny") is not None and _profil(w["profil_gorny"]) is None:
+                self._err(self._loc("sciany", i, w), "pole 'profil_gorny' — oczekiwano łamanej [[s, z], ...] (≥ 2 punkty)")
 
     def _resolve_wall_z(self, s: Sciana):
         k = self._kond[s.kond]
@@ -1896,6 +1951,10 @@ class Model:
     def tarasy(self) -> list[dict]:
         return self._lst("tarasy")
 
+    def dachy_spadziste(self) -> list[dict]:
+        """Dachy spadziste (SCHEMAT §11): połacie płaskie, przegroda strefy ciepłej i okapów, szczyty."""
+        return self._lst("dachy_spadziste")
+
     def elementy_zewn(self) -> list[dict]:
         """Wyposażenie zewnętrzne elewacji (kratownice na pnącza, osłony lamelowe urządzeń) — SCHEMAT §2."""
         return self._lst("elementy_zewn")
@@ -1946,6 +2005,28 @@ class Model:
         per = {}
         total = 0.0
         outl = {k: self.obrys_kondygnacji(k) for k in self._kond}
+        # dachy spadziste: bryła między koroną ścian najwyższej kondygnacji a wierzchem pokrycia (w obrysie ścian);
+        # całka funkcji liniowej po wielokącie = pole × wartość w środku ciężkości
+        try:
+            from .dach_spadzisty import dachy_spadziste
+            ks = sorted(self._kond.values(), key=lambda k: k.rzedna)
+            if ks and self.dachy_spadziste():
+                kt = ks[-1]
+                walls = self.sciany(kt.id)
+                Rt = outl.get(kt.id)
+                if walls and Rt is not None and not Rt.is_empty:
+                    zt = float(np.median([s.z_do for s in walls if not s.profil_gorny] or [s.z_do for s in walls]))
+                    vr = 0.0
+                    for D in dachy_spadziste(self):
+                        for P in D.polacie:
+                            for g in _iter_polys(P.obrys.intersection(Rt)):
+                                c = g.centroid
+                                vr += g.area * max(0.0, float(P.z_top(c.x, c.y)) - zt)
+                    if vr > 0:
+                        per["dach_spadzisty"] = round(vr, 2)
+                        total += vr
+        except Exception:  # noqa: BLE001 — kubatura dachu informacyjnie
+            pass
         for kid, k in self._kond.items():
             R = outl[kid]
             walls = self.sciany(kid)
