@@ -12,7 +12,9 @@ budynku (``dzialka.yaml: uklad.obrot``).
     python3 tools/krzemowa_dolina/wizualizacja.py --out projekt/krzemowa_dolina/wizualizacja [--widoki 123] \\
         [--size 2400x1500] [--samples 256] [--podglad]
 
-Wyniki: ``wiz_NN_*.png`` (+ ``.jpg``), ``wizualizacja.json`` (kamery, słońce, czasy).
+Wyniki: ``wiz_NN_*.exr`` (render liniowy), ``wiz_NN_*.png`` + ``.jpg`` (po postprodukcji: ekspozycja automatyczna,
+bloom, AgX), ``wizualizacja.json`` (kamery, słońce, parametry, czasy). Samą postprodukcję (jaśniej/ciemniej, inny bloom)
+powtarza się bez renderu: ``--tylko-post [--cel 0.22] [--bloom 0.5] [--rozmiar 0.8]``.
 """
 from __future__ import annotations
 
@@ -1181,6 +1183,70 @@ def swiatla_wnetrza(m, coll):
     return out
 
 
+# --- postprodukcja -----------------------------------------------------------------------------------------------
+POST = {"cel": 0.19, "bloom": 0.50, "rozmiar": 0.80, "prog": 0.9, "look": "AgX - High Contrast"}
+
+
+def postprodukcja(exr: Path, png: Path, ev_bias=0.0, **kw):
+    """EXR (scena liniowa) → PNG + JPG: ekspozycja automatyczna (średnia logarytmiczna luminancji → ``cel``) + korekta
+    widoku, bloom (Glare/Bloom kompozytora, próg w wartościach po ekspozycji), tone mapping AgX. Zwraca EV."""
+    P = dict(POST, **{k: v for k, v in kw.items() if v is not None})
+    img = bpy.data.images.load(str(exr), check_existing=False)
+    w, h = img.size
+    px = np.empty(w * h * 4, np.float32)
+    img.pixels.foreach_get(px)
+    px = px.reshape(h, w, 4)
+    L = 0.2126 * px[..., 0] + 0.7152 * px[..., 1] + 0.0722 * px[..., 2]
+    lavg = float(np.exp(np.mean(np.log(np.maximum(L, 1e-9) + 1e-4 * np.median(L)))))
+    ev = math.log2(P["cel"] / max(lavg, 1e-9)) + ev_bias
+    ps = bpy.data.scenes.get("POST") or bpy.data.scenes.new("POST")
+    ps.render.engine = "CYCLES"
+    ps.render.resolution_x, ps.render.resolution_y, ps.render.resolution_percentage = w, h, 100
+    ps.render.use_compositing = True
+    try:
+        ps.render.compositor_device = "CPU"
+    except (TypeError, AttributeError):
+        pass
+    ps.view_settings.view_transform = "AgX"
+    try:
+        ps.view_settings.look = P["look"]
+    except TypeError:
+        pass
+    ps.view_settings.exposure = 0.0
+    ng = bpy.data.node_groups.get("POST_comp")
+    if ng is None:
+        ng = bpy.data.node_groups.new("POST_comp", "CompositorNodeTree")
+        ng.interface.new_socket(name="Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+        n = ng.nodes
+        im, ex, gl, go = (n.new(t) for t in ("CompositorNodeImage", "CompositorNodeExposure", "CompositorNodeGlare",
+                                             "NodeGroupOutput"))
+        im.name, ex.name, gl.name = "img", "exp", "glare"
+        ng.links.new(im.outputs["Image"], ex.inputs["Image"])
+        ng.links.new(ex.outputs["Image"], gl.inputs["Image"])
+        ng.links.new(gl.outputs["Image"], go.inputs[0])
+    ng.nodes["img"].image = img
+    ng.nodes["exp"].inputs["Exposure"].default_value = ev
+    gl = ng.nodes["glare"]
+    gl.inputs["Type"].default_value = "Bloom"
+    gl.inputs["Quality"].default_value = "High"
+    gl.inputs["Threshold"].default_value = P["prog"]
+    gl.inputs["Smoothness"].default_value = 0.3
+    gl.inputs["Strength"].default_value = P["bloom"]
+    gl.inputs["Size"].default_value = P["rozmiar"]
+    ps.compositing_node_group = ng
+    ps.render.image_settings.file_format = "PNG"
+    ps.render.image_settings.color_depth = "8"
+    ps.render.filepath = str(png)
+    bpy.ops.render.render(write_still=True, scene=ps.name)
+    bpy.data.images.remove(img)
+    try:
+        from PIL import Image
+        Image.open(png).convert("RGB").save(png.with_suffix(".jpg"), quality=92)
+    except Exception as ex_:  # noqa: BLE001
+        print("jpg:", ex_)
+    return ev
+
+
 # --- główna ------------------------------------------------------------------------------------------------------
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -1192,10 +1258,29 @@ def main(argv=None):
     ap.add_argument("--samples", type=int, default=256)
     ap.add_argument("--podglad", action="store_true", help="szybki podgląd: mała rozdzielczość, mało próbek i trawy")
     ap.add_argument("--blend", action="store_true", help="zapisz też scenę .blend")
+    ap.add_argument("--tylko-post", action="store_true",
+                    help="bez renderu: tylko postprodukcja istniejących EXR (ekspozycja, bloom, AgX)")
+    ap.add_argument("--cel", type=float, help=f"jasność docelowa (średnia log. luminancji), domyślnie {POST['cel']}")
+    ap.add_argument("--bloom", type=float, help=f"siła bloomu, domyślnie {POST['bloom']}")
+    ap.add_argument("--rozmiar", type=float, help=f"zasięg bloomu 0–1, domyślnie {POST['rozmiar']}")
+    ap.add_argument("--look", help=f"wygląd AgX, domyślnie '{POST['look']}'")
     a = ap.parse_args(argv)
     t0 = time.time()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    pkw = {"cel": a.cel, "bloom": a.bloom, "rozmiar": a.rozmiar, "look": a.look}
+    suf = "_podglad" if a.podglad else ""
+    if a.tylko_post:
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        for key in a.widoki:
+            v = WIDOKI[key]
+            exr = out / (v["nazwa"] + suf + ".exr")
+            if not exr.exists():
+                print("brak", exr)
+                continue
+            ev = postprodukcja(exr, exr.with_suffix(".png"), v.get("ekspozycja", 0.0), **pkw)
+            print(f"  {exr.stem}: EV {ev:+.2f}")
+        return 0
     W, H = (int(q) for q in a.size.lower().split("x"))
     if a.podglad:
         W, H = W // 3, H // 3
@@ -1344,13 +1429,11 @@ def main(argv=None):
     sc.render.resolution_percentage = 100
     sc.render.film_transparent = False
     sc.view_settings.view_transform = "AgX"
-    for look in ("AgX - Medium High Contrast", "AgX - Base Contrast", "Medium High Contrast"):
-        try:
-            sc.view_settings.look = look
-            break
-        except TypeError:
-            continue
-    sc.render.image_settings.file_format = "PNG"
+    sc.view_settings.exposure = 0.0
+    sc.render.use_compositing = False
+    sc.render.image_settings.file_format = "OPEN_EXR"      # scena liniowa → postprodukcja() bez ponownego renderu
+    sc.render.image_settings.color_depth = "16"
+    sc.render.image_settings.exr_codec = "ZIP"
     if a.blend:
         bpy.ops.wm.save_as_mainfile(filepath=str(out / "scena.blend"))
 
@@ -1359,24 +1442,22 @@ def main(argv=None):
         v = WIDOKI[key]
         t1 = time.time()
         az, el = ustaw_slonce(sky, v["data"], obrot)
-        sc.view_settings.exposure = -5.2 + v.get("ekspozycja", 0.0) + (1.0 if el < 20 else 0.0)
         for L in lampy:
             L.hide_render = not v.get("swiatla_wew")
         cam, pos = kamera(v, ter, W, H)
-        f = out / (v["nazwa"] + ("_podglad" if a.podglad else "") + ".png")
-        sc.render.filepath = str(f)
+        exr = out / (v["nazwa"] + suf + ".exr")
+        sc.render.filepath = str(exr)
         bpy.ops.render.render(write_still=True)
         bpy.data.objects.remove(cam, do_unlink=True)
-        try:
-            from PIL import Image
-            Image.open(f).convert("RGB").save(f.with_suffix(".jpg"), quality=92)
-        except Exception as ex:  # noqa: BLE001
-            print("jpg:", ex)
+        f = exr.with_suffix(".png")
+        ev = postprodukcja(exr, f, v.get("ekspozycja", 0.0), **pkw)
         dt = time.time() - t1
-        print(f"  {f.name}: słońce az {az:.1f}° h {el:.1f}°, {dt:.0f} s")
+        print(f"  {f.name}: słońce az {az:.1f}° h {el:.1f}°, EV {ev:+.2f}, {dt:.0f} s")
         raport["widoki"].append({"plik": f.name, "kamera": {"pos": list(pos), "target": list(v["target"]),
                                                              "obiektyw_mm": v["lens"]},
                                  "slonce": {"data": v["data"], "azymut": round(az, 2), "wysokosc": round(el, 2)},
+                                 "postprodukcja": dict(POST, **{k: q for k, q in pkw.items() if q is not None},
+                                                       ekspozycja_EV=round(ev, 2)),
                                  "czas_s": round(dt, 1)})
     raport.update({"rozdzielczosc": [W, H], "probki": cy.samples, "czas_s": round(time.time() - t0, 1),
                    "silnik": f"Blender {bpy.app.version_string} / Cycles CPU"})

@@ -45,7 +45,11 @@ wizualizacji (nie ma ich w modelu rysunkowym): zastrzały słup–belka werandy 
 ```bash
 python3 tools/krzemowa_dolina/wizualizacja.py --out projekt/krzemowa_dolina/wizualizacja --podglad      # podgląd ~2 min
 python3 tools/krzemowa_dolina/wizualizacja.py --out projekt/krzemowa_dolina/wizualizacja --size 2400x1500 --samples 128
+# tylko postprodukcja z zapisanych EXR (bez renderu, kilka sekund): jaśniej/ciemniej, siła i zasięg bloomu, kontrast
+python3 tools/krzemowa_dolina/wizualizacja.py --out projekt/krzemowa_dolina/wizualizacja --tylko-post --cel 0.22 --bloom 0.6
 ```
+Postprodukcja: ekspozycja automatyczna (średnia logarytmiczna luminancji), bloom (kompozytor Blendera, Glare/Bloom),
+tone mapping AgX „High Contrast”. Pliki EXR (render liniowy) zostają lokalnie, w repozytorium tylko JPG.
 
 ## Odtworzenie
 ```bash

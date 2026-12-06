@@ -13,3 +13,4 @@ build/
 # wizualizacja: tekstury generowane i pełne PNG (w repo tylko JPG)
 projekt/krzemowa_dolina/wizualizacja/_tekstury/
 projekt/krzemowa_dolina/wizualizacja/*.png
+projekt/krzemowa_dolina/wizualizacja/*.exr
