@@ -1,0 +1,101 @@
+{
+ "widoki": [
+  {
+   "plik": "wiz_02_weranda.png",
+   "kamera": {
+    "pos": [
+     7.599999904632568,
+     -9.399999618530273,
+     1.1999938488006592
+    ],
+    "target": [
+     3.6,
+     -0.6,
+     1.35
+    ],
+    "obiektyw_mm": 32
+   },
+   "slonce": {
+    "data": "2026-08-20 10:00",
+    "azymut": 120.55,
+    "wysokosc": 36.12
+   },
+   "postprodukcja": {
+    "cel": 0.19,
+    "bloom": 0.5,
+    "rozmiar": 0.8,
+    "prog": 0.9,
+    "look": "AgX - High Contrast",
+    "ekspozycja_EV": -2.9
+   },
+   "czas_s": 1671.1
+  },
+  {
+   "plik": "wiz_01_ogrod_SW_wieczor.png",
+   "kamera": {
+    "pos": [
+     -6.599999904632568,
+     -8.899999618530273,
+     2.1216063499450684
+    ],
+    "target": [
+     4.4,
+     1.4,
+     2.1
+    ],
+    "obiektyw_mm": 28
+   },
+   "slonce": {
+    "data": "2026-09-18 16:45",
+    "azymut": 244.83,
+    "wysokosc": 20.31
+   },
+   "postprodukcja": {
+    "cel": 0.19,
+    "bloom": 0.5,
+    "rozmiar": 0.8,
+    "prog": 0.9,
+    "look": "AgX - High Contrast",
+    "ekspozycja_EV": -2.37
+   },
+   "czas_s": 1951.1
+  },
+  {
+   "plik": "wiz_03_dron_SE.png",
+   "kamera": {
+    "pos": [
+     18.5,
+     -14.5,
+     9.0
+    ],
+    "target": [
+     4.0,
+     2.0,
+     0.4
+    ],
+    "obiektyw_mm": 35
+   },
+   "slonce": {
+    "data": "2026-06-21 11:30",
+    "azymut": 140.54,
+    "wysokosc": 56.44
+   },
+   "postprodukcja": {
+    "cel": 0.19,
+    "bloom": 0.5,
+    "rozmiar": 0.8,
+    "prog": 0.9,
+    "look": "AgX - High Contrast",
+    "ekspozycja_EV": -3.5
+   },
+   "czas_s": 1925.5
+  }
+ ],
+ "rozdzielczosc": [
+  2400,
+  1500
+ ],
+ "probki": 128,
+ "czas_s": 5552.2,
+ "silnik": "Blender 5.3.0 / Cycles CPU"
+}
