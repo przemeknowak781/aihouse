@@ -29,6 +29,25 @@ Działka nr **412/189**, obręb Mostki, gm. Lubrza (MPZP: MN1). Budynek mieszkal
 * `model_3D/krzemowa_dolina.glb` (podgląd 3D), `obj/`, `krzemowa_dolina.ifc` (IFC4 do ArchiCAD/Revit/BlenderBIM,
   georeferencja PL-2000/5), `rendery/` (szybkie rendery robocze).
 * `wizualizacja/` — wizualizacje fotorealistyczne (poniżej).
+* `konstrukcja/weryfikacja_spojnosci_konstrukcyjnej.{md,pdf,json}` — weryfikacja spójności konstrukcyjnej (poniżej).
+
+## Weryfikacja spójności konstrukcyjnej (`konstrukcja/`)
+Skrypt `tools/krzemowa_dolina/weryfikacja_konstrukcji.py` sprawdza model i koncepcję na trzech poziomach:
+1. **Spójność geometryczną modelu:** oparcia słupów, belek i ścian, korony ścian pod krokwiami, żebra płyty pod ścianami
+   nośnymi, punkty podparcia płatwi nad otworami, głębokość posadowienia w strefie przemarzania I (h_z = 0,8 m).
+2. **Zgodność modelu z koncepcją:** ustrój dachu odczytany z więźby i przekroju, przekroje, rzędne, podparcia.
+3. **Orientacyjną nośność** ustroju z koncepcji wg PN-EN 1995-1-1: belki ciągłe MES, łańcuch reakcji krokwie → płatwie →
+   słupki → fundamenty, warianty naprawcze płatwi.
+
+Najważniejsze ustalenia:
+* **Ustrój dachu:** model ma krokwie z jętkami, a koncepcja przewiduje płatwie 12×20 na słupkach.
+* **Płatew pośrednia S 12×20:** nie spełnia warunku ugięcia w przęśle 5,59 m. Rozwiązaniem jest słupek w osi B albo
+  płatew GL24h 14×28.
+* **Bloki werandy:** są powyżej strefy przemarzania.
+* **Ściana C:** ma 6 cm, a powinna przenieść słupki 14×14.
+
+Ogólny silnik `lamela.obliczenia.konstrukcja` dotyczy budynków murowano-żelbetowych i do tego domu się nie stosuje
+(uzasadnienie w §6 raportu). Raport nie zastępuje projektu konstrukcji.
 
 ## Wizualizacja fotorealistyczna (`wizualizacja/`)
 Blender 5 (moduł `bpy`, `pip install bpy`), Cycles CPU, niebo fizyczne ze Słońcem w położeniu astronomicznym dla daty i
@@ -59,6 +78,7 @@ PYTHONPATH=src python3 -m lamela.pipeline --budynek model/krzemowa_dolina/budyne
     --out projekt/krzemowa_dolina/model_3D --nazwa krzemowa_dolina
 PYTHONPATH=src python3 tools/eksport_ifc.py --budynek model/krzemowa_dolina/budynek.yaml --dzialka model/krzemowa_dolina/dzialka.yaml \
     --out projekt/krzemowa_dolina/model_3D/krzemowa_dolina.ifc --geo0 5526665.31 5791308.94
+PYTHONPATH=src python3 tools/krzemowa_dolina/weryfikacja_konstrukcji.py --pdf      # weryfikacja konstrukcyjna (~10 s)
 ```
 
 ## Założenia i sprawy do potwierdzenia
