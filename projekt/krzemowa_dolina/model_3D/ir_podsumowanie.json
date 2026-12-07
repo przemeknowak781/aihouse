@@ -1,15 +1,15 @@
 {
  "rodzaje": {
-  "beam": 3,
-  "column": 6,
+  "beam": 9,
+  "column": 21,
   "door_leaf": 5,
   "footing": 15,
   "frame": 45,
   "glass": 6,
   "insulation": 87,
-  "mesh:insulation": 32,
+  "mesh:insulation": 39,
   "mesh:roof": 60,
-  "mesh:wall": 49,
+  "mesh:wall": 64,
   "slab": 18,
   "terrace": 4,
   "terrain_triangles": 6474,
@@ -46,7 +46,7 @@
    "teren_z_budynek": -0.35
   },
   "nazwa": "Dom w Krzemowej Dolinie",
-  "wersja": "0.1",
+  "wersja": "0.2",
   "zero_abs": 81.55,
   "azymut_osi_y": 0.0,
   "kondygnacje": [
@@ -64,10 +64,10 @@
    "otoczenie"
   ],
   "bbox_budynku": [
-   -0.129,
-   -2.769,
+   -0.549,
+   -2.789,
    -0.51,
-   8.911,
+   9.291,
    6.161,
    3.95
   ],
@@ -77,12 +77,12 @@
     "nazwa": "Pokój dzienny z holem",
     "kond": "P0",
     "xy": [
-     2.826,
+     2.8,
      2.126
     ],
     "z": 0.0,
     "wys": 2.69,
-    "pow": 22.55,
+    "pow": 22.34,
     "kategoria": "podstawowa"
    },
    {
@@ -103,12 +103,12 @@
     "nazwa": "Łazienka",
     "kond": "P0",
     "xy": [
-     4.371,
+     4.345,
      5.061
     ],
     "z": 0.0,
     "wys": 2.7,
-    "pow": 4.0,
+    "pow": 3.91,
     "kategoria": "pomocnicza"
    },
    {
@@ -116,12 +116,12 @@
     "nazwa": "Pokój 1",
     "kond": "P0",
     "xy": [
-     7.136,
+     7.162,
      4.466
     ],
     "z": 0.0,
-    "wys": 2.69,
-    "pow": 8.7,
+    "wys": 2.7,
+    "pow": 8.55,
     "kategoria": "podstawowa"
    },
    {
@@ -129,12 +129,12 @@
     "nazwa": "Pokój 2",
     "kond": "P0",
     "xy": [
-     7.136,
+     7.162,
      1.531
     ],
     "z": 0.0,
-    "wys": 2.69,
-    "pow": 8.73,
+    "wys": 2.7,
+    "pow": 8.58,
     "kategoria": "podstawowa"
    }
   ],

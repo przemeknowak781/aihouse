@@ -2,6 +2,10 @@
 
 Działka nr **412/189**, obręb Mostki, gm. Lubrza (MPZP: MN1). Budynek mieszkalny jednorodzinny, parterowy, szkieletowy.
 
+**Stan opracowania: wersja 0.2 (2026-12-07).** Model, rysunki (rewizja 1), IFC, wizualizacje i weryfikacja konstrukcyjna
+są po korektach z weryfikacji z 2026-12-06. Opracowanie to model koncepcyjny i nie zastępuje projektu budowlanego ani
+projektu konstrukcji.
+
 ## Źródła (folder Google Drive „Krzemowa dolina”)
 * `Adobe Scan 11 lis 2026.pdf` — rysunki podobnego rozwiązania (wskazane przez Inwestora jako wzór konstrukcji i wnętrza):
   rzut parteru, fundamenty, więźba, przekrój, elewacje S/W/E, instalacje. Ten sam plik pod linkiem Adobe z 06.12.2026.
@@ -16,16 +20,34 @@ Działka nr **412/189**, obręb Mostki, gm. Lubrza (MPZP: MN1). Budynek mieszkal
 | parametr | wartość |
 |---|---|
 | wymiary po licach | 9,00 × 6,25 m, weranda 6,22 × 2,24 m (13,93 m²) |
-| ściany | szkielet: słupki 14×14 C24 + wełna 14, DWD 16, deska elewacyjna; wewn. boazeria — gr. 22 cm |
-| dach | dwuspadowy 16°, dachówka ceramiczna; okap +2,51, kalenica +3,54; nad werandą dach poprzeczny z koszami (17,6°) |
-| sufit | skosy do +2,70, płaski na jętkach +2,70 |
-| posadowienie | płyta fundamentowa ŻB 20 cm, żebra obwodowe 25 cm do −1,16; weranda na blokach betonowych 24×24×80 |
+| ściany zewn. | szkielet: słupki 14×14 C24 + wełna 14, DWD 16, deska elewacyjna; wewn. boazeria — gr. 22 cm |
+| ściana C (oś C) | nośna, szkielet 14×14 obustronnie deskowany — gr. 16,4 cm (podpiera płatwie) |
+| dach | dwuspadowy 16°, dachówka karpiówka w koronkę (0,95 kN/m²); okap +2,51, kalenica +3,54; nad werandą dach poprzeczny z koszami (17,6°) |
+| więźba | płatwiowo-kleszczowa: płatew kalenicowa 12×20 C24, płatwie pośrednie 20×20 GL24h (±1,19 m od kalenicy), krokwie 8×20 C24 co 0,89 m; słupki 14×14 w szczytach A, D i w ścianie C, nad oknami szczytów stolce na nadprożach |
+| weranda | słupy 14×14 na blokach; belka czołowa i murłaty 14×20 (spód +2,06); płatwie werandy 12×20 na stolcach |
+| sufit | skosy od ścian do płatwi pośrednich, między płatwiami płaski +2,70 |
+| posadowienie | płyta fundamentowa ŻB 20 cm, żebra 25 cm (obwód) i 24 cm (oś C) do −1,16; weranda na blokach 24×24×100, spód −1,20 |
 | ±0,00 | 81,55 m n.p.m. (teren przy budynku 81,20–81,30 wg mapy DXF) |
-| pomieszczenia | pokój dzienny z holem 22,55 · kuchnia 4,98 · łazienka 4,00 · pokój 1 8,70 · pokój 2 8,73 m² (PU 48,96 m²) |
-| zabudowa / kubatura | 56,25 m² / 189,6 m³; wysokość wg § 6 WT 3,89 m |
+| pomieszczenia | pokój dzienny z holem 22,34 · kuchnia 4,98 · łazienka 3,91 · pokój 1 8,55 · pokój 2 8,58 m² (PU 48,36 m²) |
+| zabudowa / kubatura | 56,25 m² / 177,7 m³; wysokość wg § 6 WT 3,89 m |
+
+### Zmiany w wersji 0.2 (po weryfikacji konstrukcyjnej)
+1. **Więźba jak w koncepcji:** zamiast krokwi z jętkami jest ustrój płatwiowo-kleszczowy z płatwią kalenicową i dwiema
+   płatwiami pośrednimi.
+2. **Płatwie pośrednie z drewna klejonego GL24h 20×20.** Płatew 12×20 C24 z koncepcji nie przenosi przęsła A–C (5,59 m).
+   Słupek w osi B stałby w pokoju dziennym (i w holu), więc go nie ma. Płatew GL24h mieści się nad sufitem +2,70.
+3. **Ściana C jest nośna** (16,4 cm zamiast 6 cm). Ma słupki pod płatwiami, zgodnie z żebrem 24 cm w fundamentach
+   koncepcji. Powierzchnie pomieszczeń przeliczono.
+4. **Weranda:** płatwie werandy (osie B i C) i płatew kalenicowa werandy stoją na stolcach. Belkę czołową i murłaty
+   obniżono do +2,06, żeby nie kolidowały z krokwiami 8×20. Murłaty i płatwie werandy sięgają pod okap szczytu.
+5. **Ściana S0-01 pod dachem poprzecznym** jest szczytem do spodu połaci werandy. Wcześniej trójkąt nad koroną był
+   otwarty między wnętrzem a werandą.
+6. **Bloki werandy** 24×24×100 ze spodem −1,20, poniżej strefy przemarzania (h_z = 0,8 m). Pomost ma 18 cm.
+7. **Pokrycie:** karpiówka w koronkę ok. 0,95 kN/m². Krokwie 8×20 w warstwach dachu.
 
 ## Wyniki
-* `rysunki/` — 8 arkuszy (DXF + PDF + PNG) i `tom_widoki.pdf`: rzut parteru, rzut dachu, przekroje A-A i B-B, 4 elewacje (1:50).
+* `rysunki/` — 8 arkuszy (DXF + PDF + PNG, rewizja 1) i `tom_widoki.pdf`: rzut parteru, rzut dachu, przekroje A-A i B-B,
+  4 elewacje (1:50). Na rzucie belki i płatwie nad cięciem są opisane jako „belka … nad”.
 * `model_3D/krzemowa_dolina.glb` (podgląd 3D), `obj/`, `krzemowa_dolina.ifc` (IFC4 do ArchiCAD/Revit/BlenderBIM,
   georeferencja PL-2000/5), `rendery/` (szybkie rendery robocze).
 * `wizualizacja/` — wizualizacje fotorealistyczne (poniżej).
@@ -36,15 +58,27 @@ Skrypt `tools/krzemowa_dolina/weryfikacja_konstrukcji.py` sprawdza model i konce
 1. **Spójność geometryczną modelu:** oparcia słupów, belek i ścian, korony ścian pod krokwiami, żebra płyty pod ścianami
    nośnymi, punkty podparcia płatwi nad otworami, głębokość posadowienia w strefie przemarzania I (h_z = 0,8 m).
 2. **Zgodność modelu z koncepcją:** ustrój dachu odczytany z więźby i przekroju, przekroje, rzędne, podparcia.
-3. **Orientacyjną nośność** ustroju z koncepcji wg PN-EN 1995-1-1: belki ciągłe MES, łańcuch reakcji krokwie → płatwie →
-   słupki → fundamenty, warianty naprawcze płatwi.
+3. **Orientacyjną nośność** ustroju odczytanego z modelu (przekroje, klasy drewna i podpory z `budynek.yaml`) wg
+   PN-EN 1995-1-1: belki ciągłe MES, łańcuch reakcji krokwie → płatwie → słupki → nadproża / fundamenty,
+   warianty płatwi pośrednich.
 
-Najważniejsze ustalenia:
-* **Ustrój dachu:** model ma krokwie z jętkami, a koncepcja przewiduje płatwie 12×20 na słupkach.
-* **Płatew pośrednia S 12×20:** nie spełnia warunku ugięcia w przęśle 5,59 m. Rozwiązaniem jest słupek w osi B albo
-  płatew GL24h 14×28.
-* **Bloki werandy:** są powyżej strefy przemarzania.
-* **Ściana C:** ma 6 cm, a powinna przenieść słupki 14×14.
+Wynik dla wersji 0.2:
+* **Kontrole geometrii:** 102 OK, 4 uwagi, 0 błędów. **Pozycje statyczne:** 38, wszystkie spełnione.
+* **Ustalenia:** 0 krytycznych (A), 4 istotne (B), 4 drobne (C).
+* **Wykorzystanie:** płatwie pośrednie GL24h 20×20 η = 76% (S) i 90% (N), w obu decyduje ugięcie. Płatew kalenicowa
+  12×20 C24 η = 77%. Krokwie 11–13%, słupki ≤ 34%, nadproża pod stolcami ≤ 32%.
+* **Bloki werandy:** posadowione na głębokości 0,85–0,94 m, czyli poniżej strefy przemarzania.
+
+Do rozstrzygnięcia w projekcie konstrukcji (ustalenia B i C raportu):
+* **Węzły:**
+  * wieszaki płatwi werandy przy płatwiach głównych;
+  * stolce na nadprożach (podwójne słupki przy ościeżach);
+  * kotwy słupów werandy i podwalin.
+* **Krokwie koszowe:** wymiarowanie (przyjęto 2×8×20, η = 7%).
+* **Tarcze ścian:** nośność tarczowa poszycia DWD 16 mm wg ETA albo dodatkowe poszycie OSB lub zastrzały.
+* **Ścianki S0-07 i S0-08 pod płatwią N:** szczelina ≥ 25 mm i mocowanie przesuwne, bo ugięcie płatwi wynosi do 24 mm.
+* **Murłaty werandy przy ścianie S0-01:** wieszaki stalowe.
+* **Opinia geotechniczna:** nośność bloków policzono dla przykładowego gruntu.
 
 Ogólny silnik `lamela.obliczenia.konstrukcja` dotyczy budynków murowano-żelbetowych i do tego domu się nie stosuje
 (uzasadnienie w §6 raportu). Raport nie zastępuje projektu konstrukcji.
@@ -57,7 +91,7 @@ godziny widoku (z uwzględnieniem obrotu budynku na działce), teren z mapy DXF.
 * `wiz_03_dron_SE.jpg` — z lotu ptaka od SE, czerwiec, 11:30.
 
 Skrypt: `tools/krzemowa_dolina/wizualizacja.py` (tekstury proceduralne: `tekstury.py`). Elementy dodane tylko w
-wizualizacji (nie ma ich w modelu rysunkowym): zastrzały słup–belka werandy (wg szkicu), rynny i rury spustowe, meble
+wizualizacji (nie ma ich w modelu rysunkowym): zastrzały słup–belka przy wolnostojących słupach werandy (wg szkicu), rynny i rury spustowe, meble
 (wg `wyposazenie.yaml`) i fotele na werandzie, opaska żwirowa 50 cm, ścieżka z płyt, trawa i las sosnowy w tle
 (aranżacja poglądowa — otoczenie działki wg mapy topograficznej: łąki i lasy).
 
@@ -88,4 +122,7 @@ PYTHONPATH=src python3 tools/krzemowa_dolina/weryfikacja_konstrukcji.py --pdf   
 3. **Położenie domu na działce** — wstępne: wschodnia, płaska część (teren ~81,2), równolegle do granicy płd., poza pasem
    15 m linii SN 15 kV (MPZP § 17) i ≥ 4 m od granic. Plik „mój plan działki” (link Adobe) nie był dostępny.
 4. Ściana zewnętrzna jak w rysunkach wzorcowych (wełna 14 cm) nie spełni WT 2021 (U ≤ 0,20) — do docieplenia w projekcie.
-5. Nie modelowano: zastrzałów, łat, pojedynczych krokwi (warstwy zastępcze), instalacji, rynien.
+5. Nie modelowano: pojedynczych krokwi, krokwi koszowych, kleszczy, łat i kontrłat (to warstwy zastępcze połaci), a także
+   zastrzałów, instalacji i rynien.
+6. **Słupek w osi B** — odrzucony na rzecz płatwi GL24h (decyzja z §5.4 raportu). Gdyby wrócić do płatwi 12×20 C24,
+   słupek musiałby stanąć w pokoju dziennym i w holu przy łazience.

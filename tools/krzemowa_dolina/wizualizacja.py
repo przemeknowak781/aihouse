@@ -380,6 +380,8 @@ class Lib:
         key = code
         if code == "DREWNO_C24":
             key = "DREWNO_SLUP" if elem.startswith("SL") or elem.startswith("ZS") else "DREWNO_BELKA"
+        elif code.startswith("DREWNO_GL"):             # płatwie z drewna klejonego — ta sama tekstura belki
+            key = "DREWNO_BELKA"
         if key in self.cache:
             return self.cache[key]
         m = self._make(key)
@@ -627,13 +629,18 @@ class Teren:
 
 
 # --- elementy dodatkowe -------------------------------------------------------------------------------------------
+def slupy_werandy(bud):
+    """wolnostojące słupy werandy (na blokach) — bez słupków w ścianach i stolców pod płatwiami."""
+    return [s for s in bud.get("slupy", [])
+            if s.get("mat") == "DREWNO_C24" and s["xy"][1] < -1.0 and float(s["z_od"]) < 0]
+
+
 def zastrzaly(lib, bud, coll):
     """Zastrzały 10×10 cm słup–belka werandy (szkic koncepcji, elewacje wzorcowe): przęsła skrajne + boczne."""
-    slupy = {s["id"]: s for s in bud.get("slupy", []) if s.get("mat") == "DREWNO_C24"}
-    belki = bud.get("belki", [])
-    if not slupy or not belki:
+    slupy = {s["id"]: s for s in slupy_werandy(bud)}
+    if not slupy:
         return
-    zb = float(belki[0]["spod"])
+    zb = max(float(s["z_do"]) for s in slupy.values())     # wierzch słupów = spód belki czołowej
     leg, sec = 0.50, 0.10
     xs = sorted(slupy.values(), key=lambda s: s["xy"][0])
     parts = []
@@ -1338,7 +1345,7 @@ def main(argv=None):
     dod = bpy.data.collections.new("DODATKI")
     sc.collection.children.link(dod)
     y_slup = zastrzaly(lib, bud, dod)
-    posts = [tuple(q["xy"]) for q in bud.get("slupy", []) if q.get("mat") == "DREWNO_C24"]
+    posts = [tuple(q["xy"]) for q in slupy_werandy(bud)]
     rynny(lib, m, ter, dod, footprint, posts)
     meble(lib, md / "wyposazenie.yaml", dod)
     if y_slup is not None:

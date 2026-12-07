@@ -60,7 +60,7 @@ wyposazenie:
   wym: [0.38, 0.6]
 - kond: P0
   typ: pralka
-  xy: [5.561, 5.371]
+  xy: [5.509, 5.371]
   obrot: 180
   wym: [0.6, 0.6]
 - kond: P0
@@ -70,7 +70,7 @@ wyposazenie:
   wym: [1.6, 2.0]
 - kond: P0
   typ: szafa
-  xy: [5.621, 4.921]
+  xy: [5.673, 4.921]
   obrot: 0
   wym: [1.2, 0.6]
 - kond: P0
@@ -80,6 +80,6 @@ wyposazenie:
   wym: [1.4, 2.0]
 - kond: P0
   typ: szafa
-  xy: [5.621, 0.871]
+  xy: [5.673, 0.871]
   obrot: 0
   wym: [1.2, 0.6]

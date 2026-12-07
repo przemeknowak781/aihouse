@@ -8,10 +8,11 @@ wspolne:
   stadium: KONCEPCJA
   branza: ARCHITEKTURA (AR)
   prefiks_nr: KD-AR
-  data: '2026-12-06'
-  rewizja: '0'
+  data: '2026-12-07'
+  rewizja: '1'
   rewizje:
   - ['0', Model 3D z koncepcji Inwestora — rysunki z modelu, '2026-12-06']
+  - ['1', 'Więźba płatwiowa, krokwie 8×20, ściana C nośna', '2026-12-07']
   skala: 50
   format: auto
   numeracja_pomieszczen: iso

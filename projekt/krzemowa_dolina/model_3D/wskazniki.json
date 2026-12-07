@@ -13,11 +13,11 @@
   "P0": 56.25
  },
  "kubatura_brutto_m3": {
-  "razem": 189.6,
+  "razem": 177.7,
   "skladniki": {
-   "dach_spadzisty": 33.72,
-   "P0": 153.84,
-   "plyta ST1": 2.04
+   "dach_spadzisty": 24.58,
+   "P0": 152.66,
+   "plyta ST1": 0.46
   }
  },
  "zestawienie_powierzchni": {
@@ -27,11 +27,11 @@
     "kond": "P0",
     "nazwa": "Pokój dzienny z holem",
     "kategoria": "podstawowa",
-    "pow_netto": 22.55,
+    "pow_netto": 22.34,
     "wysokosc": 2.69,
     "wsp": 1.0,
-    "pow_zaliczona": 22.55,
-    "obwod": 19.27,
+    "pow_zaliczona": 22.34,
+    "obwod": 19.17,
     "pobyt_ludzi": true
    },
    {
@@ -51,11 +51,11 @@
     "kond": "P0",
     "nazwa": "Łazienka",
     "kategoria": "pomocnicza",
-    "pow_netto": 4.0,
+    "pow_netto": 3.91,
     "wysokosc": 2.7,
     "wsp": 1.0,
-    "pow_zaliczona": 4.0,
-    "obwod": 8.12,
+    "pow_zaliczona": 3.91,
+    "obwod": 8.02,
     "pobyt_ludzi": false
    },
    {
@@ -63,11 +63,11 @@
     "kond": "P0",
     "nazwa": "Pokój 1",
     "kategoria": "podstawowa",
-    "pow_netto": 8.7,
-    "wysokosc": 2.69,
+    "pow_netto": 8.55,
+    "wysokosc": 2.7,
     "wsp": 1.0,
-    "pow_zaliczona": 8.7,
-    "obwod": 11.8,
+    "pow_zaliczona": 8.55,
+    "obwod": 11.7,
     "pobyt_ludzi": true
    },
    {
@@ -75,26 +75,26 @@
     "kond": "P0",
     "nazwa": "Pokój 2",
     "kategoria": "podstawowa",
-    "pow_netto": 8.73,
-    "wysokosc": 2.69,
+    "pow_netto": 8.58,
+    "wysokosc": 2.7,
     "wsp": 1.0,
-    "pow_zaliczona": 8.73,
-    "obwod": 11.82,
+    "pow_zaliczona": 8.58,
+    "obwod": 11.72,
     "pobyt_ludzi": true
    }
   ],
   "sumy_kategorii": {
-   "podstawowa": 44.96,
-   "pomocnicza": 4.0,
+   "podstawowa": 44.45,
+   "pomocnicza": 3.91,
    "ruchu": 0.0,
    "techniczna": 0.0
   },
-  "pow_uzytkowa_PU": 48.96,
+  "pow_uzytkowa_PU": 48.36,
   "pow_ruchu": 0.0,
   "pow_techniczna": 0.0,
-  "pow_netto_razem": 48.96,
+  "pow_netto_razem": 48.36,
   "per_kondygnacja": {
-   "P0": 48.96
+   "P0": 48.36
   }
  },
  "liczba": {

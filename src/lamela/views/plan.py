@@ -364,6 +364,7 @@ class PlanBuilder:
             return (p.element if p.kind in ("slab", "roof", "canopy", "terrace", "beam", "parapet") else
                     f"bryła {p.level}", "x")
         groups = hlr.top_groups(cands, looking="up", key_fn=key)
+        self._above_kind = {key(p)[0]: p.kind for p in cands}
         # zasłaniają: elementy przecięte i nadproża nad otworami (linie w świetle otworów pomijane)
         occ = unary_union([self.cut_region, self.voids]) if not self.voids.is_empty else self.cut_region
         order = hlr.hidden_lines(groups, occluder=occ, tol=5e-4, min_len=0.05)
@@ -1123,6 +1124,8 @@ class PlanBuilder:
             outside = [s_ for s_, f in zip(segs, flags) if not f]
             if str(elem).startswith("bryła"):
                 text, use = f"obrys {elem.replace('bryła ', 'bryły ')} nad", outside
+            elif getattr(self, "_above_kind", {}).get(elem) == "beam":
+                text, use = f"belka {elem} nad", outside or inside
             elif outside:
                 text, use = f"obrys płyty {elem} nad", outside
             else:
