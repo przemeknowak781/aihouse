@@ -1166,7 +1166,8 @@ class _Builder:
             lvl = self.m.kond_poziomu(z1)
             mat = material_nawierzchni(t.get("nawierzchnia"))
             self.add(str(t["id"]), "terrace", poly, z1 - 0.03, z1, mat, lvl, part="nawierzchnia")
-            self.add(str(t["id"]), "terrace", poly, z0, z1 - 0.03, "NAW_PODBUDOWA", lvl, part="podbudowa")
+            self.add(str(t["id"]), "terrace", poly, z0, z1 - 0.03, str(t.get("mat_podbudowy") or "NAW_PODBUDOWA"), lvl,
+                     part="podbudowa")
 
     # ==================================================================================================
     # Teren i otoczenie

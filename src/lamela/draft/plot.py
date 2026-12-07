@@ -169,7 +169,7 @@ def add_control_marks(sheet: Sheet, length: float = 100.0):
 def qa(sheet, kind: str | None = None) -> dict:
     """Automatyczna kontrola arkusza wg R4 pkt 3.14.
 
-    kind: 'PZT' | 'PAB' | 'PT' | None (z pola ``stadium`` tabliczki). Zwraca {"ok", "errors", "warnings", "stats"}.
+    kind: 'PZT' | 'PAB' | 'PT' | 'WIZUALIZACJA' | None (z pola ``stadium`` tabliczki). Zwraca {"ok", "errors", "warnings", "stats"}.
     Sprawdza: pola metryki (§ 10 rozp.), obecność legendy (§ 9), podziałki minimalne (PAB/PT ≥ 1:100, PZT ≥ 1:500),
     grubości linii z szeregu ISO 128-2, wysokości pisma z szeregu ISO 3098 (PZT ≥ 2,5 mm), zgodność sum łańcuchów
     wymiarowych z wymiarem całkowitym (po zaokrągleniu do mm, tolerancja 0)."""
@@ -196,7 +196,7 @@ def qa(sheet, kind: str | None = None) -> dict:
             errors.append("tabliczka: puste pole „Sprawdzający” — wpisać osobę albo „nie dotyczy (art. 20 ust. 3 pkt 2 PB)” (W-305)")
     # 2. legenda
     all_prims = [(None, sheet, p) for p in sheet.prims] + [(vp, vp, p) for vp in sheet.viewports for p in vp.prims]
-    if not any(p.layer == "R-LEGENDA" for _v, _c, p in all_prims):
+    if "WIZUAL" not in stad and not any(p.layer == "R-LEGENDA" for _v, _c, p in all_prims):   # wizualizacje: bez oznaczeń
         warnings.append("brak legendy na arkuszu (R-LEGENDA) — wymagana dla oznaczeń spoza norm z zał. 2 rozp.")
     # 3. podziałki
     lim = 500 if "PZT" in stad else 100

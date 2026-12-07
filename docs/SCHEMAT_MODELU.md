@@ -91,7 +91,7 @@ balustrady: [{id: BL1, polilinia: [[x, y, z]...], wys: 1.10, typ: "szkło klejon
 lamele:
   - {id: LAM-S, elewacja: S, linia: [[x, y], [x, y]], z_od: 6.05, z_do: 9.45, rozstaw: 0.12, b: 0.04, h: 0.08,
      odsuniecie: 0.15, mat: DREWNO_TERMO}
-tarasy: [{id: T1, obrys: [[..]], rzedna: -0.02, nawierzchnia: "deska kompozytowa na legarach"}]
+tarasy: [{id: T1, obrys: [[..]], rzedna: -0.02, nawierzchnia: "deska kompozytowa na legarach"}]   # pomost drewniany: §12
 elementy_zewn:    # wyposażenie zewnętrzne elewacji (wydanie; decyzja Inwestora K-13) — rdzeń: walidacja, IR, elewacje, PZT, 3D
   - {id: KR-1, typ: kratownica_pnacza, elewacja: S, sciana: S0-02, linia: [[x, y], [x, y]],   # linia = lico ocieplenia
      z_od: 0.05, z_do: 3.45, odsuniecie: 0.15, oczko: 0.30, pret: 0.012, rama: 0.04, mat: STAL_OCYNK,
@@ -321,3 +321,30 @@ sciany:
 Ograniczenia: otwory w trójkątnej części ściany szczytowej nie są obsługiwane; połacie muszą być płaskie i wypukłe lub
 wklęsłe bez samoprzecięć (triangulacja z ograniczeniami); kolejność zasłaniania na elewacjach — „od najbliższych” wg
 najbliższego punktu grupy (dla prostych brył wystarczające; złożone dachy wielospadowe sprawdzić wizualnie).
+
+## 12. Podział na deski, deska czołowa pomostu, arkusz wizualizacji (rozszerzenie 07.12.2026 — „Dom w Krzemowej Dolinie”)
+Rdzeń: `F["tarasy"]` (pola `deski`, `mat_podbudowy`), IR: `IR._tarasy` (warstwa pod nawierzchnią z `mat_podbudowy`, domyślnie
+`NAW_PODBUDOWA` — kruszywo), rysunki: `common.deski_materialu` / `common.linie_desek`, elewacje `ElevationBuilder.boards`,
+rzut `PlanBuilder.deck_boards`; arkusz z obrazami: `lamela.views.obrazy` (typ widoku `obraz`), prymityw `PImage`
+(`lamela.draft.core`) — PDF: plik osadzony bez ponownej kompresji (PyMuPDF), DXF: encja IMAGE z odnośnikiem względnym.
+```yaml
+materialy:
+  DESKA_ELEW: {nazwa: "...", kolor: "#c69c6d", deski: {szer: 0.13, kierunek: poziomo}}  # styki desek na elewacjach
+                                                  # kierunek: poziomo | pionowo; opcjonalnie szczelina [m]
+  DESKA_CZOLOWA: {nazwa: "Deska czołowa pomostu ...", kolor: "#a8784c", ...}
+tarasy:
+  - {id: T1, obrys: [[..]], rzedna: -0.02, grubosc: 0.18, nawierzchnia: "deski modrzewiowe 2,5×12 na legarach",
+     deski: {szer: 0.12, szczelina: 0.006, kierunek: x},   # styki desek na rzucie (x — deski równoległe do osi x)
+     mat_podbudowy: DESKA_CZOLOWA}                          # widoczne czoło pomostu na elewacjach (zamiast kruszywa)
+```
+`arkusze.yaml` — arkusz wizualizacji (tytuł widoku bez podziałki, w tabliczce skala „—”, rodzaj „wizualizacja”;
+`dpi` — rozdzielczość podglądu PNG arkusza):
+```yaml
+- nr: KD-AR-09
+  tytul: WIZUALIZACJE
+  dpi: 100
+  widoki:
+    - {typ: obraz, plik: projekt/.../wiz_01.jpg, szer: 270, tytul_widoku: "WIDOK OD OGRODU (SW)", opis: "wrzesień, 16:45"}
+```
+`plik` — względem katalogu roboczego albo katalogu modelu i jego katalogów nadrzędnych; `szer` — szerokość na arkuszu [mm].
+

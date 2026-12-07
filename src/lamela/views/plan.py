@@ -31,7 +31,7 @@ from ..draft import dims, elements as E, symbols as S, text as T
 from ..draft.geom import lines_of, perp, polygons_of, unit
 from . import hlr
 from .common import (NO_HATCH, Placer, ViewContext, clean, cut_kind, draw_lines, hatch_code,
-                     label_point, material_name, room_label, spiral)
+                     label_point, linie_desek, material_name, room_label, spiral)
 
 EXCL_BELOW = {"frame", "glass", "door_leaf", "railing", "lamella", "stair_step", "landing", "furniture"}
 ABOVE_KINDS = {"slab", "roof", "canopy", "beam", "parapet", "terrace", "wall", "insulation", "column"}
@@ -342,8 +342,36 @@ class PlanBuilder:
             if g.lines is not None and not g.lines.is_empty:
                 draw_lines(self.vp, g.lines, "A-WIDOK", pen="cienka", min_len=0.02)
                 allg.append(g.lines)
+        self.deck_boards(order)            # faktura nawierzchni — nie jest przeszkodą dla opisów (napisy z maską)
         if allg:
             self.placer.add_lines(unary_union(allg), w=0.25)
+
+    def deck_boards(self, order) -> list:
+        """Deski pomostów (``tarasy[].deski``: ``szer``, ``szczelina``, ``kierunek`` x | y) — styki w widocznej części
+        nawierzchni tarasu, od krawędzi obrysu (pierwsza deska przy krawędzi o najmniejszej współrzędnej)."""
+        from ..ir import material_nawierzchni
+        out = []
+        for t in self.m.tarasy():
+            d = t.get("deski")
+            if not isinstance(d, dict) or not isinstance(d.get("szer"), (int, float)):
+                continue
+            try:
+                pg = Polygon(t["obrys"])
+            except Exception:                  # noqa: BLE001 — obrys błędny: walidacja modelu zgłasza
+                continue
+            mat = material_nawierzchni(t.get("nawierzchnia"))
+            vis = unary_union([g.vis for g in order if g.material == mat and g.vis is not None and not g.vis.is_empty]
+                              or [Polygon()])
+            reg = vis.intersection(pg).buffer(-1e-3)
+            if reg.is_empty:
+                continue
+            poziomo = str(d.get("kierunek", "x")).lower() in ("poziomo", "x", "poziomy")
+            ref = pg.bounds[1] if poziomo else pg.bounds[0]
+            g = linie_desek(reg, d, ref)
+            if g is not None:
+                draw_lines(self.vp, g, "A-WIDOK", pen="b_cienka", min_len=0.03)
+                out.append(g)
+        return out
 
     # ------------------------------------------------------------------ widok w górę (kreskowo)
     def view_above(self):

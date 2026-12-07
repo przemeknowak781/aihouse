@@ -2,7 +2,7 @@
 
 Działka nr **412/189**, obręb Mostki, gm. Lubrza (MPZP: MN1). Budynek mieszkalny jednorodzinny, parterowy, szkieletowy.
 
-**Stan opracowania: wersja 0.2 (2026-12-07).** Model, rysunki (rewizja 1), IFC, wizualizacje i weryfikacja konstrukcyjna
+**Stan opracowania: wersja 0.2 (2026-12-07).** Model, rysunki (rewizja 2), IFC, wizualizacje i weryfikacja konstrukcyjna
 są po korektach z weryfikacji z 2026-12-06. Opracowanie to model koncepcyjny i nie zastępuje projektu budowlanego ani
 projektu konstrukcji.
 
@@ -46,8 +46,13 @@ projektu konstrukcji.
 7. **Pokrycie:** karpiówka w koronkę ok. 0,95 kN/m². Krokwie 8×20 w warstwach dachu.
 
 ## Wyniki
-* `rysunki/` — 8 arkuszy (DXF + PDF + PNG, rewizja 1) i `tom_widoki.pdf`: rzut parteru, rzut dachu, przekroje A-A i B-B,
-  4 elewacje (1:50). Na rzucie belki i płatwie nad cięciem są opisane jako „belka … nad”.
+* `rysunki/` — 9 arkuszy (DXF + PDF + PNG, rewizja 2) i `tom_widoki.pdf` ze spisem rysunków:
+  * KD-AR-01…08: rzut parteru, rzut dachu, przekroje A-A i B-B, 4 elewacje (1:50);
+  * KD-AR-09: wizualizacje — 3 widoki fotorealistyczne i aksonometria rozwarstwiona.
+
+  Na elewacjach jest rozrysowany podział deski elewacyjnej (szalówka pozioma, krycie 13 cm), także w szczycie
+  werandy. Na rzucie są deski pomostu werandy i stopnia (12 cm + szczelina 6 mm, równolegle do elewacji), a czoło
+  pomostu jest opisane jako deska czołowa. Belki i płatwie nad cięciem mają opis „belka … nad”.
 * `model_3D/krzemowa_dolina.glb` (podgląd 3D), `obj/`, `krzemowa_dolina.ifc` (IFC4 do ArchiCAD/Revit/BlenderBIM,
   georeferencja PL-2000/5), `rendery/` (szybkie rendery robocze).
 * `wizualizacja/` — wizualizacje fotorealistyczne (poniżej).
@@ -105,11 +110,13 @@ Postprodukcja: ekspozycja automatyczna (średnia logarytmiczna luminancji), bloo
 tone mapping AgX „High Contrast”. Pliki EXR (render liniowy) zostają lokalnie, w repozytorium tylko JPG.
 
 ## Odtworzenie
+Arkusz KD-AR-09 wstawia gotowe obrazy, więc rysunki generuje się po modelu 3D (aksonometria) i wizualizacjach.
 ```bash
 python3 tools/krzemowa_dolina/buduj_model.py
-PYTHONPATH=src python3 tools/generuj_widoki.py --budynek model/krzemowa_dolina/budynek.yaml --out projekt/krzemowa_dolina/rysunki
 PYTHONPATH=src python3 -m lamela.pipeline --budynek model/krzemowa_dolina/budynek.yaml --dzialka model/krzemowa_dolina/dzialka.yaml \
-    --out projekt/krzemowa_dolina/model_3D --nazwa krzemowa_dolina
+    --out projekt/krzemowa_dolina/model_3D --nazwa krzemowa_dolina --views abcde --size 1800x1125
+python3 tools/krzemowa_dolina/wizualizacja.py --out projekt/krzemowa_dolina/wizualizacja --size 2400x1500 --samples 128  # ~1,5 h
+PYTHONPATH=src python3 tools/generuj_widoki.py --budynek model/krzemowa_dolina/budynek.yaml --out projekt/krzemowa_dolina/rysunki
 PYTHONPATH=src python3 tools/eksport_ifc.py --budynek model/krzemowa_dolina/budynek.yaml --dzialka model/krzemowa_dolina/dzialka.yaml \
     --out projekt/krzemowa_dolina/model_3D/krzemowa_dolina.ifc --geo0 5526665.31 5791308.94
 PYTHONPATH=src python3 tools/krzemowa_dolina/weryfikacja_konstrukcji.py --pdf      # weryfikacja konstrukcyjna (~10 s)

@@ -400,7 +400,7 @@ class Lib:
             return T(k, "boazeria", var=0.06, tint="#c99a6a", nstr=0.8, coat=0.3)
         if k in ("NAW_DESKA",):
             return T(k, "taras", var=0.10, nstr=1.2)
-        if k in ("NAW_PODBUDOWA", "KROKWIE_ODK", "DESKOWANIE", "KROKWIE", "LATY", "RUSZT", "MEMBRANA"):
+        if k in ("NAW_PODBUDOWA", "DESKA_CZOLOWA", "KROKWIE_ODK", "DESKOWANIE", "KROKWIE", "LATY", "RUSZT", "MEMBRANA"):
             return T(k, "drewno", var=0.08, tint="#e9d2b8", nstr=0.6)
         if k in ("SZKIELET14", "DWD16", "PUSTKA_WENT", "PAROIZ", "DREWNO_BELKA", "DESKA_ELEW_OBR"):
             return T(k, "drewno", var=0.08, tint="#f2dcc3", nstr=0.6)
@@ -1338,7 +1338,7 @@ def main(argv=None):
     sciany = [o for o in bud_objs if code_of(o) == "DESKA_ELEW" and o.name.startswith("S0-0")]
     bx0, by0, bx1, by1, _, _ = bounds_xy(sciany)
     footprint = box(bx0, by0, bx1, by1)
-    tar = [o for o in bud_objs if code_of(o) in ("NAW_DESKA", "NAW_PODBUDOWA")]
+    tar = [o for o in bud_objs if code_of(o) in ("NAW_DESKA", "NAW_PODBUDOWA", "DESKA_CZOLOWA")]
     deck = unary_union([box(*bounds_xy([o])[:4]) for o in tar]) if tar else box(0, 0, 0, 0)
     c0 = ((bx0 + bx1) / 2, (by0 + by1) / 2)
 

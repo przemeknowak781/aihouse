@@ -186,6 +186,7 @@ LAYERS: dict[str, LayerDef] = {l.name: l for l in [
     _L("A-TEREN", "Linia terenu, grunt", "gruba", aci=32, z=21),
     _L("A-ELEWACJE", "Elewacje — krawędzie", "srednia", aci=7, z=20),
     _L("A-MASKA", "Maski (tło napisów)", "b_cienka", aci=7, z=28),
+    _L("A-OBRAZY", "Obrazy rastrowe (wizualizacje) i ich ramki", "cienka", aci=8, z=6),
     # ---- konstrukcja
     _L("K-KONSTR", "Konstrukcja — kontury elementów", "gruba", aci=7, z=22),
     _L("K-ZBROJENIE", "Zbrojenie — pręty (PN-EN ISO 3766)", "b_gruba", aci=1, z=24),

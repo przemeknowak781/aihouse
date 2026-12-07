@@ -71,6 +71,44 @@ def material_name(model, code: str) -> str:
     return code
 
 
+def deski_materialu(model, code: str) -> dict | None:
+    """Podział na deski z definicji materiału (``materialy.<kod>.deski``: ``szer`` [m], ``kierunek`` poziomo | pionowo,
+    opcjonalnie ``szczelina`` [m]) — rysowany na elewacjach. None — materiał bez podziału."""
+    m = model.material(code) if model is not None else None
+    d = (getattr(m, "raw", None) or {}).get("deski")
+    return d if isinstance(d, dict) and isinstance(d.get("szer"), (int, float)) and d["szer"] > 0.02 else None
+
+
+def linie_desek(region, d: dict, ref: float):
+    """Linie styków desek w obszarze ``region`` (shapely, układ rzutni). ``d`` — słownik ``deski``: ``kierunek``
+    poziomo / x (deski równoległe do osi poziomej rzutni → styki y = const) albo pionowo / y (styki x = const);
+    moduł = ``szer`` + ``szczelina``; ``ref`` — współrzędna pierwszego styku (krawędź pierwszej deski)."""
+    if region is None or region.is_empty:
+        return None
+    step = float(d["szer"]) + float(d.get("szczelina") or 0.0)
+    poziomo = str(d.get("kierunek", "poziomo")).lower() in ("poziomo", "x", "poziomy")
+    x0, y0, x1, y1 = region.bounds
+    a0, a1 = (y0, y1) if poziomo else (x0, x1)
+    n0 = math.ceil((a0 - ref) / step - 1e-9)
+    vals = [ref + step * n for n in range(n0, n0 + int((a1 - a0) / step) + 3)]
+    vals = [v for v in vals if a0 + 0.2 * step < v < a1 - 0.2 * step]
+    if not vals:
+        return None
+    if poziomo:
+        segs = [((x0 - 1.0, v), (x1 + 1.0, v)) for v in vals]
+    else:
+        segs = [((v, y0 - 1.0), (v, y1 + 1.0)) for v in vals]
+    g = MultiLineString(segs).intersection(region)
+    return None if g.is_empty else g
+
+
+def ciemniej(hexc: str, f: float = 0.35) -> str:
+    """Kolor przyciemniony o ``f`` (linie podziału na tle wypełnienia materiału)."""
+    c = hexc.lstrip("#")
+    r, g, b = (int(c[i:i + 2], 16) for i in (0, 2, 4))
+    return "#%02x%02x%02x" % tuple(int(v * (1 - f)) for v in (r, g, b))
+
+
 def material_color(model, code: str) -> str:
     """Kolor materiału do kolorystyki elewacji: ``kolor`` z modelu → kody IR → biblioteka PBR 3D."""
     m = model.material(code) if model is not None else None

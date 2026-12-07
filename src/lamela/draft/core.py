@@ -58,6 +58,14 @@ class PFill(Prim):
 
 
 @dataclass(eq=False)
+class PImage(PFill):
+    """Obraz rastrowy (JPG/PNG) w prostokącie ``rings[0]`` (jednostki płótna). Dziedziczy po ``PFill``: dla obwiedni,
+    układu arkusza i kontroli jakości jest polem zajętym (``fill`` — tło zastępcze). Renderer PDF wstawia plik
+    bezpośrednio (JPEG bez ponownej kompresji), DXF — encja IMAGE z odnośnikiem do pliku."""
+    path: str = ""
+
+
+@dataclass(eq=False)
 class PText(Prim):
     pos: np.ndarray = None
     runs: list = None         # [(tekst, wzgl. wysokość, wzgl. podniesienie)]
@@ -161,6 +169,12 @@ class Canvas:
             self.polyline(a[:-1] if closed else a, layer, closed=closed, pen=pen, lt=lt, color=color, z=z)
 
     # ------------------------------------------------------------------ wypełnienia
+    def image(self, path, x0, y0, x1, y1, layer=None, z=None):
+        """Obraz rastrowy ``path`` w prostokącie (x0, y0)–(x1, y1) [jednostki płótna]; proporcje — po stronie
+        wywołującego."""
+        return self.add(PImage(self._ly(layer), None, None, None, z, [rect_pts(x0, y0, x1, y1)], "#e8e8e8",
+                               str(path)))
+
     def fill(self, shape, layer=None, color="#000000", z=None):
         """Wypełnienie jednolite: shapely (Multi)Polygon albo lista punktów."""
         if isinstance(shape, BaseGeometry):

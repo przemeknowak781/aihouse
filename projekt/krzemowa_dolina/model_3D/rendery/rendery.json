@@ -10,7 +10,7 @@
     "data": "2026-03-21",
     "godz": "12:00"
    },
-   "czas_s": 16.1
+   "czas_s": 15.9
   },
   {
    "plik": "projekt/krzemowa_dolina/model_3D/rendery/b_lotniczy_SW.png",
@@ -21,7 +21,7 @@
     "data": "2026-06-21",
     "godz": "15:00"
    },
-   "czas_s": 15.6
+   "czas_s": 14.9
   },
   {
    "plik": "projekt/krzemowa_dolina/model_3D/rendery/c_ogrod_S_poziom_oczu.png",
@@ -43,7 +43,7 @@
     "data": "2026-06-21",
     "godz": "19:30"
    },
-   "czas_s": 9.1
+   "czas_s": 11.0
   },
   {
    "plik": "projekt/krzemowa_dolina/model_3D/rendery/e_aksonometria_rozwarstwiona.png",
@@ -54,7 +54,7 @@
     "data": "2026-03-21",
     "godz": "12:00"
    },
-   "czas_s": 11.3
+   "czas_s": 10.8
   }
  ],
  "info": {
@@ -84,5 +84,5 @@
   ]
  },
  "konsola_bledy": [],
- "czas_s": 64.9
+ "czas_s": 65.5
 }

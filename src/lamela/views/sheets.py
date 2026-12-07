@@ -42,7 +42,8 @@ arkusze:                         # brak = komplet: rzuty wszystkich kondygnacji,
 ```
 Każdy arkusz: ``nr``, ``tytul``, ``typ`` (rzut | dach | przekroj | elewacja) z parametrami (``kond`` / ``przekroj`` /
 ``strona``), ``skala``, ``format``, ``uwagi``, ``opcje`` (słownik przekazywany do generatora widoku) albo ``widoki``
-(lista widoków na jednym arkuszu).
+(lista widoków na jednym arkuszu), opcjonalnie ``dpi`` (rozdzielczość podglądu PNG arkusza — np. 100 dla arkusza
+wizualizacji, typ widoku ``obraz``: ``lamela.views.obrazy``).
 
 Format i rozmieszczenie (widoki, bloki kolumny opisowej, tabliczka w prawym dolnym rogu) dobiera wspólny silnik
 ``lamela.views.uklad`` (ekonomiczne ustawienie na arkuszach — opis parametrów tamże); w ``raport_widokow.json``
@@ -187,7 +188,7 @@ class ViewOut:
 # sekwencyjnym nic nie rysują, a bloki zmieniające wysokość względem pomiaru osobnego łączy z poprzednim
 # (``uklad.bloki_z_kolumny``). Blok nie może zakładać, że stanie pod poprzednim blokiem listy.
 VIEW_TYPES: dict = {}
-VIEW_PLUGINS = ("site", "instalacje", "konstrukcja", "detale")   # moduły lamela.views ładowane przy nieznanym typie
+VIEW_PLUGINS = ("site", "instalacje", "konstrukcja", "detale", "obrazy")   # moduły lamela.views ładowane przy nieznanym typie
 
 
 def register_view(typ: str, fn, rodzaj: str = "rysunek", qa: str | None = None):
@@ -785,11 +786,12 @@ def generate(budynek, dzialka=None, arkusze=None, wyposazenie=None, out_dir="bui
             log(f"  {spec.get('nr')}: BŁĄD {ex}")
             continue
         base = out / f"{spec['nr']}_{slug(spec.get('tytul') or info['widoki'][0])}"
-        files = sh.save(base, formats=formats, dpi=dpi)
+        dpi_s = int(spec.get("dpi") or dpi)      # arkusz może mieć własną rozdzielczość podglądu (np. wizualizacje)
+        files = sh.save(base, formats=formats, dpi=dpi_s)
         qa = plot.qa(sh, kind=info.get("qa_kind"))
         info.update(pliki=files, qa=qa, czas_s=round(time.time() - t1, 1))
         if "png" in files:
-            info["png_kontrola"] = plot.check_png(files["png"], sh, min_dpi=min(150, dpi))
+            info["png_kontrola"] = plot.check_png(files["png"], sh, min_dpi=min(150, dpi_s))
         if "pdf" in files and cfg["wspolne"].get("metryki", True):
             try:                            # wypełnienie arkusza — ta sama metoda co tools/metryki_arkuszy.py
                 info["wypelnienie"] = U.wypelnienie_pdf(files["pdf"])

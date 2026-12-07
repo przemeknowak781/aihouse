@@ -54,6 +54,9 @@ materialy:
     kreskowanie: DREWNO_POPRZ
     kolor: '#c69c6d'
     pbr: {kolor: '#c69c6d', szorstkosc: 0.8, tekstura: drewno}
+    deski: {szer: 0.13, kierunek: poziomo}
+  DESKA_CZOLOWA: {nazwa: 'Deska czołowa pomostu modrzewiowa 25 mm (osłona legarów i kontrlegarów), olejowana', lambda: 0.13, rho: 600, cp: 1600,
+    mu: 50, kreskowanie: DREWNO_POPRZ, kolor: '#a8784c'}
   DACHOWKA:
     nazwa: 'Dachówka ceramiczna karpiówka w koronkę, czerwona (MPZP § 6: dachówka w odcieniach czerwieni), ok. 0,95 kN/m² połaci'
     lambda: 1.0
@@ -894,6 +897,8 @@ tarasy:
   grubosc: 0.18
   nawierzchnia: 'weranda: deski modrzewiowe 2,5×12 na kontrlegarach 5×10 i legarach 10×10 (Σ 18 cm z przekładką 2× papa) na blokach betonowych
     24×24×100'
+  deski: {szer: 0.12, szczelina: 0.006, kierunek: x}
+  mat_podbudowy: DESKA_CZOLOWA
 - id: T2
   obrys:
   - [3.771, -2.769]
@@ -903,4 +908,6 @@ tarasy:
   rzedna: -0.17
   grubosc: 0.1
   nawierzchnia: stopień wejściowy — deska modrzewiowa (wys. 0,15)
+  deski: {szer: 0.12, szczelina: 0.006, kierunek: x}
+  mat_podbudowy: DESKA_CZOLOWA
 balustrady: []

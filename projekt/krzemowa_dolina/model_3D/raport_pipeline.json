@@ -9,7 +9,7 @@
  },
  "glb": {
   "plik": "projekt/krzemowa_dolina/model_3D/krzemowa_dolina.glb",
-  "bajty": 1088940,
+  "bajty": 1088980,
   "siatki": 135,
   "trojkaty": 12576,
   "wezly": 212,
@@ -33,8 +33,8 @@
    "projekt/krzemowa_dolina/model_3D/rendery/e_aksonometria_rozwarstwiona.png"
   ],
   "bledy_konsoli": [],
-  "czas_s": 64.9
+  "czas_s": 65.5
  },
- "czas_s": 67.4,
+ "czas_s": 68.2,
  "status": "ok"
 }

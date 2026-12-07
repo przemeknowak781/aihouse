@@ -74,7 +74,10 @@ MAT = {
                     "kreskowanie": "POSPOLKA", "kolor": "#ffffff"},
     "DESKA_ELEW": {"nazwa": "Deska elewacyjna modrzewiowa 18 mm, układ poziomy (szalówka), olejowana", "lambda": 0.13,
                    "rho": 600, "cp": 1600, "mu": 50, "kreskowanie": "DREWNO_POPRZ", "kolor": "#c69c6d",
-                   "pbr": {"kolor": "#c69c6d", "szorstkosc": 0.8, "tekstura": "drewno"}},
+                   "pbr": {"kolor": "#c69c6d", "szorstkosc": 0.8, "tekstura": "drewno"},
+                   "deski": {"szer": 0.13, "kierunek": "poziomo"}},       # podział na elewacjach (krycie deski 13 cm)
+    "DESKA_CZOLOWA": {"nazwa": "Deska czołowa pomostu modrzewiowa 25 mm (osłona legarów i kontrlegarów), olejowana",
+                      "lambda": 0.13, "rho": 600, "cp": 1600, "mu": 50, "kreskowanie": "DREWNO_POPRZ", "kolor": "#a8784c"},
     "DACHOWKA": {"nazwa": "Dachówka ceramiczna karpiówka w koronkę, czerwona (MPZP § 6: dachówka w odcieniach czerwieni), "
                          "ok. 0,95 kN/m² połaci",
                  "lambda": 1.0, "rho": 1900, "cp": 880, "mu": 40, "kreskowanie": "PLYTKI", "kolor": "#8e3b2c",
@@ -439,9 +442,11 @@ def budynek() -> dict:
     tarasy = [
         {"id": "T1", "obrys": R([(WER_U0, WER_V), (WER_U1, WER_V), (WER_U1, 0.0), (WER_U0, 0.0)]), "rzedna": -0.02,
          "grubosc": 0.18, "nawierzchnia": "weranda: deski modrzewiowe 2,5×12 na kontrlegarach 5×10 i legarach 10×10 "
-                                          "(Σ 18 cm z przekładką 2× papa) na blokach betonowych 24×24×100"},
+                                          "(Σ 18 cm z przekładką 2× papa) na blokach betonowych 24×24×100",
+         "deski": {"szer": 0.12, "szczelina": 0.006, "kierunek": "x"}, "mat_podbudowy": "DESKA_CZOLOWA"},
         {"id": "T2", "obrys": R([(3.90, WER_V - 0.40), (5.10, WER_V - 0.40), (5.10, WER_V), (3.90, WER_V)]),
-         "rzedna": -0.17, "grubosc": 0.10, "nawierzchnia": "stopień wejściowy — deska modrzewiowa (wys. 0,15)"},
+         "rzedna": -0.17, "grubosc": 0.10, "nawierzchnia": "stopień wejściowy — deska modrzewiowa (wys. 0,15)",
+         "deski": {"szer": 0.12, "szczelina": 0.006, "kierunek": "x"}, "mat_podbudowy": "DESKA_CZOLOWA"},
     ]
     balustrady = []
     return {
@@ -527,14 +532,18 @@ def dzialka() -> dict:
     }
 
 
+WIZ = "projekt/krzemowa_dolina/wizualizacja"     # wizualizacje fotorealistyczne (tools/krzemowa_dolina/wizualizacja.py)
+
+
 def arkusze() -> dict:
     return {
         "wspolne": {"obiekt": "Dom w Krzemowej Dolinie — budynek mieszkalny jednorodzinny parterowy",
                     "adres": "dz. nr 412/189, obręb Mostki, gm. Lubrza", "inwestor": "(do uzupełnienia)",
                     "kategoria": "I", "stadium": "KONCEPCJA", "branza": "ARCHITEKTURA (AR)", "prefiks_nr": "KD-AR",
-                    "data": "2026-12-07", "rewizja": "1",
+                    "data": "2026-12-07", "rewizja": "2",
                     "rewizje": [["0", "Model 3D z koncepcji Inwestora — rysunki z modelu", "2026-12-06"],
-                                ["1", "Więźba płatwiowa, krokwie 8×20, ściana C nośna", "2026-12-07"]],
+                                ["1", "Więźba płatwiowa, krokwie 8×20, ściana C nośna", "2026-12-07"],
+                                ["2", "Podział desek elewacji i pomostu, arkusz wizualizacji", "2026-12-07"]],
                     "skala": 50, "format": "auto", "numeracja_pomieszczen": "iso", "wysokosc_ciecia": 1.10,
                     "uwagi": ["Rysunki wygenerowane z modelu 3D (model/krzemowa_dolina) — stadium koncepcji, do weryfikacji.",
                               "Wymiary w metrach, rzędne względne; ±0,00 = 81,55 m n.p.m. (przyjęto z mapy DXF)."]},
@@ -548,6 +557,17 @@ def arkusze() -> dict:
             {"nr": "KD-AR-06", "tytul": "ELEWACJA PÓŁNOCNA", "typ": "elewacja", "strona": "N"},
             {"nr": "KD-AR-07", "tytul": "ELEWACJA WSCHODNIA", "typ": "elewacja", "strona": "E"},
             {"nr": "KD-AR-08", "tytul": "ELEWACJA ZACHODNIA", "typ": "elewacja", "strona": "W"},
+            {"nr": "KD-AR-09", "tytul": "WIZUALIZACJE", "dpi": 100, "widoki": [
+                {"typ": "obraz", "plik": f"{WIZ}/wiz_01_ogrod_SW_wieczor.jpg", "szer": 270,
+                 "tytul_widoku": "WIDOK OD OGRODU (SW)", "opis": "wrzesień, ok. 16:45 — światła we wnętrzu"},
+                {"typ": "obraz", "plik": f"{WIZ}/wiz_02_weranda.jpg", "szer": 270,
+                 "tytul_widoku": "WERANDA OD POŁUDNIA", "opis": "sierpień, 10:00"},
+                {"typ": "obraz", "plik": f"{WIZ}/wiz_03_dron_SE.jpg", "szer": 270,
+                 "tytul_widoku": "WIDOK Z LOTU PTAKA (SE)", "opis": "czerwiec, 11:30"},
+                {"typ": "obraz", "plik": "projekt/krzemowa_dolina/model_3D/rendery/e_aksonometria_rozwarstwiona.png",
+                 "szer": 270, "tytul_widoku": "AKSONOMETRIA ROZWARSTWIONA",
+                 "opis": "dach zdjęty — więźba, płatwie, słupki i stolce werandy"},
+            ]},
         ],
     }
 

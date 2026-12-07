@@ -25,7 +25,8 @@ from shapely.ops import unary_union
 from ..draft import dims, fmt, hatch as H, symbols as S
 from ..draft.geom import polygons_of
 from . import hlr
-from .common import Placer, ViewContext, clean, draw_lines, label_point, material_color, material_name
+from .common import (Placer, ViewContext, ciemniej, clean, deski_materialu, draw_lines, label_point, linie_desek,
+                     material_color, material_name)
 from .section import building_height, terrain_profile
 
 NAMES = {"N": "ELEWACJA PÓŁNOCNA", "S": "ELEWACJA POŁUDNIOWA", "E": "ELEWACJA WSCHODNIA", "W": "ELEWACJA ZACHODNIA"}
@@ -130,6 +131,7 @@ class ElevationBuilder:
             if colour:
                 col = _light(material_color(m, g.material), 0.08 if g.kind != "glass" else 0.0)
                 vp.fill(g.vis, "A-ELEWACJE", col, z=4.0)
+        self.boards(mats)
         allg = []
         for g in order:
             if g.lines is None or g.lines.is_empty:
@@ -147,6 +149,23 @@ class ElevationBuilder:
         vp.polyline(prof, "A-TEREN", pen="b_gruba")
         H.ground_band(vp, prof)
         self.placer.add_lines(LineString([tuple(p) for p in prof]), w=1.0, buf_mm=1.5)
+
+    def boards(self, mats: dict):
+        """Podział okładzin na deski (``materialy.<kod>.deski``): linie styków w widocznych polach materiału; siatka
+        styków wspólna dla całej elewacji — od dolnej krawędzi okładziny (deski poziome) / lewej (pionowe)."""
+        for code, e in mats.items():
+            d = deski_materialu(self.m, code)
+            if d is None:
+                continue
+            reg = unary_union(e["polys"])
+            if reg.is_empty:
+                continue
+            poziomo = str(d.get("kierunek", "poziomo")).lower() in ("poziomo", "x", "poziomy")
+            ref = reg.bounds[1] if poziomo else reg.bounds[0]
+            g = linie_desek(reg.buffer(-1e-3), d, ref)
+            if g is not None:
+                draw_lines(self.vp, g, "A-ELEWACJE", pen="b_cienka", min_len=0.03,
+                           color=ciemniej(material_color(self.m, code), 0.45))
 
     # ------------------------------------------------------------------ opisy
     def annotate(self):

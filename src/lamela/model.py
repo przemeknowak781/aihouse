@@ -586,7 +586,9 @@ F = {
     "lamele": {"id": (1, "str"), "elewacja": (1, "str"), "linia": (1, "seg"), "z_od": (1, "num"), "z_do": (1, "num"),
                "rozstaw": (1, "num"), "b": (1, "num"), "h": (1, "num"), "odsuniecie": (1, "num"), "mat": (1, "str")},
     "tarasy": {"id": (1, "str"), "obrys": (1, "ring"), "rzedna": (1, "num"), "nawierzchnia": (0, "str?"),
-               "grubosc": (0, "num?")},
+               "grubosc": (0, "num?"),
+               "deski": (0, "dict?"),            # pomost: {szer, szczelina, kierunek: x|y} — styki desek na rzucie
+               "mat_podbudowy": (0, "str?")},    # materiał warstwy pod nawierzchnią (np. deska czołowa pomostu)
     # wyposażenie zewnętrzne elewacji (wydanie, decyzja Inwestora K-13): kratownica na pnącza na konsolach, osłona lamelowa urządzenia
     "elementy_zewn": {"id": (1, "str"), "typ": (1, "enum:" + ",".join(TYPY_ELEMENTOW_ZEWN)), "linia": (1, "polyline"),
                       "z_od": (1, "num"), "z_do": (1, "num"), "mat": (1, "str"), "elewacja": (0, "str?"), "sciana": (0, "str?"),

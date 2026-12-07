@@ -34,7 +34,9 @@ model [m] ──(Viewport: 1:scale, k = scale/1000 m na 1 mm papieru)──► a
 * **`Sheet`** (płótno arkusza, k = 1) — format, ramka, tabliczka, rzutnie, zapis.
 * **`Viewport`** (płótno modelu, k = scale/1000) — treść w metrach; `sheet.place(vp, x, y, anchor)` dopasowuje
   okno rzutni do zawartości (lub do `clip_model`), `vp.to_sheet(pts)` / `vp.to_model(pts)`.
-* **Prymitywy**: `PLine`, `PArc`, `PFill`, `PText` (napis z przebiegami — np. wymiar 24⁵ = „24” + indeks „5”).
+* **Prymitywy**: `PLine`, `PArc`, `PFill`, `PText` (napis z przebiegami — np. wymiar 24⁵ = „24” + indeks „5”),
+  `PImage` (obraz rastrowy, `c.image(plik, x0, y0, x1, y1)`; dla obwiedni i układu arkusza — pole zajęte jak `PFill`;
+  PDF: plik wstawiany przez PyMuPDF bez ponownej kompresji, DXF: encja IMAGE z odnośnikiem względnym do pliku).
   Każdy ma warstwę, pióro (rola lub mm), rodzaj linii, kolor, `z` (kolejność rysowania).
 * **Pióra** — rola (`'b_cienka'`, `'cienka'`, `'srednia'`, `'gruba'`, `'b_gruba'`) rozwiązywana wg grupy linii
   podziałki rzutni albo grubość jawna w mm (szereg ISO 128-2).

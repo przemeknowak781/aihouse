@@ -20,7 +20,7 @@ from matplotlib.patches import PathPatch, Rectangle
 from matplotlib.path import Path
 
 from . import styles, text as T
-from .core import PArc, PFill, PLine, PText, text_items, z_of
+from .core import PArc, PFill, PImage, PLine, PText, text_items, z_of
 from .geom import arc_pts
 
 MM2PT = 72.0 / 25.4
@@ -118,6 +118,7 @@ def build_figure(sheet, mode: str = "branze") -> Figure:
                 items.append((z, order, p, xf, clip, canvas))
                 order += 1
         items.sort(key=lambda t: (t[0], t[1]))
+        obrazy = []  # (x0, y0, x1, y1 [mm arkusza], plik) — wstawiane do PDF po zapisie (_wstaw_obrazy)
 
         batch = []   # linie o wspólnym stylu
         bkey = None
@@ -145,6 +146,10 @@ def build_figure(sheet, mode: str = "branze") -> Figure:
             bkey = None
 
         for z, _o, p, xf, clip, canvas in items:
+            if isinstance(p, PImage) and p.path:
+                r = _xf_pts(xf, p.rings[0])
+                obrazy.append(((float(r[:, 0].min()), float(r[:, 1].min()), float(r[:, 0].max()),
+                                float(r[:, 1].max())), p.path))
             if isinstance(p, (PLine, PArc)):
                 lw = canvas.pen_mm(p.pen, p.layer)
                 color = prim_color(p, mode)
@@ -198,7 +203,29 @@ def build_figure(sheet, mode: str = "branze") -> Figure:
                     if cp is not None:
                         t.set_clip_path(cp)
         flush()
+        fig.lamela_obrazy = obrazy
     return fig
+
+
+def _wstaw_obrazy(pdf_path, strony) -> None:
+    """Wstawia obrazy rastrowe do zapisanego PDF: ``strony`` = [(nr strony, wysokość arkusza [mm], obrazy)].
+    PyMuPDF osadza JPEG bez ponownej kompresji (matplotlib przepróbkowałby obraz do 72 dpi figury)."""
+    strony = [(i, H, ob) for i, H, ob in strony if ob]
+    if not strony:
+        return
+    import os
+
+    import pymupdf
+    doc = pymupdf.open(str(pdf_path))
+    for i, H, ob in strony:
+        page = doc[i]
+        for (x0, y0, x1, y1), path in ob:
+            r = pymupdf.Rect(x0 * MM2PT, (H - y1) * MM2PT, x1 * MM2PT, (H - y0) * MM2PT)
+            page.insert_image(r, filename=str(path), keep_proportion=False, overlay=True)
+    tmp = str(pdf_path) + ".tmp"
+    doc.save(tmp, garbage=4, deflate=True)
+    doc.close()
+    os.replace(tmp, str(pdf_path))
 
 
 def to_pdf(sheet, path, mode: str = "branze", title: str | None = None) -> str:
@@ -208,6 +235,7 @@ def to_pdf(sheet, path, mode: str = "branze", title: str | None = None) -> str:
     with matplotlib.rc_context(RC):
         FigureCanvasPdf(fig)
         fig.savefig(str(path), format="pdf", metadata=meta)
+    _wstaw_obrazy(path, [(0, sheet.height, getattr(fig, "lamela_obrazy", []))])
     return str(path)
 
 
@@ -233,10 +261,13 @@ def to_png(sheet, path, dpi: int = 200, mode: str = "branze") -> str:
 
 def sheets_to_pdf(sheets, path, mode: str = "branze", title: str | None = None) -> str:
     """Tom: wiele arkuszy (różne formaty) w jednym pliku PDF."""
+    strony = []
     with matplotlib.rc_context(RC):
         with PdfPages(str(path), metadata={"Title": title or "Tom rysunków", "Creator": "lamela.draft"}) as pdf:
-            for sh in sheets:
+            for i, sh in enumerate(sheets):
                 fig = build_figure(sh, mode)
                 FigureCanvasPdf(fig)
                 pdf.savefig(fig)
+                strony.append((i, sh.height, getattr(fig, "lamela_obrazy", [])))
+    _wstaw_obrazy(path, strony)
     return str(path)

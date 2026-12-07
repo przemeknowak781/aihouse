@@ -19,7 +19,7 @@ from ezdxf import colors as ezcolors
 from ezdxf.enums import TextEntityAlignment
 
 from . import styles
-from .core import PArc, PFill, PLine, PText, text_items, z_of
+from .core import PArc, PFill, PImage, PLine, PText, text_items, z_of
 
 _LW_VALID = [0, 5, 9, 13, 15, 18, 20, 25, 30, 35, 40, 50, 53, 60, 70, 80, 90, 100, 106, 120, 140, 158, 200, 211]
 
@@ -77,10 +77,12 @@ def _attribs(doc, p, canvas, ltscale):
     return a
 
 
-def _emit(doc, space, canvas, off, ltscale, text_only_paper=False):
+def _emit(doc, space, canvas, off, ltscale, text_only_paper=False, base=None):
     ox, oy = off
     for p in sorted(canvas.prims, key=z_of):  # kolejność rysowania jak w PDF (maski pod napisami)
-        if isinstance(p, PLine):
+        if isinstance(p, PImage):
+            _image(doc, space, p, ox, oy, base)
+        elif isinstance(p, PLine):
             pts = p.pts + (ox, oy)
             a = _attribs(doc, p, canvas, ltscale)
             e = space.add_lwpolyline(pts.tolist(), format="xy", close=p.closed, dxfattribs=a)
@@ -119,6 +121,22 @@ def _emit(doc, space, canvas, off, ltscale, text_only_paper=False):
                 t.set_placement((xy[0] + ox, xy[1] + oy), align=TextEntityAlignment.LEFT)
 
 
+def _image(doc, space, p, ox, oy, base):
+    """Obraz rastrowy jako encja IMAGE (odnośnik do pliku — ścieżka względna wobec katalogu DXF)."""
+    import os
+
+    from PIL import Image
+    _ensure_layer(doc, p.layer)
+    with Image.open(p.path) as im:
+        px = im.size
+    fn = os.path.relpath(os.path.abspath(p.path), os.path.abspath(base)) if base else str(p.path)
+    r = p.rings[0]
+    x0, y0 = float(r[:, 0].min()) + ox, float(r[:, 1].min()) + oy
+    w, h = float(r[:, 0].max() - r[:, 0].min()), float(r[:, 1].max() - r[:, 1].min())
+    idef = doc.add_image_def(filename=fn.replace(os.sep, "/"), size_in_pixel=px)
+    space.add_image(idef, insert=(x0, y0), size_in_units=(w, h), rotation=0, dxfattribs={"layer": p.layer})
+
+
 def vp_offsets(sheet, gap: float = 20.0):
     """Przesunięcia treści rzutni w przestrzeni modelu (pierwsza rzutnia bez przesunięcia)."""
     offs = []
@@ -139,6 +157,8 @@ def vp_offsets(sheet, gap: float = 20.0):
 
 
 def to_dxf(sheet, path, mode: str = "layout", layout_name: str | None = None) -> str:
+    import os
+    base = os.path.dirname(os.path.abspath(str(path)))
     doc = ezdxf.new("R2018", setup=False)
     doc.header["$INSUNITS"] = 6 if mode == "layout" else 4
     doc.header["$MEASUREMENT"] = 1
@@ -151,7 +171,7 @@ def to_dxf(sheet, path, mode: str = "layout", layout_name: str | None = None) ->
 
     if mode == "flat":
         # wszystko w mm arkusza w przestrzeni modelu
-        _emit(doc, msp, sheet, (0.0, 0.0), 1.0)
+        _emit(doc, msp, sheet, (0.0, 0.0), 1.0, base=base)
         for vp in sheet.viewports:
             from .core import Canvas
             flat = Canvas(1.0, 1.0)
@@ -164,7 +184,7 @@ def to_dxf(sheet, path, mode: str = "layout", layout_name: str | None = None) ->
             # piór nie zmieniamy: grubości wg podziałki rzutni
             flat.pen_mm = vp.pen_mm  # type: ignore
             flat.k = 1.0
-            _emit(doc, msp, flat, (0.0, 0.0), 1.0)
+            _emit(doc, msp, flat, (0.0, 0.0), 1.0, base=base)
         doc.saveas(str(path))
         return str(path)
 
@@ -182,10 +202,10 @@ def to_dxf(sheet, path, mode: str = "layout", layout_name: str | None = None) ->
         psp.reset_main_viewport(center=(sheet.width / 2, sheet.height / 2), size=(sheet.width, sheet.height))
     except Exception:
         pass
-    _emit(doc, psp, sheet, (0.0, 0.0), 1.0)
+    _emit(doc, psp, sheet, (0.0, 0.0), 1.0, base=base)
     offs = vp_offsets(sheet)
     for vp, off in zip(sheet.viewports, offs):
-        _emit(doc, msp, vp, off, vp.k)
+        _emit(doc, msp, vp, off, vp.k, base=base)
         if vp.clip is None:
             continue
         x0, y0, x1, y1 = vp.clip
