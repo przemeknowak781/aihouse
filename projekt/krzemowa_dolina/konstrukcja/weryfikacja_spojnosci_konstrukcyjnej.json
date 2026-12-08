@@ -1,11 +1,18 @@
 {
- "data": "2026-12-07",
+ "data": "2026-12-08",
  "ustalenia": [
+  {
+   "waga": "B",
+   "temat": "Ssanie wiatru na dach werandy — łańcuch kotwień (K-B5)",
+   "opis": "c_p,net −1,55 (krawędź czołowa −2,06): W↑ do 3,1 kN na słup (SL4, A = 3,62 m²). Ciężar dachu nie równoważy ssania — siła w połączeniu słup ↔ podstawa T_d = 2,0 kN. Stopa z trzonem i gruntem: 0,9·G − 1,5·W↑ ≥ 2,5 kN; przy wyporze wody (ZWG w poziomie terenu) 0,7 kN.",
+   "zalecenie": "Ciągły łańcuch kotwień: krokiew ↔ murłata/B1 (łączniki krokwiowe), B1 ↔ słup, słup ↔ podstawa (trzpień lub blachy z łącznikami na rozciąganie), podstawa ↔ trzon (kotwy wklejane).",
+   "ref": "§4.2"
+  },
   {
    "waga": "B",
    "temat": "Siły skupione na nadprożach",
    "opis": "Słupki pod płatwiami wypadają nad otworami O0-02, O0-03, O0-04, O0-07 (jak w koncepcji); w modelu stoją na nadprożach 14×20 (stolce). Nad otworem O0-01 opiera się krokiew koszowa. Nadproża w koncepcji niezwymiarowane.",
-   "zalecenie": "Nadproża 14×20 C24 wystarczają (η ≤ 32%) — podwójne słupki przy ościeżach, połączenie stolca / kosza z nadprożem (kotwy, płytki, wieszak); wrysować w projekcie konstrukcji.",
+   "zalecenie": "Nadproża 14×20 C24 wystarczają (η ≤ 27%) — podwójne słupki przy ościeżach, połączenie stolca / kosza z nadprożem (kotwy, płytki, wieszak); wrysować w projekcie konstrukcji.",
    "ref": "§5 poz. N-…"
   },
   {
@@ -18,43 +25,57 @@
   {
    "waga": "B",
    "temat": "Krokwie koszowe — wymiar przyjęty, poza modelem",
-   "opis": "Kosz (rzut 4,84 m) opiera się na murłacie S0-01, na płatwi B4 i w styku kalenic. Przy 2×8×20: η = 7%. Schemat modelu nie opisuje belek pochyłych — kosze są w warstwie zastępczej połaci.",
+   "opis": "Kosz (rzut 4,95 m) opiera się na murłacie S0-01, na płatwi B4 i w styku kalenic. Przy 2×8×20: η = 6%. Schemat modelu nie opisuje belek pochyłych — kosze są w warstwie zastępczej połaci.",
    "zalecenie": "Zwymiarować krokwie koszowe w projekcie konstrukcji (min. 2×8×20 łączone gwoździami/śrubami).",
    "ref": "§5 poz. KR-K"
   },
   {
-   "waga": "B",
-   "temat": "Usztywnienie (tarcze) ścian szkieletowych",
-   "opis": "Zapotrzebowanie na nośność tarczową: 2,0 kN/m (szczyty + ściana C, wiatr na ścianę podłużną) i 1,3 kN/m (ściany podłużne). Poszycie z płyty DWD 16 mm (miękka płyta pilśniowa) ma nośność tarczową zależną od ETA producenta i łączników — w koncepcji brak zastrzałów.",
-   "zalecenie": "Potwierdzić nośność tarczową DWD wg ETA (rozstaw zszywek/gwoździ) albo dodać poszycie OSB/3 15 mm od wewnątrz lub zastrzały w ścianach szczytowych; kotwy podwaliny do płyty.",
+   "waga": "C",
+   "temat": "Usztywnienie (tarcze) ścian szkieletowych — OSB/3 15 mm",
+   "opis": "Metoda A (PN-EN 1995-1-1 9.2.4.2), gwoździe 2,8×60 co 75 mm [ZAŁ]: η = 37% (szczyty + ściana C) i 19% (ściany podłużne). Siła w kotwie narożnej do 6,7 kN.",
+   "zalecenie": "W PT: rozstaw gwoździ na obwodzie arkuszy, kotwy narożne (hold-down) na końcach pasm, kotwy podwalin na ścinanie, tarcza dachu (WF 80 nie jest tarczą — wiatrownice / stężenia połaci).",
    "ref": "§5.6"
+  },
+  {
+   "waga": "B",
+   "temat": "Zastrzały werandy — brak w modelu",
+   "opis": "Słupy werandy stoją przegubowo na podstawach stalowych; wzdłuż B1 bez zastrzałów weranda jest mechanizmem (K-B4). Zastrzały 10×10 w przęsłach skrajnych (geometria z wizualizacji) z siłą H_k = 3,6 kN: η = 53%; podstawa RK 100×100×5 [model]: η = 13%.",
+   "zalecenie": "Dodać zastrzały do modelu (rysunki KD-AR, IFC) i do PT; połączenia zastrzał–słup i zastrzał–belka (wręby + śruby/łączniki na rozciąganie przy zmianie kierunku wiatru).",
+   "ref": "§5 poz. ZS-1, ST-1"
+  },
+  {
+   "waga": "C",
+   "temat": "Docisk płyty do XPS pod słupkami i ścianami",
+   "opis": "Rozkład 45° przez płytę 20 cm: σ_d do 93 kPa (SL18) wobec f_cd = 130 kPa [ZAŁ] (η = 71%).",
+   "zalecenie": "Potwierdzić w PT (płyta sprężysta na podłożu, przebicie pod słupkami, zbrojenie pasm pod ścianami).",
+   "ref": "§4.3"
   },
   {
    "waga": "C",
    "temat": "Ścianka S0-07 pod płatwią B6",
-   "opis": "Ścianka działowa stoi pod płatwią B6 bez słupka (podpory płatwi: A–C–D); ugięcie końcowe płatwi nad ścianką do 23,8 mm.",
-   "zalecenie": "Szczelina pod sufitem ≥ 25 mm i mocowanie przesuwne ścianki (kątowniki z otworem fasolowym) — ścianka nie może podpierać płatwi.",
+   "opis": "Ścianka działowa stoi pod płatwią B6 bez słupka (podpory płatwi: A–C–D); ugięcie końcowe płatwi nad ścianką do 10,0 mm.",
+   "zalecenie": "Szczelina pod sufitem ≥ 10 mm i mocowanie przesuwne ścianki (kątowniki z otworem fasolowym) — ścianka nie może podpierać płatwi.",
    "ref": "§2, §5"
   },
   {
    "waga": "C",
    "temat": "Ścianka S0-08 pod płatwią B6",
-   "opis": "Ścianka działowa stoi pod płatwią B6 bez słupka (podpory płatwi: A–C–D); ugięcie końcowe płatwi nad ścianką do 23,8 mm.",
-   "zalecenie": "Szczelina pod sufitem ≥ 25 mm i mocowanie przesuwne ścianki (kątowniki z otworem fasolowym) — ścianka nie może podpierać płatwi.",
+   "opis": "Ścianka działowa stoi pod płatwią B6 bez słupka (podpory płatwi: A–C–D); ugięcie końcowe płatwi nad ścianką do 10,0 mm.",
+   "zalecenie": "Szczelina pod sufitem ≥ 10 mm i mocowanie przesuwne ścianki (kątowniki z otworem fasolowym) — ścianka nie może podpierać płatwi.",
    "ref": "§2, §5"
   },
   {
    "waga": "C",
    "temat": "Wieszaki B2/B3 przy ścianie S0-01",
    "opis": "Murłaty werandy dochodzą do lica ściany poniżej jej korony — oparcie wyłącznie na łączniku.",
-   "zalecenie": "Wieszak stalowy do słupka ściany lub słupek pod belką w ścianie; reakcja G 1,1 kN + S 0,4 kN.",
+   "zalecenie": "Wieszak stalowy do słupka ściany lub słupek pod belką w ścianie; reakcja G 0,7 kN + S 0,4 kN.",
    "ref": "§5 poz. B2"
   },
   {
-   "waga": "C",
-   "temat": "Brak danych geotechnicznych",
-   "opis": "Nośność bloków policzona dla przykładowego gruntu (piasek średni, φ' = 33°) — brak opinii geotechnicznej.",
-   "zalecenie": "Opinia geotechniczna (kat. I) przed projektem budowlanym; sprawdzić poziom wody gruntowej.",
+   "waga": "B",
+   "temat": "Brak danych geotechnicznych, płytka woda gruntowa",
+   "opis": "Opór podłoża pod stopami werandy q_Rd = 150 kPa i XPS na pospółce zagęszczonej przyjęte [ZAŁ]; teren: pierwszy poziom wodonośny ≤ 1 m p.p.t. (ONGEO) — spód stóp −1,30 może być pod ZWG.",
+   "zalecenie": "Opinia geotechniczna (kat. I) z ZWG przed projektem budowlanym; przy ZWG nad spodem stóp — wypór (§4.2), drenaż opaskowy i warstwa odcinająca pod płytą.",
    "ref": "§4"
   }
  ],
@@ -62,45 +83,45 @@
   {
    "grupa": "Słupy",
    "id": "SL1",
-   "opis": "Oparcie na bloku FB1a",
-   "wartosc": "spód słupa −0,20, wierzch bloku −0,20",
-   "wymaganie": "równe",
+   "opis": "Słup werandy na podstawie stalowej SL22",
+   "wartosc": "spód słupa 0,13 = wierzch SL22; nad pomostem 15 cm",
+   "wymaganie": "oś i rzędna zgodne; drewno ≥ 15 cm nad pomostem",
    "status": "OK",
    "uwagi": ""
   },
   {
    "grupa": "Słupy",
    "id": "SL2",
-   "opis": "Oparcie na bloku FB2a",
-   "wartosc": "spód słupa −0,20, wierzch bloku −0,20",
-   "wymaganie": "równe",
+   "opis": "Słup werandy na podstawie stalowej SL23",
+   "wartosc": "spód słupa 0,13 = wierzch SL23; nad pomostem 15 cm",
+   "wymaganie": "oś i rzędna zgodne; drewno ≥ 15 cm nad pomostem",
    "status": "OK",
    "uwagi": ""
   },
   {
    "grupa": "Słupy",
    "id": "SL3",
-   "opis": "Oparcie na bloku FB3a",
-   "wartosc": "spód słupa −0,20, wierzch bloku −0,20",
-   "wymaganie": "równe",
+   "opis": "Słup werandy na podstawie stalowej SL24",
+   "wartosc": "spód słupa 0,13 = wierzch SL24; nad pomostem 15 cm",
+   "wymaganie": "oś i rzędna zgodne; drewno ≥ 15 cm nad pomostem",
    "status": "OK",
    "uwagi": ""
   },
   {
    "grupa": "Słupy",
    "id": "SL4",
-   "opis": "Oparcie na bloku FB4a",
-   "wartosc": "spód słupa −0,20, wierzch bloku −0,20",
-   "wymaganie": "równe",
+   "opis": "Słup werandy na podstawie stalowej SL25",
+   "wartosc": "spód słupa 0,13 = wierzch SL25; nad pomostem 15 cm",
+   "wymaganie": "oś i rzędna zgodne; drewno ≥ 15 cm nad pomostem",
    "status": "OK",
    "uwagi": ""
   },
   {
    "grupa": "Słupy",
    "id": "SL5",
-   "opis": "Oparcie na bloku FB5a",
-   "wartosc": "spód słupa −0,20, wierzch bloku −0,20",
-   "wymaganie": "równe",
+   "opis": "Słup werandy na podstawie stalowej SL26",
+   "wartosc": "spód słupa 0,13 = wierzch SL26; nad pomostem 15 cm",
+   "wymaganie": "oś i rzędna zgodne; drewno ≥ 15 cm nad pomostem",
    "status": "OK",
    "uwagi": ""
   },
@@ -108,7 +129,7 @@
    "grupa": "Słupy",
    "id": "SL6",
    "opis": "Element ustroju?",
-   "wartosc": "STAL_KOMIN, z 2,45…3,95",
+   "wartosc": "STAL_KOMIN, z 2,45…4,05",
    "wymaganie": "—",
    "status": "INFO",
    "uwagi": "Komin systemowy zapisany jako „słup” — nie jest elementem ustroju nośnego; przejście przez połać N wymaga wymianu i odstępu od drewna wg DTR komina."
@@ -117,7 +138,7 @@
    "grupa": "Słupy",
    "id": "SL7",
    "opis": "Stolec na belce B1",
-   "wartosc": "spód stolca 2,26 = wierzch B1",
+   "wartosc": "spód stolca 2,25 = wierzch B1",
    "wymaganie": "równe",
    "status": "OK",
    "uwagi": ""
@@ -126,7 +147,7 @@
    "grupa": "Słupy",
    "id": "SL8",
    "opis": "Stolec na belce B1",
-   "wartosc": "spód stolca 2,26 = wierzch B1",
+   "wartosc": "spód stolca 2,25 = wierzch B1",
    "wymaganie": "równe",
    "status": "OK",
    "uwagi": ""
@@ -135,7 +156,7 @@
    "grupa": "Słupy",
    "id": "SL9",
    "opis": "Stolec na belce B1",
-   "wartosc": "spód stolca 2,26 = wierzch B1",
+   "wartosc": "spód stolca 2,25 = wierzch B1",
    "wymaganie": "równe",
    "status": "OK",
    "uwagi": ""
@@ -144,10 +165,10 @@
    "grupa": "Słupy",
    "id": "SL10",
    "opis": "Słupek w ścianie S0-01 — oparcie",
-   "wartosc": "płyta −0,16, żebro F1",
-   "wymaganie": "żebro pod ścianą",
+   "wartosc": "wierzch płyty −0,095, w obrysie PF1",
+   "wymaganie": "płyta ocieplona pod słupkiem",
    "status": "OK",
-   "uwagi": ""
+   "uwagi": "Siła skupiona na płycie — docisk do XPS (§4.3); przebicie płyty — w PT."
   },
   {
    "grupa": "Słupy",
@@ -162,10 +183,10 @@
    "grupa": "Słupy",
    "id": "SL12",
    "opis": "Słupek w ścianie S0-01 — oparcie",
-   "wartosc": "płyta −0,16, żebro F1",
-   "wymaganie": "żebro pod ścianą",
+   "wartosc": "wierzch płyty −0,095, w obrysie PF1",
+   "wymaganie": "płyta ocieplona pod słupkiem",
    "status": "OK",
-   "uwagi": ""
+   "uwagi": "Siła skupiona na płycie — docisk do XPS (§4.3); przebicie płyty — w PT."
   },
   {
    "grupa": "Słupy",
@@ -180,46 +201,46 @@
    "grupa": "Słupy",
    "id": "SL14",
    "opis": "Słupek w ścianie S0-04 — oparcie",
-   "wartosc": "płyta −0,16, żebro F4",
-   "wymaganie": "żebro pod ścianą",
+   "wartosc": "wierzch płyty −0,095, w obrysie PF1",
+   "wymaganie": "płyta ocieplona pod słupkiem",
    "status": "OK",
-   "uwagi": ""
+   "uwagi": "Siła skupiona na płycie — docisk do XPS (§4.3); przebicie płyty — w PT."
   },
   {
    "grupa": "Słupy",
    "id": "SL15",
    "opis": "Słupek w ścianie S0-04 — oparcie",
-   "wartosc": "płyta −0,16, żebro F4",
-   "wymaganie": "żebro pod ścianą",
+   "wartosc": "wierzch płyty −0,095, w obrysie PF1",
+   "wymaganie": "płyta ocieplona pod słupkiem",
    "status": "OK",
-   "uwagi": ""
+   "uwagi": "Siła skupiona na płycie — docisk do XPS (§4.3); przebicie płyty — w PT."
   },
   {
    "grupa": "Słupy",
    "id": "SL16",
    "opis": "Słupek w ścianie S0-05 — oparcie",
-   "wartosc": "płyta −0,16, żebro F5",
-   "wymaganie": "żebro pod ścianą",
+   "wartosc": "wierzch płyty −0,095, w obrysie PF1",
+   "wymaganie": "płyta ocieplona pod słupkiem",
    "status": "OK",
-   "uwagi": ""
+   "uwagi": "Siła skupiona na płycie — docisk do XPS (§4.3); przebicie płyty — w PT."
   },
   {
    "grupa": "Słupy",
    "id": "SL17",
    "opis": "Słupek w ścianie S0-05 — oparcie",
-   "wartosc": "płyta −0,16, żebro F5",
-   "wymaganie": "żebro pod ścianą",
+   "wartosc": "wierzch płyty −0,095, w obrysie PF1",
+   "wymaganie": "płyta ocieplona pod słupkiem",
    "status": "OK",
-   "uwagi": ""
+   "uwagi": "Siła skupiona na płycie — docisk do XPS (§4.3); przebicie płyty — w PT."
   },
   {
    "grupa": "Słupy",
    "id": "SL18",
    "opis": "Słupek w ścianie S0-05 — oparcie",
-   "wartosc": "płyta −0,16, żebro F5",
-   "wymaganie": "żebro pod ścianą",
+   "wartosc": "wierzch płyty −0,095, w obrysie PF1",
+   "wymaganie": "płyta ocieplona pod słupkiem",
    "status": "OK",
-   "uwagi": ""
+   "uwagi": "Siła skupiona na płycie — docisk do XPS (§4.3); przebicie płyty — w PT."
   },
   {
    "grupa": "Słupy",
@@ -234,10 +255,10 @@
    "grupa": "Słupy",
    "id": "SL20",
    "opis": "Słupek w ścianie S0-02 — oparcie",
-   "wartosc": "płyta −0,16, żebro F2",
-   "wymaganie": "żebro pod ścianą",
+   "wartosc": "wierzch płyty −0,095, w obrysie PF1",
+   "wymaganie": "płyta ocieplona pod słupkiem",
    "status": "OK",
-   "uwagi": ""
+   "uwagi": "Siła skupiona na płycie — docisk do XPS (§4.3); przebicie płyty — w PT."
   },
   {
    "grupa": "Słupy",
@@ -247,6 +268,51 @@
    "wymaganie": "nadproże 14×20 pod stolcem",
    "status": "OK",
    "uwagi": "Nadproże obciążone siłą skupioną — §5 poz. N-…"
+  },
+  {
+   "grupa": "Słupy",
+   "id": "SL22",
+   "opis": "Podstawa stalowa RK 100x100x5 — oparcie",
+   "wartosc": "spód −0,30 = wierzch trzonu FS1T (30×30); trzon na stopie FS1 50×50, spód −1,30",
+   "wymaganie": "trzon → stopa w osi słupa",
+   "status": "OK",
+   "uwagi": ""
+  },
+  {
+   "grupa": "Słupy",
+   "id": "SL23",
+   "opis": "Podstawa stalowa RK 100x100x5 — oparcie",
+   "wartosc": "spód −0,30 = wierzch trzonu FS2T (30×30); trzon na stopie FS2 50×50, spód −1,30",
+   "wymaganie": "trzon → stopa w osi słupa",
+   "status": "OK",
+   "uwagi": ""
+  },
+  {
+   "grupa": "Słupy",
+   "id": "SL24",
+   "opis": "Podstawa stalowa RK 100x100x5 — oparcie",
+   "wartosc": "spód −0,30 = wierzch trzonu FS3T (30×30); trzon na stopie FS3 50×50, spód −1,30",
+   "wymaganie": "trzon → stopa w osi słupa",
+   "status": "OK",
+   "uwagi": ""
+  },
+  {
+   "grupa": "Słupy",
+   "id": "SL25",
+   "opis": "Podstawa stalowa RK 100x100x5 — oparcie",
+   "wartosc": "spód −0,30 = wierzch trzonu FS4T (30×30); trzon na stopie FS4 50×50, spód −1,30",
+   "wymaganie": "trzon → stopa w osi słupa",
+   "status": "OK",
+   "uwagi": ""
+  },
+  {
+   "grupa": "Słupy",
+   "id": "SL26",
+   "opis": "Podstawa stalowa RK 100x100x5 — oparcie",
+   "wartosc": "spód −0,30 = wierzch trzonu FS5T (30×30); trzon na stopie FS5 50×50, spód −1,30",
+   "wymaganie": "trzon → stopa w osi słupa",
+   "status": "OK",
+   "uwagi": ""
   },
   {
    "grupa": "Słupy",
@@ -441,25 +507,25 @@
    "grupa": "Belki",
    "id": "B2",
    "opis": "Podparcie wg modelu (`podpory`)",
-   "wartosc": "słup SL1; wieszak przy S0-01; wsporniki 0,49 / 0,00 m",
+   "wartosc": "słup SL1; wieszak przy S0-01; wsporniki 0,43 / 0,00 m",
    "wymaganie": "pod osią belki, rzędne zgodne",
    "status": "UWAGA",
-   "uwagi": "Koniec belki przy licu ściany S0-01, wierzch 2,260 — 9 cm poniżej korony: oparcie tylko przez wieszak stalowy do słupka ściany (lub słupek pod belką)."
+   "uwagi": "Koniec belki przy licu ściany S0-01, wierzch 2,250 — 10 cm poniżej korony: oparcie tylko przez wieszak stalowy do słupka ściany (lub słupek pod belką)."
   },
   {
    "grupa": "Belki",
    "id": "B3",
    "opis": "Podparcie wg modelu (`podpory`)",
-   "wartosc": "słup SL5; wieszak przy S0-01; wsporniki 0,49 / 0,00 m",
+   "wartosc": "słup SL5; wieszak przy S0-01; wsporniki 0,43 / 0,00 m",
    "wymaganie": "pod osią belki, rzędne zgodne",
    "status": "UWAGA",
-   "uwagi": "Koniec belki przy licu ściany S0-01, wierzch 2,260 — 9 cm poniżej korony: oparcie tylko przez wieszak stalowy do słupka ściany (lub słupek pod belką)."
+   "uwagi": "Koniec belki przy licu ściany S0-01, wierzch 2,250 — 10 cm poniżej korony: oparcie tylko przez wieszak stalowy do słupka ściany (lub słupek pod belką)."
   },
   {
    "grupa": "Belki",
    "id": "B4",
    "opis": "Podparcie wg modelu (`podpory`)",
-   "wartosc": "słup SL13; słup SL16; słup SL19; wsporniki 0,55 / 0,55 m",
+   "wartosc": "słup SL13; słup SL16; słup SL19; wsporniki 0,63 / 0,63 m",
    "wymaganie": "pod osią belki, rzędne zgodne",
    "status": "OK",
    "uwagi": ""
@@ -468,7 +534,7 @@
    "grupa": "Belki",
    "id": "B5",
    "opis": "Podparcie wg modelu (`podpory`)",
-   "wartosc": "słup SL14; słup SL17; słup SL20; wsporniki 0,55 / 0,55 m",
+   "wartosc": "słup SL14; słup SL17; słup SL20; wsporniki 0,63 / 0,63 m",
    "wymaganie": "pod osią belki, rzędne zgodne",
    "status": "OK",
    "uwagi": ""
@@ -477,7 +543,7 @@
    "grupa": "Belki",
    "id": "B6",
    "opis": "Podparcie wg modelu (`podpory`)",
-   "wartosc": "słup SL15; słup SL18; słup SL21; wsporniki 0,55 / 0,55 m",
+   "wartosc": "słup SL15; słup SL18; słup SL21; wsporniki 0,63 / 0,63 m",
    "wymaganie": "pod osią belki, rzędne zgodne",
    "status": "OK",
    "uwagi": ""
@@ -486,34 +552,34 @@
    "grupa": "Belki",
    "id": "B7",
    "opis": "Podparcie wg modelu (`podpory`)",
-   "wartosc": "słup SL7; słup SL10; wieszak na B4; wsporniki 0,49 / 0,00 m",
+   "wartosc": "słup SL7; słup SL10; wieszak na B4; wsporniki 0,43 / 0,00 m",
    "wymaganie": "pod osią belki, rzędne zgodne",
    "status": "OK",
-   "uwagi": "Koniec przy licu B4: wieszak stalowy na boku B4 (spód 2,642 / 2,715, wierzch 2,842 / 2,915)."
+   "uwagi": "Koniec przy licu B4: wieszak stalowy na boku B4 (spód 2,650 / 2,675, wierzch 2,850 / 2,915)."
   },
   {
    "grupa": "Belki",
    "id": "B8",
    "opis": "Podparcie wg modelu (`podpory`)",
-   "wartosc": "słup SL9; słup SL12; korona S0-05; wieszak na B4; wsporniki 0,49 / 0,00 m",
+   "wartosc": "słup SL9; słup SL12; korona S0-05; wieszak na B4; wsporniki 0,43 / 0,00 m",
    "wymaganie": "pod osią belki, rzędne zgodne",
    "status": "OK",
-   "uwagi": "Koniec przy licu B4: wieszak stalowy na boku B4 (spód 2,642 / 2,715, wierzch 2,842 / 2,915)."
+   "uwagi": "Koniec przy licu B4: wieszak stalowy na boku B4 (spód 2,650 / 2,675, wierzch 2,850 / 2,915)."
   },
   {
    "grupa": "Belki",
    "id": "B9",
    "opis": "Podparcie wg modelu (`podpory`)",
-   "wartosc": "słup SL8; słup SL11; wieszak na B5; wsporniki 0,49 / 0,00 m",
+   "wartosc": "słup SL8; słup SL11; wieszak na B5; wsporniki 0,43 / 0,00 m",
    "wymaganie": "pod osią belki, rzędne zgodne",
    "status": "OK",
-   "uwagi": "Koniec przy licu B5: wieszak stalowy na boku B5 (spód 3,028 / 3,056, wierzch 3,228 / 3,256)."
+   "uwagi": "Koniec przy licu B5: wieszak stalowy na boku B5 (spód 3,051 / 3,056, wierzch 3,251 / 3,256)."
   },
   {
    "grupa": "Belki",
    "id": "B2",
    "opis": "Zasięg pod okap szczytu werandy",
-   "wartosc": "koniec y = −2,79; okap y = −2,83",
+   "wartosc": "koniec y = −2,73; okap y = −2,83",
    "wymaganie": "do krawędzi okapu (więźba)",
    "status": "OK",
    "uwagi": ""
@@ -522,7 +588,7 @@
    "grupa": "Belki",
    "id": "B3",
    "opis": "Zasięg pod okap szczytu werandy",
-   "wartosc": "koniec y = −2,79; okap y = −2,83",
+   "wartosc": "koniec y = −2,73; okap y = −2,83",
    "wymaganie": "do krawędzi okapu (więźba)",
    "status": "OK",
    "uwagi": ""
@@ -531,7 +597,7 @@
    "grupa": "Belki",
    "id": "B7",
    "opis": "Zasięg pod okap szczytu werandy",
-   "wartosc": "koniec y = −2,79; okap y = −2,83",
+   "wartosc": "koniec y = −2,73; okap y = −2,83",
    "wymaganie": "do krawędzi okapu (więźba)",
    "status": "OK",
    "uwagi": ""
@@ -540,7 +606,7 @@
    "grupa": "Belki",
    "id": "B8",
    "opis": "Zasięg pod okap szczytu werandy",
-   "wartosc": "koniec y = −2,79; okap y = −2,83",
+   "wartosc": "koniec y = −2,73; okap y = −2,83",
    "wymaganie": "do krawędzi okapu (więźba)",
    "status": "OK",
    "uwagi": ""
@@ -549,7 +615,7 @@
    "grupa": "Belki",
    "id": "B9",
    "opis": "Zasięg pod okap szczytu werandy",
-   "wartosc": "koniec y = −2,79; okap y = −2,83",
+   "wartosc": "koniec y = −2,73; okap y = −2,83",
    "wymaganie": "do krawędzi okapu (więźba)",
    "status": "OK",
    "uwagi": ""
@@ -557,53 +623,53 @@
   {
    "grupa": "Fundamenty",
    "id": "S0-01",
-   "opis": "Ściana nośna nad żebrem płyty",
-   "wartosc": "F1 0,25×0,80 m, mimośród osi 0,4 cm",
-   "wymaganie": "żebro pod całą długością",
+   "opis": "Ściana nośna na płycie PF1 (w obrysie, odległość od krawędzi)",
+   "wartosc": "szkielet 14 cm w obrysie; lico szkieletu od krawędzi płyty 5,9 cm",
+   "wymaganie": "w obrysie; ≥ 5 cm (kotwy podwaliny)",
    "status": "OK",
-   "uwagi": ""
+   "uwagi": "Płyta ocieplona bez żeber — obciążenie liniowe przez płytę na XPS (§4.3); kotwy podwaliny z odległością od krawędzi wg ETA kotwy."
   },
   {
    "grupa": "Fundamenty",
    "id": "S0-02",
-   "opis": "Ściana nośna nad żebrem płyty",
-   "wartosc": "F2 0,25×0,80 m, mimośród osi 0,4 cm",
-   "wymaganie": "żebro pod całą długością",
+   "opis": "Ściana nośna na płycie PF1 (w obrysie, odległość od krawędzi)",
+   "wartosc": "szkielet 14 cm w obrysie; lico szkieletu od krawędzi płyty 5,9 cm",
+   "wymaganie": "w obrysie; ≥ 5 cm (kotwy podwaliny)",
    "status": "OK",
-   "uwagi": ""
+   "uwagi": "Płyta ocieplona bez żeber — obciążenie liniowe przez płytę na XPS (§4.3); kotwy podwaliny z odległością od krawędzi wg ETA kotwy."
   },
   {
    "grupa": "Fundamenty",
    "id": "S0-03",
-   "opis": "Ściana nośna nad żebrem płyty",
-   "wartosc": "F3 0,25×0,80 m, mimośród osi 0,4 cm",
-   "wymaganie": "żebro pod całą długością",
+   "opis": "Ściana nośna na płycie PF1 (w obrysie, odległość od krawędzi)",
+   "wartosc": "szkielet 14 cm w obrysie; lico szkieletu od krawędzi płyty 5,9 cm",
+   "wymaganie": "w obrysie; ≥ 5 cm (kotwy podwaliny)",
    "status": "OK",
-   "uwagi": ""
+   "uwagi": "Płyta ocieplona bez żeber — obciążenie liniowe przez płytę na XPS (§4.3); kotwy podwaliny z odległością od krawędzi wg ETA kotwy."
   },
   {
    "grupa": "Fundamenty",
    "id": "S0-04",
-   "opis": "Ściana nośna nad żebrem płyty",
-   "wartosc": "F4 0,25×0,80 m, mimośród osi 0,4 cm",
-   "wymaganie": "żebro pod całą długością",
+   "opis": "Ściana nośna na płycie PF1 (w obrysie, odległość od krawędzi)",
+   "wartosc": "szkielet 14 cm w obrysie; lico szkieletu od krawędzi płyty 5,9 cm",
+   "wymaganie": "w obrysie; ≥ 5 cm (kotwy podwaliny)",
    "status": "OK",
-   "uwagi": ""
+   "uwagi": "Płyta ocieplona bez żeber — obciążenie liniowe przez płytę na XPS (§4.3); kotwy podwaliny z odległością od krawędzi wg ETA kotwy."
   },
   {
    "grupa": "Fundamenty",
    "id": "S0-05",
-   "opis": "Ściana nośna nad żebrem płyty",
-   "wartosc": "F5 0,24×0,80 m, mimośród osi 0,0 cm",
-   "wymaganie": "żebro pod całą długością",
+   "opis": "Ściana nośna na płycie PF1 (w obrysie, odległość od krawędzi)",
+   "wartosc": "szkielet 14 cm w obrysie; lico szkieletu od krawędzi płyty 12,9 cm",
+   "wymaganie": "w obrysie; ≥ 5 cm (kotwy podwaliny)",
    "status": "OK",
-   "uwagi": ""
+   "uwagi": "Ściana wewnętrzna na płycie bez żebra — docisk do XPS (§4.3), zginanie płyty w PT."
   },
   {
    "grupa": "Ściany",
    "id": "S0-01",
    "opis": "Słupki pod płatwiami w ścianie",
-   "wartosc": "SL10, SL11, SL12; SZ1 22,0 cm, warstwa konstr. 14 cm",
+   "wartosc": "SL10, SL11, SL12; SZ1 40,3 cm, warstwa konstr. 14 cm",
    "wymaganie": "słupek 14×14 w warstwie",
    "status": "OK",
    "uwagi": ""
@@ -612,7 +678,7 @@
    "grupa": "Ściany",
    "id": "S0-04",
    "opis": "Słupki pod płatwiami w ścianie",
-   "wartosc": "SL13, SL14, SL15; SZ1 22,0 cm, warstwa konstr. 14 cm",
+   "wartosc": "SL13, SL14, SL15; SZ1 40,3 cm, warstwa konstr. 14 cm",
    "wymaganie": "słupek 14×14 w warstwie",
    "status": "OK",
    "uwagi": ""
@@ -621,7 +687,7 @@
    "grupa": "Ściany",
    "id": "S0-05",
    "opis": "Słupki pod płatwiami w ścianie",
-   "wartosc": "SL16, SL17, SL18; SW1 16,4 cm, warstwa konstr. 14 cm",
+   "wartosc": "SL16, SL17, SL18; SW1 17,9 cm, warstwa konstr. 14 cm",
    "wymaganie": "słupek 14×14 w warstwie",
    "status": "OK",
    "uwagi": ""
@@ -630,7 +696,7 @@
    "grupa": "Ściany",
    "id": "S0-02",
    "opis": "Słupki pod płatwiami w ścianie",
-   "wartosc": "SL19, SL20, SL21; SZ1 22,0 cm, warstwa konstr. 14 cm",
+   "wartosc": "SL19, SL20, SL21; SZ1 40,3 cm, warstwa konstr. 14 cm",
    "wymaganie": "słupek 14×14 w warstwie",
    "status": "OK",
    "uwagi": ""
@@ -639,7 +705,7 @@
    "grupa": "Ściany",
    "id": "S0-07",
    "opis": "Ścianka działowa pod płatwią B6 (bez słupka)",
-   "wartosc": "korona 2,700, spód płatwi 2,715 (między nimi sufit 15 mm)",
+   "wartosc": "korona 2,660, spód płatwi 2,675 (między nimi sufit 15 mm)",
    "wymaganie": "szczelina ≥ ugięcie płatwi",
    "status": "UWAGA",
    "uwagi": "Ścianka nie może podpierać płatwi: mocowanie przesuwne do sufitu, szczelina ≥ w_fin płatwi (§1, §5)."
@@ -648,7 +714,7 @@
    "grupa": "Ściany",
    "id": "S0-08",
    "opis": "Ścianka działowa pod płatwią B6 (bez słupka)",
-   "wartosc": "korona 2,700, spód płatwi 2,715 (między nimi sufit 15 mm)",
+   "wartosc": "korona 2,660, spód płatwi 2,675 (między nimi sufit 15 mm)",
    "wymaganie": "szczelina ≥ ugięcie płatwi",
    "status": "UWAGA",
    "uwagi": "Ścianka nie może podpierać płatwi: mocowanie przesuwne do sufitu, szczelina ≥ w_fin płatwi (§1, §5)."
@@ -656,8 +722,8 @@
   {
    "grupa": "Dach/ściany",
    "id": "S0-01",
-   "opis": "Korona ściany okapowej pod krokwiami",
-   "wartosc": "korona 2,354; spód krokwi 8×20: 2,361",
+   "opis": "Korona ściany okapowej (szkielet, oczep) pod krokwiami",
+   "wartosc": "korona 2,354; spód krokwi 8×20 nad szkieletem: 2,377",
    "wymaganie": "korona ≤ spód krokwi (murłata)",
    "status": "OK",
    "uwagi": ""
@@ -665,8 +731,8 @@
   {
    "grupa": "Dach/ściany",
    "id": "S0-03",
-   "opis": "Korona ściany okapowej pod krokwiami",
-   "wartosc": "korona 2,354; spód krokwi 8×20: 2,361",
+   "opis": "Korona ściany okapowej (szkielet, oczep) pod krokwiami",
+   "wartosc": "korona 2,354; spód krokwi 8×20 nad szkieletem: 2,377",
    "wymaganie": "korona ≤ spód krokwi (murłata)",
    "status": "OK",
    "uwagi": ""
@@ -720,7 +786,7 @@
    "grupa": "Dach/więźba",
    "id": "B1",
    "opis": "Wierzch belki ↔ spód krokwi (szczyt werandy)",
-   "wartosc": "wierzch 2,260; spód krokwi 2,275…3,215; kolizja 0 mm",
+   "wartosc": "wierzch 2,250; spód krokwi 2,261…3,239; kolizja 0 mm",
    "wymaganie": "wierzch ≤ spód krokwi",
    "status": "OK",
    "uwagi": ""
@@ -729,7 +795,7 @@
    "grupa": "Dach/więźba",
    "id": "B2",
    "opis": "Wierzch belki ↔ spód krokwi (oparcie krokwi)",
-   "wartosc": "wierzch 2,260; spód krokwi 2,266…2,266; kolizja 0 mm, szczelina min. 6 mm",
+   "wartosc": "wierzch 2,250; spód krokwi 2,251…2,251; kolizja 0 mm, szczelina min. 1 mm",
    "wymaganie": "wierzch = spód krokwi",
    "status": "OK",
    "uwagi": ""
@@ -738,7 +804,7 @@
    "grupa": "Dach/więźba",
    "id": "B3",
    "opis": "Wierzch belki ↔ spód krokwi (oparcie krokwi)",
-   "wartosc": "wierzch 2,260; spód krokwi 2,266…2,266; kolizja 0 mm, szczelina min. 6 mm",
+   "wartosc": "wierzch 2,250; spód krokwi 2,251…2,251; kolizja 0 mm, szczelina min. 1 mm",
    "wymaganie": "wierzch = spód krokwi",
    "status": "OK",
    "uwagi": ""
@@ -774,28 +840,28 @@
    "grupa": "Dach/więźba",
    "id": "B7",
    "opis": "Wierzch belki ↔ spód krokwi (oparcie krokwi)",
-   "wartosc": "wierzch 2,842; spód krokwi 2,842…2,842; kolizja 0 mm, szczelina min. 0 mm",
+   "wartosc": "wierzch 2,850; spód krokwi 2,850…2,850; kolizja 0 mm, szczelina min. 0 mm",
    "wymaganie": "wierzch = spód krokwi",
    "status": "OK",
-   "uwagi": "W obrysie domu krokwie dachu poprzecznego (warstwa DSP1) leżą 2,6 cm wyżej — różnica wynika z deskowania okapu w DSP2 (warstwy zastępcze); w realizacji krokiew ciągła, podkładka/zacios na płatwi."
+   "uwagi": ""
   },
   {
    "grupa": "Dach/więźba",
    "id": "B8",
    "opis": "Wierzch belki ↔ spód krokwi (oparcie krokwi)",
-   "wartosc": "wierzch 2,842; spód krokwi 2,842…2,842; kolizja 0 mm, szczelina min. 0 mm",
+   "wartosc": "wierzch 2,850; spód krokwi 2,850…2,850; kolizja 0 mm, szczelina min. 0 mm",
    "wymaganie": "wierzch = spód krokwi",
    "status": "OK",
-   "uwagi": "W obrysie domu krokwie dachu poprzecznego (warstwa DSP1) leżą 2,6 cm wyżej — różnica wynika z deskowania okapu w DSP2 (warstwy zastępcze); w realizacji krokiew ciągła, podkładka/zacios na płatwi."
+   "uwagi": ""
   },
   {
    "grupa": "Dach/więźba",
    "id": "B9",
    "opis": "Wierzch belki ↔ spód krokwi (oparcie krokwi)",
-   "wartosc": "wierzch 3,228; spód krokwi 3,228…3,228; kolizja 0 mm, szczelina min. 0 mm",
+   "wartosc": "wierzch 3,251; spód krokwi 3,251…3,251; kolizja 0 mm, szczelina min. 0 mm",
    "wymaganie": "wierzch = spód krokwi",
    "status": "OK",
-   "uwagi": "W obrysie domu krokwie dachu poprzecznego (warstwa DSP1) leżą 2,6 cm wyżej — różnica wynika z deskowania okapu w DSP2 (warstwy zastępcze); w realizacji krokiew ciągła, podkładka/zacios na płatwi."
+   "uwagi": ""
   },
   {
    "grupa": "Dach/sufit",
@@ -810,7 +876,7 @@
    "grupa": "Dach/sufit",
    "id": "ST1",
    "opis": "Sufit pod płatwiami",
-   "wartosc": "spód sufitu 2,700, wierzch 2,715; spód płatwi 2,715",
+   "wartosc": "spód sufitu 2,660, wierzch 2,675; spód płatwi 2,675",
    "wymaganie": "wierzch sufitu ≤ spód płatwi",
    "status": "OK",
    "uwagi": ""
@@ -819,16 +885,16 @@
    "grupa": "Dach/sufit",
    "id": "ST1",
    "opis": "Skos przy licu płatwi",
-   "wartosc": "skos 2,843; sufit 2,700",
+   "wartosc": "skos 2,843; sufit 2,660",
    "wymaganie": "—",
    "status": "INFO",
-   "uwagi": "Lico płatwi widoczne na 14 cm między skosem a sufitem (jak w przekroju koncepcji)."
+   "uwagi": "Lico płatwi widoczne na 18 cm między skosem a sufitem (jak w przekroju koncepcji)."
   },
   {
    "grupa": "Dach",
    "id": "DS1",
    "opis": "Kalenica główna = kalenica werandy (kosze schodzą do punktu)",
-   "wartosc": "3,538 / 3,538",
+   "wartosc": "3,652 / 3,652",
    "wymaganie": "równe",
    "status": "OK",
    "uwagi": ""
@@ -855,10 +921,10 @@
    "grupa": "Komin",
    "id": "SL6",
    "opis": "Wylot komina względem kalenicy (dach > 12°)",
-   "wartosc": "wylot 3,95, odl. od kalenicy 1,57 m",
-   "wymaganie": "≥ 3,20",
+   "wartosc": "wylot 4,05, odl. od kalenicy 1,57 m",
+   "wymaganie": "≥ 3,32",
    "status": "OK",
-   "uwagi": "Odległość od kalenicy tylko o 7,5 cm większa niż 1,5 m — przy przesunięciu komina bliżej kalenicy wymóg rośnie do +3,84."
+   "uwagi": "Odległość od kalenicy tylko o 7,5 cm większa niż 1,5 m — przy przesunięciu komina bliżej kalenicy wymóg rośnie do +3,95."
   },
   {
    "grupa": "Komin",
@@ -872,9 +938,36 @@
   {
    "grupa": "Weranda",
    "id": "T1",
-   "opis": "Spód pomostu ↔ wierzch bloków",
-   "wartosc": "pomost −0,02…−0,20; bloki −0,20",
-   "wymaganie": "legary na blokach (przekładka z papy)",
+   "opis": "Spód pomostu ↔ wierzch trzonów stóp FP (legar tylny)",
+   "wartosc": "pomost −0,020…−0,265; trzony FP1T…FP5T: −0,265…−0,265",
+   "wymaganie": "legar na trzonach (przekładka z papy, kotwa kątowa)",
+   "status": "OK",
+   "uwagi": ""
+  },
+  {
+   "grupa": "Weranda",
+   "id": "T1",
+   "opis": "Legar przedni pomostu",
+   "wartosc": "na wspornikach podstaw stalowych SL22, SL23, SL24, SL25, SL26",
+   "wymaganie": "wsporniki — element podstawy (PT)",
+   "status": "INFO",
+   "uwagi": "Wsporniki legara nie są elementem modelu — reakcja legara przedniego obciąża podstawę mimośrodowo (§5, ST-1)."
+  },
+  {
+   "grupa": "Trwałość",
+   "id": "PF1",
+   "opis": "Podwalina nad terenem projektowanym (K-B8)",
+   "wartosc": "spód podwaliny −0,095; teren przy budynku min. −0,45 → 36 cm",
+   "wymaganie": "≥ 35 cm (strefa rozbryzgu)",
+   "status": "OK",
+   "uwagi": ""
+  },
+  {
+   "grupa": "Trwałość",
+   "id": "SL1–SL5",
+   "opis": "Słupy werandy nad terenem (K-B8)",
+   "wartosc": "spód słupów 0,13; teren −0,48 → 61 cm",
+   "wymaganie": "≥ 35 cm",
    "status": "OK",
    "uwagi": ""
   },
@@ -882,8 +975,8 @@
    "grupa": "Dach",
    "id": "DACHOWKA",
    "opis": "Ciężar pokrycia w modelu",
-   "wartosc": "31,7 kN/m³ × 3 cm = 0,95 kN/m²",
-   "wymaganie": "karpiówka w koronkę ≈ 0,95 kN/m²",
+   "wartosc": "16,7 kN/m³ × 3 cm = 0,50 kN/m²",
+   "wymaganie": "dachówka płaska zakładkowa ≈ 0,45–0,55 kN/m²",
    "status": "OK",
    "uwagi": ""
   },
@@ -898,136 +991,109 @@
   },
   {
    "grupa": "Przemarzanie",
-   "id": "F1",
+   "id": "FP1",
    "opis": "Głębokość posadowienia D ≥ h_z = 0,80 m (strefa I)",
-   "wartosc": "teren −0,35, spód −1,16 → D = 0,81 m",
+   "wartosc": "teren −0,45, spód −1,30 → D = 0,85 m",
    "wymaganie": "≥ 0,80 m",
    "status": "OK",
-   "uwagi": "Zapas tylko 1 cm — przy niwelacji terenu nie obniżać go przy budynku."
+   "uwagi": "Zapas tylko 5 cm — nie obniżać terenu przy werandzie."
   },
   {
    "grupa": "Przemarzanie",
-   "id": "F2",
+   "id": "FP2",
    "opis": "Głębokość posadowienia D ≥ h_z = 0,80 m (strefa I)",
-   "wartosc": "teren −0,35, spód −1,16 → D = 0,81 m",
+   "wartosc": "teren −0,45, spód −1,30 → D = 0,85 m",
    "wymaganie": "≥ 0,80 m",
    "status": "OK",
-   "uwagi": "Zapas tylko 1 cm — przy niwelacji terenu nie obniżać go przy budynku."
+   "uwagi": "Zapas tylko 5 cm — nie obniżać terenu przy werandzie."
   },
   {
    "grupa": "Przemarzanie",
-   "id": "F3",
+   "id": "FP3",
    "opis": "Głębokość posadowienia D ≥ h_z = 0,80 m (strefa I)",
-   "wartosc": "teren −0,35, spód −1,16 → D = 0,81 m",
+   "wartosc": "teren −0,45, spód −1,30 → D = 0,85 m",
    "wymaganie": "≥ 0,80 m",
    "status": "OK",
-   "uwagi": "Zapas tylko 1 cm — przy niwelacji terenu nie obniżać go przy budynku."
+   "uwagi": "Zapas tylko 5 cm — nie obniżać terenu przy werandzie."
   },
   {
    "grupa": "Przemarzanie",
-   "id": "F4",
+   "id": "FP4",
    "opis": "Głębokość posadowienia D ≥ h_z = 0,80 m (strefa I)",
-   "wartosc": "teren −0,30, spód −1,16 → D = 0,86 m",
+   "wartosc": "teren −0,45, spód −1,30 → D = 0,85 m",
    "wymaganie": "≥ 0,80 m",
    "status": "OK",
-   "uwagi": ""
+   "uwagi": "Zapas tylko 5 cm — nie obniżać terenu przy werandzie."
   },
   {
    "grupa": "Przemarzanie",
-   "id": "F5",
-   "opis": "Żebro wewnętrzne (pod ścianą C)",
-   "wartosc": "spód −1,16",
-   "wymaganie": "w obrysie ogrzewanym",
+   "id": "FP5",
+   "opis": "Głębokość posadowienia D ≥ h_z = 0,80 m (strefa I)",
+   "wartosc": "teren −0,45, spód −1,30 → D = 0,85 m",
+   "wymaganie": "≥ 0,80 m",
    "status": "OK",
-   "uwagi": ""
+   "uwagi": "Zapas tylko 5 cm — nie obniżać terenu przy werandzie."
   },
   {
    "grupa": "Przemarzanie",
-   "id": "FB1a",
+   "id": "FS1",
    "opis": "Głębokość posadowienia D ≥ h_z = 0,80 m (strefa I)",
-   "wartosc": "teren −0,26, spód −1,20 → D = 0,94 m",
+   "wartosc": "teren −0,49, spód −1,30 → D = 0,81 m",
    "wymaganie": "≥ 0,80 m",
    "status": "OK",
-   "uwagi": ""
+   "uwagi": "Zapas tylko 1 cm — nie obniżać terenu przy werandzie."
   },
   {
    "grupa": "Przemarzanie",
-   "id": "FB1b",
+   "id": "FS2",
    "opis": "Głębokość posadowienia D ≥ h_z = 0,80 m (strefa I)",
-   "wartosc": "teren −0,33, spód −1,20 → D = 0,87 m",
+   "wartosc": "teren −0,49, spód −1,30 → D = 0,81 m",
    "wymaganie": "≥ 0,80 m",
    "status": "OK",
-   "uwagi": ""
+   "uwagi": "Zapas tylko 1 cm — nie obniżać terenu przy werandzie."
   },
   {
    "grupa": "Przemarzanie",
-   "id": "FB2a",
+   "id": "FS3",
    "opis": "Głębokość posadowienia D ≥ h_z = 0,80 m (strefa I)",
-   "wartosc": "teren −0,35, spód −1,20 → D = 0,85 m",
+   "wartosc": "teren −0,49, spód −1,30 → D = 0,81 m",
    "wymaganie": "≥ 0,80 m",
    "status": "OK",
-   "uwagi": ""
+   "uwagi": "Zapas tylko 1 cm — nie obniżać terenu przy werandzie."
   },
   {
    "grupa": "Przemarzanie",
-   "id": "FB2b",
+   "id": "FS4",
    "opis": "Głębokość posadowienia D ≥ h_z = 0,80 m (strefa I)",
-   "wartosc": "teren −0,35, spód −1,20 → D = 0,85 m",
+   "wartosc": "teren −0,49, spód −1,30 → D = 0,81 m",
    "wymaganie": "≥ 0,80 m",
    "status": "OK",
-   "uwagi": ""
+   "uwagi": "Zapas tylko 1 cm — nie obniżać terenu przy werandzie."
   },
   {
    "grupa": "Przemarzanie",
-   "id": "FB3a",
+   "id": "FS5",
    "opis": "Głębokość posadowienia D ≥ h_z = 0,80 m (strefa I)",
-   "wartosc": "teren −0,35, spód −1,20 → D = 0,85 m",
+   "wartosc": "teren −0,49, spód −1,30 → D = 0,81 m",
    "wymaganie": "≥ 0,80 m",
    "status": "OK",
-   "uwagi": ""
+   "uwagi": "Zapas tylko 1 cm — nie obniżać terenu przy werandzie."
   },
   {
    "grupa": "Przemarzanie",
-   "id": "FB3b",
-   "opis": "Głębokość posadowienia D ≥ h_z = 0,80 m (strefa I)",
-   "wartosc": "teren −0,35, spód −1,20 → D = 0,85 m",
-   "wymaganie": "≥ 0,80 m",
-   "status": "OK",
-   "uwagi": ""
+   "id": "PF1",
+   "opis": "Płyta fundamentowa ocieplona (posadowienie płytkie)",
+   "wartosc": "teren −0,45, spód −0,29 → D = −0,16 m; XPS pod płytą, krawędź XPS, opaska 0,70 × 0,10 m",
+   "wymaganie": "PN-EN ISO 13793 (ochrona przed przemarzaniem izolacją)",
+   "status": "INFO",
+   "uwagi": "Wymiar opaski (szerokość, grubość) wg ISO 13793 dla wskaźnika mrozowego F_d Lubrzy — w PT; podsypka niewysadzinowa (pospółka) i odwodnienie wokół płyty. Wymóg D ≥ h_z nie dotyczy płyty ocieplonej z opaską."
   },
   {
    "grupa": "Przemarzanie",
-   "id": "FB4a",
-   "opis": "Głębokość posadowienia D ≥ h_z = 0,80 m (strefa I)",
-   "wartosc": "teren −0,35, spód −1,20 → D = 0,85 m",
-   "wymaganie": "≥ 0,80 m",
-   "status": "OK",
-   "uwagi": ""
-  },
-  {
-   "grupa": "Przemarzanie",
-   "id": "FB4b",
-   "opis": "Głębokość posadowienia D ≥ h_z = 0,80 m (strefa I)",
-   "wartosc": "teren −0,35, spód −1,20 → D = 0,85 m",
-   "wymaganie": "≥ 0,80 m",
-   "status": "OK",
-   "uwagi": ""
-  },
-  {
-   "grupa": "Przemarzanie",
-   "id": "FB5a",
-   "opis": "Głębokość posadowienia D ≥ h_z = 0,80 m (strefa I)",
-   "wartosc": "teren −0,35, spód −1,20 → D = 0,85 m",
-   "wymaganie": "≥ 0,80 m",
-   "status": "OK",
-   "uwagi": ""
-  },
-  {
-   "grupa": "Przemarzanie",
-   "id": "FB5b",
-   "opis": "Głębokość posadowienia D ≥ h_z = 0,80 m (strefa I)",
-   "wartosc": "teren −0,35, spód −1,20 → D = 0,85 m",
-   "wymaganie": "≥ 0,80 m",
+   "id": "FO1",
+   "opis": "Opaska przeciwmrozowa XPS — przykrycie gruntem",
+   "wartosc": "teren −0,45, wierzch opaski −0,795 → 34 cm",
+   "wymaganie": "≥ 30 cm [ZAŁ]",
    "status": "OK",
    "uwagi": ""
   }
@@ -1038,34 +1104,34 @@
    "nazwa": "Krokiew dachu głównego 8×20",
    "przekroj": "8×20 cm co 0,89 m",
    "klasa": "C24",
-   "eta": 0.108,
+   "eta": 0.088,
    "warunki": [
     {
      "opis": "Zginanie σ_m,d ≤ f_m,d",
-     "efekt": "0,77 MPa",
-     "nosnosc": "11,08 MPa",
-     "eta": 0.07,
+     "efekt": "0,88 MPa",
+     "nosnosc": "14,77 MPa",
+     "eta": 0.06,
      "podstawa": "PN-EN 1995-1-1 (6.11)"
     },
     {
      "opis": "Ścinanie τ_d ≤ f_v,d",
-     "efekt": "0,20 MPa",
-     "nosnosc": "1,85 MPa",
-     "eta": 0.108,
+     "efekt": "0,22 MPa",
+     "nosnosc": "2,46 MPa",
+     "eta": 0.088,
      "podstawa": "(6.13), k_cr = 0,67"
     },
     {
      "opis": "Ugięcie wspornika w_fin ≤ l/150",
-     "efekt": "0,0 mm",
-     "nosnosc": "4,1 mm",
-     "eta": 0.0,
+     "efekt": "0,1 mm",
+     "nosnosc": "5,1 mm",
+     "eta": 0.02,
      "podstawa": "(7.2), NA [ZAŁ]"
     },
     {
      "opis": "Ugięcie w_fin ≤ l/200",
-     "efekt": "0,2 mm",
+     "efekt": "0,1 mm",
      "nosnosc": "9,0 mm",
-     "eta": 0.026,
+     "eta": 0.015,
      "podstawa": "(7.2), NA [ZAŁ]"
     }
    ]
@@ -1075,20 +1141,20 @@
    "nazwa": "Krokiew werandy 8×20",
    "przekroj": "8×20 cm co 0,95 m",
    "klasa": "C24",
-   "eta": 0.127,
+   "eta": 0.095,
    "warunki": [
     {
      "opis": "Zginanie σ_m,d ≤ f_m,d",
-     "efekt": "1,29 MPa",
+     "efekt": "0,98 MPa",
      "nosnosc": "14,77 MPa",
-     "eta": 0.088,
+     "eta": 0.066,
      "podstawa": "PN-EN 1995-1-1 (6.11)"
     },
     {
      "opis": "Ścinanie τ_d ≤ f_v,d",
-     "efekt": "0,31 MPa",
+     "efekt": "0,23 MPa",
      "nosnosc": "2,46 MPa",
-     "eta": 0.127,
+     "eta": 0.095,
      "podstawa": "(6.13), k_cr = 0,67"
     },
     {
@@ -1100,9 +1166,9 @@
     },
     {
      "opis": "Ugięcie w_fin ≤ l/200",
-     "efekt": "0,4 mm",
+     "efekt": "0,3 mm",
      "nosnosc": "9,1 mm",
-     "eta": 0.041,
+     "eta": 0.029,
      "podstawa": "(7.2), NA [ZAŁ]"
     }
    ]
@@ -1112,34 +1178,34 @@
    "nazwa": "Krokiew koszowa (kosz W; E symetrycznie)",
    "przekroj": "16×20 cm [ZAŁ: 2×8×20]",
    "klasa": "C24",
-   "eta": 0.073,
+   "eta": 0.062,
    "warunki": [
     {
      "opis": "Zginanie σ_m,d ≤ f_m,d",
-     "efekt": "0,73 MPa",
+     "efekt": "0,55 MPa",
      "nosnosc": "14,77 MPa",
-     "eta": 0.05,
+     "eta": 0.037,
      "podstawa": "PN-EN 1995-1-1 (6.11)"
     },
     {
      "opis": "Ścinanie τ_d ≤ f_v,d",
-     "efekt": "0,18 MPa",
+     "efekt": "0,15 MPa",
      "nosnosc": "2,46 MPa",
-     "eta": 0.073,
+     "eta": 0.062,
      "podstawa": "(6.13), k_cr = 0,67"
     },
     {
      "opis": "Ugięcie wspornika w_fin ≤ l/150",
      "efekt": "0,0 mm",
-     "nosnosc": "5,4 mm",
+     "nosnosc": "6,6 mm",
      "eta": 0.0,
      "podstawa": "(7.2), NA [ZAŁ]"
     },
     {
      "opis": "Ugięcie w_fin ≤ l/200",
-     "efekt": "0,4 mm",
-     "nosnosc": "12,2 mm",
-     "eta": 0.031,
+     "efekt": "0,2 mm",
+     "nosnosc": "12,0 mm",
+     "eta": 0.017,
      "podstawa": "(7.2), NA [ZAŁ]"
     }
    ]
@@ -1149,34 +1215,34 @@
    "nazwa": "Murłata werandy (B3 symetrycznie)",
    "przekroj": "14×20 cm (model)",
    "klasa": "C24",
-   "eta": 0.09,
+   "eta": 0.067,
    "warunki": [
     {
      "opis": "Zginanie σ_m,d ≤ f_m,d",
-     "efekt": "1,00 MPa",
-     "nosnosc": "11,08 MPa",
-     "eta": 0.09,
+     "efekt": "0,99 MPa",
+     "nosnosc": "14,77 MPa",
+     "eta": 0.067,
      "podstawa": "PN-EN 1995-1-1 (6.11)"
     },
     {
      "opis": "Ścinanie τ_d ≤ f_v,d",
      "efekt": "0,16 MPa",
-     "nosnosc": "1,85 MPa",
-     "eta": 0.088,
+     "nosnosc": "2,46 MPa",
+     "eta": 0.064,
      "podstawa": "(6.13), k_cr = 0,67"
     },
     {
      "opis": "Ugięcie wspornika w_fin ≤ l/150",
      "efekt": "0,0 mm",
-     "nosnosc": "3,3 mm",
+     "nosnosc": "2,9 mm",
      "eta": 0.0,
      "podstawa": "(7.2), NA [ZAŁ]"
     },
     {
      "opis": "Ugięcie w_fin ≤ l/200",
-     "efekt": "0,7 mm",
-     "nosnosc": "10,9 mm",
-     "eta": 0.065,
+     "efekt": "0,5 mm",
+     "nosnosc": "10,8 mm",
+     "eta": 0.046,
      "podstawa": "(7.2), NA [ZAŁ]"
     }
    ]
@@ -1186,34 +1252,34 @@
    "nazwa": "Płatew werandy w osi B (B8 w osi C symetrycznie)",
    "przekroj": "12×20 cm (model)",
    "klasa": "C24",
-   "eta": 0.223,
+   "eta": 0.168,
    "warunki": [
     {
      "opis": "Zginanie σ_m,d ≤ f_m,d",
-     "efekt": "1,94 MPa",
-     "nosnosc": "11,08 MPa",
-     "eta": 0.175,
+     "efekt": "1,96 MPa",
+     "nosnosc": "14,77 MPa",
+     "eta": 0.133,
      "podstawa": "PN-EN 1995-1-1 (6.11)"
     },
     {
      "opis": "Ścinanie τ_d ≤ f_v,d",
      "efekt": "0,41 MPa",
-     "nosnosc": "1,85 MPa",
-     "eta": 0.223,
+     "nosnosc": "2,46 MPa",
+     "eta": 0.168,
      "podstawa": "(6.13), k_cr = 0,67"
     },
     {
      "opis": "Ugięcie wspornika w_fin ≤ l/150",
      "efekt": "0,0 mm",
-     "nosnosc": "3,3 mm",
+     "nosnosc": "2,9 mm",
      "eta": 0.0,
      "podstawa": "(7.2), NA [ZAŁ]"
     },
     {
      "opis": "Ugięcie w_fin ≤ l/200",
-     "efekt": "1,1 mm",
+     "efekt": "0,8 mm",
      "nosnosc": "11,5 mm",
-     "eta": 0.1,
+     "eta": 0.073,
      "podstawa": "(7.2), NA [ZAŁ]"
     }
    ]
@@ -1223,34 +1289,34 @@
    "nazwa": "Płatew kalenicowa werandy",
    "przekroj": "12×20 cm (model)",
    "klasa": "C24",
-   "eta": 0.136,
+   "eta": 0.103,
    "warunki": [
     {
      "opis": "Zginanie σ_m,d ≤ f_m,d",
-     "efekt": "1,51 MPa",
-     "nosnosc": "11,08 MPa",
-     "eta": 0.136,
+     "efekt": "1,52 MPa",
+     "nosnosc": "14,77 MPa",
+     "eta": 0.103,
      "podstawa": "PN-EN 1995-1-1 (6.11)"
     },
     {
      "opis": "Ścinanie τ_d ≤ f_v,d",
      "efekt": "0,23 MPa",
-     "nosnosc": "1,85 MPa",
-     "eta": 0.123,
+     "nosnosc": "2,46 MPa",
+     "eta": 0.093,
      "podstawa": "(6.13), k_cr = 0,67"
     },
     {
      "opis": "Ugięcie wspornika w_fin ≤ l/150",
      "efekt": "0,0 mm",
-     "nosnosc": "3,3 mm",
+     "nosnosc": "2,9 mm",
      "eta": 0.0,
      "podstawa": "(7.2), NA [ZAŁ]"
     },
     {
      "opis": "Ugięcie w_fin ≤ l/200",
-     "efekt": "1,4 mm",
+     "efekt": "1,0 mm",
      "nosnosc": "14,7 mm",
-     "eta": 0.092,
+     "eta": 0.066,
      "podstawa": "(7.2), NA [ZAŁ]"
     }
    ]
@@ -1264,9 +1330,9 @@
    "warunki": [
     {
      "opis": "Zginanie σ_m,d ≤ f_m,d",
-     "efekt": "0,10 MPa",
+     "efekt": "0,11 MPa",
      "nosnosc": "11,08 MPa",
-     "eta": 0.009,
+     "eta": 0.01,
      "podstawa": "PN-EN 1995-1-1 (6.11)"
     },
     {
@@ -1288,36 +1354,36 @@
   {
    "id": "B4",
    "nazwa": "Płatew pośrednia S (oś 4)",
-   "przekroj": "20×20 cm (model)",
-   "klasa": "GL24h",
-   "eta": 0.762,
+   "przekroj": "20×24 cm (model)",
+   "klasa": "GL28h",
+   "eta": 0.319,
    "warunki": [
     {
      "opis": "Zginanie σ_m,d ≤ f_m,d",
-     "efekt": "5,83 MPa",
-     "nosnosc": "11,52 MPa",
-     "eta": 0.506,
+     "efekt": "4,38 MPa",
+     "nosnosc": "17,92 MPa",
+     "eta": 0.244,
      "podstawa": "PN-EN 1995-1-1 (6.11)"
     },
     {
      "opis": "Ścinanie τ_d ≤ f_v,d",
-     "efekt": "0,66 MPa",
+     "efekt": "0,45 MPa",
      "nosnosc": "2,24 MPa",
-     "eta": 0.295,
+     "eta": 0.203,
      "podstawa": "(6.13), k_cr = 0,67"
     },
     {
      "opis": "Ugięcie wspornika w_fin ≤ l/150",
      "efekt": "0,0 mm",
-     "nosnosc": "3,7 mm",
+     "nosnosc": "4,2 mm",
      "eta": 0.0,
      "podstawa": "(7.2), NA [ZAŁ]"
     },
     {
      "opis": "Ugięcie w_fin ≤ l/200",
-     "efekt": "21,3 mm",
+     "efekt": "8,9 mm",
      "nosnosc": "28,0 mm",
-     "eta": 0.762,
+     "eta": 0.319,
      "podstawa": "(7.2), NA [ZAŁ]"
     }
    ]
@@ -1327,34 +1393,34 @@
    "nazwa": "Płatew kalenicowa (oś 5)",
    "przekroj": "12×20 cm (model)",
    "klasa": "C24",
-   "eta": 0.766,
+   "eta": 0.646,
    "warunki": [
     {
      "opis": "Zginanie σ_m,d ≤ f_m,d",
-     "efekt": "6,15 MPa",
-     "nosnosc": "11,08 MPa",
-     "eta": 0.555,
+     "efekt": "6,95 MPa",
+     "nosnosc": "14,77 MPa",
+     "eta": 0.471,
      "podstawa": "PN-EN 1995-1-1 (6.11)"
     },
     {
      "opis": "Ścinanie τ_d ≤ f_v,d",
-     "efekt": "0,56 MPa",
-     "nosnosc": "1,85 MPa",
-     "eta": 0.303,
+     "efekt": "0,63 MPa",
+     "nosnosc": "2,46 MPa",
+     "eta": 0.256,
      "podstawa": "(6.13), k_cr = 0,67"
     },
     {
      "opis": "Ugięcie wspornika w_fin ≤ l/150",
      "efekt": "0,0 mm",
-     "nosnosc": "3,7 mm",
+     "nosnosc": "4,2 mm",
      "eta": 0.0,
      "podstawa": "(7.2), NA [ZAŁ]"
     },
     {
      "opis": "Ugięcie w_fin ≤ l/200",
-     "efekt": "21,4 mm",
+     "efekt": "18,1 mm",
      "nosnosc": "28,0 mm",
-     "eta": 0.766,
+     "eta": 0.646,
      "podstawa": "(7.2), NA [ZAŁ]"
     }
    ]
@@ -1362,36 +1428,36 @@
   {
    "id": "B6",
    "nazwa": "Płatew pośrednia N (oś 6)",
-   "przekroj": "20×20 cm (model)",
-   "klasa": "GL24h",
-   "eta": 0.895,
+   "przekroj": "20×24 cm (model)",
+   "klasa": "GL28h",
+   "eta": 0.375,
    "warunki": [
     {
      "opis": "Zginanie σ_m,d ≤ f_m,d",
-     "efekt": "7,38 MPa",
-     "nosnosc": "11,52 MPa",
-     "eta": 0.641,
+     "efekt": "5,40 MPa",
+     "nosnosc": "17,92 MPa",
+     "eta": 0.302,
      "podstawa": "PN-EN 1995-1-1 (6.11)"
     },
     {
      "opis": "Ścinanie τ_d ≤ f_v,d",
-     "efekt": "0,63 MPa",
-     "nosnosc": "1,68 MPa",
-     "eta": 0.373,
+     "efekt": "0,55 MPa",
+     "nosnosc": "2,24 MPa",
+     "eta": 0.247,
      "podstawa": "(6.13), k_cr = 0,67"
     },
     {
      "opis": "Ugięcie wspornika w_fin ≤ l/150",
      "efekt": "0,0 mm",
-     "nosnosc": "3,7 mm",
+     "nosnosc": "4,2 mm",
      "eta": 0.0,
      "podstawa": "(7.2), NA [ZAŁ]"
     },
     {
      "opis": "Ugięcie w_fin ≤ l/200",
-     "efekt": "25,0 mm",
+     "efekt": "10,5 mm",
      "nosnosc": "28,0 mm",
-     "eta": 0.895,
+     "eta": 0.375,
      "podstawa": "(7.2), NA [ZAŁ]"
     }
    ]
@@ -1401,249 +1467,7 @@
    "nazwa": "Słup werandy pod B1, B2",
    "przekroj": "14×14 cm (model)",
    "klasa": "C24",
-   "eta": 0.069,
-   "warunki": [
-    {
-     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
-     "efekt": "0,04 ",
-     "nosnosc": "1,00 ",
-     "eta": 0.036,
-     "podstawa": "(6.23)/(6.24)"
-    },
-    {
-     "opis": "Docisk B1 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
-     "efekt": "0,12 MPa",
-     "nosnosc": "1,73 MPa",
-     "eta": 0.069,
-     "podstawa": "(6.3), l_ef = l + 2·30 mm"
-    },
-    {
-     "opis": "Docisk B2 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
-     "efekt": "0,12 MPa",
-     "nosnosc": "1,73 MPa",
-     "eta": 0.069,
-     "podstawa": "(6.3), l_ef = l + 2·30 mm"
-    }
-   ]
-  },
-  {
-   "id": "SL2",
-   "nazwa": "Słup werandy pod B1",
-   "przekroj": "14×14 cm (model)",
-   "klasa": "C24",
-   "eta": 0.127,
-   "warunki": [
-    {
-     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
-     "efekt": "0,05 ",
-     "nosnosc": "1,00 ",
-     "eta": 0.055,
-     "podstawa": "(6.23)/(6.24)"
-    },
-    {
-     "opis": "Docisk B1 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
-     "efekt": "0,22 MPa",
-     "nosnosc": "1,73 MPa",
-     "eta": 0.127,
-     "podstawa": "(6.3), l_ef = l + 2·30 mm"
-    }
-   ]
-  },
-  {
-   "id": "SL3",
-   "nazwa": "Słup werandy pod B1",
-   "przekroj": "14×14 cm (model)",
-   "klasa": "C24",
-   "eta": 0.054,
-   "warunki": [
-    {
-     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
-     "efekt": "0,03 ",
-     "nosnosc": "1,00 ",
-     "eta": 0.032,
-     "podstawa": "(6.23)/(6.24)"
-    },
-    {
-     "opis": "Docisk B1 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
-     "efekt": "0,09 MPa",
-     "nosnosc": "1,73 MPa",
-     "eta": 0.054,
-     "podstawa": "(6.3), l_ef = l + 2·30 mm"
-    }
-   ]
-  },
-  {
-   "id": "SL4",
-   "nazwa": "Słup werandy pod B1",
-   "przekroj": "14×14 cm (model)",
-   "klasa": "C24",
-   "eta": 0.127,
-   "warunki": [
-    {
-     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
-     "efekt": "0,05 ",
-     "nosnosc": "1,00 ",
-     "eta": 0.055,
-     "podstawa": "(6.23)/(6.24)"
-    },
-    {
-     "opis": "Docisk B1 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
-     "efekt": "0,22 MPa",
-     "nosnosc": "1,73 MPa",
-     "eta": 0.127,
-     "podstawa": "(6.3), l_ef = l + 2·30 mm"
-    }
-   ]
-  },
-  {
-   "id": "SL5",
-   "nazwa": "Słup werandy pod B1, B3",
-   "przekroj": "14×14 cm (model)",
-   "klasa": "C24",
-   "eta": 0.069,
-   "warunki": [
-    {
-     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
-     "efekt": "0,04 ",
-     "nosnosc": "1,00 ",
-     "eta": 0.036,
-     "podstawa": "(6.23)/(6.24)"
-    },
-    {
-     "opis": "Docisk B1 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
-     "efekt": "0,12 MPa",
-     "nosnosc": "1,73 MPa",
-     "eta": 0.069,
-     "podstawa": "(6.3), l_ef = l + 2·30 mm"
-    },
-    {
-     "opis": "Docisk B3 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
-     "efekt": "0,12 MPa",
-     "nosnosc": "1,73 MPa",
-     "eta": 0.069,
-     "podstawa": "(6.3), l_ef = l + 2·30 mm"
-    }
-   ]
-  },
-  {
-   "id": "SL7",
-   "nazwa": "Stolec na belce B1 pod B7",
-   "przekroj": "14×14 cm (model)",
-   "klasa": "C24",
-   "eta": 0.126,
-   "warunki": [
-    {
-     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
-     "efekt": "0,03 ",
-     "nosnosc": "1,00 ",
-     "eta": 0.028,
-     "podstawa": "(6.23)/(6.24)"
-    },
-    {
-     "opis": "Docisk B7 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
-     "efekt": "0,22 MPa",
-     "nosnosc": "1,73 MPa",
-     "eta": 0.126,
-     "podstawa": "(6.3), l_ef = l + 2·30 mm"
-    },
-    {
-     "opis": "Docisk stolca do B1 σ_c,90,d ≤ k_c,90·f_c,90,d",
-     "efekt": "0,19 MPa",
-     "nosnosc": "1,73 MPa",
-     "eta": 0.108,
-     "podstawa": "(6.3), l_ef = l + 2·30 mm"
-    }
-   ]
-  },
-  {
-   "id": "SL8",
-   "nazwa": "Stolec na belce B1 pod B9",
-   "przekroj": "14×14 cm (model)",
-   "klasa": "C24",
-   "eta": 0.044,
-   "warunki": [
-    {
-     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
-     "efekt": "0,01 ",
-     "nosnosc": "1,00 ",
-     "eta": 0.01,
-     "podstawa": "(6.23)/(6.24)"
-    },
-    {
-     "opis": "Docisk B9 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
-     "efekt": "0,08 MPa",
-     "nosnosc": "1,73 MPa",
-     "eta": 0.044,
-     "podstawa": "(6.3), l_ef = l + 2·30 mm"
-    },
-    {
-     "opis": "Docisk stolca do B1 σ_c,90,d ≤ k_c,90·f_c,90,d",
-     "efekt": "0,07 MPa",
-     "nosnosc": "1,73 MPa",
-     "eta": 0.038,
-     "podstawa": "(6.3), l_ef = l + 2·30 mm"
-    }
-   ]
-  },
-  {
-   "id": "SL9",
-   "nazwa": "Stolec na belce B1 pod B8",
-   "przekroj": "14×14 cm (model)",
-   "klasa": "C24",
-   "eta": 0.126,
-   "warunki": [
-    {
-     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
-     "efekt": "0,03 ",
-     "nosnosc": "1,00 ",
-     "eta": 0.028,
-     "podstawa": "(6.23)/(6.24)"
-    },
-    {
-     "opis": "Docisk B8 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
-     "efekt": "0,22 MPa",
-     "nosnosc": "1,73 MPa",
-     "eta": 0.126,
-     "podstawa": "(6.3), l_ef = l + 2·30 mm"
-    },
-    {
-     "opis": "Docisk stolca do B1 σ_c,90,d ≤ k_c,90·f_c,90,d",
-     "efekt": "0,19 MPa",
-     "nosnosc": "1,73 MPa",
-     "eta": 0.108,
-     "podstawa": "(6.3), l_ef = l + 2·30 mm"
-    }
-   ]
-  },
-  {
-   "id": "SL10",
-   "nazwa": "Słupek w ścianie S0-01 pod B7",
-   "przekroj": "14×14 cm (model)",
-   "klasa": "C24",
-   "eta": 0.188,
-   "warunki": [
-    {
-     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
-     "efekt": "0,07 ",
-     "nosnosc": "1,00 ",
-     "eta": 0.073,
-     "podstawa": "(6.23)/(6.24)"
-    },
-    {
-     "opis": "Docisk B7 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
-     "efekt": "0,33 MPa",
-     "nosnosc": "1,73 MPa",
-     "eta": 0.188,
-     "podstawa": "(6.3), l_ef = l + 2·30 mm"
-    }
-   ]
-  },
-  {
-   "id": "SL11",
-   "nazwa": "Stolec w ścianie S0-01 pod B9",
-   "przekroj": "14×14 cm (model)",
-   "klasa": "C24",
-   "eta": 0.109,
+   "eta": 0.048,
    "warunki": [
     {
      "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
@@ -1653,204 +1477,50 @@
      "podstawa": "(6.23)/(6.24)"
     },
     {
-     "opis": "Docisk B9 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
-     "efekt": "0,19 MPa",
-     "nosnosc": "1,73 MPa",
-     "eta": 0.109,
+     "opis": "Docisk B1 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,11 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.048,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    },
+    {
+     "opis": "Docisk B2 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,11 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.048,
      "podstawa": "(6.3), l_ef = l + 2·30 mm"
     }
    ]
   },
   {
-   "id": "SL12",
-   "nazwa": "Słupek w ścianie S0-01 pod B8",
+   "id": "SL2",
+   "nazwa": "Słup werandy pod B1",
    "przekroj": "14×14 cm (model)",
    "klasa": "C24",
-   "eta": 0.188,
+   "eta": 0.089,
    "warunki": [
     {
      "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
-     "efekt": "0,07 ",
+     "efekt": "0,04 ",
      "nosnosc": "1,00 ",
-     "eta": 0.073,
+     "eta": 0.037,
      "podstawa": "(6.23)/(6.24)"
     },
     {
-     "opis": "Docisk B8 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
-     "efekt": "0,33 MPa",
-     "nosnosc": "1,73 MPa",
-     "eta": 0.188,
+     "opis": "Docisk B1 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,21 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.089,
      "podstawa": "(6.3), l_ef = l + 2·30 mm"
     }
    ]
   },
   {
-   "id": "SL13",
-   "nazwa": "Stolec w szczycie A pod B4",
+   "id": "SL3",
+   "nazwa": "Słup werandy pod B1",
    "przekroj": "14×14 cm (model)",
    "klasa": "C24",
-   "eta": 0.158,
-   "warunki": [
-    {
-     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
-     "efekt": "0,05 ",
-     "nosnosc": "1,00 ",
-     "eta": 0.049,
-     "podstawa": "(6.23)/(6.24)"
-    },
-    {
-     "opis": "Docisk B4 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
-     "efekt": "0,33 MPa",
-     "nosnosc": "2,10 MPa",
-     "eta": 0.158,
-     "podstawa": "(6.3), l_ef = l + 2·30 mm"
-    }
-   ]
-  },
-  {
-   "id": "SL14",
-   "nazwa": "Słupek w szczycie A pod B5",
-   "przekroj": "14×14 cm (model)",
-   "klasa": "C24",
-   "eta": 0.112,
-   "warunki": [
-    {
-     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
-     "efekt": "0,05 ",
-     "nosnosc": "1,00 ",
-     "eta": 0.054,
-     "podstawa": "(6.23)/(6.24)"
-    },
-    {
-     "opis": "Docisk B5 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
-     "efekt": "0,19 MPa",
-     "nosnosc": "1,73 MPa",
-     "eta": 0.112,
-     "podstawa": "(6.3), l_ef = l + 2·30 mm"
-    }
-   ]
-  },
-  {
-   "id": "SL15",
-   "nazwa": "Słupek w szczycie A pod B6",
-   "przekroj": "14×14 cm (model)",
-   "klasa": "C24",
-   "eta": 0.171,
-   "warunki": [
-    {
-     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
-     "efekt": "0,10 ",
-     "nosnosc": "1,00 ",
-     "eta": 0.098,
-     "podstawa": "(6.23)/(6.24)"
-    },
-    {
-     "opis": "Docisk B6 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
-     "efekt": "0,36 MPa",
-     "nosnosc": "2,10 MPa",
-     "eta": 0.171,
-     "podstawa": "(6.3), l_ef = l + 2·30 mm"
-    }
-   ]
-  },
-  {
-   "id": "SL16",
-   "nazwa": "Słupek w ścianie C pod B4",
-   "przekroj": "14×14 cm (model)",
-   "klasa": "C24",
-   "eta": 0.281,
-   "warunki": [
-    {
-     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
-     "efekt": "0,16 ",
-     "nosnosc": "1,00 ",
-     "eta": 0.161,
-     "podstawa": "(6.23)/(6.24)"
-    },
-    {
-     "opis": "Docisk B4 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
-     "efekt": "0,59 MPa",
-     "nosnosc": "2,10 MPa",
-     "eta": 0.281,
-     "podstawa": "(6.3), l_ef = l + 2·30 mm"
-    }
-   ]
-  },
-  {
-   "id": "SL17",
-   "nazwa": "Słupek w ścianie C pod B5",
-   "przekroj": "14×14 cm (model)",
-   "klasa": "C24",
-   "eta": 0.244,
-   "warunki": [
-    {
-     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
-     "efekt": "0,12 ",
-     "nosnosc": "1,00 ",
-     "eta": 0.118,
-     "podstawa": "(6.23)/(6.24)"
-    },
-    {
-     "opis": "Docisk B5 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
-     "efekt": "0,42 MPa",
-     "nosnosc": "1,73 MPa",
-     "eta": 0.244,
-     "podstawa": "(6.3), l_ef = l + 2·30 mm"
-    }
-   ]
-  },
-  {
-   "id": "SL18",
-   "nazwa": "Słupek w ścianie C pod B6",
-   "przekroj": "14×14 cm (model)",
-   "klasa": "C24",
-   "eta": 0.339,
-   "warunki": [
-    {
-     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
-     "efekt": "0,19 ",
-     "nosnosc": "1,00 ",
-     "eta": 0.194,
-     "podstawa": "(6.23)/(6.24)"
-    },
-    {
-     "opis": "Docisk B6 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
-     "efekt": "0,71 MPa",
-     "nosnosc": "2,10 MPa",
-     "eta": 0.339,
-     "podstawa": "(6.3), l_ef = l + 2·30 mm"
-    }
-   ]
-  },
-  {
-   "id": "SL19",
-   "nazwa": "Stolec w szczycie D pod B4",
-   "przekroj": "14×14 cm (model)",
-   "klasa": "C24",
-   "eta": 0.081,
-   "warunki": [
-    {
-     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
-     "efekt": "0,03 ",
-     "nosnosc": "1,00 ",
-     "eta": 0.025,
-     "podstawa": "(6.23)/(6.24)"
-    },
-    {
-     "opis": "Docisk B4 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
-     "efekt": "0,17 MPa",
-     "nosnosc": "2,10 MPa",
-     "eta": 0.081,
-     "podstawa": "(6.3), l_ef = l + 2·30 mm"
-    }
-   ]
-  },
-  {
-   "id": "SL20",
-   "nazwa": "Słupek w szczycie D pod B5",
-   "przekroj": "14×14 cm (model)",
-   "klasa": "C24",
-   "eta": 0.047,
+   "eta": 0.039,
    "warunki": [
     {
      "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
@@ -1860,10 +1530,483 @@
      "podstawa": "(6.23)/(6.24)"
     },
     {
+     "opis": "Docisk B1 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,07 MPa",
+     "nosnosc": "1,73 MPa",
+     "eta": 0.039,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    }
+   ]
+  },
+  {
+   "id": "SL4",
+   "nazwa": "Słup werandy pod B1",
+   "przekroj": "14×14 cm (model)",
+   "klasa": "C24",
+   "eta": 0.089,
+   "warunki": [
+    {
+     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
+     "efekt": "0,04 ",
+     "nosnosc": "1,00 ",
+     "eta": 0.037,
+     "podstawa": "(6.23)/(6.24)"
+    },
+    {
+     "opis": "Docisk B1 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,21 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.089,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    }
+   ]
+  },
+  {
+   "id": "SL5",
+   "nazwa": "Słup werandy pod B1, B3",
+   "przekroj": "14×14 cm (model)",
+   "klasa": "C24",
+   "eta": 0.048,
+   "warunki": [
+    {
+     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
+     "efekt": "0,02 ",
+     "nosnosc": "1,00 ",
+     "eta": 0.024,
+     "podstawa": "(6.23)/(6.24)"
+    },
+    {
+     "opis": "Docisk B1 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,11 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.048,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    },
+    {
+     "opis": "Docisk B3 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,11 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.048,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    }
+   ]
+  },
+  {
+   "id": "SL7",
+   "nazwa": "Stolec na belce B1 pod B7",
+   "przekroj": "14×14 cm (model)",
+   "klasa": "C24",
+   "eta": 0.09,
+   "warunki": [
+    {
+     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
+     "efekt": "0,02 ",
+     "nosnosc": "1,00 ",
+     "eta": 0.02,
+     "podstawa": "(6.23)/(6.24)"
+    },
+    {
+     "opis": "Docisk B7 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,21 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.09,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    },
+    {
+     "opis": "Docisk stolca do B1 σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,18 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.077,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    }
+   ]
+  },
+  {
+   "id": "SL8",
+   "nazwa": "Stolec na belce B1 pod B9",
+   "przekroj": "14×14 cm (model)",
+   "klasa": "C24",
+   "eta": 0.031,
+   "warunki": [
+    {
+     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
+     "efekt": "0,01 ",
+     "nosnosc": "1,00 ",
+     "eta": 0.007,
+     "podstawa": "(6.23)/(6.24)"
+    },
+    {
+     "opis": "Docisk B9 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,07 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.031,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    },
+    {
+     "opis": "Docisk stolca do B1 σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,06 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.027,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    }
+   ]
+  },
+  {
+   "id": "SL9",
+   "nazwa": "Stolec na belce B1 pod B8",
+   "przekroj": "14×14 cm (model)",
+   "klasa": "C24",
+   "eta": 0.09,
+   "warunki": [
+    {
+     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
+     "efekt": "0,02 ",
+     "nosnosc": "1,00 ",
+     "eta": 0.02,
+     "podstawa": "(6.23)/(6.24)"
+    },
+    {
+     "opis": "Docisk B8 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,21 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.09,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    },
+    {
+     "opis": "Docisk stolca do B1 σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,18 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.077,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    }
+   ]
+  },
+  {
+   "id": "SL10",
+   "nazwa": "Słupek w ścianie S0-01 pod B7",
+   "przekroj": "14×14 cm (model)",
+   "klasa": "C24",
+   "eta": 0.14,
+   "warunki": [
+    {
+     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
+     "efekt": "0,05 ",
+     "nosnosc": "1,00 ",
+     "eta": 0.053,
+     "podstawa": "(6.23)/(6.24)"
+    },
+    {
+     "opis": "Docisk B7 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,32 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.14,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    },
+    {
+     "opis": "Docisk słupka do podwaliny σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,28 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.12,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    }
+   ]
+  },
+  {
+   "id": "SL11",
+   "nazwa": "Stolec w ścianie S0-01 pod B9",
+   "przekroj": "14×14 cm (model)",
+   "klasa": "C24",
+   "eta": 0.082,
+   "warunki": [
+    {
+     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
+     "efekt": "0,02 ",
+     "nosnosc": "1,00 ",
+     "eta": 0.018,
+     "podstawa": "(6.23)/(6.24)"
+    },
+    {
+     "opis": "Docisk B9 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,19 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.082,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    },
+    {
+     "opis": "Docisk stolca do nadproża O0-02 σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,16 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.07,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    }
+   ]
+  },
+  {
+   "id": "SL12",
+   "nazwa": "Słupek w ścianie S0-01 pod B8",
+   "przekroj": "14×14 cm (model)",
+   "klasa": "C24",
+   "eta": 0.14,
+   "warunki": [
+    {
+     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
+     "efekt": "0,05 ",
+     "nosnosc": "1,00 ",
+     "eta": 0.053,
+     "podstawa": "(6.23)/(6.24)"
+    },
+    {
+     "opis": "Docisk B8 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,32 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.14,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    },
+    {
+     "opis": "Docisk słupka do podwaliny σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,28 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.12,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    }
+   ]
+  },
+  {
+   "id": "SL13",
+   "nazwa": "Stolec w szczycie A pod B4",
+   "przekroj": "14×14 cm (model)",
+   "klasa": "C24",
+   "eta": 0.159,
+   "warunki": [
+    {
+     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
+     "efekt": "0,04 ",
+     "nosnosc": "1,00 ",
+     "eta": 0.041,
+     "podstawa": "(6.23)/(6.24)"
+    },
+    {
+     "opis": "Docisk B4 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,37 MPa",
+     "nosnosc": "2,80 MPa",
+     "eta": 0.131,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    },
+    {
+     "opis": "Docisk stolca do nadproża O0-07 σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,37 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.159,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    }
+   ]
+  },
+  {
+   "id": "SL14",
+   "nazwa": "Słupek w szczycie A pod B5",
+   "przekroj": "14×14 cm (model)",
+   "klasa": "C24",
+   "eta": 0.098,
+   "warunki": [
+    {
+     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
+     "efekt": "0,05 ",
+     "nosnosc": "1,00 ",
+     "eta": 0.046,
+     "podstawa": "(6.23)/(6.24)"
+    },
+    {
+     "opis": "Docisk B5 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,23 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.098,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    },
+    {
+     "opis": "Docisk słupka do podwaliny σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,19 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.084,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    }
+   ]
+  },
+  {
+   "id": "SL15",
+   "nazwa": "Słupek w szczycie A pod B6",
+   "przekroj": "14×14 cm (model)",
+   "klasa": "C24",
+   "eta": 0.17,
+   "warunki": [
+    {
+     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
+     "efekt": "0,08 ",
+     "nosnosc": "1,00 ",
+     "eta": 0.076,
+     "podstawa": "(6.23)/(6.24)"
+    },
+    {
+     "opis": "Docisk B6 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,39 MPa",
+     "nosnosc": "2,80 MPa",
+     "eta": 0.14,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    },
+    {
+     "opis": "Docisk słupka do podwaliny σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,39 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.17,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    }
+   ]
+  },
+  {
+   "id": "SL16",
+   "nazwa": "Słupek w ścianie C pod B4",
+   "przekroj": "14×14 cm (model)",
+   "klasa": "C24",
+   "eta": 0.274,
+   "warunki": [
+    {
+     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
+     "efekt": "0,12 ",
+     "nosnosc": "1,00 ",
+     "eta": 0.123,
+     "podstawa": "(6.23)/(6.24)"
+    },
+    {
+     "opis": "Docisk B4 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,63 MPa",
+     "nosnosc": "2,80 MPa",
+     "eta": 0.226,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    },
+    {
+     "opis": "Docisk słupka do podwaliny σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,63 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.274,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    }
+   ]
+  },
+  {
+   "id": "SL17",
+   "nazwa": "Słupek w ścianie C pod B5",
+   "przekroj": "14×14 cm (model)",
+   "klasa": "C24",
+   "eta": 0.205,
+   "warunki": [
+    {
+     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
+     "efekt": "0,10 ",
+     "nosnosc": "1,00 ",
+     "eta": 0.096,
+     "podstawa": "(6.23)/(6.24)"
+    },
+    {
+     "opis": "Docisk B5 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,47 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.205,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    },
+    {
+     "opis": "Docisk słupka do podwaliny σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,41 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.176,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    }
+   ]
+  },
+  {
+   "id": "SL18",
+   "nazwa": "Słupek w ścianie C pod B6",
+   "przekroj": "14×14 cm (model)",
+   "klasa": "C24",
+   "eta": 0.325,
+   "warunki": [
+    {
+     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
+     "efekt": "0,15 ",
+     "nosnosc": "1,00 ",
+     "eta": 0.145,
+     "podstawa": "(6.23)/(6.24)"
+    },
+    {
+     "opis": "Docisk B6 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,75 MPa",
+     "nosnosc": "2,80 MPa",
+     "eta": 0.268,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    },
+    {
+     "opis": "Docisk słupka do podwaliny σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,75 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.325,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    }
+   ]
+  },
+  {
+   "id": "SL19",
+   "nazwa": "Stolec w szczycie D pod B4",
+   "przekroj": "14×14 cm (model)",
+   "klasa": "C24",
+   "eta": 0.084,
+   "warunki": [
+    {
+     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
+     "efekt": "0,02 ",
+     "nosnosc": "1,00 ",
+     "eta": 0.021,
+     "podstawa": "(6.23)/(6.24)"
+    },
+    {
+     "opis": "Docisk B4 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,19 MPa",
+     "nosnosc": "2,80 MPa",
+     "eta": 0.069,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    },
+    {
+     "opis": "Docisk stolca do nadproża O0-03 σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,19 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.084,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    }
+   ]
+  },
+  {
+   "id": "SL20",
+   "nazwa": "Słupek w szczycie D pod B5",
+   "przekroj": "14×14 cm (model)",
+   "klasa": "C24",
+   "eta": 0.044,
+   "warunki": [
+    {
+     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
+     "efekt": "0,02 ",
+     "nosnosc": "1,00 ",
+     "eta": 0.02,
+     "podstawa": "(6.23)/(6.24)"
+    },
+    {
      "opis": "Docisk B5 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
      "efekt": "0,08 MPa",
      "nosnosc": "1,73 MPa",
-     "eta": 0.047,
+     "eta": 0.044,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    },
+    {
+     "opis": "Docisk słupka do podwaliny σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,06 MPa",
+     "nosnosc": "1,73 MPa",
+     "eta": 0.038,
      "podstawa": "(6.3), l_ef = l + 2·30 mm"
     }
    ]
@@ -1873,20 +2016,27 @@
    "nazwa": "Stolec w szczycie D pod B6",
    "przekroj": "14×14 cm (model)",
    "klasa": "C24",
-   "eta": 0.073,
+   "eta": 0.077,
    "warunki": [
     {
      "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
      "efekt": "0,02 ",
      "nosnosc": "1,00 ",
-     "eta": 0.023,
+     "eta": 0.02,
      "podstawa": "(6.23)/(6.24)"
     },
     {
      "opis": "Docisk B6 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d",
-     "efekt": "0,15 MPa",
-     "nosnosc": "2,10 MPa",
-     "eta": 0.073,
+     "efekt": "0,18 MPa",
+     "nosnosc": "2,80 MPa",
+     "eta": 0.063,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    },
+    {
+     "opis": "Docisk stolca do nadproża O0-04 σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,18 MPa",
+     "nosnosc": "2,31 MPa",
+     "eta": 0.077,
      "podstawa": "(6.3), l_ef = l + 2·30 mm"
     }
    ]
@@ -1896,27 +2046,27 @@
    "nazwa": "Nadproże O0-02 w ścianie S0-01 — siła skupiona: stolec SL11 pod B9",
    "przekroj": "14×20 cm [ZAŁ]",
    "klasa": "C24",
-   "eta": 0.129,
+   "eta": 0.097,
    "warunki": [
     {
      "opis": "Zginanie σ_m,d ≤ f_m,d",
      "efekt": "1,43 MPa",
-     "nosnosc": "11,08 MPa",
-     "eta": 0.129,
+     "nosnosc": "14,77 MPa",
+     "eta": 0.097,
      "podstawa": "PN-EN 1995-1-1 (6.11)"
     },
     {
      "opis": "Ścinanie τ_d ≤ f_v,d",
      "efekt": "0,19 MPa",
-     "nosnosc": "1,85 MPa",
-     "eta": 0.104,
+     "nosnosc": "2,46 MPa",
+     "eta": 0.077,
      "podstawa": "(6.13), k_cr = 0,67"
     },
     {
      "opis": "Ugięcie w_fin ≤ l/300",
      "efekt": "0,2 mm",
      "nosnosc": "3,9 mm",
-     "eta": 0.061,
+     "eta": 0.045,
      "podstawa": "(7.2), NA [ZAŁ]"
     }
    ]
@@ -1926,27 +2076,27 @@
    "nazwa": "Nadproże O0-07 w ścianie S0-04 — siła skupiona: stolec SL13 pod B4",
    "przekroj": "14×20 cm [ZAŁ]",
    "klasa": "C24",
-   "eta": 0.32,
+   "eta": 0.265,
    "warunki": [
     {
      "opis": "Zginanie σ_m,d ≤ f_m,d",
-     "efekt": "3,55 MPa",
-     "nosnosc": "11,08 MPa",
-     "eta": 0.32,
+     "efekt": "3,92 MPa",
+     "nosnosc": "14,77 MPa",
+     "eta": 0.265,
      "podstawa": "PN-EN 1995-1-1 (6.11)"
     },
     {
      "opis": "Ścinanie τ_d ≤ f_v,d",
-     "efekt": "0,43 MPa",
-     "nosnosc": "1,85 MPa",
-     "eta": 0.235,
+     "efekt": "0,48 MPa",
+     "nosnosc": "2,46 MPa",
+     "eta": 0.195,
      "podstawa": "(6.13), k_cr = 0,67"
     },
     {
      "opis": "Ugięcie w_fin ≤ l/300",
-     "efekt": "0,9 mm",
+     "efekt": "0,7 mm",
      "nosnosc": "4,8 mm",
-     "eta": 0.188,
+     "eta": 0.156,
      "podstawa": "(7.2), NA [ZAŁ]"
     }
    ]
@@ -1956,27 +2106,27 @@
    "nazwa": "Nadproże O0-03 w ścianie S0-02 — siła skupiona: stolec SL19 pod B4",
    "przekroj": "14×20 cm [ZAŁ]",
    "klasa": "C24",
-   "eta": 0.147,
+   "eta": 0.124,
    "warunki": [
     {
      "opis": "Zginanie σ_m,d ≤ f_m,d",
-     "efekt": "1,63 MPa",
-     "nosnosc": "11,08 MPa",
-     "eta": 0.147,
+     "efekt": "1,83 MPa",
+     "nosnosc": "14,77 MPa",
+     "eta": 0.124,
      "podstawa": "PN-EN 1995-1-1 (6.11)"
     },
     {
      "opis": "Ścinanie τ_d ≤ f_v,d",
-     "efekt": "0,27 MPa",
-     "nosnosc": "1,85 MPa",
-     "eta": 0.146,
+     "efekt": "0,30 MPa",
+     "nosnosc": "2,46 MPa",
+     "eta": 0.123,
      "podstawa": "(6.13), k_cr = 0,67"
     },
     {
      "opis": "Ugięcie w_fin ≤ l/300",
-     "efekt": "0,4 mm",
+     "efekt": "0,3 mm",
      "nosnosc": "4,8 mm",
-     "eta": 0.083,
+     "eta": 0.072,
      "podstawa": "(7.2), NA [ZAŁ]"
     }
    ]
@@ -1986,27 +2136,27 @@
    "nazwa": "Nadproże O0-04 w ścianie S0-02 — siła skupiona: stolec SL21 pod B6",
    "przekroj": "14×20 cm [ZAŁ]",
    "klasa": "C24",
-   "eta": 0.133,
+   "eta": 0.114,
    "warunki": [
     {
      "opis": "Zginanie σ_m,d ≤ f_m,d",
-     "efekt": "1,47 MPa",
-     "nosnosc": "11,08 MPa",
-     "eta": 0.133,
+     "efekt": "1,69 MPa",
+     "nosnosc": "14,77 MPa",
+     "eta": 0.114,
      "podstawa": "PN-EN 1995-1-1 (6.11)"
     },
     {
      "opis": "Ścinanie τ_d ≤ f_v,d",
-     "efekt": "0,24 MPa",
-     "nosnosc": "1,85 MPa",
-     "eta": 0.133,
+     "efekt": "0,28 MPa",
+     "nosnosc": "2,46 MPa",
+     "eta": 0.113,
      "podstawa": "(6.13), k_cr = 0,67"
     },
     {
      "opis": "Ugięcie w_fin ≤ l/300",
-     "efekt": "0,4 mm",
+     "efekt": "0,3 mm",
      "nosnosc": "4,8 mm",
-     "eta": 0.076,
+     "eta": 0.066,
      "podstawa": "(7.2), NA [ZAŁ]"
     }
    ]
@@ -2016,27 +2166,27 @@
    "nazwa": "Nadproże O0-01 w ścianie S0-01 — siła skupiona: krokiew koszowa W",
    "przekroj": "14×20 cm [ZAŁ]",
    "klasa": "C24",
-   "eta": 0.105,
+   "eta": 0.091,
    "warunki": [
     {
      "opis": "Zginanie σ_m,d ≤ f_m,d",
-     "efekt": "0,88 MPa",
+     "efekt": "1,06 MPa",
      "nosnosc": "14,77 MPa",
-     "eta": 0.059,
+     "eta": 0.072,
      "podstawa": "PN-EN 1995-1-1 (6.11)"
     },
     {
      "opis": "Ścinanie τ_d ≤ f_v,d",
-     "efekt": "0,26 MPa",
+     "efekt": "0,22 MPa",
      "nosnosc": "2,46 MPa",
-     "eta": 0.105,
+     "eta": 0.091,
      "podstawa": "(6.13), k_cr = 0,67"
     },
     {
      "opis": "Ugięcie w_fin ≤ l/300",
      "efekt": "0,2 mm",
      "nosnosc": "4,8 mm",
-     "eta": 0.032,
+     "eta": 0.037,
      "podstawa": "(7.2), NA [ZAŁ]"
     }
    ]
@@ -2046,27 +2196,27 @@
    "nazwa": "Nadproże O0-06 w ścianie okapowej S0-03 — krokwie przez murłatę",
    "przekroj": "14×20 cm [ZAŁ]",
    "klasa": "C24",
-   "eta": 0.084,
+   "eta": 0.079,
    "warunki": [
     {
      "opis": "Zginanie σ_m,d ≤ f_m,d",
-     "efekt": "0,75 MPa",
-     "nosnosc": "11,08 MPa",
-     "eta": 0.067,
+     "efekt": "0,94 MPa",
+     "nosnosc": "14,77 MPa",
+     "eta": 0.064,
      "podstawa": "PN-EN 1995-1-1 (6.11)"
     },
     {
      "opis": "Ścinanie τ_d ≤ f_v,d",
-     "efekt": "0,15 MPa",
-     "nosnosc": "1,85 MPa",
-     "eta": 0.084,
+     "efekt": "0,20 MPa",
+     "nosnosc": "2,46 MPa",
+     "eta": 0.079,
      "podstawa": "(6.13), k_cr = 0,67"
     },
     {
      "opis": "Ugięcie w_fin ≤ l/300",
      "efekt": "0,2 mm",
      "nosnosc": "4,8 mm",
-     "eta": 0.05,
+     "eta": 0.046,
      "podstawa": "(7.2), NA [ZAŁ]"
     }
    ]
@@ -2076,20 +2226,20 @@
    "nazwa": "Nadproże O0-05 w ścianie okapowej S0-03 — krokwie przez murłatę",
    "przekroj": "14×20 cm [ZAŁ]",
    "klasa": "C24",
-   "eta": 0.046,
+   "eta": 0.044,
    "warunki": [
     {
      "opis": "Zginanie σ_m,d ≤ f_m,d",
-     "efekt": "0,22 MPa",
-     "nosnosc": "11,08 MPa",
-     "eta": 0.02,
+     "efekt": "0,28 MPa",
+     "nosnosc": "14,77 MPa",
+     "eta": 0.019,
      "podstawa": "PN-EN 1995-1-1 (6.11)"
     },
     {
      "opis": "Ścinanie τ_d ≤ f_v,d",
-     "efekt": "0,08 MPa",
-     "nosnosc": "1,85 MPa",
-     "eta": 0.046,
+     "efekt": "0,11 MPa",
+     "nosnosc": "2,46 MPa",
+     "eta": 0.044,
      "podstawa": "(6.13), k_cr = 0,67"
     },
     {
@@ -2104,16 +2254,246 @@
   {
    "id": "SC-OK",
    "nazwa": "Słupek ściany okapowej (S0-03) — krokwie + wiatr",
-   "przekroj": "14×14 co 1,08 m [ZAŁ]",
+   "przekroj": "6×14 co 0,625 m (model: SZKIELET14)",
    "klasa": "C24",
-   "eta": 0.104,
+   "eta": 0.157,
    "warunki": [
     {
      "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
-     "efekt": "0,10 ",
+     "efekt": "0,16 ",
      "nosnosc": "1,00 ",
-     "eta": 0.104,
+     "eta": 0.157,
      "podstawa": "(6.23)/(6.24)"
+    },
+    {
+     "opis": "Docisk słupka do podwaliny σ_c,90,d ≤ k_c,90·f_c,90,d",
+     "efekt": "0,17 MPa",
+     "nosnosc": "1,73 MPa",
+     "eta": 0.101,
+     "podstawa": "(6.3), l_ef = l + 2·30 mm"
+    }
+   ]
+  },
+  {
+   "id": "TS-y",
+   "nazwa": "Tarcze ścian — wiatr na ścianę podłużną (N/S, z werandą) → szczyty S0-02, S0-04 + ściana C",
+   "przekroj": "OSB/3 15 mm jednostronnie, gwoździe 2,8×60 co 75 mm [ZAŁ]",
+   "klasa": "OSB/3 + C24",
+   "eta": 0.37,
+   "warunki": [
+    {
+     "opis": "Nośność tarczowa F_v,Ed ≤ F_v,Rd",
+     "efekt": "31,5 kN",
+     "nosnosc": "85,0 kN",
+     "eta": 0.37,
+     "podstawa": "PN-EN 1995-1-1 9.2.4.2 (9.21)–(9.23)"
+    }
+   ]
+  },
+  {
+   "id": "TS-x",
+   "nazwa": "Tarcze ścian — wiatr na szczyt (E/W) → ściany S0-01, S0-03",
+   "przekroj": "OSB/3 15 mm jednostronnie, gwoździe 2,8×60 co 75 mm [ZAŁ]",
+   "klasa": "OSB/3 + C24",
+   "eta": 0.191,
+   "warunki": [
+    {
+     "opis": "Nośność tarczowa F_v,Ed ≤ F_v,Rd",
+     "efekt": "18,3 kN",
+     "nosnosc": "96,0 kN",
+     "eta": 0.191,
+     "podstawa": "PN-EN 1995-1-1 9.2.4.2 (9.21)–(9.23)"
+    }
+   ]
+  },
+  {
+   "id": "PM-1",
+   "nazwa": "Kontrlegar pomostu werandy 5×10 na sztorc co 0,48 m",
+   "przekroj": "5×10 cm",
+   "klasa": "C24",
+   "eta": 0.498,
+   "warunki": [
+    {
+     "opis": "Zginanie σ_m,d ≤ f_m,d",
+     "efekt": "5,76 MPa",
+     "nosnosc": "14,77 MPa",
+     "eta": 0.39,
+     "podstawa": "PN-EN 1995-1-1 (6.11)"
+    },
+    {
+     "opis": "Ścinanie τ_d ≤ f_v,d",
+     "efekt": "0,60 MPa",
+     "nosnosc": "2,46 MPa",
+     "eta": 0.243,
+     "podstawa": "(6.13), k_cr = 0,67"
+    },
+    {
+     "opis": "Ugięcie wspornika w_fin ≤ l/150",
+     "efekt": "2,6 mm",
+     "nosnosc": "5,2 mm",
+     "eta": 0.498,
+     "podstawa": "(7.2), NA [ZAŁ]"
+    },
+    {
+     "opis": "Ugięcie w_fin ≤ l/300",
+     "efekt": "0,2 mm",
+     "nosnosc": "4,1 mm",
+     "eta": 0.037,
+     "podstawa": "(7.2), NA [ZAŁ]"
+    }
+   ]
+  },
+  {
+   "id": "PM-2",
+   "nazwa": "Legar tylny pomostu 2×5×12 na trzonach stóp FP",
+   "przekroj": "2×5×12 = 10×12 cm [model: opis T1]",
+   "klasa": "C24",
+   "eta": 0.481,
+   "warunki": [
+    {
+     "opis": "Zginanie σ_m,d ≤ f_m,d",
+     "efekt": "7,10 MPa",
+     "nosnosc": "14,77 MPa",
+     "eta": 0.481,
+     "podstawa": "PN-EN 1995-1-1 (6.11)"
+    },
+    {
+     "opis": "Ścinanie τ_d ≤ f_v,d",
+     "efekt": "1,09 MPa",
+     "nosnosc": "2,46 MPa",
+     "eta": 0.442,
+     "podstawa": "(6.13), k_cr = 0,67"
+    },
+    {
+     "opis": "Ugięcie w_fin ≤ l/300",
+     "efekt": "2,4 mm",
+     "nosnosc": "6,1 mm",
+     "eta": 0.389,
+     "podstawa": "(7.2), NA [ZAŁ]"
+    }
+   ]
+  },
+  {
+   "id": "PM-3",
+   "nazwa": "Legar przedni pomostu 2×5×12 na wspornikach podstaw słupów",
+   "przekroj": "2×5×12 = 10×12 cm [model: opis T1]",
+   "klasa": "C24",
+   "eta": 0.129,
+   "warunki": [
+    {
+     "opis": "Zginanie σ_m,d ≤ f_m,d",
+     "efekt": "1,91 MPa",
+     "nosnosc": "14,77 MPa",
+     "eta": 0.129,
+     "podstawa": "PN-EN 1995-1-1 (6.11)"
+    },
+    {
+     "opis": "Ścinanie τ_d ≤ f_v,d",
+     "efekt": "0,29 MPa",
+     "nosnosc": "2,46 MPa",
+     "eta": 0.119,
+     "podstawa": "(6.13), k_cr = 0,67"
+    },
+    {
+     "opis": "Ugięcie w_fin ≤ l/300",
+     "efekt": "0,6 mm",
+     "nosnosc": "6,1 mm",
+     "eta": 0.107,
+     "podstawa": "(7.2), NA [ZAŁ]"
+    }
+   ]
+  },
+  {
+   "id": "ZS-1",
+   "nazwa": "Zastrzały werandy w płaszczyźnie B1 + słup pod zastrzałem",
+   "przekroj": "10×10 cm [ZAŁ — brak w modelu]",
+   "klasa": "C24",
+   "eta": 0.53,
+   "warunki": [
+    {
+     "opis": "Zastrzał: ściskanie z wyboczeniem N_d/(k_c·A) ≤ f_c,0,d",
+     "efekt": "1,41 MPa",
+     "nosnosc": "14,54 MPa",
+     "eta": 0.097,
+     "podstawa": "(6.23), λ = 28, k_c = 0,959"
+    },
+    {
+     "opis": "Wrąb zastrzału w słupie σ_c,α,d ≤ f_c,α,d (α = 49°)",
+     "efekt": "1,01 MPa",
+     "nosnosc": "4,06 MPa",
+     "eta": 0.249,
+     "podstawa": "(6.16) [UPR: powierzchnia czoła zastrzału]"
+    },
+    {
+     "opis": "Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1",
+     "efekt": "0,53 ",
+     "nosnosc": "1,00 ",
+     "eta": 0.53,
+     "podstawa": "(6.23)/(6.24)"
+    }
+   ]
+  },
+  {
+   "id": "ST-1",
+   "nazwa": "Podstawa stalowa słupa werandy (SL23 pod SL2)",
+   "przekroj": "RK 100×100×5 [model]",
+   "klasa": "S235",
+   "eta": 0.127,
+   "warunki": [
+    {
+     "opis": "σ = N/A + M/W_el ≤ f_y/γ_M0",
+     "efekt": "30 MPa",
+     "nosnosc": "235 MPa",
+     "eta": 0.127,
+     "podstawa": "PN-EN 1993-1-1 (6.1) [UPR: przekrój ostrokątny]"
+    }
+   ]
+  },
+  {
+   "id": "FS",
+   "nazwa": "Stopy pod słupami werandy 50×50 (miarodajna FS2 pod SL2)",
+   "przekroj": "50×50×25 + trzon 30×30 [model]",
+   "klasa": "C25/30",
+   "eta": 0.398,
+   "warunki": [
+    {
+     "opis": "Docisk do podłoża σ_d ≤ q_Rd",
+     "efekt": "60 kPa",
+     "nosnosc": "150 kPa",
+     "eta": 0.398,
+     "podstawa": "PN-EN 1997-1 [ZAŁ q_Rd]"
+    }
+   ]
+  },
+  {
+   "id": "FP",
+   "nazwa": "Stopy pod legarem pomostu 40×40 (miarodajna FP4)",
+   "przekroj": "40×40×20 + trzon 25×25 [model]",
+   "klasa": "C25/30",
+   "eta": 0.617,
+   "warunki": [
+    {
+     "opis": "Docisk do podłoża σ_d ≤ q_Rd",
+     "efekt": "93 kPa",
+     "nosnosc": "150 kPa",
+     "eta": 0.617,
+     "podstawa": "PN-EN 1997-1 [ZAŁ q_Rd]"
+    }
+   ]
+  },
+  {
+   "id": "XPS",
+   "nazwa": "Płyta PF1 na XPS 300 — docisk (miarodajne: SL18)",
+   "przekroj": "płyta 20 cm na XPS 2×10 cm [model]",
+   "klasa": "XPS 300",
+   "eta": 0.713,
+   "warunki": [
+    {
+     "opis": "Docisk do XPS σ_d ≤ f_cd",
+     "efekt": "93 kPa",
+     "nosnosc": "130 kPa",
+     "eta": 0.713,
+     "podstawa": "f_cd = 130 kPa [ZAŁ: XPS 300, pełzanie 2 % / 50 lat]"
     }
    ]
   }
@@ -2124,19 +2504,19 @@
     "opis": "koncepcja: podpory jak w modelu (A–C–D)",
     "klasa": "C24",
     "przekroj": "12×20",
-    "eta": 1.293
+    "eta": 0.991
    },
    {
     "opis": "koncepcja + słupek w osi B (x = 3,15) — odrzucony: słup w pokoju dziennym / holu",
     "klasa": "C24",
     "przekroj": "12×20",
-    "eta": 0.306
+    "eta": 0.235
    },
    {
     "opis": "model: bez słupka w osi B — **przyjęty**",
-    "klasa": "GL24h",
-    "przekroj": "20×20",
-    "eta": 0.762
+    "klasa": "GL28h",
+    "przekroj": "20×24",
+    "eta": 0.319
    }
   ],
   "B6": [
@@ -2144,112 +2524,385 @@
     "opis": "koncepcja: podpory jak w modelu (A–C–D)",
     "klasa": "C24",
     "przekroj": "12×20",
-    "eta": 1.526
+    "eta": 1.178
    },
    {
     "opis": "koncepcja + słupek w osi B (x = 3,15) — odrzucony: słup w pokoju dziennym / holu",
     "klasa": "C24",
     "przekroj": "12×20",
-    "eta": 0.304
+    "eta": 0.236
    },
    {
     "opis": "model: bez słupka w osi B — **przyjęty**",
-    "klasa": "GL24h",
-    "przekroj": "20×20",
-    "eta": 0.895
+    "klasa": "GL28h",
+    "przekroj": "20×24",
+    "eta": 0.375
    }
   ]
  },
- "bloki": [
+ "stopy": [
   {
    "slup": "SL1",
-   "blok": "FB1a",
-   "teren": -0.26317258688467793,
-   "spod": -1.2,
-   "D": 0.936827413115322,
+   "stopa": "FS1",
+   "trzon": "FS1T",
+   "podstawa": "SL22",
+   "teren": -0.4930216917864227,
+   "spod": -1.3,
+   "D": 0.8069783082135773,
    "Dmin": 0.8,
-   "Vd": 5.7345883290071775,
-   "Rd": 30.821918639420083,
-   "eta": 0.186055527434715,
-   "A_tr": 1.9502352097466533,
-   "Nup": 2.042373925058973,
-   "sigma": 99.55882515637461,
+   "G": 6.519326980170712,
+   "S": 0.8196866261161475,
+   "Q": 0.6926235533334039,
+   "Vd": 10.757876093404757,
+   "sigma": 43.03150437361903,
+   "qRd": 150.0,
+   "eta": 0.28687669582412684,
+   "A_tr": 1.8625170597507623,
+   "A_kr": 0.234752,
+   "W": 1.6369864103532754,
+   "T_kotwy": 0.9967428534783045,
+   "N_fund": 3.4119146666237277,
+   "N_fund_w": 1.596213473143179,
    "wym": [
-    0.24,
-    1.0
+    0.5,
+    0.25,
+    0.3,
+    0.75
    ]
   },
   {
    "slup": "SL2",
-   "blok": "FB2a",
-   "teren": -0.3499999999999943,
-   "spod": -1.2,
-   "D": 0.8500000000000056,
+   "stopa": "FS2",
+   "trzon": "FS2T",
+   "podstawa": "SL23",
+   "teren": -0.49281950635317173,
+   "spod": -1.3,
+   "D": 0.8071804936468283,
    "Dmin": 0.8,
-   "Vd": 9.246803149551944,
-   "Rd": 28.158388500847632,
-   "eta": 0.3283853814742841,
-   "A_tr": 3.5779731493930833,
-   "Nup": 2.708592585905203,
-   "sigma": 160.53477690194347,
+   "G": 8.052563807748928,
+   "S": 1.5460177459850606,
+   "Q": 1.6540848821471017,
+   "Vd": 14.926776885693101,
+   "sigma": 59.707107542772405,
+   "qRd": 150.0,
+   "eta": 0.3980473836184827,
+   "A_tr": 3.615196434495478,
+   "A_kr": 0.31859200000000004,
+   "W": 3.1393749919192406,
+   "T_kotwy": 2.0114747817893885,
+   "N_fund": 2.5382449390951747,
+   "N_fund_w": 0.7220888283898113,
    "wym": [
-    0.24,
-    1.0
+    0.5,
+    0.25,
+    0.3,
+    0.75
    ]
   },
   {
    "slup": "SL3",
-   "blok": "FB3a",
-   "teren": -0.3499999999999943,
-   "spod": -1.2,
-   "D": 0.8500000000000056,
+   "stopa": "FS3",
+   "trzon": "FS3T",
+   "podstawa": "SL24",
+   "teren": -0.4929116808480594,
+   "spod": -1.3,
+   "D": 0.8070883191519407,
    "Dmin": 0.8,
-   "Vd": 4.558325259980852,
-   "Rd": 28.158388500847632,
-   "eta": 0.1618816098031901,
-   "A_tr": 1.5118823738688332,
-   "Nup": 1.8629600082462308,
-   "sigma": 79.13759131911202,
+   "G": 6.305826252692587,
+   "S": 0.4812786170113857,
+   "Q": 0.6410215838335335,
+   "Vd": 9.907856029677282,
+   "sigma": 39.63142411870913,
+   "qRd": 150.0,
+   "eta": 0.2642094941247275,
+   "A_tr": 1.600937347475866,
+   "A_kr": 0.25571200000000005,
+   "W": 1.422056031226701,
+   "T_kotwy": 0.8592403565974887,
+   "N_fund": 3.542159580583277,
+   "N_fund_w": 1.7262108624914099,
    "wym": [
-    0.24,
-    1.0
+    0.5,
+    0.25,
+    0.3,
+    0.75
    ]
   },
   {
    "slup": "SL4",
-   "blok": "FB4a",
-   "teren": -0.3499999999999943,
-   "spod": -1.2,
-   "D": 0.8500000000000056,
+   "stopa": "FS4",
+   "trzon": "FS4T",
+   "podstawa": "SL25",
+   "teren": -0.49282029530872734,
+   "spod": -1.3,
+   "D": 0.8071797046912728,
    "Dmin": 0.8,
-   "Vd": 9.24680315122282,
-   "Rd": 28.158388500847632,
-   "eta": 0.32838538153362257,
-   "A_tr": 3.5779731505383054,
-   "Nup": 2.7085925863739324,
-   "sigma": 160.53477693095175,
+   "G": 8.052561535728083,
+   "S": 1.5460177459850606,
+   "Q": 1.6540848758220208,
+   "Vd": 14.926773811823626,
+   "sigma": 59.707095247294504,
+   "qRd": 150.0,
+   "eta": 0.39804730164863,
+   "A_tr": 3.6151964361485898,
+   "A_kr": 0.31859199999999993,
+   "W": 3.139374993314323,
+   "T_kotwy": 2.011474782713538,
+   "N_fund": 2.538242892183791,
+   "N_fund_w": 0.7220885566284272,
    "wym": [
-    0.24,
-    1.0
+    0.5,
+    0.25,
+    0.3,
+    0.75
    ]
   },
   {
    "slup": "SL5",
-   "blok": "FB5a",
-   "teren": -0.3499999999999943,
-   "spod": -1.2,
-   "D": 0.8500000000000056,
+   "stopa": "FS5",
+   "trzon": "FS5T",
+   "podstawa": "SL26",
+   "teren": -0.4930209695791172,
+   "spod": -1.3,
+   "D": 0.8069790304208828,
    "Dmin": 0.8,
-   "Vd": 5.734588327551276,
-   "Rd": 28.158388500847632,
-   "eta": 0.2036547058571428,
-   "A_tr": 1.9502352087487755,
-   "Nup": 2.0423739246505503,
-   "sigma": 99.55882513109854,
+   "G": 6.519329056145721,
+   "S": 0.8196866261161475,
+   "Q": 0.6926235400309638,
+   "Vd": 10.757878882003457,
+   "sigma": 43.03151552801383,
+   "qRd": 150.0,
+   "eta": 0.28687677018675883,
+   "A_tr": 1.8625170571631973,
+   "A_kr": 0.23475200000000013,
+   "W": 1.6369864081695964,
+   "T_kotwy": 0.9967428520317614,
+   "N_fund": 3.411916538276754,
+   "N_fund_w": 1.5962137198297683,
    "wym": [
-    0.24,
-    1.0
+    0.5,
+    0.25,
+    0.3,
+    0.75
    ]
   }
- ]
+ ],
+ "stopy_pomostu": [
+  {
+   "stopa": "FP1",
+   "trzon": "FP1T",
+   "teren": -0.4518821678076496,
+   "spod": -1.3,
+   "D": 0.8481178321923504,
+   "G": 3.4744051786287042,
+   "Q": 2.6605517513250705,
+   "Vd": 8.681274618136356,
+   "sigma": 54.25796636335222,
+   "eta": 0.3617197757556814,
+   "wym": [
+    0.4,
+    0.2,
+    0.25,
+    0.835
+   ]
+  },
+  {
+   "stopa": "FP2",
+   "trzon": "FP2T",
+   "teren": -0.4517267519662625,
+   "spod": -1.3,
+   "D": 0.8482732480337376,
+   "G": 3.9139677834158384,
+   "Q": 6.353781075636985,
+   "Vd": 14.81452812106686,
+   "sigma": 92.59080075666786,
+   "eta": 0.6172720050444525,
+   "wym": [
+    0.4,
+    0.2,
+    0.25,
+    0.835
+   ]
+  },
+  {
+   "stopa": "FP3",
+   "trzon": "FP3T",
+   "teren": -0.45160541684910965,
+   "spod": -1.3,
+   "D": 0.8483945831508903,
+   "G": 3.4513140345424667,
+   "Q": 2.462334824929198,
+   "Vd": 8.352776184026128,
+   "sigma": 52.20485115016329,
+   "eta": 0.3480323410010886,
+   "wym": [
+    0.4,
+    0.2,
+    0.25,
+    0.835
+   ]
+  },
+  {
+   "stopa": "FP4",
+   "trzon": "FP4T",
+   "teren": -0.45169759134399734,
+   "spod": -1.3,
+   "D": 0.8483024086560027,
+   "G": 3.914018957822037,
+   "Q": 6.353781051875527,
+   "Vd": 14.81459717087304,
+   "sigma": 92.59123231795648,
+   "eta": 0.6172748821197099,
+   "wym": [
+    0.4,
+    0.2,
+    0.25,
+    0.835
+   ]
+  },
+  {
+   "stopa": "FP5",
+   "trzon": "FP5T",
+   "teren": -0.4518376438669945,
+   "spod": -1.3,
+   "D": 0.8481623561330056,
+   "G": 3.474483311584852,
+   "Q": 2.6605516974047676,
+   "Vd": 8.681380016746703,
+   "sigma": 54.25862510466688,
+   "eta": 0.3617241673644459,
+   "wym": [
+    0.4,
+    0.2,
+    0.25,
+    0.835
+   ]
+  }
+ ],
+ "xps": [
+  {
+   "el": "S0-01",
+   "opis": "ściana okapowa S0-01: krokwie + ściana (q_G 3,48 / q_S 0,93 kN/m), szer. rozkładu 0,40 m",
+   "A": 0.399,
+   "Gk": 3.4778110058895955,
+   "Sk": 0.9265595906342241,
+   "sd": 25.694686450882934,
+   "sk": 17.819522798305314,
+   "eta": 0.19765143423756104
+  },
+  {
+   "el": "S0-03",
+   "opis": "ściana okapowa S0-03: krokwie + ściana (q_G 3,48 / q_S 0,93 kN/m), szer. rozkładu 0,40 m",
+   "A": 0.3989999999999996,
+   "Gk": 3.4778110058895955,
+   "Sk": 0.9265595906342241,
+   "sd": 25.69468645088295,
+   "sk": 17.81952279830533,
+   "eta": 0.19765143423756115
+  },
+  {
+   "el": "SL10",
+   "opis": "słupek SL10 w S0-01: N_k = 3,7 + 2,3 kN, pole 0,40×0,54 m",
+   "A": 0.21546,
+   "Gk": 4.712641376563496,
+   "Sk": 2.310100083775787,
+   "sd": 56.054746287127074,
+   "sk": 39.37517738948892,
+   "eta": 0.43119035605482364
+  },
+  {
+   "el": "SL12",
+   "opis": "słupek SL12 w S0-01: N_k = 3,7 + 2,3 kN, pole 0,40×0,54 m",
+   "A": 0.21546,
+   "Gk": 4.712641376563496,
+   "Sk": 2.310100083775787,
+   "sd": 56.054746287127074,
+   "sk": 39.37517738948892,
+   "eta": 0.43119035605482364
+  },
+  {
+   "el": "SL14",
+   "opis": "słupek SL14 w S0-04: N_k = 3,0 + 1,4 kN, pole 0,40×0,54 m",
+   "A": 0.21546,
+   "Gk": 3.9279785653426202,
+   "Sk": 1.3646229358547646,
+   "sd": 44.55604343263104,
+   "sk": 31.345195215805187,
+   "eta": 0.34273879563562343
+  },
+  {
+   "el": "SL15",
+   "opis": "słupek SL15 w S0-04: N_k = 5,9 + 2,8 kN, pole 0,40×0,54 m",
+   "A": 0.21546,
+   "Gk": 6.895467167386271,
+   "Sk": 2.775345482935683,
+   "sd": 72.9705678612039,
+   "sk": 51.66549201857401,
+   "eta": 0.5613120604707993
+  },
+  {
+   "el": "SL16",
+   "opis": "słupek SL16 w S0-05: N_k = 9,4 + 4,7 kN, pole 0,54×0,54 m",
+   "A": 0.2916,
+   "Gk": 9.891608267443374,
+   "Sk": 4.663876704648128,
+   "sd": 80.22996803162121,
+   "sk": 56.69692925957305,
+   "eta": 0.6171536002432401
+  },
+  {
+   "el": "SL17",
+   "opis": "słupek SL17 w S0-05: N_k = 6,1 + 3,0 kN, pole 0,54×0,54 m",
+   "A": 0.2916,
+   "Gk": 6.584881945344444,
+   "Sk": 2.951530599812155,
+   "sd": 56.112685136945245,
+   "sk": 39.48474672550274,
+   "eta": 0.43163603951496343
+  },
+  {
+   "el": "SL18",
+   "opis": "słupek SL18 w S0-05: N_k = 11,3 + 5,3 kN, pole 0,54×0,54 m",
+   "A": 0.2916,
+   "Gk": 11.835010085470039,
+   "Sk": 5.337865255103117,
+   "sd": 92.69421796309749,
+   "sk": 65.67289074270629,
+   "eta": 0.7130324458699807
+  },
+  {
+   "el": "SL20",
+   "opis": "słupek SL20 w S0-02: N_k = 1,3 + 0,5 kN, pole 0,40×0,54 m",
+   "A": 0.2154599999999998,
+   "Gk": 2.31166613748892,
+   "Sk": 0.540814348553009,
+   "sd": 28.693541536431635,
+   "sk": 20.020025740471237,
+   "eta": 0.22071955028024334
+  }
+ ],
+ "tarcze": [
+  {
+   "opis": "wiatr na ścianę podłużną (N/S, z werandą) → szczyty S0-02, S0-04 + ściana C",
+   "A": 35.03323424408559,
+   "F_Ed": 31.472409423961373,
+   "suma_bc": 11.424078026149305,
+   "F_Rd": 84.98992804653048,
+   "T_kotwy": 6.746796590749587
+  },
+  {
+   "opis": "wiatr na szczyt (E/W) → ściany S0-01, S0-03",
+   "A": 20.384154457244474,
+   "F_Ed": 18.31228171426883,
+   "suma_bc": 12.9011388321764,
+   "F_Rd": 95.97858650432877,
+   "T_kotwy": 3.476187528994972
+  }
+ ],
+ "zastrzaly": {
+  "Hk": 3.6432791131155264,
+  "Vk": 1.8216395565577632,
+  "Nz_k": 8.805047290647577,
+  "hs": 1.92
+ }
 }

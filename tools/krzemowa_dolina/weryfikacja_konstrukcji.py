@@ -3,16 +3,18 @@
 
 Trzy poziomy kontroli, jeden raport (``projekt/krzemowa_dolina/konstrukcja/``):
 
-1. **Spójność geometryczna modelu** (automatycznie z ``budynek.yaml`` + ``dzialka.yaml``): oparcia słupów na
-   fundamentach, belek na słupach i ścianach, korony ścian pod krokwiami, ściany nośne nad żebrami płyty,
-   zasięg murłat pod okapem werandy, punkty podparcia płatwi nad otworami, głębokość posadowienia (przemarzanie).
+1. **Spójność geometryczna modelu** (automatycznie z ``budynek.yaml`` + ``dzialka.yaml``): oparcia słupów (płyta
+   fundamentowa ocieplona, nadproża, belki, podstawy stalowe na trzonach stóp), belek na słupach i ścianach, korony
+   ścian pod krokwiami, ściany nośne na płycie (w obrysie, odległość od krawędzi), zasięg murłat pod okapem werandy,
+   głębokość posadowienia stóp werandy (przemarzanie — teren projektowany), drewno nad terenem.
 2. **Zgodność modelu z koncepcją** (skany 11.11.2026: rzut, fundamenty, więźba, przekrój) — ustrój nośny dachu,
-   przekroje, rzędne, podparcia.
+   przekroje, rzędne, podparcia; zmiany wersji 0.3 (audyt przed zgłoszeniem) oznaczone „zmiana”.
 3. **Orientacyjne sprawdzenie nośności** ustroju zapisanego w modelu (dach płatwiowo-kleszczowy z koncepcji: krokwie
    8×20 co 0,89, płatwie i słupki odczytane z `belki`/`slupy` wraz z jawnymi podporami; weranda: murłaty, płatwie
-   i stolce na słupach 14×14) wg
-   PN-EN 1990, PN-EN 1991-1-3/-1-4 (+NA), PN-EN 1995-1-1 (+NA), PN-EN 1997-1 zał. D — belki ciągłe MES (Euler-Bernoulli),
-   łańcuch reakcji krokwie → płatwie → słupki → fundamenty.
+   i stolce na słupach 14×14 na podstawach stalowych, zastrzały, pomost) wg
+   PN-EN 1990, PN-EN 1991-1-1/-1-3/-1-4 (+NA), PN-EN 1995-1-1 (+NA), PN-EN 1993-1-1, PN-EN 1997-1 — belki ciągłe MES
+   (Euler-Bernoulli), łańcuch reakcji krokwie → płatwie → słupki → płyta / stopy; docisk płyty do XPS, nośność
+   i odrywanie stóp werandy, tarcze ścian z OSB/3 (PN-EN 1995-1-1 9.2.4.2, metoda A).
 
 Uwaga: to WERYFIKACJA koncepcji (wychwycenie luk w drogach obciążeń i elementów do przeprojektowania), a nie
 projekt konstrukcji — wymaga sprawdzenia i podpisu konstruktora z uprawnieniami. Założenia oznaczone [ZAŁ],
@@ -33,7 +35,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
-from shapely.geometry import Point
+import yaml
+from shapely.geometry import Point, Polygon
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
@@ -64,6 +67,23 @@ def pct(v):
 
 
 # ================================================================================================ dane wejściowe
+_RAW = yaml.safe_load(MODEL.read_text())
+_MAT = _RAW["materialy"]
+_PRZ = _RAW["przegrody"]
+_POL = {p["id"]: p for p in _RAW["dachy_spadziste"][0]["polacie"]}
+
+
+def _d(prz, mat):
+    """grubość warstwy `mat` w przegrodzie `prz` [m]."""
+    return next(w["d"] for w in _PRZ[prz]["warstwy"] if w["mat"] == mat)
+
+
+def _g_warstwy(mat, d):
+    """ciężar warstwy [kN/m²]: `ciezar` [kN/m³] z modelu, a gdy brak — gęstość ρ [kg/m³] × g."""
+    m = _MAT[mat]
+    return d * (m["ciezar"] if m.get("ciezar") else m.get("rho", 0.0) * 9.81 / 1000)
+
+
 # --- lokalizacja: Lubrza (pow. świebodziński, woj. lubuskie), teren ok. 81–86 m n.p.m. ---
 A_NPM = 82.0
 S_K = max(0.007 * A_NPM - 1.4, 0.70)       # strefa 1 śniegowa (PN-EN 1991-1-3 NA, rys. NA.1): s_k = 0,007A − 1,4 ≥ 0,70
@@ -72,38 +92,47 @@ H_Z = 0.80                                 # głębokość przemarzania — stre
 QB = 0.5 * 1.25 * V_B0 ** 2 / 1000         # kN/m²
 QP = 2.3 * (max(3.6, 2.0) / 10) ** 0.24 * QB   # kat. terenu II [ZAŁ — zachowawczo; polana w lesie: III], z = 3,6 m
 
-KAT = 16.0                                 # połacie główne
-KAT_W = 17.552                             # połacie werandy (model)
+KAT = float(_POL["N"]["kat"])              # połacie główne (model)
+KAT_W = float(_POL["WER-W"]["kat"])        # połacie werandy (model — kalenice równe)
 MU1 = 0.8
 MU2 = min(0.8 + 0.8 * ((KAT + KAT_W) / 2) / 30, 1.6)   # kosz (5.3.4)
 
-# --- ciężary warstw [kN/m² połaci] (koncepcja: krokwie 8×20; pokrycie karpiówka) ---
-WARSTWY_DACH = [("Dachówka ceramiczna karpiówka w koronkę (model: 31,7 kN/m³ × 3 cm)", 0.95),
-                ("Łaty 40×50 co ok. 0,15 + kontrłaty 25×50 co 0,89", 0.04 * 0.05 * 4.2 / 0.15 + 0.025 * 0.05 * 4.2 / 0.89),
+# --- ciężary warstw [kN/m² połaci] (v0.3: dachówka płaska zakładkowa, WF 80 nadkrokwiowo; krokwie 8×20) ---
+G_DACHOWKA = _g_warstwy("DACHOWKA", _d("DSP1", "DACHOWKA"))
+LATY = 0.03 * 0.05 * 4.2 / 0.33            # łaty 30×50 co ok. 0,33 (dachówka płaska zakładkowa) [ZAŁ]
+WARSTWY_DACH = [(f"Dachówka ceramiczna płaska zakładkowa (model: {f(_MAT['DACHOWKA']['ciezar'], 1)} kN/m³ × "
+                 f"{f(_d('DSP1', 'DACHOWKA') * 100, 0)} cm)", G_DACHOWKA),
+                ("Łaty 30×50 co ok. 0,33 + kontrłaty 40×60 co 0,89", LATY + 0.04 * 0.06 * 4.2 / 0.89),
                 ("Membrana wysokoparoprzepuszczalna", 0.005),
+                (f"Płyta drzewnowłóknista WF {f(_d('DSP1', 'WF80') * 1000, 0)} mm nadkrokwiowa (model: ρ = "
+                 f"{f(_MAT['WF80']['rho'], 0)} kg/m³)", _g_warstwy("WF80", _d("DSP1", "WF80"))),
                 ("Krokwie 8×20 C24 co 0,89 m", 0.08 * 0.20 * 4.2 / 0.89),
-                ("Wełna mineralna 20 cm (ρ ≈ 35 kg/m³)", 0.20 * 0.35),
+                ("Wełna mineralna 20 cm między krokwiami (ρ ≈ 35 kg/m³)", 0.20 * 0.35),
                 ("Folia paroizolacyjna", 0.005),
                 ("Ruszt 25×50 co 0,40", 0.025 * 0.05 * 4.2 / 0.40),
                 ("Boazeria 15 mm", 0.015 * 4.5)]
-WARSTWY_WER = [("Dachówka ceramiczna karpiówka w koronkę", 0.95),
-               ("Łaty + kontrłaty", 0.04 * 0.05 * 4.2 / 0.15 + 0.025 * 0.05 * 4.2 / 0.95),
+WARSTWY_WER = [("Dachówka ceramiczna płaska zakładkowa", G_DACHOWKA),
+               ("Łaty 30×50 + kontrłaty 40×60 co 0,95", LATY + 0.04 * 0.06 * 4.2 / 0.95),
                ("Membrana", 0.005),
+               (f"Kontrłata podwyższająca {f(_d('DSP2', 'WYROWNANIE') * 1000, 0)} mm (szer. 60 mm [ZAŁ]) co 0,95",
+                _d("DSP2", "WYROWNANIE") * 0.06 * 4.2 / 0.95),
                ("Deskowanie pełne 25 mm (widoczne od spodu)", 0.025 * 5.0),
                ("Krokwie 8×20 C24 co 0,95 m (odkryte)", 0.08 * 0.20 * 4.2 / 0.95)]
 G_DACH = sum(v for _, v in WARSTWY_DACH)          # na m² połaci
 G_WER = sum(v for _, v in WARSTWY_WER)
 G_SUF = 0.12                                       # sufit płaski między płatwiami (boazeria + ruszt + kleszcze) [ZAŁ]
-G_SCIANA = 0.45                                    # ściana szkieletowa SZ1 [kN/m²] (boazeria, słupki, wełna, DWD, deska)
+G_SCIANA = sum(_g_warstwy(w["mat"], w["d"]) for w in _PRZ["SZ1"]["warstwy"])   # SZ1 v0.3 z modelu [kN/m²]
+G_SW1 = sum(_g_warstwy(w["mat"], w["d"]) for w in _PRZ["SW1"]["warstwy"])      # ściana C [kN/m²]
 
 # --- materiały drewniane (PN-EN 338, PN-EN 14080) ---
 DREWNO = {"C24": dict(fm=24.0, fv=4.0, fc0=21.0, fc90=2.5, E=11000.0, E05=7400.0, rho=4.2, gM=1.3, bc=0.2, kc90=1.5),
           "GL24h": dict(fm=24.0, fv=3.5, fc0=24.0, fc90=2.5, E=11500.0, E05=9600.0, rho=4.2, gM=1.25, bc=0.1, kc90=1.75),
           "GL28h": dict(fm=28.0, fv=3.5, fc0=28.0, fc90=2.5, E=12600.0, E05=10500.0, rho=4.6, gM=1.25, bc=0.1, kc90=1.75)}
-KMOD_G, KMOD_S = 0.6, 0.8     # stałe / średniotrwałe (śnieg — zachowawczo średniotrwały) [ZAŁ], kl. użytkowania 1–2
+KMOD_G, KMOD_S, KMOD_W = 0.6, 0.8, 0.9   # stałe / średniotrwałe (śnieg zachowawczo, użytkowe) / krótkotrwałe (wiatr) [ZAŁ]
 KDEF = 0.8                    # kl. użytkowania 2 (dach wentylowany, weranda) — zachowawczo dla wszystkich elementów dachu
 KCR = 0.67
 GAM_G, GAM_Q, XI, PSI0_S = 1.35, 1.5, 0.85, 0.5
+PSI0_Q, PSI2_Q = 0.7, 0.3     # obciążenie użytkowe kat. A (pomost, podłoga)
 
 # --- ustrój dachu wg koncepcji (więźba + przekrój): ---
 ROZ_KR, ROZ_KR_W = 0.89, 0.95             # rozstaw krokwi: dach główny 81+8, weranda 87+8 [cm]
@@ -113,7 +142,28 @@ SL_PL = (0.12, 0.20)                      # płatwie 12×20 C24 (koncepcja) — 
 SL_KOSZ = (0.16, 0.20)                    # krokiew koszowa 2×(8×20) [ZAŁ — brak w koncepcji]
 SL_SLUP = (0.14, 0.14)                    # słupki pod płatwiami, słupy werandy
 SL_NADPR = (0.14, 0.20)                   # nadproża w ścianach szkieletowych [ZAŁ]
-ROZ_SLUPKOW = 1.08                        # słupki ścian 14×14 — z udziału drewna 0,13 w warstwie SZKIELET14 (14/0,13)
+SL_STUD = (0.06, 0.14)                    # słupki ścian 6×14 (warstwa SZKIELET14 v0.3)
+ROZ_SLUPKOW = 0.625                       # rozstaw słupków ścian ≤ 0,625 m (opis materiału SZKIELET14)
+T_SZK = _d("SZ1", "SZKIELET14")           # grubość szkieletu (oś ściany = oś szkieletu)
+
+# --- weranda v0.3: zastrzały (wizualizacja: 10×10, ramię 0,50) i pomost (opis tarasu T1) ---
+SL_ZASTRZ = (0.10, 0.10)                  # zastrzały 10×10 C24 [ZAŁ — tylko w wizualizacji, brak w modelu]
+ZASTRZ_AV, ZASTRZ_AH = 0.53, 0.60         # ramię pionowe (od spodu B1) i poziome (od osi słupa) zastrzału [m]
+SL_KONTRLEGAR = (0.05, 0.10)              # kontrlegary 5×10 na sztorc co 0,48 m
+ROZ_KONTRLEGAR = 0.48
+SL_LEGAR = (0.10, 0.12)                   # legary 2×5×12
+G_POMOST = 0.025 * 6.0 + 0.05 * 0.10 * 5.5 / 0.48     # deski modrzewiowe 25 mm + kontrlegary [kN/m²]
+Q_POMOST = 2.0                            # obciążenie użytkowe pomostu [kN/m²] [ZAŁ — kat. A]
+RK = dict(a=0.100, t=0.005, fy=235.0)     # podstawa słupa werandy: rura 100×100×5 S235 (model: STAL_OCYNK)
+
+# --- posadowienie v0.3 ---
+Q_RD_STOPY = 150.0                        # obliczeniowy opór podłoża pod stopami werandy [kPa] [ZAŁ — brak badań]
+F_CD_XPS = 130.0                          # XPS 300: obliczeniowa wytrzymałość długotrwała na ściskanie [kPa] [ZAŁ]
+GAM_GRUNT = 18.0                          # ciężar gruntu zasypowego [kN/m³] [ZAŁ]
+Q_PODLOGA = 2.0                           # obciążenie użytkowe podłogi [kN/m²] (kat. A) [ZAŁ]
+
+# --- tarcze ścian: OSB/3 15 mm od wewnątrz, gwoździe 2,8×60 co 75 mm na obwodzie arkusza [ZAŁ] ---
+GW_D, GW_L, GW_S = 2.8, 60.0, 0.075
 
 
 # ================================================================================================ narzędzia
@@ -229,8 +279,9 @@ def comb_uls(G, S):
     return max(cands, key=lambda c: np.max(np.abs(c[0])) / c[1])
 
 
-def sprawdz_zginany(wyn: Wynik, rG, rS, b, h, klasa, L_ugiecia, lim_ug, x_wsp=None, cos_a=1.0, wsp_lim=150):
-    """Zginanie (6.11), ścinanie (6.13), ugięcie końcowe (7.2) dla przekroju prostokątnego."""
+def sprawdz_zginany(wyn: Wynik, rG, rS, b, h, klasa, L_ugiecia, lim_ug, x_wsp=None, cos_a=1.0, wsp_lim=150, psi2=0.0):
+    """Zginanie (6.11), ścinanie (6.13), ugięcie końcowe (7.2) dla przekroju prostokątnego (S — śnieg, ψ₂ = 0,
+    albo obciążenie użytkowe z `psi2`)."""
     m = DREWNO[klasa]
     W, A = b * h * h / 6, b * h
     MEd, km = comb_uls(rG["M"], rS["M"])
@@ -241,9 +292,9 @@ def sprawdz_zginany(wyn: Wynik, rG, rS, b, h, klasa, L_ugiecia, lim_ug, x_wsp=No
     fvd = kv * m["fv"] / m["gM"]
     wyn.warunek("Zginanie σ_m,d ≤ f_m,d", M / W / 1000, fmd, "MPa", "PN-EN 1995-1-1 (6.11)")
     wyn.warunek("Ścinanie τ_d ≤ f_v,d", 1.5 * V / (KCR * A) / 1000, fvd, "MPa", "(6.13), k_cr = 0,67")
-    # ugięcie końcowe: w_fin = w_G(1 + k_def) + w_S (ψ2 = 0 dla śniegu, A < 1000 m)
+    # ugięcie końcowe: w_fin = w_G(1 + k_def) + w_S(1 + ψ₂·k_def) (ψ₂ = 0 dla śniegu, A < 1000 m)
     wG, wS = rG["w"], rS["w"]
-    wfin = (wG * (1 + KDEF) + wS) / (cos_a ** 2)
+    wfin = (wG * (1 + KDEF) + wS * (1 + psi2 * KDEF)) / (cos_a ** 2)
     x = rG["x"]
     if x_wsp is not None:      # wspornik: ugięcie końca względem podpory, limit l_w/150
         xs, xe = x_wsp
@@ -262,11 +313,12 @@ def sprawdz_zginany(wyn: Wynik, rG, rS, b, h, klasa, L_ugiecia, lim_ug, x_wsp=No
     return M, V
 
 
-def sprawdz_slup(wyn: Wynik, NG, NS, b, h, L, klasa="C24", MG=0.0, MW=0.0):
-    """Ściskanie z wyboczeniem (6.23) [+ zginanie od wiatru jako oddziaływanie towarzyszące/wiodące]."""
+def sprawdz_slup(wyn: Wynik, NG, NS, b, h, L, klasa="C24", MG=0.0, MW=0.0, h_wyb=None):
+    """Ściskanie z wyboczeniem (6.23) [+ zginanie od wiatru jako oddziaływanie towarzyszące/wiodące];
+    `h_wyb` — wymiar przekroju w płaszczyźnie wyboczenia (domyślnie mniejszy; słupki ścian — h, poszycie trzyma b)."""
     m = DREWNO[klasa]
     A, W = b * h, b * h * h / 6
-    i_r = min(b, h) / math.sqrt(12)
+    i_r = (h_wyb or min(b, h)) / math.sqrt(12)
     lam = L / i_r
     lam_rel = lam / math.pi * math.sqrt(m["fc0"] / m["E05"])
     k = 0.5 * (1 + m["bc"] * (lam_rel - 0.3) + lam_rel ** 2)
@@ -274,7 +326,7 @@ def sprawdz_slup(wyn: Wynik, NG, NS, b, h, L, klasa="C24", MG=0.0, MW=0.0):
     combos = [(GAM_G * NG, 0.0, KMOD_G),
               (GAM_G * NG + GAM_Q * PSI0_S * NS, GAM_Q * 0.6 * MW, KMOD_S),
               (XI * GAM_G * NG + GAM_Q * NS, GAM_Q * 0.6 * MW, KMOD_S),
-              (XI * GAM_G * NG + GAM_Q * PSI0_S * NS, GAM_Q * MW, 0.9)]
+              (XI * GAM_G * NG + GAM_Q * PSI0_S * NS, GAM_Q * MW, KMOD_W)]
     best = None
     for N, M, km in combos:
         fc = km * m["fc0"] / m["gM"]
@@ -298,7 +350,28 @@ def docisk(wyn: Wynik, NG, NS, b_ln, l_opar, klasa="C24", opis="Docisk w poprzek
 
 
 KLASA = {"DREWNO_C24": "C24", "DREWNO_GL24H": "GL24h", "DREWNO_GL28H": "GL28h"}
-Z_PLYTA = -0.16                           # wierzch płyty fundamentowej — stopa słupków w ścianach
+_PF = next(e for e in _RAW["fundamenty"]["elementy"] if "obrys" in e)
+Z_PLYTA = _PF["spod"] + _PF["h"]          # wierzch płyty fundamentowej PF1 — spód podwalin i słupków w ścianach
+
+
+def gwozdz_FvRk(d, t1, t2, rho_k=350.0, fu=600.0):
+    """Nośność charakterystyczna gwoździa gładkiego na ścinanie [kN], jednocięte połączenie płyta OSB (t1) — drewno
+    (t2 = zagłębienie ostrza), PN-EN 1995-1-1 (8.6), (8.14), (8.15), (8.22); bez efektu liny [UPR]."""
+    fh1 = 65 * d ** -0.7 * t1 ** 0.1               # OSB (8.22)
+    fh2 = 0.082 * rho_k * d ** -0.3                # drewno, bez nawiercania (8.15)
+    My = 0.3 * fu * d ** 2.6                       # (8.14) [Nmm]
+    be = fh2 / fh1
+    r = t2 / t1
+    tryby = {
+        "a": fh1 * t1 * d,
+        "b": fh2 * t2 * d,
+        "c": fh1 * t1 * d / (1 + be) * (math.sqrt(be + 2 * be ** 2 * (1 + r + r * r) + be ** 3 * r * r) - be * (1 + r)),
+        "d": 1.05 * fh1 * t1 * d / (2 + be) * (math.sqrt(2 * be * (1 + be) + 4 * be * (2 + be) * My / (fh1 * d * t1 ** 2)) - be),
+        "e": 1.05 * fh1 * t2 * d / (1 + 2 * be) * (math.sqrt(2 * be ** 2 * (1 + be) + 4 * be * (1 + 2 * be) * My / (fh1 * d * t2 ** 2)) - be),
+        "f": 1.15 * math.sqrt(2 * be / (1 + be)) * math.sqrt(2 * My * fh1 * d),
+    }
+    k = min(tryby, key=tryby.get)
+    return tryby[k] / 1000, k, fh1, fh2
 
 
 def ozn(b, h):
@@ -357,9 +430,17 @@ class Weryfikacja:
         self.y_pS, self.y_pN = self.bS["os"][0][1], self.bN["os"][0][1]
         self.x_murW, self.x_murE = self.bB2["os"][0][0], self.bB3["os"][0][0]
         self.x_pW, self.x_pE = self.bPW["os"][0][0], self.bPE["os"][0][0]
-        self.wer_sl = sorted((s for s in self.slupy.values() if s["mat"] in KLASA and s["z_od"] < -0.1
-                              and s["xy"][1] < self.y2 - 0.5), key=lambda s: s["xy"][0])
+        # posadowienie v0.3: płyta PF1, krawędź XPS (FX), opaska (FO), stopy FS/FP z trzonami FS…T/FP…T
+        self.plyta = next(e for e in self.fund.values() if "obrys" in e)
+        self.plyta_poly = Polygon(self.plyta["obrys"])
+        self.stopy_f = {fid: e for fid, e in self.fund.items() if e.get("mat") == "BET_C25" and not fid.endswith("T")}
+        self.trzony = {fid: e for fid, e in self.fund.items() if e.get("mat") == "BET_C25" and fid.endswith("T")}
+        self.opaski = {fid: e for fid, e in self.fund.items() if e.get("mat") == "XPS300"}
+        self.podstawy = {sid: s for sid, s in self.slupy.items() if s["mat"] == "STAL_OCYNK"}
+        self.wer_sl = sorted((s for s in self.slupy.values() if s["mat"] in KLASA and self.podstawa_pod(s)),
+                             key=lambda s: s["xy"][0])
         self.y_slW = self.wer_sl[0]["xy"][1]
+        self._teren = None
         self.h_kr = next(w["d"] for w in self.prz["DSP1"]["warstwy"] if w["mat"] == "KROKWIE")
         self.h_kr_w = next(w["d"] for w in self.prz["DSP2"]["warstwy"] if w["mat"] == "KROKWIE_ODK")
         # krawędź kosza W: (x_okW0, y_okS) → (x_kalW, y_kal)
@@ -394,12 +475,27 @@ class Weryfikacja:
         return b["b"], b["h"], KLASA.get(b["mat"], "C24")
 
     def teren(self, xy):
-        pts = self.m.dz.teren_punkty()
-        from scipy.interpolate import LinearNDInterpolator, NearestNDInterpolator
-        v = float(LinearNDInterpolator(pts[:, :2], pts[:, 2])(xy[0], xy[1]))
+        """rzędna terenu (względna) — teren projektowany z widoków (`teren.w_widokach`), inaczej istniejący."""
+        if self._teren is None:
+            from scipy.interpolate import LinearNDInterpolator, NearestNDInterpolator
+            try:
+                pts = self.m.dz.teren_punkty_widokow()
+            except AttributeError:
+                pts = self.m.dz.teren_punkty()
+            self._teren = (LinearNDInterpolator(pts[:, :2], pts[:, 2]), NearestNDInterpolator(pts[:, :2], pts[:, 2]))
+        v = float(self._teren[0](xy[0], xy[1]))
         if v != v:
-            v = float(NearestNDInterpolator(pts[:, :2], pts[:, 2])(xy[0], xy[1]))
+            v = float(self._teren[1](xy[0], xy[1]))
         return v
+
+    def teren_wokol(self, xy, r):
+        """najniższa rzędna terenu na okręgu o promieniu r wokół punktu (i w punkcie)."""
+        return min([self.teren(xy)] + [self.teren((xy[0] + r * math.cos(a), xy[1] + r * math.sin(a)))
+                                       for a in np.linspace(0, 2 * math.pi, 12, endpoint=False)])
+
+    @staticmethod
+    def srodek(e):
+        return (np.asarray(e["os"][0], float) + np.asarray(e["os"][1], float)) / 2
 
     def kosz_y(self, x):
         """y kosza W dla x (rzut)."""
@@ -476,32 +572,33 @@ class Weryfikacja:
                 return bid
         return None
 
-    def zebro_pod(self, xy):
-        for fid, e in self.fund.items():
-            if np.linalg.norm(np.subtract(e["os"][1], e["os"][0])) < 0.5:
-                continue
-            d, _t = seg_dist(xy, *e["os"])
-            if d <= e["b"] / 2 + 0.01:
+    def podstawa_pod(self, s):
+        """id podstawy stalowej, na której stoi słup drewniany (oś i rzędna zgodne), albo None."""
+        for pid, p in self.podstawy.items():
+            if np.linalg.norm(np.subtract(p["xy"], s["xy"])) < 0.02 and abs(p["z_do"] - s["z_od"]) < 0.005:
+                return pid
+        return None
+
+    def trzon_pod(self, xy, z):
+        """id trzonu stopy, którego wierzch = z, a oś przechodzi pod punktem xy, albo None."""
+        for fid, e in self.trzony.items():
+            if np.linalg.norm(self.srodek(e) - np.asarray(xy, float)) < e["b"] / 2 and abs(e["spod"] + e["h"] - z) < 0.005:
                 return fid
         return None
 
-    def blok_pod(self, xy):
-        for fid, e in self.fund.items():
-            c = (np.asarray(e["os"][0]) + np.asarray(e["os"][1])) / 2
-            if np.linalg.norm(np.subtract(e["os"][1], e["os"][0])) < 0.5 and np.linalg.norm(c - np.asarray(xy)) < e["b"] / 2:
-                return fid
-        return None
+    def na_plycie(self, xy):
+        return self.plyta_poly.contains(Point(float(xy[0]), float(xy[1])))
 
-    def stopa(self, s):
-        """('blok'|'plyta'|'nadproze'|'belka'|None, id elementu, ściana, otwór) — na czym stoi słup."""
+    def oparcie(self, s):
+        """('podstawa'|'plyta'|'nadproze'|'belka'|None, id elementu, ściana, otwór) — na czym stoi słup."""
         sc = self.sciana_slupa(s["xy"])
-        if sc is None and s["z_od"] < -0.1:
-            fid = self.blok_pod(s["xy"])
-            return ("blok", fid, None, None) if fid else (None, None, None, None)
+        pid = self.podstawa_pod(s)
+        if pid:
+            return "podstawa", pid, None, None
         if sc:
             wid, t = sc
             if abs(s["z_od"] - Z_PLYTA) < 0.005:
-                return "plyta", self.zebro_pod(s["xy"]), wid, None
+                return "plyta", self.plyta["id"] if self.na_plycie(s["xy"]) else None, wid, None
             o = self.otwor_pod(wid, t)
             if o is not None and abs(o["parapet"] + o["wys"] + SL_NADPR[1] - s["z_od"]) < 0.005:
                 return "nadproze", o["id"], wid, o
@@ -510,12 +607,12 @@ class Weryfikacja:
         return ("belka", bid, None, None) if bid else (None, None, None, None)
 
     def opis_slupa(self, s):
-        typ, ref, wid, _o = self.stopa(s)
+        typ, ref, wid, _o = self.oparcie(s)
         gdzie = {"S0-04": "w szczycie A", "S0-02": "w szczycie D", "S0-05": "w ścianie C"}.get(wid, f"w ścianie {wid}" if wid else "")
-        if typ == "blok":
-            return "Słup werandy", f"na bloku {ref}"
+        if typ == "podstawa":
+            return "Słup werandy", f"na podstawie stalowej {ref}"
         if typ == "plyta":
-            return f"Słupek {gdzie}", f"od płyty (żebro {ref})"
+            return f"Słupek {gdzie}", f"od płyty {ref} (podwalina)"
         if typ == "nadproze":
             return f"Stolec {gdzie}", f"na nadprożu otworu {ref}"
         if typ == "belka":
@@ -525,24 +622,37 @@ class Weryfikacja:
     # ================================================================ 1. spójność geometryczna modelu
     def kontrole_geometrii(self):
         K = self.kontrole.append
-        # 1a. słupy — oparcie (bloki, płyta z żebrem, nadproża, belki)
+        # 1a. słupy — oparcie (płyta PF1, nadproża, belki, podstawy stalowe na trzonach stóp)
         for sid, s in self.slupy.items():
+            if s["mat"] == "STAL_OCYNK":
+                tid = self.trzon_pod(s["xy"], s["z_od"])
+                st_ = self.stopy_f.get(tid[:-1]) if tid else None
+                ok = tid is not None and st_ is not None and abs(st_["spod"] + st_["h"] - self.trzony[tid]["spod"]) < 0.005
+                K(Kontrola("Słupy", sid, f"Podstawa stalowa {s['przekroj']} — oparcie",
+                           f"spód {f(s['z_od'])}" + (f" = wierzch trzonu {tid} ({ozn(self.trzony[tid]['b'], self.trzony[tid]['b'])}); "
+                                                     f"trzon na stopie {tid[:-1]} {ozn(st_['b'], st_['b'])}, spód {f(st_['spod'])}"
+                                                     if ok else ""),
+                           "trzon → stopa w osi słupa", "OK" if ok else "BŁĄD",
+                           "" if ok else "Podstawa stalowa bez trzonu / stopy pod spodem."))
+                continue
             if s["mat"] not in KLASA:
                 K(Kontrola("Słupy", sid, "Element ustroju?", f"{s['mat']}, z {f(s['z_od'])}…{f(s['z_do'])}",
                            "—", "INFO", "Komin systemowy zapisany jako „słup” — nie jest elementem ustroju nośnego; "
                            "przejście przez połać N wymaga wymianu i odstępu od drewna wg DTR komina."))
                 continue
-            typ, ref, wid, o = self.stopa(s)
-            if typ == "blok":
-                e = self.fund[ref]
-                top = e["spod"] + e["h"]
-                st = "OK" if abs(top - s["z_od"]) < 0.005 else "BŁĄD"
-                K(Kontrola("Słupy", sid, f"Oparcie na bloku {ref}", f"spód słupa {f(s['z_od'])}, wierzch bloku {f(top)}",
-                           "równe", st))
+            typ, ref, wid, o = self.oparcie(s)
+            if typ == "podstawa":
+                t = self.raw["tarasy"][0]
+                dz = s["z_od"] - t["rzedna"]
+                K(Kontrola("Słupy", sid, f"Słup werandy na podstawie stalowej {ref}",
+                           f"spód słupa {f(s['z_od'])} = wierzch {ref}; nad pomostem {f(dz * 100, 0)} cm",
+                           "oś i rzędna zgodne; drewno ≥ 15 cm nad pomostem", "OK" if dz >= 0.15 - 1e-3 else "UWAGA"))
             elif typ == "plyta":
-                K(Kontrola("Słupy", sid, f"Słupek w ścianie {wid} — oparcie", f"płyta {f(Z_PLYTA)}, żebro {ref or '—'}",
-                           "żebro pod ścianą", "OK" if ref else "UWAGA",
-                           "" if ref else "Pod słupkiem brak żebra — sprawdzić płytę na przebicie."))
+                K(Kontrola("Słupy", sid, f"Słupek w ścianie {wid} — oparcie", f"wierzch płyty {f(Z_PLYTA, 3)}, "
+                           f"{'w obrysie ' + ref if ref else 'poza obrysem płyty'}",
+                           "płyta ocieplona pod słupkiem", "OK" if ref else "BŁĄD",
+                           "Siła skupiona na płycie — docisk do XPS (§4.3); przebicie płyty — w PT." if ref else
+                           "Słupek poza obrysem płyty fundamentowej."))
             elif typ == "nadproze":
                 K(Kontrola("Słupy", sid, f"Stolec w ścianie {wid} — oparcie",
                            f"nadproże otworu {ref} ({f(o['szer'])} m), wierzch {f(s['z_od'])}", "nadproże 14×20 pod stolcem",
@@ -551,7 +661,7 @@ class Weryfikacja:
                 K(Kontrola("Słupy", sid, f"Stolec na belce {ref}", f"spód stolca {f(s['z_od'])} = wierzch {ref}", "równe", "OK"))
             else:
                 K(Kontrola("Słupy", sid, "Oparcie", f"z_od = {f(s['z_od'])}" + (f" w ścianie {wid}" if wid else ""),
-                           "blok / płyta / nadproże / belka", "BŁĄD"))
+                           "płyta / nadproże / belka / podstawa", "BŁĄD"))
         # 1b. słupy ↔ belki (wierzch słupa = spód belki, słup pod osią belki)
         for sid, s in self.slupy.items():
             if s["mat"] not in KLASA:
@@ -617,29 +727,29 @@ class Weryfikacja:
             K(Kontrola("Belki", b["id"], "Zasięg pod okap szczytu werandy", f"koniec y = {f(y_end)}; okap y = {f(self.y_frontW)}",
                        "do krawędzi okapu (więźba)", "OK" if y_end <= self.y_frontW + 0.10 else "UWAGA",
                        "" if y_end <= self.y_frontW + 0.10 else "Krokwie skrajne werandy bez oparcia — wysunąć belkę."))
-        # 1e. ściany nośne ↔ żebra płyty
+        # 1e. ściany nośne na płycie PF1 (w obrysie, odległość szkieletu od krawędzi płyty)
+        kraw = self.plyta_poly.exterior
+        self.kraw_scian = {}
         for wid, w in self.sciany.items():
             if self.prz[w["przegroda"]]["typ"] not in ("sciana_zewn", "sciana_wewn_nosna"):
                 continue
             a, c = (np.asarray(p, float) for p in w["os"])
             L = np.linalg.norm(c - a)
             u = (c - a) / L
-            hit = None
-            for fid, e in self.fund.items():
-                fa, fc = np.asarray(e["os"][0]), np.asarray(e["os"][1])
-                if np.linalg.norm(fc - fa) < 0.5:
-                    continue
-                d0, d1 = abs(cross2(u, fa - a)), abs(cross2(u, fc - a))
-                if d0 < 0.06 and d1 < 0.06:
-                    t0, t1 = sorted([float((fa - a) @ u), float((fc - a) @ u)])
-                    if t0 <= 0.01 and t1 >= L - 0.01:
-                        hit = (fid, e, max(d0, d1))
-            if hit:
-                fid, e, d = hit
-                K(Kontrola("Fundamenty", wid, "Ściana nośna nad żebrem płyty", f"{fid} {f(e['b'])}×{f(e['h'])} m, mimośród osi {f(d * 100, 1)} cm",
-                           "żebro pod całą długością", "OK"))
-            else:
-                K(Kontrola("Fundamenty", wid, "Ściana nośna nad żebrem płyty", "brak", "żebro", "BŁĄD"))
+            n = np.array([-u[1], u[0]])
+            pts = [a + t * u + sg * (T_SZK / 2) * n for t in np.linspace(0, L, 25) for sg in (-1, 1)]
+            wew = all(self.na_plycie(q) for q in pts)
+            dmin = min(kraw.distance(Point(*q)) for q in pts)
+            self.kraw_scian[wid] = dmin
+            zew = self.prz[w["przegroda"]]["typ"] == "sciana_zewn"
+            st = "OK" if wew and dmin >= 0.05 - 1e-3 else ("UWAGA" if wew else "BŁĄD")
+            K(Kontrola("Fundamenty", wid, f"Ściana nośna na płycie {self.plyta['id']} (w obrysie, odległość od krawędzi)",
+                       f"szkielet {f(T_SZK * 100, 0)} cm {'w obrysie' if wew else 'POZA obrysem'}; lico szkieletu od krawędzi "
+                       f"płyty {f(dmin * 100, 1)} cm", "w obrysie; ≥ 5 cm (kotwy podwaliny)", st,
+                       ("Płyta ocieplona bez żeber — obciążenie liniowe przez płytę na XPS (§4.3); kotwy podwaliny "
+                        "z odległością od krawędzi wg ETA kotwy." if zew else
+                        "Ściana wewnętrzna na płycie bez żebra — docisk do XPS (§4.3), zginanie płyty w PT.")
+                       if wew else "Szkielet wystaje poza płytę."))
         # 1f. ściany ze słupkami — grubość warstwy konstrukcyjnej; ścianki działowe pod płatwiami (ugięcie)
         w_sl = {}
         for sid, s in self.slupy.items():
@@ -683,9 +793,9 @@ class Weryfikacja:
             a = np.asarray(w["os"][0], float)
             ysgn = -1 if wid == "S0-01" else 1
             xs = 0.3
-            z = min(self.spod_krokwi(xs, a[1] + ysgn * 0.127), self.spod_krokwi(xs, a[1] - ysgn * 0.091))
-            K(Kontrola("Dach/ściany", wid, "Korona ściany okapowej pod krokwiami",
-                       f"korona {f(w['z_do'], 3)}; spód krokwi {ozn(SL_KR[0], self.h_kr)}: {f(z, 3)}",
+            z = min(self.spod_krokwi(xs, a[1] + ysgn * T_SZK / 2), self.spod_krokwi(xs, a[1] - ysgn * T_SZK / 2))
+            K(Kontrola("Dach/ściany", wid, "Korona ściany okapowej (szkielet, oczep) pod krokwiami",
+                       f"korona {f(w['z_do'], 3)}; spód krokwi {ozn(SL_KR[0], self.h_kr)} nad szkieletem: {f(z, 3)}",
                        "korona ≤ spód krokwi (murłata)", "OK" if w["z_do"] <= z + 0.003 else "BŁĄD"))
         # 1h. ściany z profilem korony ↔ spód połaci (z wykończeniem)
         cen = np.array([self.xD / 2, self.y7 / 2])
@@ -786,26 +896,44 @@ class Weryfikacja:
             ok = k["z_do"] >= wym
         K(Kontrola("Komin", "SL6", "Wylot komina względem kalenicy (dach > 12°)",
                    f"wylot {f(k['z_do'])}, odl. od kalenicy {f(d)} m", f"≥ {f(wym)}", "OK" if ok else "BŁĄD",
-                   "Odległość od kalenicy tylko o 7,5 cm większa niż 1,5 m — przy przesunięciu komina bliżej kalenicy "
-                   "wymóg rośnie do +3,84." if 1.5 <= d < 1.6 else ""))
+                   f"Odległość od kalenicy tylko o {f((d - 1.5) * 100, 1)} cm większa niż 1,5 m — przy przesunięciu komina "
+                   f"bliżej kalenicy wymóg rośnie do +{f(zk + 0.30)}." if 1.5 <= d < 1.6 else ""))
         r = 0.10
         dpl = min(abs(k["xy"][1] - b["os"][0][1]) - b["b"] / 2 - r for b in (self.bS, self.bK, self.bN))
         K(Kontrola("Komin", "SL6", "Odstęp komina od płatwi (rzut)", f"{f(dpl * 100, 0)} cm", "wg DTR komina (zwykle 5–10 cm)",
                    "OK" if dpl >= 0.10 else "UWAGA"))
-        # 1m. pomost ↔ bloki
+        # 1m. pomost ↔ trzony stóp FP (legar tylny) i podstawy słupów (legar przedni)
         t = self.raw["tarasy"][0]
-        fb = self.fund[self.blok_pod(self.wer_sl[0]["xy"])]
-        top_bl = fb["spod"] + fb["h"]
-        ok = abs(t["rzedna"] - t["grubosc"] - top_bl) <= 0.02
-        K(Kontrola("Weranda", t["id"], "Spód pomostu ↔ wierzch bloków",
-                   f"pomost {f(t['rzedna'])}…{f(t['rzedna'] - t['grubosc'])}; bloki {f(top_bl)}",
-                   "legary na blokach (przekładka z papy)", "OK" if ok else "UWAGA",
-                   "" if ok else "Grubość pomostu niezgodna z wierzchem bloków — ustalić układ warstw."))
-        # 1n. ciężar pokrycia i krokwie w modelu
-        g = self.mat["DACHOWKA"].get("ciezar", 0) * self.t_dach("DSP1", "DACHOWKA")
+        z_sp = t["rzedna"] - t["grubosc"]
+        tp = sorted((fid for fid in self.trzony if fid.startswith("FP")), key=lambda k: self.srodek(self.trzony[k])[0])
+        tops = [self.trzony[k]["spod"] + self.trzony[k]["h"] for k in tp]
+        ok = bool(tops) and max(abs(z_sp - z) for z in tops) <= 0.02
+        K(Kontrola("Weranda", t["id"], "Spód pomostu ↔ wierzch trzonów stóp FP (legar tylny)",
+                   f"pomost {f(t['rzedna'], 3)}…{f(z_sp, 3)}; trzony {tp[0]}…{tp[-1]}: {f(min(tops), 3)}…{f(max(tops), 3)}"
+                   if tops else "brak stóp FP", "legar na trzonach (przekładka z papy, kotwa kątowa)",
+                   "OK" if ok else "UWAGA", "" if ok else "Grubość pomostu niezgodna z wierzchem trzonów — ustalić układ warstw."))
+        K(Kontrola("Weranda", t["id"], "Legar przedni pomostu", "na wspornikach podstaw stalowych "
+                   + ", ".join(sorted(self.podstawy, key=lambda k: int(k[2:]))), "wsporniki — element podstawy (PT)", "INFO",
+                   "Wsporniki legara nie są elementem modelu — reakcja legara przedniego obciąża podstawę mimośrodowo (§5, ST-1)."))
+        # 1n. drewno nad terenem (K-B8): podwaliny na płycie, słupy werandy na podstawach
+        zt_b = min(self.teren(q) for q in [(x, y) for x in np.linspace(-0.6, self.xD + 0.6, 12)
+                                           for y in (-0.6, self.y7 + 0.6)]
+                   + [(x, y) for y in np.linspace(-0.6, self.y7 + 0.6, 8) for x in (-0.6, self.xD + 0.6)])
+        K(Kontrola("Trwałość", "PF1", "Podwalina nad terenem projektowanym (K-B8)",
+                   f"spód podwaliny {f(Z_PLYTA, 3)}; teren przy budynku min. {f(zt_b, 2)} → {f((Z_PLYTA - zt_b) * 100, 0)} cm",
+                   "≥ 35 cm (strefa rozbryzgu)", "OK" if Z_PLYTA - zt_b >= 0.35 - 1e-3 else "UWAGA",
+                   "" if Z_PLYTA - zt_b >= 0.35 - 1e-3 else "Obniżyć teren przy budynku albo podnieść płytę."))
+        zt_w = min(self.teren(s["xy"]) for s in self.wer_sl)
+        z_w = min(s["z_od"] for s in self.wer_sl)
+        K(Kontrola("Trwałość", "SL1–SL5", "Słupy werandy nad terenem (K-B8)",
+                   f"spód słupów {f(z_w, 2)}; teren {f(zt_w, 2)} → {f((z_w - zt_w) * 100, 0)} cm", "≥ 35 cm",
+                   "OK" if z_w - zt_w >= 0.35 - 1e-3 else "UWAGA"))
+        # 1o. ciężar pokrycia i krokwie w modelu
+        g = G_DACHOWKA
         K(Kontrola("Dach", "DACHOWKA", "Ciężar pokrycia w modelu", f"{f(self.mat['DACHOWKA'].get('ciezar', 0), 1)} kN/m³ × "
-                   f"{f(self.t_dach('DSP1', 'DACHOWKA') * 100, 0)} cm = {f(g)} kN/m²", "karpiówka w koronkę ≈ 0,95 kN/m²",
-                   "OK" if g >= 0.9 else "UWAGA"))
+                   f"{f(self.t_dach('DSP1', 'DACHOWKA') * 100, 0)} cm = {f(g)} kN/m²",
+                   "dachówka płaska zakładkowa ≈ 0,45–0,55 kN/m²", "OK" if 0.40 <= g <= 0.65 else "UWAGA",
+                   "" if 0.40 <= g <= 0.65 else "Ciężar pokrycia odbiega od typowego dla dachówki płaskiej zakładkowej."))
         K(Kontrola("Dach", "DSP1/DSP2", "Wysokość krokwi w warstwach dachu", f"{f(self.h_kr * 100, 0)} / {f(self.h_kr_w * 100, 0)} cm",
                    f"{f(SL_KR[1] * 100, 0)} cm (więźba koncepcji)",
                    "OK" if abs(self.h_kr - SL_KR[1]) < 1e-6 and abs(self.h_kr_w - SL_KR[1]) < 1e-6 else "BŁĄD"))
@@ -814,32 +942,41 @@ class Weryfikacja:
     def kontrole_fundamentow(self):
         K = self.kontrole.append
         self.fund_D = {}
-        for fid, e in self.fund.items():
-            a, c = np.asarray(e["os"][0]), np.asarray(e["os"][1])
-            L = np.linalg.norm(c - a)
-            pts = [a + t * (c - a) for t in np.linspace(0, 1, max(2, int(L / 0.5) + 1))]
-            zt = []
-            for p in pts:
-                n = np.array([0.0, 0.0])
-                if L > 0.5:
-                    u = (c - a) / L
-                    n = np.array([u[1], -u[0]]) * 0.6
-                    cen = np.array([self.xD / 2, self.y7 / 2])
-                    if (p + n - cen) @ (p - cen) < (p - cen) @ (p - cen):
-                        n = -n
-                zt.append(self.teren(p + n))
-            zmin = min(zt)
+        # stopy werandy FS (pod słupami) i FP (pod legarem pomostu) — teren projektowany wokół stopy
+        for fid in sorted(self.stopy_f, key=lambda k: (k[:2], int(k[2:]))):
+            e = self.stopy_f[fid]
+            c = self.srodek(e)
+            zmin = self.teren_wokol(c, e["b"] / 2 + 0.30)
             D = zmin - e["spod"]
             self.fund_D[fid] = (zmin, D)
-            if fid == "F5":
-                K(Kontrola("Przemarzanie", fid, "Żebro wewnętrzne (pod ścianą C)", f"spód {f(e['spod'])}", "w obrysie ogrzewanym",
-                           "OK"))
-                continue
             st = "OK" if D >= H_Z - 1e-3 else "BŁĄD"
             K(Kontrola("Przemarzanie", fid, f"Głębokość posadowienia D ≥ h_z = {f(H_Z)} m (strefa I)",
                        f"teren {f(zmin)}, spód {f(e['spod'])} → D = {f(D)} m", f"≥ {f(H_Z)} m", st,
-                       ("Zapas tylko " + f((D - H_Z) * 100, 0) + " cm — przy niwelacji terenu nie obniżać go przy budynku."
+                       ("Zapas tylko " + f((D - H_Z) * 100, 0) + " cm — nie obniżać terenu przy werandzie."
                         if st == "OK" and D - H_Z < 0.05 else "")))
+        # płyta ocieplona: posadowienie płytkie, ochrona przed przemarzaniem izolacją (PN-EN ISO 13793)
+        e = self.plyta
+        oc = self.plyta_poly.exterior.coords
+        zt = min(self.teren((x, y)) for (x, y) in oc)
+        D = zt - e["spod"]
+        self.fund_D[e["id"]] = (zt, D)
+        fo = list(self.opaski.values())
+        szer = max((x["b"] for x in fo if x["h"] < x["b"]), default=0.0)
+        gr = min((x["h"] for x in fo if x["h"] < x["b"]), default=0.0)
+        K(Kontrola("Przemarzanie", e["id"], "Płyta fundamentowa ocieplona (posadowienie płytkie)",
+                   f"teren {f(zt)}, spód {f(e['spod'])} → D = {f(D)} m; XPS pod płytą, krawędź XPS, opaska "
+                   f"{f(szer, 2)} × {f(gr, 2)} m", "PN-EN ISO 13793 (ochrona przed przemarzaniem izolacją)", "INFO",
+                   "Wymiar opaski (szerokość, grubość) wg ISO 13793 dla wskaźnika mrozowego F_d Lubrzy — w PT; "
+                   "podsypka niewysadzinowa (pospółka) i odwodnienie wokół płyty. Wymóg D ≥ h_z nie dotyczy płyty "
+                   "ocieplonej z opaską."))
+        if fo:
+            zo = max(x["spod"] + x["h"] for x in fo if x["h"] < x["b"])
+            fid = next(k for k, x in self.opaski.items() if x["h"] < x["b"])
+            Do = zt - zo
+            self.fund_D[fid] = (zt, Do)
+            K(Kontrola("Przemarzanie", fid, "Opaska przeciwmrozowa XPS — przykrycie gruntem",
+                       f"teren {f(zt)}, wierzch opaski {f(zo, 3)} → {f(Do * 100, 0)} cm", "≥ 30 cm [ZAŁ]",
+                       "OK" if Do >= 0.30 - 1e-3 else "UWAGA"))
 
     # ================================================================ 3. statyka
     def obciazenia(self):
@@ -896,7 +1033,10 @@ class Weryfikacja:
         self.slupki()
         self.nadproza()
         self.sciany_wiatr()
-        self.bloki()
+        self.pomost()
+        self.zastrzaly()
+        self.stopy()
+        self.xps()
 
     # ---------------------------------------------------------------- kosz
     def kosz(self):
@@ -1159,17 +1299,22 @@ class Weryfikacja:
             L = s["z_do"] - s["z_od"]
             G += b * h * L * 4.2
             nazwa, stopa = self.opis_slupa(s)
-            typ = self.stopa(s)[0]
-            wer = typ == "blok"
+            typ, ref, _wid, _o = self.oparcie(s)
+            wer = typ == "podstawa"
             MW = QP * 2.0 * b * L ** 2 / 8 if wer else 0.0        # wiatr na trzon słupa werandy (c_f ≈ 2,0)
             wyn = Wynik(sid, f"{sid} {nazwa} pod {', '.join(nad)}", f"{ozn(b, h)} cm (model)", "C24",
-                        f"przegubowy, L = {f(L)} m ({stopa})" + ("; usztywnienie zastrzałami + połączenie z budynkiem [ZAŁ]" if wer else ""))
+                        f"przegubowy, L = {f(L)} m ({stopa})" + ("; usztywnienie: zastrzały (poz. ZS-1, brak w modelu) + "
+                                                                  "połączenie z budynkiem [ZAŁ]" if wer else ""))
             sprawdz_slup(wyn, G, S, b, h, L, MW=MW)
             for bid in nad:
                 bb, _hh, kl = self.sek(self.belki[bid])
                 docisk(wyn, G, S, min(bb, b), h, kl, opis=f"Docisk {bid} do słupa")
             if typ == "belka":
                 docisk(wyn, G, S, b, h, "C24", opis=f"Docisk stolca do {self.belka_pod(s)}")
+            elif typ == "plyta":
+                docisk(wyn, G, S, b, h, "C24", opis="Docisk słupka do podwaliny")
+            elif typ == "nadproze":
+                docisk(wyn, G, S, b, h, "C24", opis=f"Docisk stolca do nadproża {ref}")
             wyn.reakcje = {"N_k na podporę": (G, S)}
             self.N_sl[sid] = (G, S)
             self.wyniki.append(wyn)
@@ -1183,7 +1328,7 @@ class Weryfikacja:
         for sid, s in self.slupy.items():
             if s["mat"] not in KLASA:
                 continue
-            typ, ref, wid, _o = self.stopa(s)
+            typ, ref, wid, _o = self.oparcie(s)
             if typ in ("plyta", "nadproze"):
                 sily.append((wid, s["xy"], self.N_sl[sid], f"{'stolec' if typ == 'nadproze' else 'słupek'} {sid} pod "
                              + "/".join(self.belki_nad(s))))
@@ -1220,60 +1365,332 @@ class Weryfikacja:
             self.wyniki.append(wyn)
 
     # ---------------------------------------------------------------- ściany: słupki + wiatr, tarcze
+    def korona_min(self, sid):
+        w = self.sciany[sid]
+        pr = w.get("profil_gorny")
+        return min(q[1] for q in pr) if pr else w["z_do"]
+
     def sciany_wiatr(self):
         qG, qS, _, _ = self.qkr
-        b, h = 0.14, 0.14
-        L = self.sciany["S0-03"]["z_do"]
+        b, h = SL_STUD
+        L = self.sciany["S0-03"]["z_do"] - Z_PLYTA
         NG = qG[self.y2] * ROZ_SLUPKOW + G_SCIANA * L * ROZ_SLUPKOW
         NS = qS[self.y2] * ROZ_SLUPKOW
         w = QP * (0.73 + 0.3)              # parcie netto strefa D z c_pi = −0,3
         MW = w * ROZ_SLUPKOW * L ** 2 / 8
-        wyn = Wynik("SC-OK", "Słupek ściany okapowej (S0-03) — krokwie + wiatr", f"14×14 co {f(ROZ_SLUPKOW)} m [ZAŁ]", "C24",
-                    f"L = {f(L)} m; w = {f(w)} kN/m² (strefa D, kat. II)")
-        sprawdz_slup(wyn, NG, NS, b, h, L, MW=MW)
+        wyn = Wynik("SC-OK", "Słupek ściany okapowej (S0-03) — krokwie + wiatr",
+                    f"{ozn(b, h)} co {f(ROZ_SLUPKOW, 3)} m (model: SZKIELET14)", "C24",
+                    f"L = {f(L)} m (podwalina {f(Z_PLYTA, 3)} → oczep {f(self.sciany['S0-03']['z_do'], 3)}); w = {f(w)} kN/m² "
+                    f"(strefa D, kat. II); wyboczenie z płaszczyzny ściany (h = 14 cm) — w płaszczyźnie trzyma OSB [ZAŁ]; "
+                    f"ciężar ściany SZ1 {f(G_SCIANA)} kN/m² (z warstw modelu)")
+        sprawdz_slup(wyn, NG, NS, b, h, L, MW=MW, h_wyb=h)
+        docisk(wyn, NG, NS, h, b, "C24", opis="Docisk słupka do podwaliny")
         self.wyniki.append(wyn)
-        c = 1.1        # c_pe,D − c_pe,E [UPR]
-        z_ok, z_k = 2.51, self.dach.z_top(1.0, self.y_kal)
-        A_dl = (self.xD + 0.258) * (z_ok + 0.5 * (z_k - z_ok))
-        A_kr = (self.y7 + 0.258) * z_ok + 0.5 * (self.y7 + 0.258) * (z_k - z_ok)
-        self.tarcze = []
-        for opis, A, sciany in (("wiatr na ścianę podłużną (N/S) → ściany szczytowe S0-02, S0-04 + ściana C", A_dl,
-                                 ["S0-02", "S0-04", "S0-05"]),
-                                ("wiatr na szczyt (E/W) → ściany S0-01, S0-03", A_kr, ["S0-01", "S0-03"])):
-            Fd = GAM_Q * QP * c * A
-            Leff = 0.0
-            for sid in sciany:
-                a, e = (np.asarray(p, float) for p in self.sciany[sid]["os"])
-                Ls = float(np.linalg.norm(e - a))
-                Lo = sum(o["szer"] for o in self.otwory if o["sciana"] == sid)
-                Leff += Ls - Lo
-            self.tarcze.append((opis, A, Fd, Leff, Fd / Leff))
+        # --- tarcze: PN-EN 1995-1-1 9.2.4.2 (metoda A), OSB/3 jednostronnie, gwoździe na obwodzie arkusza
+        t1 = _d("SZ1", "OSB15") * 1000
+        FvRk, tryb, fh1, fh2 = gwozdz_FvRk(GW_D, t1, GW_L - t1)
+        kmod = math.sqrt(KMOD_W * KMOD_W)          # OSB/3 (kl. 1) i drewno C24 — oddziaływanie krótkotrwałe [ZAŁ]
+        FfRd = kmod * FvRk / 1.3
+        qv = 1.2 * FfRd / GW_S                     # 9.2.4.2(5): ×1,2 dla łączników na obwodzie arkusza [kN/m]
+        self.gwozdz = dict(FvRk=FvRk, tryb=tryb, fh1=fh1, fh2=fh2, FfRd=FfRd, kmod=kmod, qv=qv, t1=t1)
 
-    # ---------------------------------------------------------------- bloki werandy: nośność, przemarzanie, uplift
-    def bloki(self):
-        self.bloki_wyn = []
-        phi = math.radians(33.0)
-        gam = 18.5
-        Nq = math.exp(math.pi * math.tan(phi)) * math.tan(math.pi / 4 + phi / 2) ** 2
-        Ng = 2 * (Nq - 1) * math.tan(phi)
+        def panele(sid):
+            a, e = (np.asarray(p, float) for p in self.sciany[sid]["os"])
+            Ls = float(np.linalg.norm(e - a))
+            hw = self.korona_min(sid) - Z_PLYTA
+            b0 = hw / 2
+            segs, x = [], 0.0
+            for o0, o1 in sorted((o["odl"], o["odl"] + o["szer"]) for o in self.otwory if o["sciana"] == sid):
+                segs.append(o0 - x)
+                x = o1
+            segs.append(Ls - x)
+            uzyte = [(bi, min(1.0, bi / b0)) for bi in segs if bi >= hw / 4 - 1e-6]
+            return hw, segs, uzyte
+
+        c = 1.1        # c_pe,D − c_pe,E [UPR]
+        z_ok = float(_POL["N"]["z_okap"])
+        z_k = self.dach.z_top(1.0, self.y_kal)
+        lico = 2 * (_d("SZ1", "WF160") + _d("SZ1", "PUSTKA_WENT") + _d("SZ1", "DESKA_ELEW") + T_SZK / 2)
+        Lx, Ly = self.xD + lico, self.y7 + lico
+        A_wer = (self.x_okW1 - self.x_okW0) * ((z_k - z_ok) / 2 + 0.40)    # szczyt i czoło dachu werandy [UPR]
+        A_dl = Lx * (z_ok + 0.5 * (z_k - z_ok)) + A_wer
+        A_kr = Ly * z_ok + 0.5 * Ly * (z_k - z_ok)
+        self.tarcze = []
+        for tid, opis, A, sciany in (("TS-y", "wiatr na ścianę podłużną (N/S, z werandą) → szczyty S0-02, S0-04 + ściana C",
+                                      A_dl, ["S0-02", "S0-04", "S0-05"]),
+                                     ("TS-x", "wiatr na szczyt (E/W) → ściany S0-01, S0-03", A_kr, ["S0-01", "S0-03"])):
+            Fd = GAM_Q * QP * c * A
+            Leq, Lsum, hmax, opisy = 0.0, 0.0, 0.0, []
+            for sid in sciany:
+                hw, segs, uz = panele(sid)
+                hmax = max(hmax, hw)
+                Leq += sum(bi * ci for bi, ci in uz)
+                Lsum += sum(segs)
+                opisy.append(f"{sid}: h {f(hw)}, pasma " + " / ".join(f(bi) for bi in segs)
+                             + (f" (pominięte < h/4: " + ", ".join(f(bi) for bi in segs if bi < hw / 4 - 1e-6) + ")"
+                                if any(bi < hw / 4 - 1e-6 for bi in segs) else ""))
+            FvRd = qv * Leq
+            T_d = Fd * hmax / Leq                          # siła w kotwie narożnej (hold-down) pasma o c_i = 1
+            wyn = Wynik(tid, f"Tarcze ścian — {opis}", f"OSB/3 {f(t1, 0)} mm jednostronnie, gwoździe {f(GW_D, 1)}×{f(GW_L, 0)} "
+                        f"co {f(GW_S * 1000, 0)} mm [ZAŁ]", "OSB/3 + C24",
+                        f"9.2.4.2 metoda A: F_f,Rd = {f(FfRd, 3)} kN (tryb ({tryb}), k_mod = {f(kmod, 2)}), ×1,2 na obwodzie → "
+                        f"{f(qv, 2)} kN/m; Σ b_i·c_i = {f(Leq, 2)} m; " + "; ".join(opisy))
+            wyn.warunek("Nośność tarczowa F_v,Ed ≤ F_v,Rd", Fd, FvRd, "kN", "PN-EN 1995-1-1 9.2.4.2 (9.21)–(9.23)", nd=1)
+            wyn.uwagi.append(f"Wiatr: A = {f(A, 1)} m², q_p = {f(QP, 3)} kN/m², c_pe,D − c_pe,E = {f(c, 1)} [UPR], γ_Q = 1,5. "
+                             f"Siła w kotwie narożnej (hold-down) pasma o pełnej szerokości: T_d ≈ F_v,Ed·h/Σb_i·c_i = {f(T_d, 1)} kN; "
+                             "kotwy podwaliny na ścinanie i kotwy narożne — w PT.")
+            self.wyniki.append(wyn)
+            self.tarcze.append((opis, A, Fd, Leq, Fd / Leq, FvRd, T_d))
+
+    # ---------------------------------------------------------------- weranda: pomost (kontrlegary, legary)
+    def pomost(self):
+        t = self.raw["tarasy"][0]
+        xs, ys = [q[0] for q in t["obrys"]], [q[1] for q in t["obrys"]]
+        y_f, y_t = min(ys), max(ys)
+        y_lf = self.y_slW                                                 # legar przedni — oś słupów (wsporniki podstaw)
+        fp = sorted((e for k, e in self.stopy_f.items() if k.startswith("FP")), key=lambda e: self.srodek(e)[0])
+        y_lt = float(self.srodek(fp[0])[1])                               # legar tylny — oś stóp FP
+        x_fp = [float(self.srodek(e)[0]) for e in fp]
+        # kontrlegar 5×10 na sztorc co 0,48 (w poprzek, wzdłuż y)
+        b, h = SL_KONTRLEGAR
+        EI = DREWNO["C24"]["E"] * 1000 * b * h ** 3 / 12
+        bel = Belka(y_f, y_t, [y_lf, y_lt], EI)
+        rG = bel.licz(lambda y: G_POMOST * ROZ_KONTRLEGAR + 0 * y)
+        rQ = bel.licz(lambda y: Q_POMOST * ROZ_KONTRLEGAR + 0 * y)
+        wyn = Wynik("PM-1", f"Kontrlegar pomostu werandy {ozn(b, h)} na sztorc co {f(ROZ_KONTRLEGAR)} m", f"{ozn(b, h)} cm", "C24",
+                    f"wspornik {f(y_lf - y_f)} | przęsło {f(y_lt - y_lf)} (legar przedni → tylny) | wspornik "
+                    f"{f(y_t - y_lt)} m do szczeliny przy ścianie; g = {f(G_POMOST)} kN/m² [ZAŁ], q = {f(Q_POMOST, 1)} kN/m² "
+                    "[ZAŁ — kat. A]; kl. użytk. 2 (pod dachem)")
+        sprawdz_zginany(wyn, rG, rQ, b, h, "C24", y_lt - y_lf, 300, x_wsp=(y_lt, y_t), psi2=PSI2_Q)
+        RfG, RtG = rG["R"][y_lf] / ROZ_KONTRLEGAR, rG["R"][y_lt] / ROZ_KONTRLEGAR
+        RfQ, RtQ = rQ["R"][y_lf] / ROZ_KONTRLEGAR, rQ["R"][y_lt] / ROZ_KONTRLEGAR
+        wyn.reakcje = {"legar przedni [kN/m]": (RfG, RfQ), "legar tylny [kN/m]": (RtG, RtQ)}
+        wyn.uwagi.append("Wspornik od strony ściany: kontrlegar bez podpory przy budynku (szczelina 2 cm) — przy większym "
+                         "wysięgu dodać legar przyścienny na trzecim rzędzie stóp lub wspornikach z płyty [UPR].")
+        self.wyniki.append(wyn)
+        # legary 2×5×12 (wzdłuż x) — tylny na trzonach FP, przedni na wspornikach podstaw słupów
+        b, h = SL_LEGAR
+        EI = DREWNO["C24"]["E"] * 1000 * b * h ** 3 / 12
+        sw = b * h * 4.2
+        x0, x1 = min(xs), max(xs)
+        self.R_pomost = {}
+        for lid, nazwa, qg, qq, pod in (("PM-2", "Legar tylny pomostu 2×5×12 na trzonach stóp FP", RtG, RtQ, x_fp),
+                                         ("PM-3", "Legar przedni pomostu 2×5×12 na wspornikach podstaw słupów", RfG, RfQ,
+                                          [s["xy"][0] for s in self.wer_sl])):
+            bel = Belka(x0, x1, pod, EI)
+            rG = bel.licz(lambda x, v=qg: v + sw + 0 * x)
+            rQ = bel.licz(lambda x, v=qq: v + 0 * x)
+            wyn = Wynik(lid, nazwa, f"2×5×12 = {ozn(b, h)} cm [model: opis T1]", "C24",
+                        "belka ciągła, przęsła " + " / ".join(f(d) for d in np.diff(pod)) + f" m; q_G = {f(qg)} kN/m, "
+                        f"q_Q = {f(qq)} kN/m (reakcje PM-1)")
+            sprawdz_zginany(wyn, rG, rQ, b, h, "C24", max(np.diff(pod)), 300, psi2=PSI2_Q)
+            R = {k: (rG["R"][k], rQ["R"][k]) for k in rG["R"]}
+            wyn.reakcje = {f"x = {f(k)}": v for k, v in R.items()}
+            self.R_pomost[lid] = R
+            self.wyniki.append(wyn)
+
+    # ---------------------------------------------------------------- weranda: zastrzały i podstawy stalowe
+    def zastrzaly(self):
+        """Zastrzały w płaszczyźnie B1 (przęsła skrajne) — w modelu brak; geometria z wizualizacji [ZAŁ]."""
+        b1 = self.bB1
+        z_b = b1["spod"]
+        xs = [s["xy"][0] for s in self.wer_sl]
+        hs = z_b - min(s["z_od"] for s in self.wer_sl)                   # wysokość słupa (podstawa → spód B1)
+        # wiatr wzdłuż x na werandę: rzut połaci werandy (okap → kalenica), czoło dachu, słupy [UPR]
+        z_k = self.dach.z_top(self.x_kalW, self.y_slW)
+        z_ok = float(_POL["WER-W"]["z_okap"])
+        gl = self.y_okS - self.y_frontW
+        A_dach = gl * (z_k - z_ok) + gl * 0.40
+        A_sl = len(self.wer_sl) * SL_SLUP[0] * hs
+        Hk = QP * (1.3 * A_dach + 2.0 * A_sl)
+        Nd = sum(GAM_G * self.N_sl[s["id"]][0] + GAM_Q * self.N_sl[s["id"]][1] for s in self.wer_sl)
+        H_imp = 0.005 * Nd                                                # PN-EN 1995-1-1 5.4.4: φ = 0,005 (h ≤ 5 m)
+        n_ef = 2                                                          # 2 przęsła skrajne, zastrzały tylko ściskane [ZAŁ]
+        Vk = Hk / n_ef
+        Vimp = H_imp / n_ef
+        av, ah = ZASTRZ_AV, ZASTRZ_AH
+        Lz = math.hypot(av, ah)
+        Fh_k = Vk * hs / av
+        Nz_k = Fh_k * Lz / ah
+        Nz_d = GAM_Q * Nz_k + Vimp * hs / av * Lz / ah
+        b, h = SL_ZASTRZ
+        m = DREWNO["C24"]
+        lam = Lz / (min(b, h) / math.sqrt(12))
+        lam_rel = lam / math.pi * math.sqrt(m["fc0"] / m["E05"])
+        k = 0.5 * (1 + m["bc"] * (lam_rel - 0.3) + lam_rel ** 2)
+        kc = min(1.0, 1 / (k + math.sqrt(k * k - lam_rel ** 2)))
+        fc0d = KMOD_W * m["fc0"] / m["gM"]
+        al = math.atan2(av, ah)                                           # kąt zastrzału do włókien słupa = 90° − al
+        a_s = math.pi / 2 - al
+        fca = fc0d / (fc0d / (m["kc90"] * KMOD_W * m["fc90"] / m["gM"]) * math.sin(a_s) ** 2 + math.cos(a_s) ** 2)
+        wyn = Wynik("ZS-1", "Zastrzały werandy w płaszczyźnie B1 + słup pod zastrzałem", f"{ozn(b, h)} cm [ZAŁ — brak w modelu]",
+                    "C24", f"zastrzały w przęsłach skrajnych ({f(xs[0])}–{f(xs[1])} i {f(xs[-2])}–{f(xs[-1])}), ramiona "
+                    f"{f(av)} / {f(ah)} m (wizualizacja), L = {f(Lz)} m; słup przegubowy na podstawie, h = {f(hs)} m; "
+                    f"H_k = {f(Hk, 2)} kN (wiatr wzdłuż x: A_dach = {f(A_dach, 2)} m², c_f 1,3; słupy {f(A_sl, 2)} m², c_f 2,0 "
+                    f"[UPR]) + imperfekcja φ = 0,005 → {f(H_imp, 2)} kN; {n_ef} zastrzały czynne (tylko ściskanie)")
+        wyn.warunek("Zastrzał: ściskanie z wyboczeniem N_d/(k_c·A) ≤ f_c,0,d", Nz_d / (b * h) / 1000 / kc, fc0d, "MPa",
+                    f"(6.23), λ = {f(lam, 0)}, k_c = {f(kc, 3)}")
+        wyn.warunek(f"Wrąb zastrzału w słupie σ_c,α,d ≤ f_c,α,d (α = {f(math.degrees(a_s), 0)}°)",
+                    Nz_d / (b * h / math.cos(al)) / 1000, fca, "MPa", "(6.16) [UPR: powierzchnia czoła zastrzału]")
+        sl = max(self.wer_sl[:2] + self.wer_sl[-2:], key=lambda s: self.N_sl[s["id"]][0])
+        G, S = self.N_sl[sl["id"]]
+        M_k = Vk * (hs - av)
+        sprawdz_slup(wyn, G, S, SL_SLUP[0], SL_SLUP[1], hs, MW=M_k + Vimp * (hs - av) / GAM_Q)
+        wyn.uwagi.append(f"Słup {sl['id']}: moment w węźle zastrzału M_k = V_k·(h − a_v) = {f(M_k, 2)} kNm (V_k = {f(Vk, 2)} kN); "
+                         f"siła w zastrzale N_k = {f(Nz_k, 2)} kN. Kierunek y: weranda połączona z budynkiem murłatami "
+                         f"{self.bB2['id']}/{self.bB3['id']} i płatwiami — zastrzały boczne przy {self.wer_sl[0]['id']}/"
+                         f"{self.wer_sl[-1]['id']} konstrukcyjnie.")
+        self.wyniki.append(wyn)
+        self.zastrz = dict(Hk=Hk, Vk=Vk, Nz_k=Nz_k, hs=hs)
+        # podstawa stalowa RK 100×100×5 (S235): N + M od siły poziomej i mimośrodu wspornika legara
+        a, tt = RK["a"], RK["t"]
+        A = (a * a - (a - 2 * tt) ** 2)
+        Wel = (a ** 4 - (a - 2 * tt) ** 4) / 12 / (a / 2)
+        worst = None
         for s in self.wer_sl:
+            pid = self.podstawa_pod(s)
+            p_ = self.podstawy[pid]
+            hp = p_["z_do"] - p_["z_od"]
+            G, S = self.N_sl[s["id"]]
+            Rl = self.R_pomost["PM-3"]
+            kx = min(Rl, key=lambda x, s=s: abs(x - s["xy"][0]))
+            Gl, Ql = Rl[kx]
+            Nd = GAM_G * (G + Gl) + GAM_Q * max(S + PSI0_Q * Ql, PSI0_S * S + Ql)
+            Md = GAM_Q * Vk * hp + (GAM_G * Gl + GAM_Q * Ql) * 0.10          # mimośród wspornika legara 10 cm [ZAŁ]
+            u = Nd / A / 1000 + Md / Wel / 1000
+            if worst is None or u > worst[0]:
+                worst = (u, pid, s["id"], Nd, Md, hp)
+        u, pid, sid, Nd, Md, hp = worst
+        wyn = Wynik("ST-1", f"Podstawa stalowa słupa werandy ({pid} pod {sid})", "RK 100×100×5 [model]", "S235",
+                    f"wspornik utwierdzony w trzonie, h = {f(hp)} m; N_Ed = {f(Nd, 1)} kN, M_Ed = {f(Md, 2)} kNm "
+                    f"(siła z zastrzałów V_k·h + reakcja legara przedniego na mimośrodzie 10 cm [ZAŁ])")
+        wyn.warunek("σ = N/A + M/W_el ≤ f_y/γ_M0", u, RK["fy"], "MPa", "PN-EN 1993-1-1 (6.1) [UPR: przekrój ostrokątny]", nd=0)
+        self.wyniki.append(wyn)
+
+    # ---------------------------------------------------------------- stopy werandy: docisk, odrywanie, przemarzanie
+    def stopy(self):
+        self.stopy_wyn = []
+        z_k = self.dach.z_top(self.x_kalW, self.y_slW)
+        glab = self.y_okS - self.y_frontW                                 # głębokość dachu werandy (przed okapem domu)
+        dz = 0.1 * glab                                                   # strefa krawędzi czołowej (d/10) [UPR]
+        xs = [s["xy"][0] for s in self.wer_sl]
+        for i, s in enumerate(self.wer_sl):
             sid = s["id"]
+            pid = self.podstawa_pod(s)
+            p_ = self.podstawy[pid]
+            tid = self.trzon_pod(p_["xy"], p_["z_od"])
+            fid = tid[:-1]
+            e, t = self.stopy_f[fid], self.trzony[tid]
             G, S = self.N_sl[sid]
-            fid = self.blok_pod(s["xy"])
-            e = self.fund[fid]
-            B = e["b"]
+            Rl = self.R_pomost["PM-3"]
+            kx = min(Rl, key=lambda x: abs(x - s["xy"][0]))
+            Gl, Ql = Rl[kx]
             zt, D = self.fund_D[fid]
-            Gb = B * B * e["h"] * 24.0
-            Vd = max(GAM_G * (G + Gb), XI * GAM_G * (G + Gb) + GAM_Q * S)
-            q = gam * D
-            sq, sg = 1 + math.sin(phi), 0.7
-            Rk = B * B * (q * Nq * sq + 0.5 * gam * B * Ng * sg)
-            Rd = Rk / 1.4
-            A_tr = G / self.gHW if G else 0       # odrywanie: wiatr od spodu na dach werandy, c_f = −0,9 [ZAŁ]
-            Wup = 0.9 * QP * A_tr
-            Nup = 0.9 * (G + Gb) - GAM_Q * Wup
-            self.bloki_wyn.append(dict(slup=sid, blok=fid, teren=zt, spod=e["spod"], D=D, Dmin=H_Z, Vd=Vd, Rd=Rd,
-                                       eta=Vd / Rd, A_tr=A_tr, Nup=Nup, sigma=Vd / (B * B), wym=(B, e["h"])))
+            B, Bt = e["b"], t["b"]
+            G_st = 0.144 * (p_["z_do"] - p_["z_od"]) + Bt * Bt * t["h"] * 24.0 + B * B * e["h"] * 24.0
+            G_gr = (B * B - Bt * Bt) * max(zt - (e["spod"] + e["h"]), 0.0) * GAM_GRUNT
+            Gk = G + Gl + G_st + G_gr
+            Vd = GAM_G * Gk + GAM_Q * max(S + PSI0_Q * Ql, PSI0_S * S + Ql)
+            sig = Vd / (B * B)
+            # odrywanie: c_p,net −1,55, krawędź czołowa −2,06 (audyt, część A) na powierzchni zbierania słupa
+            G_top = G - SL_SLUP[0] * SL_SLUP[1] * (s["z_do"] - s["z_od"]) * 4.2
+            A_tr = G_top / self.gHW
+            lx = ((xs[i + 1] - xs[i]) / 2 if i + 1 < len(xs) else self.x_okW1 - xs[i]) + \
+                 ((xs[i] - xs[i - 1]) / 2 if i > 0 else xs[i] - self.x_okW0)
+            A_kr = min(lx * dz, A_tr)
+            W = QP * (1.55 * A_tr + (2.06 - 1.55) * A_kr)
+            T_kotwy = GAM_Q * W - 0.9 * G                                 # połączenie słup ↔ podstawa (łańcuch K-B5)
+            N_fund = 0.9 * Gk - GAM_Q * W
+            G_wyp = Gk - 10.0 * (B * B * e["h"] + Bt * Bt * max(zt - (e["spod"] + e["h"]), 0) + (B * B - Bt * Bt)
+                                 * max(zt - (e["spod"] + e["h"]), 0))      # wypór przy ZWG w poziomie terenu [ZAŁ]
+            N_fund_w = 0.9 * G_wyp - GAM_Q * W
+            self.stopy_wyn.append(dict(slup=sid, stopa=fid, trzon=tid, podstawa=pid, teren=zt, spod=e["spod"], D=D, Dmin=H_Z,
+                                       G=Gk, S=S, Q=Ql, Vd=Vd, sigma=sig, qRd=Q_RD_STOPY, eta=sig / Q_RD_STOPY, A_tr=A_tr,
+                                       A_kr=A_kr, W=W, T_kotwy=T_kotwy, N_fund=N_fund, N_fund_w=N_fund_w,
+                                       wym=(B, e["h"], Bt, t["h"])))
+        self.stopy_fp = []
+        Rt = self.R_pomost["PM-2"]
+        for fid in sorted((k for k in self.stopy_f if k.startswith("FP")), key=lambda k: int(k[2:])):
+            e = self.stopy_f[fid]
+            t = self.trzony[fid + "T"]
+            c = self.srodek(e)
+            kx = min(Rt, key=lambda x: abs(x - c[0]))
+            Gl, Ql = Rt[kx]
+            zt, D = self.fund_D[fid]
+            B, Bt = e["b"], t["b"]
+            G_st = Bt * Bt * t["h"] * 24.0 + B * B * e["h"] * 24.0
+            G_gr = (B * B - Bt * Bt) * max(zt - (e["spod"] + e["h"]), 0.0) * GAM_GRUNT
+            Gk = Gl + G_st + G_gr
+            Vd = GAM_G * Gk + GAM_Q * Ql
+            sig = Vd / (B * B)
+            self.stopy_fp.append(dict(stopa=fid, trzon=fid + "T", teren=zt, spod=e["spod"], D=D, G=Gk, Q=Ql, Vd=Vd,
+                                      sigma=sig, eta=sig / Q_RD_STOPY, wym=(B, e["h"], Bt, t["h"])))
+        # zestawienie jako pozycje statyczne (η w tabeli §5.3)
+        w1 = max(self.stopy_wyn, key=lambda r: r["eta"])
+        wyn = Wynik("FS", f"Stopy pod słupami werandy {ozn(w1['wym'][0], w1['wym'][0])} (miarodajna {w1['stopa']} pod {w1['slup']})",
+                    f"{ozn(w1['wym'][0], w1['wym'][0])}×{f(w1['wym'][1] * 100, 0)} + trzon {ozn(w1['wym'][2], w1['wym'][2])} [model]",
+                    "C25/30", f"V_d = {f(w1['Vd'], 1)} kN (dach + pomost + ciężar własny stopy, trzonu i gruntu); q_Rd = "
+                    f"{f(Q_RD_STOPY, 0)} kPa [ZAŁ — brak badań]")
+        wyn.warunek("Docisk do podłoża σ_d ≤ q_Rd", w1["sigma"], Q_RD_STOPY, "kPa", "PN-EN 1997-1 [ZAŁ q_Rd]", nd=0)
+        wu = min(self.stopy_wyn, key=lambda r: r["N_fund"])
+        if wu["N_fund"] < 0:
+            wyn.warunek(f"Odrywanie stopy {wu['stopa']}: 1,5·W↑ ≤ 0,9·G", GAM_Q * wu["W"], 0.9 * wu["G"], "kN",
+                        "PN-EN 1990 (EQU/UPL)", nd=1)
+        self.wyniki.append(wyn)
+        w2 = max(self.stopy_fp, key=lambda r: r["eta"])
+        wyn = Wynik("FP", f"Stopy pod legarem pomostu {ozn(w2['wym'][0], w2['wym'][0])} (miarodajna {w2['stopa']})",
+                    f"{ozn(w2['wym'][0], w2['wym'][0])}×{f(w2['wym'][1] * 100, 0)} + trzon {ozn(w2['wym'][2], w2['wym'][2])} [model]",
+                    "C25/30", f"V_d = {f(w2['Vd'], 1)} kN (pomost g + q = {f(Q_POMOST, 1)} kN/m², ciężar własny); q_Rd = "
+                    f"{f(Q_RD_STOPY, 0)} kPa [ZAŁ]")
+        wyn.warunek("Docisk do podłoża σ_d ≤ q_Rd", w2["sigma"], Q_RD_STOPY, "kPa", "PN-EN 1997-1 [ZAŁ q_Rd]", nd=0)
+        self.wyniki.append(wyn)
+
+    # ---------------------------------------------------------------- płyta: docisk do XPS
+    def xps(self):
+        """Naprężenia pod płytą na XPS 300: ściany (obciążenie liniowe) i słupki (siły skupione), rozkład 45° przez
+        płytę 20 cm [UPR — płyta sprężysta rozkłada szerzej]; f_cd = 130 kPa [ZAŁ]."""
+        qG, qS, _, _ = self.qkr
+        hp = self.plyta["h"]
+        g_pow = hp * 25.0 + 0.015 * 5.0 + 0.05 * 22.0 + 0.03 * 0.2          # płyta + podłoga (deska, jastrych, EPS)
+        self.xps_wyn = []
+
+        def szer(xy, wid, b0):
+            """szerokość rozkładu w poprzek ściany: 45° w obie strony, przy krawędzi płyty ograniczona."""
+            d_kr = self.plyta_poly.exterior.distance(Point(float(xy[0]), float(xy[1])))
+            return b0 + hp + min(hp, max(d_kr - b0 / 2, 0.0))
+
+        def sigma(Gk, Sk, A, opis, el):
+            sd = max(GAM_G * (Gk / A + g_pow) + GAM_Q * (Sk / A + PSI0_Q * Q_PODLOGA),
+                     GAM_G * (Gk / A + g_pow) + GAM_Q * (PSI0_S * Sk / A + Q_PODLOGA))
+            sk = (Gk + Sk) / A + g_pow + PSI2_Q * Q_PODLOGA
+            self.xps_wyn.append(dict(el=el, opis=opis, A=A, Gk=Gk, Sk=Sk, sd=sd, sk=sk, eta=sd / F_CD_XPS))
+
+        # ściany okapowe: krokwie przez murłatę + ciężar ściany (pas 1 m)
+        for wid in ("S0-01", "S0-03"):
+            w = self.sciany[wid]
+            Lw = w["z_do"] - Z_PLYTA
+            b_ = szer(w["os"][0] if wid == "S0-03" else ((self.xA + self.x_okW0) / 2, 0.0), wid, T_SZK)
+            sigma(qG[self.y2] + G_SCIANA * Lw, qS[self.y2], b_ * 1.0, f"ściana okapowa {wid}: krokwie + ściana "
+                  f"(q_G {f(qG[self.y2] + G_SCIANA * Lw)} / q_S {f(qS[self.y2])} kN/m), szer. rozkładu {f(b_)} m", wid)
+        # słupki pod płatwiami na płycie (siły skupione), z ciężarem ściany na szerokości rozkładu
+        for sid in sorted(self.N_sl, key=lambda k: int(k[2:])):
+            s = self.slupy[sid]
+            typ, _ref, wid, _o = self.oparcie(s)
+            if typ != "plyta":
+                continue
+            G, S = self.N_sl[sid]
+            b_ = szer(s["xy"], wid, SL_SLUP[0])
+            l_ = SL_SLUP[1] + 2 * hp
+            gw = (G_SW1 if self.prz[self.sciany[wid]["przegroda"]]["typ"] == "sciana_wewn_nosna" else G_SCIANA) \
+                * (self.korona_min(wid) - Z_PLYTA) * l_
+            sigma(G + gw, S, b_ * l_, f"słupek {sid} w {wid}: N_k = {f(G, 1)} + {f(S, 1)} kN, pole {f(b_)}×{f(l_)} m", sid)
+        w = max(self.xps_wyn, key=lambda r: r["eta"])
+        wyn = Wynik("XPS", f"Płyta {self.plyta['id']} na XPS 300 — docisk (miarodajne: {w['el']})", f"płyta {f(hp * 100, 0)} cm na "
+                    "XPS 2×10 cm [model]", "XPS 300",
+                    f"rozkład 45° przez płytę [UPR], przy krawędzi ograniczony; płyta + podłoga {f(g_pow)} kN/m², "
+                    f"q = {f(Q_PODLOGA, 1)} kN/m² [ZAŁ]; {w['opis']}")
+        wyn.warunek("Docisk do XPS σ_d ≤ f_cd", w["sd"], F_CD_XPS, "kPa", "f_cd = 130 kPa [ZAŁ: XPS 300, pełzanie 2 % / 50 lat]", nd=0)
+        self.wyniki.append(wyn)
 
     # ================================================================ zgodność z koncepcją
     def zgodnosc(self):
@@ -1283,9 +1700,15 @@ class Weryfikacja:
         d_pl = self.y_kal - self.y_pS
         wc = self.sciany["S0-05"]
         t_c = sum(x["d"] for x in self.prz[wc["przegroda"]]["warstwy"])
-        f5 = self.fund.get("F5")
-        fb = self.fund[self.blok_pod(self.wer_sl[0]["xy"])]
+        pl = self.plyta
+        fs = self.stopy_f[self.stopy_wyn[0]["stopa"]]
+        fst = self.trzony[self.stopy_wyn[0]["trzon"]]
+        fp = self.stopy_f[self.stopy_fp[0]["stopa"]]
+        fo = [x for x in self.opaski.values() if x["h"] < x["b"]]
         st_ = self.raw["stropy"][0]
+        z_suf = st_["wierzch"] - st_["grubosc"]
+        z_okap = float(_POL["N"]["z_okap"])
+        z_kal = self.dach.z_top(1.0, self.y_kal)
         ys = [p[1] for p in st_["obrys"]]
         y_mur = min(self.bB2["os"][0][1], self.bB2["os"][1][1])
         self.koncepcja = [
@@ -1297,7 +1720,7 @@ class Weryfikacja:
             ("Płatew kalenicowa", f"{ozn(*SL_PL)} C24", f"{ozn(bK['b'], bK['h'])} {self.sek(bK)[2]}",
              "OK" if (bK["b"], bK["h"]) == SL_PL else "zmiana"),
             ("Płatwie pośrednie", f"{ozn(*SL_PL)} C24 (przęsło A–C 5,59 m — niewystarczające, §5.4)",
-             f"{ozn(bS['b'], bS['h'])} {self.sek(bS)[2]}, spód +{f(bS['spod'], 3)} (nad sufitem +2,70)",
+             f"{ozn(bS['b'], bS['h'])} {self.sek(bS)[2]}, spód +{f(bS['spod'], 3)} (sufit +{f(z_suf)} na dolnej krawędzi)",
              "OK" if (bS["b"], bS["h"]) == SL_PL else "zmiana"),
             ("Krokwie", "8×20 cm co 0,89 m (81 + 8)", f"warstwa KROKWIE {f(self.h_kr * 100, 0)} cm (8×{f(self.h_kr * 100, 0)} co 0,89)",
              "OK" if abs(self.h_kr - 0.20) < 1e-6 else "BŁĄD"),
@@ -1313,25 +1736,31 @@ class Weryfikacja:
              f"{self.bB2['id']}/{self.bB3['id']} od y = {f(y_mur)} (okap y = {f(self.y_frontW)})",
              "OK" if y_mur <= self.y_frontW + 0.1 else "UWAGA"),
             ("Ściana C", "rzut: 6 cm; fundamenty: żebro 24 cm + słupki",
-             f"{wc['przegroda']} {f(t_c * 100, 1)} cm (nośna, słupki 14×14) + żebro F5 {f(f5['b'] * 100, 0)}×{f(f5['h'] * 100, 0)}",
+             f"{wc['przegroda']} {f(t_c * 100, 1)} cm (nośna, słupki 14×14, OSB/3 — tarcza) na płycie {pl['id']} bez żebra",
              "zmiana" if t_c > 0.07 else "BŁĄD"),
             ("Słupek pod płatwią N w osi B", "w przekroju — słupek od płatwi do podłogi (oś 6, ściana S0-07)",
              f"brak — {bN['id']} {self.sek(bN)[2]} na podporach A–C–D", "zmiana"),
             ("Płyta fundamentowa", "ŻB 20 cm C25/30, Ø10 co 15 górą i dołem; żebra 25 cm (obwód), 24 cm (oś C), spód −1,16",
-             "ZB_C25 20 cm; F1–F4 " + ozn(self.fund["F1"]["b"], self.fund["F1"]["h"]) + ", F5 " + ozn(f5["b"], f5["h"])
-             + f"; spód {f(self.fund['F1']['spod'])}", "OK"),
-            ("Bloki werandy", "24×24×80 C25/30, spód −1,10 (przekrój)",
-             f"{f(fb['b'] * 100, 0)}×{f(fb['b'] * 100, 0)}×{f(fb['h'] * 100, 0)}, spód {f(fb['spod'])} / wierzch {f(fb['spod'] + fb['h'])}",
-             "zmiana" if fb["spod"] < -1.1 else "UWAGA"),
-            ("Okap / kalenica / kąt", "+2,51 / +3,53 / 16°", f"+2,51 / +{f(self.dach.z_top(1.0, self.y_kal))} / 16°", "OK"),
+             f"{pl['id']} ŻB {f(pl['h'] * 100, 0)} cm ocieplona: XPS 2×10 pod płytą, krawędź XPS, opaska "
+             + (f"{f(fo[0]['b'], 2)}×{f(fo[0]['h'], 2)} m" if fo else "—") + f"; spód {f(pl['spod'], 3)}; żebra usunięte "
+             "(audyt v0.3: mostek liniowy, ISO 13793)", "zmiana"),
+            ("Fundamenty werandy", "bloki 24×24×80 C25/30, spód −1,10 (przekrój)",
+             f"stopy {self.stopy_wyn[0]['stopa'][:2]} {ozn(fs['b'], fs['b'])}×{f(fs['h'] * 100, 0)} + trzony {ozn(fst['b'], fst['b'])}, "
+             f"spód {f(fs['spod'])}; podstawy stalowe RK 100×100×5; stopy FP {ozn(fp['b'], fp['b'])} pod legarem pomostu",
+             "zmiana"),
+            ("Okap / kalenica / kąt", "+2,51 / +3,53 / 16°", f"+{f(z_okap)} / +{f(z_kal)} / {f(KAT, 0)}° (WF 80 nad krokwiami, "
+             "spód krokwi bez zmian)", "OK" if abs(z_okap - 2.51) < 0.01 and abs(z_kal - 3.53) < 0.01 else "zmiana"),
             ("Dach werandy", "16° (szkic), kosze do kalenicy głównej (więźba)", f"{f(KAT_W, 2)}° — kalenice równe (uwaga w meta modelu)",
              "UWAGA"),
             ("Słupy werandy", "14×14, rozstaw 162 / 109 / 109 / 162 (w świetle), zastrzały",
-             "14×14, osie " + " / ".join(f(d) for d in np.diff([s["xy"][0] for s in self.wer_sl])) + "; zastrzały tylko w wizualizacji",
-             "OK"),
+             "14×14 od +" + f(self.wer_sl[0]["z_od"]) + " na podstawach stalowych, osie "
+             + " / ".join(f(d) for d in np.diff([s["xy"][0] for s in self.wer_sl]))
+             + "; zastrzały — brak w modelu (wizualizacja; w §5 poz. ZS-1 przyjęte 10×10 [ZAŁ])", "UWAGA"),
             ("Sufit", "płaski +2,70 na dolnej krawędzi płatwi pośrednich",
-             f"{st_['id']} +{f(st_['wierzch'] - st_['grubosc'])} między licami płatwi (y {f(min(ys))}…{f(max(ys))})", "OK"),
-            ("Komin", "wylot +3,95", f"SL6 do +{f(self.slupy['SL6']['z_do'])}", "OK"),
+             f"{st_['id']} +{f(z_suf)} między licami płatwi (y {f(min(ys))}…{f(max(ys))})",
+             "OK" if abs(z_suf - 2.70) < 0.01 else "zmiana"),
+            ("Komin", "wylot +3,95", f"SL6 do +{f(self.slupy['SL6']['z_do'])}",
+             "OK" if self.slupy["SL6"]["z_do"] >= 3.95 - 1e-3 else "UWAGA"),
         ]
 
     # ================================================================ ustalenia
@@ -1353,11 +1782,25 @@ class Weryfikacja:
                             f"η = {pct(w.eta)} ({mi[0].split(' ≤')[0].lower()}); wynik zależy od sił w styku z dachem werandy "
                             "(kosze, płatwie werandy) przyjętych w uproszczeniu.",
                             "Potwierdzić w projekcie konstrukcji (model przestrzenny więźby).", f"§5 poz. {w.id}"))
-        if any(b["D"] < b["Dmin"] for b in self.bloki_wyn):
-            Ds = [b["D"] for b in self.bloki_wyn]
-            U(Ustalenie("A", "Bloki fundamentowe werandy powyżej strefy przemarzania",
-                        f"D = {f(min(Ds))}…{f(max(Ds))} m < h_z = {f(H_Z)} m (strefa I).",
-                        f"Spód bloków ≤ {f(min(b['teren'] for b in self.bloki_wyn) - H_Z)}.", "§4"))
+        stopy = self.stopy_wyn + self.stopy_fp
+        if any(b["D"] < H_Z - 1e-3 for b in stopy):
+            Ds = [b["D"] for b in stopy]
+            U(Ustalenie("A", "Stopy werandy powyżej strefy przemarzania",
+                        f"D = {f(min(Ds))}…{f(max(Ds))} m < h_z = {f(H_Z)} m (strefa I, teren projektowany).",
+                        f"Spód stóp ≤ {f(min(b['teren'] for b in stopy) - H_Z)}.", "§4.1"))
+        T = max(self.stopy_wyn, key=lambda r: r["T_kotwy"])
+        Nf = min(self.stopy_wyn, key=lambda r: r["N_fund"])
+        Nw = min(self.stopy_wyn, key=lambda r: r["N_fund_w"])
+        U(Ustalenie("B" if T["T_kotwy"] > 0 else "C", "Ssanie wiatru na dach werandy — łańcuch kotwień (K-B5)",
+                    f"c_p,net −1,55 (krawędź czołowa −2,06): W↑ do {f(T['W'], 1)} kN na słup ({T['slup']}, A = {f(T['A_tr'], 2)} m²). "
+                    + (f"Ciężar dachu nie równoważy ssania — siła w połączeniu słup ↔ podstawa T_d = {f(T['T_kotwy'], 1)} kN. "
+                       if T["T_kotwy"] > 0 else "Ciężar dachu równoważy ssanie (połączenia konstrukcyjnie). ")
+                    + f"Stopa z trzonem i gruntem: 0,9·G − 1,5·W↑ ≥ {f(Nf['N_fund'], 1)} kN"
+                    + (f"; przy wyporze wody (ZWG w poziomie terenu) {f(Nw['N_fund_w'], 1)} kN." if Nw is not None else "."),
+                    "Ciągły łańcuch kotwień: krokiew ↔ murłata/B1 (łączniki krokwiowe), B1 ↔ słup, słup ↔ podstawa "
+                    "(trzpień lub blachy z łącznikami na rozciąganie), podstawa ↔ trzon (kotwy wklejane)"
+                    + (" — stopa nie wystarcza na odrywanie, powiększyć." if min(Nf["N_fund"], Nw["N_fund_w"]) < 0 else "."),
+                    "§4.2"))
         nad = [w for w in self.wyniki if w.id.startswith("N-") and "siła skupiona" in w.nazwa]
         if nad:
             ot = sorted({w.id[2:] for w in nad if "stolec" in w.nazwa})
@@ -1381,12 +1824,29 @@ class Weryfikacja:
                     f"{self.bS['id']} i w styku kalenic. Przy 2×8×20: η = {pct(W['KR-K'].eta)}. Schemat modelu nie opisuje belek "
                     "pochyłych — kosze są w warstwie zastępczej połaci.",
                     "Zwymiarować krokwie koszowe w projekcie konstrukcji (min. 2×8×20 łączone gwoździami/śrubami).", "§5 poz. KR-K"))
-        U(Ustalenie("B", "Usztywnienie (tarcze) ścian szkieletowych",
-                    f"Zapotrzebowanie na nośność tarczową: {f(self.tarcze[0][4], 1)} kN/m (szczyty + ściana C, wiatr na ścianę "
-                    f"podłużną) i {f(self.tarcze[1][4], 1)} kN/m (ściany podłużne). Poszycie z płyty DWD 16 mm (miękka płyta "
-                    "pilśniowa) ma nośność tarczową zależną od ETA producenta i łączników — w koncepcji brak zastrzałów.",
-                    "Potwierdzić nośność tarczową DWD wg ETA (rozstaw zszywek/gwoździ) albo dodać poszycie OSB/3 15 mm od "
-                    "wewnątrz lub zastrzały w ścianach szczytowych; kotwy podwaliny do płyty.", "§5.6"))
+        et = max(W[t].eta for t in ("TS-y", "TS-x"))
+        U(Ustalenie("A" if et > 1 else "C", "Usztywnienie (tarcze) ścian szkieletowych — OSB/3 15 mm",
+                    f"Metoda A (PN-EN 1995-1-1 9.2.4.2), gwoździe {f(GW_D, 1)}×{f(GW_L, 0)} co {f(GW_S * 1000, 0)} mm [ZAŁ]: "
+                    f"η = {pct(W['TS-y'].eta)} (szczyty + ściana C) i {pct(W['TS-x'].eta)} (ściany podłużne). "
+                    f"Siła w kotwie narożnej do {f(max(t[6] for t in self.tarcze), 1)} kN.",
+                    "W PT: rozstaw gwoździ na obwodzie arkuszy, kotwy narożne (hold-down) na końcach pasm, kotwy podwalin "
+                    "na ścinanie, tarcza dachu (WF 80 nie jest tarczą — wiatrownice / stężenia połaci).", "§5.6"))
+        zs = W["ZS-1"]
+        U(Ustalenie("A" if zs.eta > 1 else "B", "Zastrzały werandy — brak w modelu",
+                    f"Słupy werandy stoją przegubowo na podstawach stalowych; wzdłuż {self.bB1['id']} bez zastrzałów weranda "
+                    f"jest mechanizmem (K-B4). Zastrzały 10×10 w przęsłach skrajnych (geometria z wizualizacji) z siłą "
+                    f"H_k = {f(self.zastrz['Hk'], 1)} kN: η = {pct(zs.eta)}; podstawa {W['ST-1'].przekroj}: η = {pct(W['ST-1'].eta)}.",
+                    "Dodać zastrzały do modelu (rysunki KD-AR, IFC) i do PT; połączenia zastrzał–słup i zastrzał–belka "
+                    "(wręby + śruby/łączniki na rozciąganie przy zmianie kierunku wiatru).", "§5 poz. ZS-1, ST-1"))
+        wx = W["XPS"]
+        rx = max(self.xps_wyn, key=lambda r: r["eta"])
+        U(Ustalenie("B" if wx.eta > 1 else "C", "Docisk płyty do XPS pod słupkami i ścianami",
+                    f"Rozkład 45° przez płytę {f(self.plyta['h'] * 100, 0)} cm: σ_d do {f(rx['sd'], 0)} kPa ({rx['el']}) "
+                    f"wobec f_cd = {f(F_CD_XPS, 0)} kPa [ZAŁ] (η = {pct(wx.eta)}).",
+                    ("Pod słupkami: pogrubienie płyty / XPS 500 lub 700 w pasie pod ścianą / płyta sprężysta na podłożu "
+                     "w PT." if wx.eta > 1 else
+                     "Potwierdzić w PT (płyta sprężysta na podłożu, przebicie pod słupkami, zbrojenie pasm pod ścianami)."),
+                    "§4.3"))
         for wid, bid, x0, x1 in self.pod_dzialowe:
             x, wf = self.wfin[bid]
             m = (x >= x0 - 0.10) & (x <= x1 + 0.10)       # szerokość ścianki + zapas (ścianka poprzeczna = punkt)
@@ -1404,9 +1864,11 @@ class Weryfikacja:
                         "Murłaty werandy dochodzą do lica ściany poniżej jej korony — oparcie wyłącznie na łączniku.",
                         "Wieszak stalowy do słupka ściany lub słupek pod belką w ścianie; reakcja "
                         f"G {f(R[k][0], 1)} kN + S {f(R[k][1], 1)} kN.", f"§5 poz. {self.bB2['id']}"))
-        U(Ustalenie("C", "Brak danych geotechnicznych",
-                    "Nośność bloków policzona dla przykładowego gruntu (piasek średni, φ' = 33°) — brak opinii geotechnicznej.",
-                    "Opinia geotechniczna (kat. I) przed projektem budowlanym; sprawdzić poziom wody gruntowej.", "§4"))
+        U(Ustalenie("B", "Brak danych geotechnicznych, płytka woda gruntowa",
+                    f"Opór podłoża pod stopami werandy q_Rd = {f(Q_RD_STOPY, 0)} kPa i XPS na pospółce zagęszczonej przyjęte "
+                    "[ZAŁ]; teren: pierwszy poziom wodonośny ≤ 1 m p.p.t. (ONGEO) — spód stóp −1,30 może być pod ZWG.",
+                    "Opinia geotechniczna (kat. I) z ZWG przed projektem budowlanym; przy ZWG nad spodem stóp — wypór (§4.2), "
+                    "drenaż opaskowy i warstwa odcinająca pod płytą.", "§4"))
 
     # ================================================================ raport
     def raport(self) -> str:
@@ -1444,38 +1906,45 @@ class Weryfikacja:
           f"płatwie {self.bPW['id']}/{self.bPE['id']}/{self.bPKW['id']} stoją na stolcach, a murłaty i belka czołowa na słupach. "
           "Każda belka ma w modelu jawnie zapisane podpory. Rysunki, model 3D i IFC wygenerowano ponownie.")
         zle = [w for w in self.wyniki if w.eta > 1]
+        st_ = self.raw["stropy"][0]
+        z_suf = st_["wierzch"] - st_["grubosc"]
         A(f"2. **Płatwie pośrednie z drewna klejonego {self.sek(bS)[2]} {ozn(bS['b'], bS['h'])} zamiast 12×20 z koncepcji** "
           f"przenoszą przęsło {f(self.xC - self.xA)} m bez słupa w pokoju dziennym (η = {pct(Wd[bS['id']].eta)} / "
-          f"{pct(Wd[bN['id']].eta)}). Spód płatwi +{f(bS['spod'], 3)} mieści się nad sufitem +2,70. Płatew kalenicowa "
-          f"12×20 C24: η = {pct(Wd[bK['id']].eta)}. "
+          f"{pct(Wd[bN['id']].eta)}). Spód płatwi +{f(bS['spod'], 3)} = sufit +{f(z_suf)}. Płatew kalenicowa "
+          f"{ozn(bK['b'], bK['h'])} {self.sek(bK)[2]}: η = {pct(Wd[bK['id']].eta)}. Krokwie: η = {pct(Wd['KR-1'].eta)} "
+          f"(dach główny) / {pct(Wd['KR-2'].eta)} (weranda). "
           + ("Wszystkie sprawdzone pozycje spełniają warunki." if not zle else
              "**Niespełnione: " + ", ".join(f"{w.id} {pct(w.eta)}" for w in zle) + ".**"))
-        Ds = [b_["D"] for b_ in self.bloki_wyn]
-        Bb, Hb = self.bloki_wyn[0]["wym"]
-        A(f"3. Bloki werandy {f(Bb * 100, 0)}×{f(Bb * 100, 0)}×{f(Hb * 100, 0)} "
-          f"ze spodem {f(self.bloki_wyn[0]['spod'])}: D = {f(min(Ds))}…{f(max(Ds))} m "
-          + ("≥" if min(Ds) >= H_Z else "<") + f" h_z = {f(H_Z)} m.")
-        A("4. W projekcie konstrukcji zostaje: węzły (wieszaki płatwi werandy, stolce na nadprożach, kotwy słupów i "
-          "podwalin), krokwie koszowe, nośność tarczowa ścian i opinia geotechniczna (ustalenia B i C).")
+        Ds = [b_["D"] for b_ in self.stopy_wyn + self.stopy_fp]
+        B_, H_, Bt, _Ht = self.stopy_wyn[0]["wym"]
+        A(f"3. **Posadowienie v0.3:** płyta {self.plyta['id']} ocieplona (XPS pod płytą, opaska przeciwmrozowa) — docisk do XPS "
+          f"η = {pct(Wd['XPS'].eta)}. Weranda na stopach {ozn(B_, B_)}×{f(H_ * 100, 0)} z trzonami {ozn(Bt, Bt)} "
+          f"(spód {f(self.stopy_wyn[0]['spod'])}): D = {f(min(Ds))}…{f(max(Ds))} m "
+          + ("≥" if min(Ds) >= H_Z - 1e-3 else "<") + f" h_z = {f(H_Z)} m (teren projektowany), docisk η = {pct(Wd['FS'].eta)} "
+          f"(q_Rd [ZAŁ]), stopy pomostu η = {pct(Wd['FP'].eta)}. Tarcze ścian z OSB/3: η = {pct(Wd['TS-y'].eta)} / "
+          f"{pct(Wd['TS-x'].eta)}.")
+        A(f"4. **Zastrzały werandy nie są elementem modelu** (tylko wizualizacja). Przy przyjętych 10×10 w przęsłach skrajnych "
+          f"η = {pct(Wd['ZS-1'].eta)} — trzeba je wprowadzić do modelu i rysunków. W projekcie konstrukcji zostaje też: "
+          "węzły (wieszaki płatwi werandy, stolce na nadprożach, łańcuch kotwień na ssanie), krokwie koszowe, kotwy "
+          "tarcz i opinia geotechniczna z ZWG (ustalenia B i C).")
         A("")
-        A("### 1.1 Korekty wprowadzone w modelu (wersja 0.2) po weryfikacji z 2026-12-06")
+        A(f"### 1.1 Korekty w modelu w. {meta['wersja']} (audyt przed zgłoszeniem) — wpływ na konstrukcję")
         A("")
-        A("- Krokwie 8×20 w warstwach dachu (DSP1, DSP2). Ciężar dachówki w koronkę wynosi teraz 0,95 kN/m².")
-        A(f"- Płatwie pośrednie {bS['id']}/{bN['id']} to {self.sek(bS)[2]} {ozn(bS['b'], bS['h'])}, płatew kalenicowa "
-          f"{bK['id']} to C24 {ozn(bK['b'], bK['h'])}. Płatwie są wysunięte pod okapy szczytów.")
-        A("- Pod płatwiami stoją słupki 14×14 w szczytach A i D oraz w ścianie C. Nad oknami O0-03, O0-04 i O0-07 są stolce "
-          "na nadprożach. Słupek w osi B nie jest potrzebny.")
-        A(f"- Ściana C jest nośna ({self.sciany['S0-05']['przegroda']}, "
-          f"{f(sum(x['d'] for x in self.prz[self.sciany['S0-05']['przegroda']]['warstwy']) * 100, 1)} cm). Powierzchnie "
-          "pomieszczeń przeliczono.")
-        A(f"- Weranda: płatwie {self.bPW['id']}/{self.bPE['id']} (osie B, C) i płatew kalenicowa {self.bPKW['id']} stoją na "
-          f"stolcach na {self.bB1['id']} i w ścianie S0-01. Belki {self.bB1['id']}–{self.bB3['id']} obniżono do "
-          f"+{f(self.bB1['spod'])}, żeby nie kolidowały z krokwiami 8×20. Murłaty i płatwie werandy wysunięto pod okap szczytu.")
-        A("- Ściana S0-01 w strefie dachu poprzecznego jest teraz szczytem pod połacią werandy. Wcześniej trójkąt nad "
-          "jej koroną był otwarty między wnętrzem a werandą.")
-        A("- Sufit płaski +2,70 biegnie między płatwiami pośrednimi, jak w przekroju koncepcji. Bloki werandy mają "
-          f"{f(self.bloki_wyn[0]['wym'][1] * 100, 0)} cm wysokości i spód {f(self.bloki_wyn[0]['spod'])}, a pomost "
-          f"{f(self.raw['tarasy'][0]['grubosc'] * 100, 0)} cm grubości.")
+        A(f"- Ściana SZ1: płyta WF 160 od zewnątrz zamiast DWD 16, OSB/3 15 mm od wewnątrz jako tarcza, słupki "
+          f"{ozn(*SL_STUD)} co ≤ {f(ROZ_SLUPKOW, 3)} m; ciężar z warstw modelu {f(G_SCIANA)} kN/m². Ściana C (SW1) też z OSB/3.")
+        A(f"- Dach DSP1: WF 80 nad krokwiami + membrana, kontrłaty 40×60; pokrycie: dachówka ceramiczna płaska zakładkowa "
+          f"{f(G_DACHOWKA)} kN/m² (zamiast karpiówki 0,95 kN/m² — wymaga ≈ 30°). Spód krokwi bez zmian; okap "
+          f"+{f(float(_POL['N']['z_okap']))}, kalenica +{f(self.dach.z_top(1.0, self.y_kal))}, połacie werandy "
+          f"{f(KAT_W, 1)}°. Ciężar dachu: {f(G_DACH, 3)} kN/m² połaci (dom), {f(G_WER, 3)} kN/m² (weranda, okapy).")
+        A(f"- Posadowienie: płyta {self.plyta['id']} ŻB {f(self.plyta['h'] * 100, 0)} cm ocieplona (wierzch {f(Z_PLYTA, 3)}, "
+          "XPS 2×10, pospółka 30 cm, opaska XPS) zamiast płyty z żebrami — słupki i ściany stoją bezpośrednio na płycie "
+          "(§4.3). ±0,00 = 81,80 m n.p.m. (v0.2: 81,55); teren projektowany −0,45.")
+        A(f"- Weranda: słupy 14×14 od +{f(self.wer_sl[0]['z_od'])} na podstawach stalowych RK 100×100×5 "
+          f"({self.podstawa_pod(self.wer_sl[0])}–{self.podstawa_pod(self.wer_sl[-1])}) z trzonów stóp "
+          f"{ozn(B_, B_)} (spód {f(self.stopy_wyn[0]['spod'])}) zamiast bloków; pomost "
+          f"{f(self.raw['tarasy'][0]['grubosc'] * 100, 1)} cm na legarach (przedni na wspornikach podstaw, tylny na stopach FP).")
+        A("- Stolce nad oknami i drzwiami stoją na nadprożach 14×20 (spód stolca = nadproże + 0,20). Bez zmian w v0.3: "
+          "więźba (krokwie 8×20, płatwie, słupki), podpory belek i schemat werandy z wersji 0.2.")
         A("")
         A("| # | Waga | Temat | Ustalenie | Zalecenie | Odn. |")
         A("|---|---|---|---|---|---|")
@@ -1506,10 +1975,12 @@ class Weryfikacja:
         A("Stan „zmiana” oznacza świadomą korektę koncepcji wynikającą z weryfikacji (§1.1, §5.4).")
         A("")
         # ---- §4 fundamenty
-        A("## 4. Fundamenty — głębokość posadowienia i bloki werandy")
+        A("## 4. Posadowienie — przemarzanie, stopy werandy, docisk płyty do XPS")
         A("")
-        A(f"Strefa przemarzania I (Lubrza, pow. świebodziński): h_z = {f(H_Z)} m (PN-81/B-03020). Teren z mapy DXF "
-          "(dzialka.yaml), po zewnętrznej stronie fundamentu.")
+        A("### 4.1 Głębokość posadowienia")
+        A("")
+        A(f"Strefa przemarzania I (Lubrza, pow. świebodziński): h_z = {f(H_Z)} m (PN-81/B-03020). Teren projektowany "
+          "(`dzialka.yaml`, `teren.w_widokach`), najniższy w promieniu 0,30 m od krawędzi stopy.")
         A("")
         A("| Element | Teren | Spód | D | Wymaganie | Stan | Uwagi |")
         A("|---|---|---|---|---|---|---|")
@@ -1520,19 +1991,42 @@ class Weryfikacja:
             zt, D = self.fund_D[k.id]
             A(f"| `{k.id}` | {f(zt)} | {f(self.fund[k.id]['spod'])} | {f(D)} | {k.wymaganie} | {st} | {k.uwagi} |")
         A("")
-        Bb, Hb = self.bloki_wyn[0]["wym"]
-        A(f"**Bloki {f(Bb * 100, 0)}×{f(Bb * 100, 0)}×{f(Hb * 100, 0)} pod słupami werandy:** nośność podłoża wg PN-EN 1997-1 zał. D (DA2*, γ_R;v = 1,4) dla "
-          "przykładowego gruntu: piasek średni, φ' = 33°, γ = 18,5 kN/m³ [ZAŁ — brak badań]. Odrywanie: wiatr od spodu "
-          f"na dach werandy c_f = −0,9 [ZAŁ], q_p = {f(QP, 3)} kN/m².")
+        A("### 4.2 Stopy werandy — docisk i odrywanie")
         A("")
-        A("| Słup | Blok | D [m] | V_d [kN] | σ [kPa] | R_d [kN] | η | 0,9·G − 1,5·W↑ [kN] |")
-        A("|---|---|---|---|---|---|---|---|")
-        for b in self.bloki_wyn:
-            A(f"| {b['slup']} | {b['blok']} | {f(b['D'])} | {f(b['Vd'], 1)} | {f(b['sigma'], 0)} | {f(b['Rd'], 1)} | "
-              f"{pct(b['eta'])} | {f(b['Nup'], 1)} {'(docisk)' if b['Nup'] > 0 else '(**odrywanie — kotwy**)'} |")
+        A(f"Docisk: σ_d = V_d / B² ≤ q_Rd = {f(Q_RD_STOPY, 0)} kPa [ZAŁ — brak badań; do potwierdzenia opinią]; V_d — dach "
+          f"(łańcuch §5), pomost (g + q = {f(Q_POMOST, 1)} kN/m²), podstawa, trzon, stopa i grunt nad odsadzkami "
+          f"({f(GAM_GRUNT, 0)} kN/m³). Odrywanie: ssanie dachu werandy c_p,net = −1,55, w pasie krawędzi czołowej (d/10) "
+          f"−2,06 (audyt, część A), q_p = {f(QP, 3)} kN/m², A — powierzchnia zbierania słupa; T_d = 1,5·W↑ − 0,9·G_dachu "
+          "(połączenie słup ↔ podstawa), stopa: 0,9·G − 1,5·W↑ (bez i z wyporem wody przy ZWG w poziomie terenu [ZAŁ]).")
         A("")
-        A("Słupy werandy kotwić do bloków stalowymi kotwami (np. podstawa słupa na trzpieniu) — przekładka z papy nie "
-          "przenosi sił poziomych.")
+        A("| Słup | Stopa | D [m] | G_k [kN] | S_k; Q_k [kN] | V_d [kN] | σ_d [kPa] | η | A [m²] | W↑_k [kN] | T_d kotwy [kN] | "
+          "0,9G − 1,5W↑ [kN] | z wyporem [kN] |")
+        A("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+        for b in self.stopy_wyn:
+            A(f"| {b['slup']} | {b['stopa']} | {f(b['D'])} | {f(b['G'], 1)} | {f(b['S'], 1)}; {f(b['Q'], 1)} | {f(b['Vd'], 1)} | "
+              f"{f(b['sigma'], 0)} | {pct(b['eta'])} | {f(b['A_tr'], 2)} | {f(b['W'], 2)} | "
+              f"{f(b['T_kotwy'], 1) if b['T_kotwy'] > 0 else '— (docisk)'} | {f(b['N_fund'], 1)} | {f(b['N_fund_w'], 1)} |")
+        A("")
+        A("| Stopa pod legarem | D [m] | G_k [kN] | Q_k [kN] | V_d [kN] | σ_d [kPa] | η |")
+        A("|---|---|---|---|---|---|---|")
+        for b in self.stopy_fp:
+            A(f"| {b['stopa']} | {f(b['D'])} | {f(b['G'], 1)} | {f(b['Q'], 1)} | {f(b['Vd'], 1)} | {f(b['sigma'], 0)} | {pct(b['eta'])} |")
+        A("")
+        A("Słupy werandy kotwić do podstaw na rozciąganie (łańcuch K-B5); podstawy — blacha z kotwami wklejanymi w trzonie. "
+          "Przekładka z papy pod legarem nie przenosi sił poziomych — kątowniki do trzonów FP.")
+        A("")
+        A("### 4.3 Płyta ocieplona — docisk do XPS 300")
+        A("")
+        A(f"Rozkład 45° przez płytę {f(self.plyta['h'] * 100, 0)} cm (szerokość b + 2h; przy krawędzi płyty ograniczona do "
+          f"odległości od krawędzi) [UPR — płyta sprężysta na podłożu rozkłada szerzej]; + ciężar płyty i podłogi oraz "
+          f"q = {f(Q_PODLOGA, 1)} kN/m². f_cd = {f(F_CD_XPS, 0)} kPa [ZAŁ: XPS 300 — wytrzymałość długotrwała przy pełzaniu "
+          "≤ 2 % w 50 lat, wg DWU producenta].")
+        A("")
+        A("| Miejsce | Opis | Pole [m²] | σ_k [kPa] | σ_d [kPa] | η |")
+        A("|---|---|---|---|---|---|")
+        for r in self.xps_wyn:
+            A(f"| `{r['el']}` | {r['opis']} | {f(r['A'], 3)} | {f(r['sk'], 0)} | {f(r['sd'], 0)} | "
+              f"{'**' + pct(r['eta']) + '**' if r['eta'] > 1 else pct(r['eta'])} |")
         A("")
         # ---- §5 statyka
         A("## 5. Orientacyjne sprawdzenie nośności ustroju (model w. " + meta["wersja"] + ")")
@@ -1574,7 +2068,10 @@ class Weryfikacja:
         A(f"- Weranda: krokwie {ozn(SL_KR[0], self.h_kr_w)} co {f(ROZ_KR_W)} m na murłatach {self.bB2['id']}/{self.bB3['id']}, "
           f"płatwiach {self.bPW['id']}/{self.bPE['id']} i płatwi kalenicowej {self.bPKW['id']}. Płatwie werandy oparto na "
           f"stolcach na belce czołowej {self.bB1['id']} i w ścianie S0-01, a ich końce na wieszakach przy płatwiach "
-          f"{bS['id']}/{bK['id']}. Kosze przyjęto z krokwi 2×8×20 [ZAŁ].")
+          f"{bS['id']}/{bK['id']}. Kosze przyjęto z krokwi 2×8×20 [ZAŁ]. Słupy werandy stoją na podstawach stalowych "
+          f"(poz. ST-1), usztywnienie wzdłuż {self.bB1['id']} — zastrzały (poz. ZS-1, przyjęte [ZAŁ]); pomost — poz. PM-1…PM-3.")
+        A(f"- Ściany: słupki {ozn(*SL_STUD)} co {f(ROZ_SLUPKOW, 3)} m na podwalinie na płycie (poz. SC-OK), tarcze z OSB/3 "
+          "(poz. TS-y, TS-x); posadowienie — poz. XPS, FS, FP (§4).")
         A("- Elementy z dopiskiem [ZAŁ] nie są zwymiarowane w koncepcji. Przyjęte wartości to minimum, przy którym układ "
           "się zamyka.")
         A("")
@@ -1590,7 +2087,8 @@ class Weryfikacja:
         A("")
         A("Przekrój 12×20 C24 z koncepcji nie przenosi przęsła A–C. Słupek w osi B rozwiązywałby problem, ale stałby w "
           "pokoju dziennym (płatew S) i w holu przy łazience (płatew N). Przyjęto więc płatew z drewna klejonego bez "
-          "słupka, o przekroju, który mieści się nad sufitem +2,70.")
+          f"słupka; sufit płaski +{f(self.raw['stropy'][0]['wierzch'] - self.raw['stropy'][0]['grubosc'])} leży na jej "
+          "dolnej krawędzi.")
         A("")
         A("| Płatew | Wariant | Klasa | Przekrój | η_max | Miarodajne |")
         A("|---|---|---|---|---|---|")
@@ -1615,15 +2113,23 @@ class Weryfikacja:
                 A("")
                 A(f"*{u}*")
             A("")
-        A("### 5.6 Usztywnienie budynku (tarcze ścian)")
+        A("### 5.6 Usztywnienie budynku (tarcze ścian z OSB/3)")
         A("")
-        A("| Kierunek wiatru | A [m²] | F_d [kN] | Σ L ścian bez otworów [m] | Zapotrzebowanie [kN/m] |")
-        A("|---|---|---|---|---|")
-        for opis, Aw, Fd, Le, q in self.tarcze:
-            A(f"| {opis} | {f(Aw, 1)} | {f(Fd, 1)} | {f(Le, 2)} | {f(q, 2)} |")
+        g = self.gwozdz
+        A(f"PN-EN 1995-1-1 9.2.4.2, metoda A: OSB/3 {f(g['t1'], 0)} mm od wewnątrz, gwoździe gładkie {f(GW_D, 1)}×{f(GW_L, 0)} "
+          f"co {f(GW_S * 1000, 0)} mm na obwodzie arkusza [ZAŁ]. Łącznik (8.6): f_h,1 = {f(g['fh1'], 1)} MPa (OSB, 8.22), "
+          f"f_h,2 = {f(g['fh2'], 1)} MPa (C24), F_v,Rk = {f(g['FvRk'], 3)} kN (tryb ({g['tryb']}), bez efektu liny), "
+          f"k_mod = {f(g['kmod'], 2)}, γ_M = 1,3 → F_f,Rd = {f(g['FfRd'], 3)} kN; ×1,2 (9.2.4.2(5)) / s → "
+          f"{f(g['qv'], 2)} kN/m. Pasma ścian między otworami: b_i ≥ h/4, c_i = min(1; b_i/b_0), b_0 = h/2; pasma z otworami "
+          "pominięte.")
         A("")
-        A("Nośność tarczowa ścian z poszyciem DWD 16 mm — do potwierdzenia wg ETA producenta płyty i łączników "
-          "(c_pe,D − c_pe,E = 1,1 [UPR]).")
+        A("| Kierunek wiatru | A [m²] | F_v,Ed [kN] | Σ b_i·c_i [m] | F_v,Ed/Σ [kN/m] | F_v,Rd [kN] | η | Kotwa narożna T_d [kN] |")
+        A("|---|---|---|---|---|---|---|---|")
+        for opis, Aw, Fd, Le, q, FvRd, Td in self.tarcze:
+            A(f"| {opis} | {f(Aw, 1)} | {f(Fd, 1)} | {f(Le, 2)} | {f(q, 2)} | {f(FvRd, 1)} | {pct(Fd / FvRd)} | {f(Td, 1)} |")
+        A("")
+        A("c_pe,D − c_pe,E = 1,1 [UPR]; siła z wysokości ściany i połowy wysokości dachu przypisana w całości tarczom "
+          "(zachowawczo). Tarcza dachu: WF 80 i dachówka nie tworzą tarczy — wiatrownice / stężenia połaci w PT.")
         A("")
         A("### 5.7 Punkty podparcia na ścianach (stolce, końce płatwi, kosze)")
         A("")
@@ -1646,19 +2152,23 @@ class Weryfikacja:
         A("- przyjmuje strefę śniegową 2 i D_min = 1,0 m z innego projektu (dla Lubrzy: strefa I, h_z = 0,8 m — §4).")
         A("")
         A("W pierwszej wersji modelu trafny był tylko jego wniosek o zbyt płytkich blokach werandy. Skorygowano je w "
-          "wersji 0.2.")
+          "wersji 0.2, a w wersji 0.3 bloki zastąpiono stopami z trzonami i podstawami stalowymi (§4.2).")
         A("")
         A("## 7. Dalsze kroki")
         A("")
-        A("1. Projekt konstrukcji z obliczeniami połączeń:")
+        A("1. Model: dodać zastrzały werandy (płaszczyzna B1 i boczne) — dziś są tylko w wizualizacji; poz. ZS-1 liczona "
+          "dla przekroju przyjętego.")
+        A("2. Projekt konstrukcji z obliczeniami połączeń:")
         A("   - wieszaki płatwi werandy przy płatwiach głównych;")
         A("   - stolce na nadprożach;")
-        A("   - kotwy słupów werandy i podwalin;")
-        A("   - zastrzały werandy, krokwie koszowe, kleszcze.")
-        A("2. Nośność tarczowa ścian: potwierdzić z ETA płyty DWD albo dodać poszycie OSB (§5.6).")
-        A("3. Opinia geotechniczna, a po niej sprawdzenie bloków i żeber na rzeczywistym gruncie.")
-        A("4. Ścianki S0-07 i S0-08 pod płatwią: szczelina ugięciowa i mocowanie przesuwne.")
-        A("5. Po każdej zmianie modelu ponownie wygenerować rysunki, IFC i tę weryfikację (README → „Odtworzenie”).")
+        A("   - łańcuch kotwień na ssanie: krokwie ↔ B1/murłaty ↔ słupy ↔ podstawy ↔ trzony (§4.2);")
+        A("   - kotwy podwalin i kotwy narożne tarcz (§5.6), wsporniki legara przedniego na podstawach;")
+        A("   - zastrzały werandy, krokwie koszowe, kleszcze, stężenia połaci.")
+        A("3. Płyta ocieplona: płyta sprężysta na XPS (docisk pod słupkami, przebicie, zbrojenie pasm pod ścianami), "
+          "opaska przeciwmrozowa wg PN-EN ISO 13793 (§4.1, §4.3).")
+        A("4. Opinia geotechniczna z ZWG, a po niej sprawdzenie stóp (docisk, wypór) i podłoża płyty na rzeczywistym gruncie.")
+        A("5. Ścianki S0-07 i S0-08 pod płatwią: szczelina ugięciowa i mocowanie przesuwne.")
+        A("6. Po każdej zmianie modelu ponownie wygenerować rysunki, IFC i tę weryfikację (README → „Odtworzenie”).")
         A("")
         return "\n".join(L)
 
@@ -1671,7 +2181,9 @@ class Weryfikacja:
                          warunki=[dict(opis=c[0], efekt=c[1], nosnosc=c[2], eta=round(c[3], 3), podstawa=c[4]) for c in w.warunki])
                     for w in self.wyniki],
             warianty={k: [dict(opis=o, klasa=kl, przekroj=s, eta=round(e, 3)) for o, kl, s, e, _ in v] for k, v in self.warianty.items()},
-            bloki=self.bloki_wyn)
+            stopy=self.stopy_wyn, stopy_pomostu=self.stopy_fp, xps=self.xps_wyn,
+            tarcze=[dict(opis=t[0], A=t[1], F_Ed=t[2], suma_bc=t[3], F_Rd=t[5], T_kotwy=t[6]) for t in self.tarcze],
+            zastrzaly=self.zastrz)
 
 
 CSS = """
