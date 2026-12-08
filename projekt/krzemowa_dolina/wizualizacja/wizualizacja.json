@@ -6,7 +6,7 @@
     "pos": [
      -6.599999904632568,
      -8.899999618530273,
-     2.1216063499450684
+     1.719445824623108
     ],
     "target": [
      4.4,
@@ -26,9 +26,9 @@
     "rozmiar": 0.8,
     "prog": 0.9,
     "look": "AgX - High Contrast",
-    "ekspozycja_EV": -2.38
+    "ekspozycja_EV": -2.26
    },
-   "czas_s": 1587.0
+   "czas_s": 2086.6
   },
   {
    "plik": "wiz_02_weranda.png",
@@ -36,7 +36,7 @@
     "pos": [
      7.599999904632568,
      -9.399999618530273,
-     1.1999938488006592
+     0.986370861530304
     ],
     "target": [
      3.6,
@@ -56,9 +56,9 @@
     "rozmiar": 0.8,
     "prog": 0.9,
     "look": "AgX - High Contrast",
-    "ekspozycja_EV": -2.91
+    "ekspozycja_EV": -2.99
    },
-   "czas_s": 1521.8
+   "czas_s": 1590.4
   },
   {
    "plik": "wiz_03_dron_SE.png",
@@ -86,9 +86,9 @@
     "rozmiar": 0.8,
     "prog": 0.9,
     "look": "AgX - High Contrast",
-    "ekspozycja_EV": -3.5
+    "ekspozycja_EV": -3.69
    },
-   "czas_s": 1422.8
+   "czas_s": 1555.6
   }
  ],
  "rozdzielczosc": [
@@ -96,6 +96,6 @@
   1500
  ],
  "probki": 128,
- "czas_s": 4535.8,
+ "czas_s": 5237.2,
  "silnik": "Blender 5.3.0 / Cycles CPU"
 }
