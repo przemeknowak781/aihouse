@@ -82,7 +82,8 @@ uzbrojenie:
     - [43.76, -2.53]
     - [43.2, -8.13]
     - [42.39, -21.15]
-    opis: napowietrzna linia SN 15 kV — pas technologiczny 15 m (MPZP § 17) wolny od budynków na pobyt ludzi
+    opis: kabel elektroenergetyczny nN (GESUT „eN”), przebieg wzdłuż granicy N/E poza działką; złącze „e” w narożniku SE — pas 15 m z MPZP § 17
+      nie dotyczy (brak linii SN)
 zielen:
 - id: Z1
   obrys:

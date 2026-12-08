@@ -487,7 +487,8 @@ def budynek() -> dict:
 GEO0 = (5526665.31, 5791308.94)      # narożnik SW działki 412/189 (PL-2000 strefa 5) = (0, 0) układu działki
 DZ_OBRYS = [(5526665.31, 5791308.94), (5526707.92, 5791315.13), (5526706.39, 5791326.34), (5526699.84, 5791343.06),
             (5526693.36, 5791345.89), (5526662.84, 5791333.94)]
-LINIA_SN = [[(5526633.75, 5791323.28), (5526640.05, 5791326.17), (5526661.89, 5791334.67), (5526679.85, 5791341.99),
+# kabel elektroenergetyczny nN (mapa DXF: warstwa GULEPR, opis „eN”; złącze „e” w narożniku SE) — linii SN brak
+LINIA_NN = [[(5526633.75, 5791323.28), (5526640.05, 5791326.17), (5526661.89, 5791334.67), (5526679.85, 5791341.99),
              (5526692.74, 5791346.54), (5526696.79, 5791344.66), (5526700.72, 5791342.85), (5526702.24, 5791338.59),
              (5526706.17, 5791328.42), (5526707.88, 5791319.71), (5526708.71, 5791315.15), (5526709.07, 5791306.41),
              (5526708.51, 5791300.81), (5526707.7, 5791287.79)]]
@@ -524,9 +525,9 @@ def dzialka() -> dict:
         "dzialka": {"nr": "412/189", "obreb": "Mostki (gm. Lubrza)", "pow": 1200,
                     "obrys": [loc(p) for p in DZ_OBRYS]},
         "teren": {"punkty": [loc(p) + [p[2]] for p in RZEDNE], "warstwice_co": 0.5},
-        "uzbrojenie": {"istniejace": [{"branza": "en", "linia": [loc(p) for p in LINIA_SN[0]],
-                                       "opis": "napowietrzna linia SN 15 kV — pas technologiczny 15 m (MPZP § 17) "
-                                               "wolny od budynków na pobyt ludzi"}]},
+        "uzbrojenie": {"istniejace": [{"branza": "en", "linia": [loc(p) for p in LINIA_NN[0]],
+                                       "opis": "kabel elektroenergetyczny nN (GESUT „eN”), przebieg wzdłuż granicy N/E poza działką; "
+                                               "złącze „e” w narożniku SE — pas 15 m z MPZP § 17 nie dotyczy (brak linii SN)"}]},
         "zielen": [{"id": "Z1", "obrys": [loc(p) for p in DZ_OBRYS], "typ": "trawnik"}],
         "obszar_oddzialywania": {"opis": "Obszar oddziaływania obiektu mieści się w granicach działki 412/189."},
     }

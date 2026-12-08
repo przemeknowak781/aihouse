@@ -6,12 +6,17 @@ Działka nr **412/189**, obręb Mostki, gm. Lubrza (MPZP: MN1). Budynek mieszkal
 są po korektach z weryfikacji z 2026-12-06. Opracowanie to model koncepcyjny i nie zastępuje projektu budowlanego ani
 projektu konstrukcji.
 
+**Audyt przed zgłoszeniem (2026-12-08):** w obecnym stanie domu **nie da się zgłosić**, choć tryb zgłoszenia jest dla
+niego właściwy (zalecany art. 29 ust. 1 pkt 1 PB). Blokady: brak projektu budowlanego, brak opinii geotechnicznej,
+intensywność zabudowy 0,047 < 0,05 (MPZP § 10 pkt 3), U ściany i dachu powyżej WT, EP z kozą i elektryczną c.w.u.
+powyżej 70. Szczegóły, warianty geometrii i plan działań — sekcja „Audyt przed zgłoszeniem” i folder `audyt/`.
+
 ## Źródła (folder Google Drive „Krzemowa dolina”)
 * `Adobe Scan 11 lis 2026.pdf` — rysunki podobnego rozwiązania (wskazane przez Inwestora jako wzór konstrukcji i wnętrza):
   rzut parteru, fundamenty, więźba, przekrój, elewacje S/W/E, instalacje. Ten sam plik pod linkiem Adobe z 06.12.2026.
 * `20261113_180156.jpg` — szkic perspektywiczny; `IMG-20261113-WA0032(1).jpg` — zdjęcie referencyjne (dom z werandą).
 * `Adobe Scan 13 lis 2026.pdf` — wypis i wyrys z MPZP; `Mostki 412-189 dxf.rar` — mapa do celów projektowych (DXF):
-  obrys działki, rzędne terenu, napowietrzna linia SN 15 kV.
+  obrys działki, rzędne terenu, kabel elektroenergetyczny nN i złącze w narożniku SE (linii SN na mapie nie ma).
 
 ## Model (jedno źródło prawdy)
 * `tools/krzemowa_dolina/buduj_model.py` — model parametryczny (wszystkie wymiary w nagłówku skryptu) →
@@ -88,6 +93,23 @@ Do rozstrzygnięcia w projekcie konstrukcji (ustalenia B i C raportu):
 Ogólny silnik `lamela.obliczenia.konstrukcja` dotyczy budynków murowano-żelbetowych i do tego domu się nie stosuje
 (uzasadnienie w §6 raportu). Raport nie zastępuje projektu konstrukcji.
 
+## Audyt przed zgłoszeniem (`audyt/`)
+Cztery niezależne części i raport zbiorczy z werdyktem:
+* `audyt_zgloszenie.md` / `.pdf` — raport zbiorczy: werdykt, porównanie ścieżek (art. 29 ust. 1 pkt 1 i 1a), warianty
+  geometrii G1–G4 (intensywność ≥ 0,05 i limit 70 m²), ustalenia według wag, rozstrzygnięcie rozbieżności, plan działań.
+* `czesci/A_konstrukcja.md` (układ konstrukcyjny), `B_posadowienie.md` (geotechnika, fundamenty), `C_izolacje.md`
+  (U, ciągłość izolacji, EP, wentylacja), `D_zgloszenie.md` (procedura, MPZP, odległości, dokumenty);
+  razem w `audyt_czesci_A-D.pdf`.
+
+Najważniejsze wnioski:
+* **Intensywność zabudowy.** Dom ma 56,25 m² powierzchni kondygnacji przy wymaganych ≥ 60,0 m². Weranda się nie liczy.
+  Zalecany wariant G1: płyta WF 160 mm od zewnątrz zamiast DWD daje obrys 9,29 × 6,54 = 60,7 m² i U ściany ≈ 0,15.
+* **Limit 70 m².** Dom z werandą ma 70,18 m² powierzchni zabudowy, więc wariant pkt 1a wymaga płytszej werandy
+  (≤ 2,05 m) i budynku gospodarczego (G4).
+* **Nowe WT.** Od 1.12.2026 obowiązują nowe WT (Dz.U. 2026 poz. 1579). Dawne można stosować przez oświadczenie inwestora
+  z art. 102a PB. Wymagania U i EP są w obu aktach takie same.
+* **Linia SN.** Na mapie DXF jest tylko kabel nN (warstwa GULEPR, opis „eN”). Opis „linia SN 15 kV” poprawiono.
+
 ## Wizualizacja fotorealistyczna (`wizualizacja/`)
 Blender 5 (moduł `bpy`, `pip install bpy`), Cycles CPU, niebo fizyczne ze Słońcem w położeniu astronomicznym dla daty i
 godziny widoku (z uwzględnieniem obrotu budynku na działce), teren z mapy DXF.
@@ -126,9 +148,10 @@ PYTHONPATH=src python3 tools/krzemowa_dolina/weryfikacja_konstrukcji.py --pdf   
 1. **Rzędna ±0,00** — koncepcja podaje 95,55 m n.p.m., a mapa DXF pokazuje teren 81–86 m n.p.m.; przyjęto 81,55.
 2. **Dach werandy** — szkic: 16° i szerokość 6,50 m, a więźba pokazuje kosze dochodzące do kalenicy głównej. Przyjęto
    wspólną wysokość kalenic, więc połacie werandy mają 17,6°.
-3. **Położenie domu na działce** — wstępne: wschodnia, płaska część (teren ~81,2), równolegle do granicy płd., poza pasem
-   15 m linii SN 15 kV (MPZP § 17) i ≥ 4 m od granic. Plik „mój plan działki” (link Adobe) nie był dostępny.
-4. Ściana zewnętrzna jak w rysunkach wzorcowych (wełna 14 cm) nie spełni WT 2021 (U ≤ 0,20) — do docieplenia w projekcie.
+3. **Położenie domu na działce** — wstępne: wschodnia, płaska część (teren ~81,2), równolegle do granicy płd., ≥ 4 m od granic
+   (pas 15 m z MPZP § 17 nie dotyczy — na mapie jest tylko kabel nN, linii SN brak). Plik „mój plan działki” (link Adobe) nie był dostępny.
+4. Ściana zewnętrzna jak w rysunkach wzorcowych (wełna 14 cm) nie spełni WT (U ≤ 0,20; to samo w WT z 2002 r. i w nowych
+   WT 2026), dach DSP1 też nie (U ≤ 0,15) — warianty docieplenia w audycie (C-01, C-02, §3).
 5. Nie modelowano: pojedynczych krokwi, krokwi koszowych, kleszczy, łat i kontrłat (to warstwy zastępcze połaci), a także
    zastrzałów, instalacji i rynien.
 6. **Słupek w osi B** — odrzucony na rzecz płatwi GL24h (decyzja z §5.4 raportu). Gdyby wrócić do płatwi 12×20 C24,
