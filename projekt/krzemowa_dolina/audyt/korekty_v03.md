@@ -81,7 +81,7 @@ Przyjęto warianty zalecane w audycie:
 |---|---|---|---|
 | B-02, B-03, D-17 | ±0,00 | **±0,00 = 81,80 m n.p.m.** (+0,25 względem v0.2). Teren istniejący przy budynku 81,20–81,30, projektowany 81,35 na nasypie niewysadzinowym. | do potwierdzenia niwelacją i opinią |
 | B-04 | głębokość posadowienia | Płyta ocieplona z opaską przeciwmrozową (PN-EN ISO 13793) zamiast żeber do −1,16. Żebra usunięto. Grubość i zasięg opaski wymiaruje się w PT. | rozwiązane wariantem z werdyktu B (pkt 3) |
-| B-05, B-06, K-B10 | podpory werandy | Stopy słupów 50×50×25 z trzonami 30×30, spód −1,30, pobocznica gładka, zasypka niewysadzinowa. Stopy legara tylnego 40×40. Słupy na stalowych podstawach ocynkowanych (rura 100×100×5, blacha 200×200×12 z kotwami), drewno ≥ 15 cm nad pomostem. | usunięte w modelu |
+| B-05, B-06, K-B10 | podpory werandy | Stopy słupów 50×50×25 z trzonami 30×30, spód −1,40, pobocznica gładka, zasypka niewysadzinowa. Stopy legara tylnego 40×40. Słupy na stalowych podstawach ocynkowanych (rura 100×100×5, blacha 200×200×12 z kotwami), drewno ≥ 15 cm nad pomostem. | usunięte w modelu |
 | B-10, D-12 | odwodnienie | Opaska żwirowa 0,5 m i spadek ≥ 2 % od budynku. Niecka NC-W przechwytuje spływ ze skarpy W. Niecka chłonna NC-SE 15 m², V = 4,5 m³ (dachy ≈ 95 m²), ≥ 3 m od fundamentu. Rury spustowe do studzienek SD1/SD2. | usunięte w PZT; chłonność do potwierdzenia opinią |
 | B-11 | zbrojenie | Opis płyty: C25/30, B500SP, siatki Ø10 co 15 górą i dołem, dozbrojenie pod ścianami — w PT. Uziom fundamentowy — w PT. | w PT |
 
@@ -92,7 +92,7 @@ Przyjęto warianty zalecane w audycie:
 | K-B1, K-B2 | system ścian, tarcze | Szkielet z poszyciem OSB/3 15 od wewnątrz (tarcze ścian zewnętrznych). Ściana nośna C (SW1) z OSB/3 — tarcza, kotwy do płyty. | usunięte w modelu, kotwy w PT |
 | K-C1 | płatew B6 | Płatwie pośrednie **GL28h 20×24** (były GL24h 20×20). | usunięte |
 | K-B9 | pomost | Kontrlegary 5×10 na sztorc, pomost 24,5 cm. Legar przedni na wspornikach stalowych podstaw słupów (obciążenie pomostu wliczone w stopy 50×50), legar tylny na osobnych stopach 40×40 poza opaską przeciwmrozową. | usunięte |
-| K-B4 | zastrzały werandy | Zastrzały w płaszczyźnie belki B1 i murłat B2/B3 — w wizualizacji i w obliczeniach; w modelu rysunkowym jeszcze ich nie ma. | częściowo (zob. §4) |
+| K-B4 | zastrzały werandy | Zastrzały 10×10 w płaszczyźnie belki B1 i murłat B2/B3 — w wizualizacji i w obliczeniach (η = 53 %). W modelu rysunkowym ich nie ma: schemat modelu nie obsługuje elementów pochyłych. | częściowo (zob. §4) |
 | K-B5 | ssanie dachu werandy | Opisany łańcuch kotwień: krokiew → belka → słup → podstawa stalowa → stopa. Wymiarowanie łączników w PT. | w PT |
 | K-B3, K-B6 | stężenia, odrywanie | Jętki 6×14, wiatrownice, oczep ciągły, łączniki krokwiowe, kotwy podwalin co ≤ 1,5 m, hold-down — opisane w modelu, nie modelowane. | w PT |
 | K-C5 | front werandy | Wybrano wariant z belką B1 i murłatami 14×20 na słupach. | usunięte |
@@ -120,7 +120,43 @@ Nowe arkusze PZT (`rysunki_pzt/`, tom `tom_PZT.pdf`) powstają z modelu działki
 
 ## 4. Weryfikacja konstrukcyjna v0.3
 
-_W trakcie przeliczania `tools/krzemowa_dolina/weryfikacja_konstrukcji.py` na modelu v0.3._
+Raport [`../konstrukcja/weryfikacja_spojnosci_konstrukcyjnej.md`](../konstrukcja/weryfikacja_spojnosci_konstrukcyjnej.md)
+(i `.pdf`) przeliczono na modelu v0.3. Skrypt czyta z modelu:
+- kąty dachu;
+- ciężary pokrycia i ścian;
+- płytę ocieploną;
+- stopy i podstawy werandy.
+
+Wynik: **0 ustaleń A, 6 B, 5 C**; kontrole geometrii: 105 OK, 0 błędów; **48 pozycji statycznych, wszystkie spełnione**.
+
+| Element | η |
+|---|---|
+| Krokwie (dach główny / weranda) | 9 % / 10 % |
+| Płatwie pośrednie GL28h 20×24 (B4 / B6) | 32 % / 38 % |
+| Płatew kalenicowa 12×20 C24 | 65 % |
+| Słupy i stolce | ≤ 32 % |
+| Nadproża pod stolcami | ≤ 27 % |
+| Tarcze ścian OSB/3 (szczyty ze ścianą C / podłużne) | 37 % / 19 % |
+| Kontrlegary pomostu 5×10 na sztorc | 50 % |
+| Zastrzały werandy 10×10 [ZAŁ] | 53 % |
+| Podstawa stalowa RK 100×100×5 | 13 % |
+| Docisk płyty do XPS 300 (pod słupkiem SL18) | 71 % |
+| Stopy słupów werandy 50×50 (docisk / odrywanie / odrywanie przy wyporze wody) | 42 % / 61 % / 83 % |
+| Stopy pod legarem 40×40 | 64 % |
+
+Po przeliczeniu **spód stóp werandy obniżono z −1,30 do −1,40**. Przy terenie −0,49 przy stopniach zapas ponad
+przemarzanie (h_z = 0,80 m) wynosił tylko 1–5 cm, teraz wynosi 11–15 cm.
+
+Ustalenia B do projektu konstrukcji:
+1. Łańcuch kotwień na ssanie dachu werandy: krokiew → belka → słup → podstawa → trzon. Siła w połączeniu słup–podstawa
+   do 2,0 kN.
+2. Siły skupione ze stolców na nadprożach: podwójne słupki przy ościeżach.
+3. Wieszaki płatwi werandy przy płatwiach głównych.
+4. Wymiarowanie krokwi koszowych (przyjęto 2×8×20).
+5. **Zastrzały werandy nie są elementem modelu.** Schemat modelu ma tylko belki poziome, a elementy pochyłe wymagają
+   rozszerzenia silnika `lamela`. Zastrzały są w wizualizacji i w obliczeniach. W PT trzeba je wrysować i zaprojektować
+   połączenia na rozciąganie.
+6. Brak danych geotechnicznych: q_Rd = 150 kPa i wytrzymałość XPS przyjęto [ZAŁ]; spód stóp może leżeć poniżej ZWG.
 
 ## 5. Warunki techniczne
 

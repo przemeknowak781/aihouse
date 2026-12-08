@@ -42,7 +42,7 @@ Szczegóły zawiera [`audyt/korekty_v03.md`](audyt/korekty_v03.md).
 | więźba | płatwiowo-kleszczowa: płatew kalenicowa 12×20 C24, płatwie pośrednie **20×24 GL28h** (±1,19 m od kalenicy), krokwie 8×20 C24 co 0,89 m (wydłużone o 0,144 m); słupki 14×14 w szczytach A, D i w ścianie C, nad oknami szczytów stolce na nadprożach |
 | weranda | słupy 14×14 od +0,13 na stalowych podstawach; belka czołowa i murłaty 14×20; płatwie werandy 12×20 na stolcach; pomost 24,5 cm (kontrlegary na sztorc) |
 | sufit | skosy od ścian do płatwi pośrednich, między płatwiami płaski |
-| posadowienie | **płyta fundamentowa ocieplona** ŻB 20 cm na XPS 2×10 i pospółce 30 cm, krawędź XPS 10, opaska przeciwmrozowa XPS 10 × 0,70 m; weranda na stopach 50×50 z trzonami 30×30 (spód −1,30) |
+| posadowienie | **płyta fundamentowa ocieplona** ŻB 20 cm na XPS 2×10 i pospółce 30 cm, krawędź XPS 10, opaska przeciwmrozowa XPS 10 × 0,70 m; weranda na stopach 50×50 z trzonami 30×30 (spód −1,40) |
 | ±0,00 | **81,80 m n.p.m.**; teren istniejący przy budynku 81,20–81,30, projektowany 81,35 (−0,45) |
 | pomieszczenia | pokój dzienny z holem 21,73 · kuchnia 4,98 · łazienka 3,80 · pokój 1 8,32 · pokój 2 8,35 m² (PU 47,18 m²) |
 | zabudowa / kubatura | 60,72 m² / 196,0 m³; intensywność 0,051; wysokość wg § 6 WT 4,25 m |
@@ -56,7 +56,7 @@ Szczegóły zawiera [`audyt/korekty_v03.md`](audyt/korekty_v03.md).
 3. **Płatwie pośrednie GL28h 20×24.** Mają mniejsze ugięcie płatwi B6, która niesie sufit.
 4. **Płyta fundamentowa ocieplona.** Płyta leży na nasypie, ±0,00 podniesiono z 81,55 na 81,80, a żebra usunięto.
    Drewno jest ≥ 35 cm nad terenem, izolacja obwodowa ma R = 2,94.
-5. **Weranda.** Słupy stoją na stalowych podstawach na stopach 50×50 (spód −1,30). Kontrlegary pomostu są na sztorc,
+5. **Weranda.** Słupy stoją na stalowych podstawach na stopach 50×50 (spód −1,40). Kontrlegary pomostu są na sztorc,
    a między pomostem a ścianą jest szczelina 2 cm.
 6. **Komin kozy** jest w polu między krokwiami. **Okna** są drewniane, trzyszybowe (U_w ≤ 0,82), a okna E i W mają
    okiennice.
@@ -123,7 +123,27 @@ Skrypt `tools/krzemowa_dolina/weryfikacja_konstrukcji.py` sprawdza model i konce
    - łańcuch reakcji: krokwie → płatwie → słupki → nadproża i fundamenty;
    - warianty płatwi pośrednich.
 
-Wyniki dla v0.3 — w trakcie przeliczania (raport w `konstrukcja/` dotyczy jeszcze v0.2).
+Wynik dla wersji 0.3:
+* **Kontrole geometrii:** 105 OK, 4 uwagi, 0 błędów. **Pozycje statyczne:** 48, wszystkie spełnione.
+* **Ustalenia:** 0 krytycznych (A), 6 istotnych (B), 5 drobnych (C).
+* **Wykorzystanie:**
+  * płatwie pośrednie GL28h 20×24: η = 32 % i 38 %;
+  * płatew kalenicowa: 65 %;
+  * krokwie: 9–10 %;
+  * tarcze OSB/3: 37 % i 19 %;
+  * docisk płyty do XPS: 71 %;
+  * stopy werandy: docisk 42 %, odrywanie przy wyporze wody 83 %;
+  * zastrzały werandy 10×10: 53 %.
+* **Stopy werandy** mają spód na −1,40, czyli 0,91–0,95 m pod terenem projektowanym (h_z = 0,80 m).
+
+Do rozstrzygnięcia w projekcie konstrukcji (ustalenia B i C raportu):
+* łańcuch kotwień na ssanie dachu werandy (siła słup–podstawa do 2,0 kN);
+* stolce na nadprożach i wieszaki płatwi werandy;
+* krokwie koszowe;
+* zastrzały werandy — są tylko w wizualizacji i obliczeniach, bo schemat modelu nie obsługuje elementów pochyłych;
+* kotwy tarcz i rozstaw gwoździ OSB;
+* ścianki S0-07 i S0-08 pod płatwią: szczelina i mocowanie przesuwne;
+* opinia geotechniczna z poziomem wody gruntowej.
 
 Ogólny silnik `lamela.obliczenia.konstrukcja` dotyczy budynków murowano-żelbetowych i do tego domu się nie stosuje
 (uzasadnienie w §6 raportu). Raport nie zastępuje projektu konstrukcji.

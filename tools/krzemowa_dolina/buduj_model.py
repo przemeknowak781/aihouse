@@ -136,7 +136,7 @@ MAT = {
     "ZB_C25": {"nazwa": "Żelbet C25/30, B500SP — płyta fundamentowa ocieplona 20 cm, siatki Ø10 co 15 cm górą i dołem, "
                         "pod ścianami i słupkami dozbrojenie wg PT",
                "lambda": 2.3, "rho": 2400, "cp": 1000, "mu": 130, "kreskowanie": "ZELBET", "kolor": "#b9b6ae", "ciezar": 25.0},
-    "BET_C25": {"nazwa": "Beton C25/30 — stopy 50×50 i 40×40 werandy z trzonami 30×30 / 25×25 (spód −1,30, pobocznica "
+    "BET_C25": {"nazwa": "Beton C25/30 — stopy 50×50 i 40×40 werandy z trzonami 30×30 / 25×25 (spód −1,40, pobocznica "
                          "gładka, zasypka niewysadzinowa)", "lambda": 2.0, "rho": 2400, "cp": 1000,
                 "mu": 130, "kreskowanie": "BETON", "kolor": "#bdbab2"},
     "XPS300": {"nazwa": "Polistyren ekstrudowany XPS 300 kPa (λ 0,034) — pod płytą 2×10 cm, krawędź płyty 10 cm, "
@@ -254,6 +254,7 @@ Z_POMOST = -0.02                       # wierzch pomostu werandy (próg drzwi 2 
 H_POMOST = 0.245                       # deska 2,5 + kontrlegary 5×10 na sztorc + legary 2×5×12 (K-B9)
 Z_SL_WER = 0.13                        # dół drewna słupów werandy — 15 cm nad pomostem (K-B8, B-08)
 Z_TRZON = -0.30                        # wierzch trzonów stóp werandy (≥ 15 cm nad terenem pod pomostem −0,45)
+Z_STOPA = -1.40                        # spód stóp werandy (h_z = 0,8 m od terenu −0,50 przy stopniach + zapas 10 cm)
 
 
 def spod_kr_main(y):
@@ -507,16 +508,17 @@ def budynek() -> dict:
     obwod("FX", 0.05, 0.10, z_posp, r3(Z_PLYTA - z_posp))          # XPS krawędzi płyty: od spodu pospółki do wierzchu płyty
     obwod("FO", 0.35, 0.70, r3(z_posp - 0.10), 0.10)                # opaska przeciwmrozowa pod krawędzią
     # weranda (B-05, B-06, K-B9): stopy słupów 50×50×25 z trzonem 30×30, stopy legara tylnego 40×40×20 z trzonem 25×25;
-    # spód −1,30 (≥ 0,95 m pod terenem); legar przedni na wspornikach stalowych podstaw słupów
+    # spód Z_STOPA = −1,40 (≥ 0,90 m pod terenem przy werandzie — zapas na przemarzanie ≥ 10 cm; weryfikacja v0.3);
+    # legar przedni na wspornikach stalowych podstaw słupów
     V_LEG = -0.95                                  # oś legara tylnego (poza opaską przeciwmrozową)
     z_leg = r3(Z_POMOST - H_POMOST)                # spód pomostu −0,265
     for i, u in enumerate(sl_u):
         for fid, v, b_st, h_st, b_tr, z_tr in ((f"FS{i + 1}", WER_SL_V, 0.50, 0.25, 0.30, Z_TRZON),
                                                (f"FP{i + 1}", V_LEG, 0.40, 0.20, 0.25, z_leg)):
-            fund.append({"id": fid, "os": [M(u - 0.001, v), M(u + 0.001, v)], "b": b_st, "h": h_st, "spod": -1.30,
+            fund.append({"id": fid, "os": [M(u - 0.001, v), M(u + 0.001, v)], "b": b_st, "h": h_st, "spod": Z_STOPA,
                          "mat": "BET_C25"})
-            fund.append({"id": fid + "T", "os": [M(u - 0.001, v), M(u + 0.001, v)], "b": b_tr, "h": r3(z_tr + 1.30 - h_st),
-                         "spod": r3(-1.30 + h_st), "mat": "BET_C25"})
+            fund.append({"id": fid + "T", "os": [M(u - 0.001, v), M(u + 0.001, v)], "b": b_tr, "h": r3(z_tr - Z_STOPA - h_st),
+                         "spod": r3(Z_STOPA + h_st), "mat": "BET_C25"})
     tarasy = [
         {"id": "T1", "obrys": R([(WER_U0, WER_V), (WER_U1, WER_V), (WER_U1, -DW - 0.02), (WER_U0, -DW - 0.02)]),
          "rzedna": Z_POMOST, "grubosc": H_POMOST,
@@ -587,7 +589,7 @@ def budynek() -> dict:
                            "przeciwmrozowa XPS 10 × 0,70 m (PN-EN ISO 13793 — wymiarowanie w PT); żebra v0.2 usunięte. "
                            "Drewno ≥ 35 cm nad terenem (K-B8, C-05). Wariant do potwierdzenia opinią geotechniczną.",
                            f"Weranda: słupy 14×14 od +{Z_SL_WER:.2f} na stalowych podstawach (SL22–SL26) z trzonów stóp "
-                           f"50×50 (spód −1,30); belka czołowa B1 i murłaty B2/B3 14×20 (spód +{Z_BELKI:.2f}); zastrzały "
+                           f"50×50 (spód −1,40); belka czołowa B1 i murłaty B2/B3 14×20 (spód +{Z_BELKI:.2f}); zastrzały "
                            "w płaszczyźnie B1 i B2/B3 (K-B4) — tylko w wizualizacji i obliczeniach; łańcuch kotwień na "
                            "ssanie (K-B5). Pomost 24,5 cm (kontrlegary na sztorc), szczelina 2 cm przy ścianie, "
                            "stopnie T2/T3 do terenu −0,50.",

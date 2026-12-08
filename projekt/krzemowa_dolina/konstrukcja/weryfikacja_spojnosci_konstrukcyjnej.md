@@ -12,7 +12,7 @@ Najważniejsze:
 
 1. **Model odwzorowuje ustrój nośny z koncepcji.** Dach jest płatwiowo-kleszczowy: płatew kalenicowa B5, płatwie pośrednie B4/B6 i 9 słupków lub stolców w szczytach i w ścianie C. Na werandzie płatwie B7/B8/B9 stoją na stolcach, a murłaty i belka czołowa na słupach. Każda belka ma w modelu jawnie zapisane podpory. Rysunki, model 3D i IFC wygenerowano ponownie.
 2. **Płatwie pośrednie z drewna klejonego GL28h 20×24 zamiast 12×20 z koncepcji** przenoszą przęsło 5,59 m bez słupa w pokoju dziennym (η = 32% / 38%). Spód płatwi +2,675 = sufit +2,66. Płatew kalenicowa 12×20 C24: η = 65%. Krokwie: η = 9% (dach główny) / 10% (weranda). Wszystkie sprawdzone pozycje spełniają warunki.
-3. **Posadowienie v0.3:** płyta PF1 ocieplona (XPS pod płytą, opaska przeciwmrozowa) — docisk do XPS η = 71%. Weranda na stopach 50×50×25 z trzonami 30×30 (spód −1,30): D = 0,81…0,85 m ≥ h_z = 0,80 m (teren projektowany), docisk η = 40% (q_Rd [ZAŁ]), stopy pomostu η = 62%. Tarcze ścian z OSB/3: η = 37% / 19%.
+3. **Posadowienie v0.3:** płyta PF1 ocieplona (XPS pod płytą, opaska przeciwmrozowa) — docisk do XPS η = 71%. Weranda na stopach 50×50×25 z trzonami 30×30 (spód −1,40): D = 0,91…0,95 m ≥ h_z = 0,80 m (teren projektowany, zapas 11–15 cm), docisk η = 42% (q_Rd [ZAŁ]), odrywanie od ssania η = 61% (przy wyporze wody 83%), stopy pomostu η = 64%. Tarcze ścian z OSB/3: η = 37% / 19%.
 4. **Zastrzały werandy nie są elementem modelu** (tylko wizualizacja). Przy przyjętych 10×10 w przęsłach skrajnych η = 53% — trzeba je wprowadzić do modelu i rysunków. W projekcie konstrukcji zostaje też: węzły (wieszaki płatwi werandy, stolce na nadprożach, łańcuch kotwień na ssanie), krokwie koszowe, kotwy tarcz i opinia geotechniczna z ZWG (ustalenia B i C).
 
 ### 1.1 Korekty w modelu w. 0.3 (audyt przed zgłoszeniem) — wpływ na konstrukcję
@@ -20,17 +20,17 @@ Najważniejsze:
 - Ściana SZ1: płyta WF 160 od zewnątrz zamiast DWD 16, OSB/3 15 mm od wewnątrz jako tarcza, słupki 6×14 co ≤ 0,625 m; ciężar z warstw modelu 0,75 kN/m². Ściana C (SW1) też z OSB/3.
 - Dach DSP1: WF 80 nad krokwiami + membrana, kontrłaty 40×60; pokrycie: dachówka ceramiczna płaska zakładkowa 0,50 kN/m² (zamiast karpiówki 0,95 kN/m² — wymaga ≈ 30°). Spód krokwi bez zmian; okap +2,58, kalenica +3,65, połacie werandy 18,2°. Ciężar dachu: 0,948 kN/m² połaci (dom), 0,746 kN/m² (weranda, okapy).
 - Posadowienie: płyta PF1 ŻB 20 cm ocieplona (wierzch −0,095, XPS 2×10, pospółka 30 cm, opaska XPS) zamiast płyty z żebrami — słupki i ściany stoją bezpośrednio na płycie (§4.3). ±0,00 = 81,80 m n.p.m. (v0.2: 81,55); teren projektowany −0,45.
-- Weranda: słupy 14×14 od +0,13 na podstawach stalowych RK 100×100×5 (SL22–SL26) z trzonów stóp 50×50 (spód −1,30) zamiast bloków; pomost 24,5 cm na legarach (przedni na wspornikach podstaw, tylny na stopach FP).
+- Weranda: słupy 14×14 od +0,13 na podstawach stalowych RK 100×100×5 (SL22–SL26) z trzonów stóp 50×50 (spód −1,40) zamiast bloków; pomost 24,5 cm na legarach (przedni na wspornikach podstaw, tylny na stopach FP).
 - Stolce nad oknami i drzwiami stoją na nadprożach 14×20 (spód stolca = nadproże + 0,20). Bez zmian w v0.3: więźba (krokwie 8×20, płatwie, słupki), podpory belek i schemat werandy z wersji 0.2.
 
 | # | Waga | Temat | Ustalenie | Zalecenie | Odn. |
 |---|---|---|---|---|---|
-| 1 | **B** | Ssanie wiatru na dach werandy — łańcuch kotwień (K-B5) | c_p,net −1,55 (krawędź czołowa −2,06): W↑ do 3,1 kN na słup (SL4, A = 3,62 m²). Ciężar dachu nie równoważy ssania — siła w połączeniu słup ↔ podstawa T_d = 2,0 kN. Stopa z trzonem i gruntem: 0,9·G − 1,5·W↑ ≥ 2,5 kN; przy wyporze wody (ZWG w poziomie terenu) 0,7 kN. | Ciągły łańcuch kotwień: krokiew ↔ murłata/B1 (łączniki krokwiowe), B1 ↔ słup, słup ↔ podstawa (trzpień lub blachy z łącznikami na rozciąganie), podstawa ↔ trzon (kotwy wklejane). | §4.2 |
+| 1 | **B** | Ssanie wiatru na dach werandy — łańcuch kotwień (K-B5) | c_p,net −1,55 (krawędź czołowa −2,06): W↑ do 3,1 kN na słup (SL4, A = 3,62 m²). Ciężar dachu nie równoważy ssania — siła w połączeniu słup ↔ podstawa T_d = 2,0 kN. Stopa z trzonem i gruntem: 0,9·G − 1,5·W↑ ≥ 3,0 kN; przy wyporze wody (ZWG w poziomie terenu) 1,0 kN. | Ciągły łańcuch kotwień: krokiew ↔ murłata/B1 (łączniki krokwiowe), B1 ↔ słup, słup ↔ podstawa (trzpień lub blachy z łącznikami na rozciąganie), podstawa ↔ trzon (kotwy wklejane). | §4.2 |
 | 2 | **B** | Siły skupione na nadprożach | Słupki pod płatwiami wypadają nad otworami O0-02, O0-03, O0-04, O0-07 (jak w koncepcji); w modelu stoją na nadprożach 14×20 (stolce). Nad otworem O0-01 opiera się krokiew koszowa. Nadproża w koncepcji niezwymiarowane. | Nadproża 14×20 C24 wystarczają (η ≤ 27%) — podwójne słupki przy ościeżach, połączenie stolca / kosza z nadprożem (kotwy, płytki, wieszak); wrysować w projekcie konstrukcji. | §5 poz. N-… |
 | 3 | **B** | Węzły płatwi werandy z płatwiami głównymi | Końce płatwi werandy dochodzą do lica płatwi głównych: B7 → B4, B8 → B4, B9 → B5 (różne poziomy spodów, §2). Siły w węzłach — §5 (reakcje). | Zaprojektować wieszaki stalowe (np. belkowe z blachą ≥ 2 mm, łączniki wg ETA) lub wymiany; sprawdzić docisk i rozwarstwienie płatwi głównej od siły z wieszaka. | §2, §5 |
 | 4 | **B** | Krokwie koszowe — wymiar przyjęty, poza modelem | Kosz (rzut 4,95 m) opiera się na murłacie S0-01, na płatwi B4 i w styku kalenic. Przy 2×8×20: η = 6%. Schemat modelu nie opisuje belek pochyłych — kosze są w warstwie zastępczej połaci. | Zwymiarować krokwie koszowe w projekcie konstrukcji (min. 2×8×20 łączone gwoździami/śrubami). | §5 poz. KR-K |
 | 5 | **B** | Zastrzały werandy — brak w modelu | Słupy werandy stoją przegubowo na podstawach stalowych; wzdłuż B1 bez zastrzałów weranda jest mechanizmem (K-B4). Zastrzały 10×10 w przęsłach skrajnych (geometria z wizualizacji) z siłą H_k = 3,6 kN: η = 53%; podstawa RK 100×100×5 [model]: η = 13%. | Dodać zastrzały do modelu (rysunki KD-AR, IFC) i do PT; połączenia zastrzał–słup i zastrzał–belka (wręby + śruby/łączniki na rozciąganie przy zmianie kierunku wiatru). | §5 poz. ZS-1, ST-1 |
-| 6 | **B** | Brak danych geotechnicznych, płytka woda gruntowa | Opór podłoża pod stopami werandy q_Rd = 150 kPa i XPS na pospółce zagęszczonej przyjęte [ZAŁ]; teren: pierwszy poziom wodonośny ≤ 1 m p.p.t. (ONGEO) — spód stóp −1,30 może być pod ZWG. | Opinia geotechniczna (kat. I) z ZWG przed projektem budowlanym; przy ZWG nad spodem stóp — wypór (§4.2), drenaż opaskowy i warstwa odcinająca pod płytą. | §4 |
+| 6 | **B** | Brak danych geotechnicznych, płytka woda gruntowa | Opór podłoża pod stopami werandy q_Rd = 150 kPa i XPS na pospółce zagęszczonej przyjęte [ZAŁ]; teren: pierwszy poziom wodonośny ≤ 1 m p.p.t. (ONGEO) — spód stóp −1,40 może być pod ZWG. | Opinia geotechniczna (kat. I) z ZWG przed projektem budowlanym; przy ZWG nad spodem stóp — wypór (§4.2), drenaż opaskowy i warstwa odcinająca pod płytą. | §4 |
 | 7 | **C** | Usztywnienie (tarcze) ścian szkieletowych — OSB/3 15 mm | Metoda A (PN-EN 1995-1-1 9.2.4.2), gwoździe 2,8×60 co 75 mm [ZAŁ]: η = 37% (szczyty + ściana C) i 19% (ściany podłużne). Siła w kotwie narożnej do 6,7 kN. | W PT: rozstaw gwoździ na obwodzie arkuszy, kotwy narożne (hold-down) na końcach pasm, kotwy podwalin na ścinanie, tarcza dachu (WF 80 nie jest tarczą — wiatrownice / stężenia połaci). | §5.6 |
 | 8 | **C** | Docisk płyty do XPS pod słupkami i ścianami | Rozkład 45° przez płytę 20 cm: σ_d do 93 kPa (SL18) wobec f_cd = 130 kPa [ZAŁ] (η = 71%). | Potwierdzić w PT (płyta sprężysta na podłożu, przebicie pod słupkami, zbrojenie pasm pod ścianami). | §4.3 |
 | 9 | **C** | Ścianka S0-07 pod płatwią B6 | Ścianka działowa stoi pod płatwią B6 bez słupka (podpory płatwi: A–C–D); ugięcie końcowe płatwi nad ścianką do 10,0 mm. | Szczelina pod sufitem ≥ 10 mm i mocowanie przesuwne ścianki (kątowniki z otworem fasolowym) — ścianka nie może podpierać płatwi. | §2, §5 |
@@ -62,11 +62,11 @@ Najważniejsze:
 | Słupy | `SL19` | Stolec w ścianie S0-02 — oparcie | nadproże otworu O0-03 (1,30 m), wierzch 2,30 | nadproże 14×20 pod stolcem | OK | Nadproże obciążone siłą skupioną — §5 poz. N-… |
 | Słupy | `SL20` | Słupek w ścianie S0-02 — oparcie | wierzch płyty −0,095, w obrysie PF1 | płyta ocieplona pod słupkiem | OK | Siła skupiona na płycie — docisk do XPS (§4.3); przebicie płyty — w PT. |
 | Słupy | `SL21` | Stolec w ścianie S0-02 — oparcie | nadproże otworu O0-04 (1,30 m), wierzch 2,30 | nadproże 14×20 pod stolcem | OK | Nadproże obciążone siłą skupioną — §5 poz. N-… |
-| Słupy | `SL22` | Podstawa stalowa RK 100x100x5 — oparcie | spód −0,30 = wierzch trzonu FS1T (30×30); trzon na stopie FS1 50×50, spód −1,30 | trzon → stopa w osi słupa | OK |  |
-| Słupy | `SL23` | Podstawa stalowa RK 100x100x5 — oparcie | spód −0,30 = wierzch trzonu FS2T (30×30); trzon na stopie FS2 50×50, spód −1,30 | trzon → stopa w osi słupa | OK |  |
-| Słupy | `SL24` | Podstawa stalowa RK 100x100x5 — oparcie | spód −0,30 = wierzch trzonu FS3T (30×30); trzon na stopie FS3 50×50, spód −1,30 | trzon → stopa w osi słupa | OK |  |
-| Słupy | `SL25` | Podstawa stalowa RK 100x100x5 — oparcie | spód −0,30 = wierzch trzonu FS4T (30×30); trzon na stopie FS4 50×50, spód −1,30 | trzon → stopa w osi słupa | OK |  |
-| Słupy | `SL26` | Podstawa stalowa RK 100x100x5 — oparcie | spód −0,30 = wierzch trzonu FS5T (30×30); trzon na stopie FS5 50×50, spód −1,30 | trzon → stopa w osi słupa | OK |  |
+| Słupy | `SL22` | Podstawa stalowa RK 100x100x5 — oparcie | spód −0,30 = wierzch trzonu FS1T (30×30); trzon na stopie FS1 50×50, spód −1,40 | trzon → stopa w osi słupa | OK |  |
+| Słupy | `SL23` | Podstawa stalowa RK 100x100x5 — oparcie | spód −0,30 = wierzch trzonu FS2T (30×30); trzon na stopie FS2 50×50, spód −1,40 | trzon → stopa w osi słupa | OK |  |
+| Słupy | `SL24` | Podstawa stalowa RK 100x100x5 — oparcie | spód −0,30 = wierzch trzonu FS3T (30×30); trzon na stopie FS3 50×50, spód −1,40 | trzon → stopa w osi słupa | OK |  |
+| Słupy | `SL25` | Podstawa stalowa RK 100x100x5 — oparcie | spód −0,30 = wierzch trzonu FS4T (30×30); trzon na stopie FS4 50×50, spód −1,40 | trzon → stopa w osi słupa | OK |  |
+| Słupy | `SL26` | Podstawa stalowa RK 100x100x5 — oparcie | spód −0,30 = wierzch trzonu FS5T (30×30); trzon na stopie FS5 50×50, spód −1,40 | trzon → stopa w osi słupa | OK |  |
 | Słupy | `SL1` | Element podpierany | B1, B2 | belka/płatew nad słupem | OK |  |
 | Słupy | `SL2` | Element podpierany | B1 | belka/płatew nad słupem | OK |  |
 | Słupy | `SL3` | Element podpierany | B1 | belka/płatew nad słupem | OK |  |
@@ -162,7 +162,7 @@ Walidacja schematu modelu (`lamela.model`): Walidacja: 0 błędów, 0 ostrzeże�
 | K9 | Ściana C | rzut: 6 cm; fundamenty: żebro 24 cm + słupki | SW1 17,9 cm (nośna, słupki 14×14, OSB/3 — tarcza) na płycie PF1 bez żebra | zmiana |
 | K10 | Słupek pod płatwią N w osi B | w przekroju — słupek od płatwi do podłogi (oś 6, ściana S0-07) | brak — B6 GL28h na podporach A–C–D | zmiana |
 | K11 | Płyta fundamentowa | ŻB 20 cm C25/30, Ø10 co 15 górą i dołem; żebra 25 cm (obwód), 24 cm (oś C), spód −1,16 | PF1 ŻB 20 cm ocieplona: XPS 2×10 pod płytą, krawędź XPS, opaska 0,70×0,10 m; spód −0,295; żebra usunięte (audyt v0.3: mostek liniowy, ISO 13793) | zmiana |
-| K12 | Fundamenty werandy | bloki 24×24×80 C25/30, spód −1,10 (przekrój) | stopy FS 50×50×25 + trzony 30×30, spód −1,30; podstawy stalowe RK 100×100×5; stopy FP 40×40 pod legarem pomostu | zmiana |
+| K12 | Fundamenty werandy | bloki 24×24×80 C25/30, spód −1,10 (przekrój) | stopy FS 50×50×25 + trzony 30×30, spód −1,40; podstawy stalowe RK 100×100×5; stopy FP 40×40 pod legarem pomostu | zmiana |
 | K13 | Okap / kalenica / kąt | +2,51 / +3,53 / 16° | +2,58 / +3,65 / 16° (WF 80 nad krokwiami, spód krokwi bez zmian) | zmiana |
 | K14 | Dach werandy | 16° (szkic), kosze do kalenicy głównej (więźba) | 18,21° — kalenice równe (uwaga w meta modelu) | uwaga |
 | K15 | Słupy werandy | 14×14, rozstaw 162 / 109 / 109 / 162 (w świetle), zastrzały | 14×14 od +0,13 na podstawach stalowych, osie 1,82 / 1,22 / 1,22 / 1,82; zastrzały — brak w modelu (wizualizacja; w §5 poz. ZS-1 przyjęte 10×10 [ZAŁ]) | uwaga |
@@ -179,17 +179,17 @@ Strefa przemarzania I (Lubrza, pow. świebodziński): h_z = 0,80 m (PN-81/B-0302
 
 | Element | Teren | Spód | D | Wymaganie | Stan | Uwagi |
 |---|---|---|---|---|---|---|
-| `FP1` | −0,45 | −1,30 | 0,85 | ≥ 0,80 m | OK | Zapas tylko 5 cm — nie obniżać terenu przy werandzie. |
-| `FP2` | −0,45 | −1,30 | 0,85 | ≥ 0,80 m | OK | Zapas tylko 5 cm — nie obniżać terenu przy werandzie. |
-| `FP3` | −0,45 | −1,30 | 0,85 | ≥ 0,80 m | OK | Zapas tylko 5 cm — nie obniżać terenu przy werandzie. |
-| `FP4` | −0,45 | −1,30 | 0,85 | ≥ 0,80 m | OK | Zapas tylko 5 cm — nie obniżać terenu przy werandzie. |
-| `FP5` | −0,45 | −1,30 | 0,85 | ≥ 0,80 m | OK | Zapas tylko 5 cm — nie obniżać terenu przy werandzie. |
-| `FS1` | −0,49 | −1,30 | 0,81 | ≥ 0,80 m | OK | Zapas tylko 1 cm — nie obniżać terenu przy werandzie. |
-| `FS2` | −0,49 | −1,30 | 0,81 | ≥ 0,80 m | OK | Zapas tylko 1 cm — nie obniżać terenu przy werandzie. |
-| `FS3` | −0,49 | −1,30 | 0,81 | ≥ 0,80 m | OK | Zapas tylko 1 cm — nie obniżać terenu przy werandzie. |
-| `FS4` | −0,49 | −1,30 | 0,81 | ≥ 0,80 m | OK | Zapas tylko 1 cm — nie obniżać terenu przy werandzie. |
-| `FS5` | −0,49 | −1,30 | 0,81 | ≥ 0,80 m | OK | Zapas tylko 1 cm — nie obniżać terenu przy werandzie. |
-| `PF1` | −0,45 | −0,29 | −0,16 | PN-EN ISO 13793 (ochrona przed przemarzaniem izolacją) | INFO | Wymiar opaski (szerokość, grubość) wg ISO 13793 dla wskaźnika mrozowego F_d Lubrzy — w PT; podsypka niewysadzinowa (pospółka) i odwodnienie wokół płyty. Wymóg D ≥ h_z nie dotyczy płyty ocieplonej z opaską. |
+| `FP1` | −0,45 | −1,40 | 0,95 | ≥ 0,80 m | OK |  |
+| `FP2` | −0,45 | −1,40 | 0,95 | ≥ 0,80 m | OK |  |
+| `FP3` | −0,45 | −1,40 | 0,95 | ≥ 0,80 m | OK |  |
+| `FP4` | −0,45 | −1,40 | 0,95 | ≥ 0,80 m | OK |  |
+| `FP5` | −0,45 | −1,40 | 0,95 | ≥ 0,80 m | OK |  |
+| `FS1` | −0,49 | −1,40 | 0,91 | ≥ 0,80 m | OK |  |
+| `FS2` | −0,49 | −1,40 | 0,91 | ≥ 0,80 m | OK |  |
+| `FS3` | −0,49 | −1,40 | 0,91 | ≥ 0,80 m | OK |  |
+| `FS4` | −0,49 | −1,40 | 0,91 | ≥ 0,80 m | OK |  |
+| `FS5` | −0,49 | −1,40 | 0,91 | ≥ 0,80 m | OK |  |
+| `PF1` | −0,45 | −0,29 | — | PN-EN ISO 13793 (ochrona przed przemarzaniem izolacją) | INFO | Wymiar opaski (szerokość, grubość) wg ISO 13793 dla wskaźnika mrozowego F_d Lubrzy — w PT; podsypka niewysadzinowa (pospółka) i odwodnienie wokół płyty. Wymóg D ≥ h_z nie dotyczy płyty ocieplonej z opaską. |
 | `FO1` | −0,45 | −0,90 | 0,34 | ≥ 30 cm [ZAŁ] | OK |  |
 
 ### 4.2 Stopy werandy — docisk i odrywanie
@@ -198,19 +198,19 @@ Docisk: σ_d = V_d / B² ≤ q_Rd = 150 kPa [ZAŁ — brak badań; do potwierdze
 
 | Słup | Stopa | D [m] | G_k [kN] | S_k; Q_k [kN] | V_d [kN] | σ_d [kPa] | η | A [m²] | W↑_k [kN] | T_d kotwy [kN] | 0,9G − 1,5W↑ [kN] | z wyporem [kN] |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| SL1 | FS1 | 0,81 | 6,5 | 0,8; 0,7 | 10,8 | 43 | 29% | 1,86 | 1,64 | 1,0 | 3,4 | 1,6 |
-| SL2 | FS2 | 0,81 | 8,1 | 1,5; 1,7 | 14,9 | 60 | 40% | 3,62 | 3,14 | 2,0 | 2,5 | 0,7 |
-| SL3 | FS3 | 0,81 | 6,3 | 0,5; 0,6 | 9,9 | 40 | 26% | 1,60 | 1,42 | 0,9 | 3,5 | 1,7 |
-| SL4 | FS4 | 0,81 | 8,1 | 1,5; 1,7 | 14,9 | 60 | 40% | 3,62 | 3,14 | 2,0 | 2,5 | 0,7 |
-| SL5 | FS5 | 0,81 | 6,5 | 0,8; 0,7 | 10,8 | 43 | 29% | 1,86 | 1,64 | 1,0 | 3,4 | 1,6 |
+| SL1 | FS1 | 0,91 | 7,0 | 0,8; 0,7 | 11,4 | 46 | 31% | 1,86 | 1,64 | 1,0 | 3,9 | 1,8 |
+| SL2 | FS2 | 0,91 | 8,6 | 1,5; 1,7 | 15,6 | 62 | 42% | 3,62 | 3,14 | 2,0 | 3,0 | 1,0 |
+| SL3 | FS3 | 0,91 | 6,8 | 0,5; 0,6 | 10,6 | 42 | 28% | 1,60 | 1,42 | 0,9 | 4,0 | 2,0 |
+| SL4 | FS4 | 0,91 | 8,6 | 1,5; 1,7 | 15,6 | 62 | 42% | 3,62 | 3,14 | 2,0 | 3,0 | 1,0 |
+| SL5 | FS5 | 0,91 | 7,0 | 0,8; 0,7 | 11,4 | 46 | 31% | 1,86 | 1,64 | 1,0 | 3,9 | 1,8 |
 
 | Stopa pod legarem | D [m] | G_k [kN] | Q_k [kN] | V_d [kN] | σ_d [kPa] | η |
 |---|---|---|---|---|---|---|
-| FP1 | 0,85 | 3,5 | 2,7 | 8,7 | 54 | 36% |
-| FP2 | 0,85 | 3,9 | 6,4 | 14,8 | 93 | 62% |
-| FP3 | 0,85 | 3,5 | 2,5 | 8,4 | 52 | 35% |
-| FP4 | 0,85 | 3,9 | 6,4 | 14,8 | 93 | 62% |
-| FP5 | 0,85 | 3,5 | 2,7 | 8,7 | 54 | 36% |
+| FP1 | 0,95 | 3,8 | 2,7 | 9,1 | 57 | 38% |
+| FP2 | 0,95 | 4,2 | 6,4 | 15,3 | 95 | 64% |
+| FP3 | 0,95 | 3,8 | 2,5 | 8,8 | 55 | 37% |
+| FP4 | 0,95 | 4,2 | 6,4 | 15,3 | 95 | 64% |
+| FP5 | 0,95 | 3,8 | 2,7 | 9,1 | 57 | 38% |
 
 Słupy werandy kotwić do podstaw na rozciąganie (łańcuch K-B5); podstawy — blacha z kotwami wklejanymi w trzonie. Przekładka z papy pod legarem nie przenosi sił poziomych — kątowniki do trzonów FP.
 
@@ -318,8 +318,8 @@ Kombinacje PN-EN 1990 + NA: 6.10a (1,35G + 1,5·0,5S), 6.10b (0,85·1,35G + 1,5S
 | `PM-3` | Legar przedni pomostu 2×5×12 na wspornikach podstaw słupów | 2×5×12 = 10×12 cm [model: opis T1] | C24 | 13% | spełnione |
 | `ZS-1` | Zastrzały werandy w płaszczyźnie B1 + słup pod zastrzałem | 10×10 cm [ZAŁ — brak w modelu] | C24 | 53% | spełnione |
 | `ST-1` | Podstawa stalowa słupa werandy (SL23 pod SL2) | RK 100×100×5 [model] | S235 | 13% | spełnione |
-| `FS` | Stopy pod słupami werandy 50×50 (miarodajna FS2 pod SL2) | 50×50×25 + trzon 30×30 [model] | C25/30 | 40% | spełnione |
-| `FP` | Stopy pod legarem pomostu 40×40 (miarodajna FP4) | 40×40×20 + trzon 25×25 [model] | C25/30 | 62% | spełnione |
+| `FS` | Stopy pod słupami werandy 50×50 (miarodajna FS2 pod SL2) | 50×50×25 + trzon 30×30 [model] | C25/30 | 83% | spełnione |
+| `FP` | Stopy pod legarem pomostu 40×40 (miarodajna FP4) | 40×40×20 + trzon 25×25 [model] | C25/30 | 64% | spełnione |
 | `XPS` | Płyta PF1 na XPS 300 — docisk (miarodajne: SL18) | płyta 20 cm na XPS 2×10 cm [model] | XPS 300 | 71% | spełnione |
 
 ### 5.4 Płatwie pośrednie — warianty i decyzja
@@ -775,7 +775,7 @@ Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 2,6
 | Ugięcie wspornika w_fin ≤ l/150 | 2,6 mm | 5,2 mm | 50% | (7.2), NA [ZAŁ] |
 | Ugięcie w_fin ≤ l/300 | 0,2 mm | 4,1 mm | 4% | (7.2), NA [ZAŁ] |
 
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: legar przedni [kN/m]: 0,09; 0,86; legar tylny [kN/m]: 0,34; 3,29
+Reakcje / siły przekazywane (charakterystyczne G; Q) [kN]: legar przedni [kN/m]: 0,09; 0,86; legar tylny [kN/m]: 0,34; 3,29
 
 *Wspornik od strony ściany: kontrlegar bez podpory przy budynku (szczelina 2 cm) — przy większym wysięgu dodać legar przyścienny na trzecim rzędzie stóp lub wspornikach z płyty [UPR].*
 
@@ -787,7 +787,7 @@ Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: legar przedni [kN/m]
 | Ścinanie τ_d ≤ f_v,d | 1,09 MPa | 2,46 MPa | 44% | (6.13), k_cr = 0,67 |
 | Ugięcie w_fin ≤ l/300 | 2,4 mm | 6,1 mm | 39% | (7.2), NA [ZAŁ] |
 
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: x = 1,33: 0,32; 2,66; x = 3,15: 0,76; 6,35; x = 4,37: 0,29; 2,46; x = 5,59: 0,76; 6,35; x = 7,41: 0,32; 2,66
+Reakcje / siły przekazywane (charakterystyczne G; Q) [kN]: x = 1,33: 0,32; 2,66; x = 3,15: 0,76; 6,35; x = 4,37: 0,29; 2,46; x = 5,59: 0,76; 6,35; x = 7,41: 0,32; 2,66
 
 **`PM-3` — Legar przedni pomostu 2×5×12 na wspornikach podstaw słupów** · 2×5×12 = 10×12 cm [model: opis T1], C24 · belka ciągła, przęsła 1,82 / 1,22 / 1,22 / 1,82 m; q_G = 0,09 kN/m, q_Q = 0,86 kN/m (reakcje PM-1)
 
@@ -797,7 +797,7 @@ Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: x = 1,33: 0,32; 2,66
 | Ścinanie τ_d ≤ f_v,d | 0,29 MPa | 2,46 MPa | 12% | (6.13), k_cr = 0,67 |
 | Ugięcie w_fin ≤ l/300 | 0,6 mm | 6,1 mm | 11% | (7.2), NA [ZAŁ] |
 
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: x = 1,33: 0,11; 0,69; x = 3,15: 0,27; 1,65; x = 4,37: 0,10; 0,64; x = 5,59: 0,27; 1,65; x = 7,41: 0,11; 0,69
+Reakcje / siły przekazywane (charakterystyczne G; Q) [kN]: x = 1,33: 0,11; 0,69; x = 3,15: 0,27; 1,65; x = 4,37: 0,10; 0,64; x = 5,59: 0,27; 1,65; x = 7,41: 0,11; 0,69
 
 **`ZS-1` — Zastrzały werandy w płaszczyźnie B1 + słup pod zastrzałem** · 10×10 cm [ZAŁ — brak w modelu], C24 · zastrzały w przęsłach skrajnych (1,33–3,15 i 5,59–7,41), ramiona 0,53 / 0,60 m (wizualizacja), L = 0,80 m; słup przegubowy na podstawie, h = 1,92 m; H_k = 3,64 kN (wiatr wzdłuż x: A_dach = 3,08 m², c_f 1,3; słupy 1,34 m², c_f 2,0 [UPR]) + imperfekcja φ = 0,005 → 0,11 kN; 2 zastrzały czynne (tylko ściskanie)
 
@@ -817,17 +817,21 @@ Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: x = 1,33: 0,11; 0,69
 |---|---|---|---|---|
 | σ = N/A + M/W_el ≤ f_y/γ_M0 | 30 MPa | 235 MPa | 13% | PN-EN 1993-1-1 (6.1) [UPR: przekrój ostrokątny] |
 
-**`FS` — Stopy pod słupami werandy 50×50 (miarodajna FS2 pod SL2)** · 50×50×25 + trzon 30×30 [model], C25/30 · V_d = 14,9 kN (dach + pomost + ciężar własny stopy, trzonu i gruntu); q_Rd = 150 kPa [ZAŁ — brak badań]
+**`FS` — Stopy pod słupami werandy 50×50 (miarodajna FS2 pod SL2)** · 50×50×25 + trzon 30×30 [model], C25/30 · V_d = 15,6 kN (dach + pomost + ciężar własny stopy, trzonu i gruntu); q_Rd = 150 kPa [ZAŁ — brak badań]
 
 | Warunek | Efekt | Nośność / limit | η | Podstawa |
 |---|---|---|---|---|
-| Docisk do podłoża σ_d ≤ q_Rd | 60 kPa | 150 kPa | 40% | PN-EN 1997-1 [ZAŁ q_Rd] |
+| Docisk do podłoża σ_d ≤ q_Rd | 62 kPa | 150 kPa | 42% | PN-EN 1997-1 [ZAŁ q_Rd] |
+| Odrywanie stopy FS4 (z trzonem i gruntem): 1,5·W↑ ≤ 0,9·G | 4,7 kN | 7,7 kN | 61% | PN-EN 1990 (UPL), c_p,net −1,55 / −2,06 |
+| Odrywanie FS4 przy wyporze (ZWG w poziomie terenu [ZAŁ]) | 4,7 kN | 5,7 kN | 83% | PN-EN 1990 (UPL) |
 
-**`FP` — Stopy pod legarem pomostu 40×40 (miarodajna FP4)** · 40×40×20 + trzon 25×25 [model], C25/30 · V_d = 14,8 kN (pomost g + q = 2,0 kN/m², ciężar własny); q_Rd = 150 kPa [ZAŁ]
+*Połączenie słup ↔ podstawa (łańcuch K-B5): T_d = 1,5·W↑ − 0,9·G_dachu do 2,0 kN (§4.2).*
+
+**`FP` — Stopy pod legarem pomostu 40×40 (miarodajna FP4)** · 40×40×20 + trzon 25×25 [model], C25/30 · V_d = 15,3 kN (pomost g + q = 2,0 kN/m², ciężar własny); q_Rd = 150 kPa [ZAŁ]
 
 | Warunek | Efekt | Nośność / limit | η | Podstawa |
 |---|---|---|---|---|
-| Docisk do podłoża σ_d ≤ q_Rd | 93 kPa | 150 kPa | 62% | PN-EN 1997-1 [ZAŁ q_Rd] |
+| Docisk do podłoża σ_d ≤ q_Rd | 95 kPa | 150 kPa | 64% | PN-EN 1997-1 [ZAŁ q_Rd] |
 
 **`XPS` — Płyta PF1 na XPS 300 — docisk (miarodajne: SL18)** · płyta 20 cm na XPS 2×10 cm [model], XPS 300 · rozkład 45° przez płytę [UPR], przy krawędzi ograniczony; płyta + podłoga 6,18 kN/m², q = 2,0 kN/m² [ZAŁ]; słupek SL18 w S0-05: N_k = 11,3 + 5,3 kN, pole 0,54×0,54 m
 

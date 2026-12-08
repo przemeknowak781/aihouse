@@ -19,7 +19,7 @@ meta:
       płatwi 10 cm za krawędzią połaci (C-08). Jętki 6×14, wiatrownice, oczep ciągły, łączniki krokwiowe i kotwy podwalin (K-B3, K-B6) — w PT,
       nie modelowane.', 'Posadowienie: płyta ŻB 20 cm na XPS 2×10 i pospółce 30 cm, krawędź XPS 10, opaska przeciwmrozowa XPS 10 × 0,70 m (PN-EN
       ISO 13793 — wymiarowanie w PT); żebra v0.2 usunięte. Drewno ≥ 35 cm nad terenem (K-B8, C-05). Wariant do potwierdzenia opinią geotechniczną.',
-    'Weranda: słupy 14×14 od +0.13 na stalowych podstawach (SL22–SL26) z trzonów stóp 50×50 (spód −1,30); belka czołowa B1 i murłaty B2/B3 14×20
+    'Weranda: słupy 14×14 od +0.13 na stalowych podstawach (SL22–SL26) z trzonów stóp 50×50 (spód −1,40); belka czołowa B1 i murłaty B2/B3 14×20
       (spód +2.05); zastrzały w płaszczyźnie B1 i B2/B3 (K-B4) — tylko w wizualizacji i obliczeniach; łańcuch kotwień na ssanie (K-B5). Pomost
       24,5 cm (kontrlegary na sztorc), szczelina 2 cm przy ścianie, stopnie T2/T3 do terenu −0,50.', 'Komin kozy przesunięty do środka pola między
       krokwiami (K-B7), przejście przez dach systemowe izolowane; ogrzewanie podstawowe: pompa ciepła + rekuperacja + PV (C-11).', 'Sufit: skosy
@@ -114,7 +114,7 @@ materialy:
       legarów; dystans drewna ≥ 15 cm nad pomostem', lambda: 50.0, rho: 7850, cp: 450, mu: 1000000, kreskowanie: STAL, kolor: '#8d9296'}
   ZB_C25: {nazwa: 'Żelbet C25/30, B500SP — płyta fundamentowa ocieplona 20 cm, siatki Ø10 co 15 cm górą i dołem, pod ścianami i słupkami dozbrojenie
       wg PT', lambda: 2.3, rho: 2400, cp: 1000, mu: 130, kreskowanie: ZELBET, kolor: '#b9b6ae', ciezar: 25.0}
-  BET_C25: {nazwa: 'Beton C25/30 — stopy 50×50 i 40×40 werandy z trzonami 30×30 / 25×25 (spód −1,30, pobocznica gładka, zasypka niewysadzinowa)',
+  BET_C25: {nazwa: 'Beton C25/30 — stopy 50×50 i 40×40 werandy z trzonami 30×30 / 25×25 (spód −1,40, pobocznica gładka, zasypka niewysadzinowa)',
     lambda: 2.0, rho: 2400, cp: 1000, mu: 130, kreskowanie: BETON, kolor: '#bdbab2'}
   XPS300: {nazwa: 'Polistyren ekstrudowany XPS 300 kPa (λ 0,034) — pod płytą 2×10 cm, krawędź płyty 10 cm, opaska przeciwmrozowa 10 cm; cokół
       nad terenem — tynk mozaikowy grafitowy na siatce', lambda: 0.034, rho: 33, cp: 1450, mu: 100, kreskowanie: IZOL_XPS, kolor: '#6f706c', funkcja: izolacja}
@@ -922,15 +922,15 @@ fundamenty:
     - [1.332, -2.299]
     b: 0.5
     h: 0.25
-    spod: -1.3
+    spod: -1.4
     mat: BET_C25
   - id: FS1T
     os:
     - [1.33, -2.299]
     - [1.332, -2.299]
     b: 0.3
-    h: 0.75
-    spod: -1.05
+    h: 0.85
+    spod: -1.15
     mat: BET_C25
   - id: FP1
     os:
@@ -938,15 +938,15 @@ fundamenty:
     - [1.332, -1.079]
     b: 0.4
     h: 0.2
-    spod: -1.3
+    spod: -1.4
     mat: BET_C25
   - id: FP1T
     os:
     - [1.33, -1.079]
     - [1.332, -1.079]
     b: 0.25
-    h: 0.835
-    spod: -1.1
+    h: 0.935
+    spod: -1.2
     mat: BET_C25
   - id: FS2
     os:
@@ -954,15 +954,15 @@ fundamenty:
     - [3.152, -2.299]
     b: 0.5
     h: 0.25
-    spod: -1.3
+    spod: -1.4
     mat: BET_C25
   - id: FS2T
     os:
     - [3.15, -2.299]
     - [3.152, -2.299]
     b: 0.3
-    h: 0.75
-    spod: -1.05
+    h: 0.85
+    spod: -1.15
     mat: BET_C25
   - id: FP2
     os:
@@ -970,15 +970,15 @@ fundamenty:
     - [3.152, -1.079]
     b: 0.4
     h: 0.2
-    spod: -1.3
+    spod: -1.4
     mat: BET_C25
   - id: FP2T
     os:
     - [3.15, -1.079]
     - [3.152, -1.079]
     b: 0.25
-    h: 0.835
-    spod: -1.1
+    h: 0.935
+    spod: -1.2
     mat: BET_C25
   - id: FS3
     os:
@@ -986,15 +986,15 @@ fundamenty:
     - [4.372, -2.299]
     b: 0.5
     h: 0.25
-    spod: -1.3
+    spod: -1.4
     mat: BET_C25
   - id: FS3T
     os:
     - [4.37, -2.299]
     - [4.372, -2.299]
     b: 0.3
-    h: 0.75
-    spod: -1.05
+    h: 0.85
+    spod: -1.15
     mat: BET_C25
   - id: FP3
     os:
@@ -1002,15 +1002,15 @@ fundamenty:
     - [4.372, -1.079]
     b: 0.4
     h: 0.2
-    spod: -1.3
+    spod: -1.4
     mat: BET_C25
   - id: FP3T
     os:
     - [4.37, -1.079]
     - [4.372, -1.079]
     b: 0.25
-    h: 0.835
-    spod: -1.1
+    h: 0.935
+    spod: -1.2
     mat: BET_C25
   - id: FS4
     os:
@@ -1018,15 +1018,15 @@ fundamenty:
     - [5.592, -2.299]
     b: 0.5
     h: 0.25
-    spod: -1.3
+    spod: -1.4
     mat: BET_C25
   - id: FS4T
     os:
     - [5.59, -2.299]
     - [5.592, -2.299]
     b: 0.3
-    h: 0.75
-    spod: -1.05
+    h: 0.85
+    spod: -1.15
     mat: BET_C25
   - id: FP4
     os:
@@ -1034,15 +1034,15 @@ fundamenty:
     - [5.592, -1.079]
     b: 0.4
     h: 0.2
-    spod: -1.3
+    spod: -1.4
     mat: BET_C25
   - id: FP4T
     os:
     - [5.59, -1.079]
     - [5.592, -1.079]
     b: 0.25
-    h: 0.835
-    spod: -1.1
+    h: 0.935
+    spod: -1.2
     mat: BET_C25
   - id: FS5
     os:
@@ -1050,15 +1050,15 @@ fundamenty:
     - [7.412, -2.299]
     b: 0.5
     h: 0.25
-    spod: -1.3
+    spod: -1.4
     mat: BET_C25
   - id: FS5T
     os:
     - [7.41, -2.299]
     - [7.412, -2.299]
     b: 0.3
-    h: 0.75
-    spod: -1.05
+    h: 0.85
+    spod: -1.15
     mat: BET_C25
   - id: FP5
     os:
@@ -1066,15 +1066,15 @@ fundamenty:
     - [7.412, -1.079]
     b: 0.4
     h: 0.2
-    spod: -1.3
+    spod: -1.4
     mat: BET_C25
   - id: FP5T
     os:
     - [7.41, -1.079]
     - [7.412, -1.079]
     b: 0.25
-    h: 0.835
-    spod: -1.1
+    h: 0.935
+    spod: -1.2
     mat: BET_C25
 tarasy:
 - id: T1

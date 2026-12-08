@@ -958,13 +958,12 @@ class Weryfikacja:
         e = self.plyta
         oc = self.plyta_poly.exterior.coords
         zt = min(self.teren((x, y)) for (x, y) in oc)
-        D = zt - e["spod"]
-        self.fund_D[e["id"]] = (zt, D)
+        self.fund_D[e["id"]] = (zt, None)                                 # D ≥ h_z nie dotyczy płyty ocieplonej
         fo = list(self.opaski.values())
         szer = max((x["b"] for x in fo if x["h"] < x["b"]), default=0.0)
         gr = min((x["h"] for x in fo if x["h"] < x["b"]), default=0.0)
         K(Kontrola("Przemarzanie", e["id"], "Płyta fundamentowa ocieplona (posadowienie płytkie)",
-                   f"teren {f(zt)}, spód {f(e['spod'])} → D = {f(D)} m; XPS pod płytą, krawędź XPS, opaska "
+                   f"teren {f(zt)}, spód płyty {f(e['spod'], 3)}; XPS pod płytą, krawędź XPS, opaska "
                    f"{f(szer, 2)} × {f(gr, 2)} m", "PN-EN ISO 13793 (ochrona przed przemarzaniem izolacją)", "INFO",
                    "Wymiar opaski (szerokość, grubość) wg ISO 13793 dla wskaźnika mrozowego F_d Lubrzy — w PT; "
                    "podsypka niewysadzinowa (pospółka) i odwodnienie wokół płyty. Wymóg D ≥ h_z nie dotyczy płyty "
@@ -1427,7 +1426,7 @@ class Weryfikacja:
                 Leq += sum(bi * ci for bi, ci in uz)
                 Lsum += sum(segs)
                 opisy.append(f"{sid}: h {f(hw)}, pasma " + " / ".join(f(bi) for bi in segs)
-                             + (f" (pominięte < h/4: " + ", ".join(f(bi) for bi in segs if bi < hw / 4 - 1e-6) + ")"
+                             + (" (pominięte < h/4: " + ", ".join(f(bi) for bi in segs if bi < hw / 4 - 1e-6) + ")"
                                 if any(bi < hw / 4 - 1e-6 for bi in segs) else ""))
             FvRd = qv * Leq
             T_d = Fd * hmax / Leq                          # siła w kotwie narożnej (hold-down) pasma o c_i = 1
@@ -1570,7 +1569,6 @@ class Weryfikacja:
     # ---------------------------------------------------------------- stopy werandy: docisk, odrywanie, przemarzanie
     def stopy(self):
         self.stopy_wyn = []
-        z_k = self.dach.z_top(self.x_kalW, self.y_slW)
         glab = self.y_okS - self.y_frontW                                 # głębokość dachu werandy (przed okapem domu)
         dz = 0.1 * glab                                                   # strefa krawędzi czołowej (d/10) [UPR]
         xs = [s["xy"][0] for s in self.wer_sl]
@@ -1632,10 +1630,14 @@ class Weryfikacja:
                     "C25/30", f"V_d = {f(w1['Vd'], 1)} kN (dach + pomost + ciężar własny stopy, trzonu i gruntu); q_Rd = "
                     f"{f(Q_RD_STOPY, 0)} kPa [ZAŁ — brak badań]")
         wyn.warunek("Docisk do podłoża σ_d ≤ q_Rd", w1["sigma"], Q_RD_STOPY, "kPa", "PN-EN 1997-1 [ZAŁ q_Rd]", nd=0)
-        wu = min(self.stopy_wyn, key=lambda r: r["N_fund"])
-        if wu["N_fund"] < 0:
-            wyn.warunek(f"Odrywanie stopy {wu['stopa']}: 1,5·W↑ ≤ 0,9·G", GAM_Q * wu["W"], 0.9 * wu["G"], "kN",
-                        "PN-EN 1990 (EQU/UPL)", nd=1)
+        wu = min(self.stopy_wyn, key=lambda r: 0.9 * r["G"] / (GAM_Q * r["W"]))
+        wyn.warunek(f"Odrywanie stopy {wu['stopa']} (z trzonem i gruntem): 1,5·W↑ ≤ 0,9·G", GAM_Q * wu["W"], 0.9 * wu["G"], "kN",
+                    "PN-EN 1990 (UPL), c_p,net −1,55 / −2,06", nd=1)
+        G_w = (wu["N_fund_w"] + GAM_Q * wu["W"]) / 0.9
+        wyn.warunek(f"Odrywanie {wu['stopa']} przy wyporze (ZWG w poziomie terenu [ZAŁ])", GAM_Q * wu["W"], 0.9 * G_w, "kN",
+                    "PN-EN 1990 (UPL)", nd=1)
+        wyn.uwagi.append(f"Połączenie słup ↔ podstawa (łańcuch K-B5): T_d = 1,5·W↑ − 0,9·G_dachu do "
+                         f"{f(max(r['T_kotwy'] for r in self.stopy_wyn), 1)} kN (§4.2).")
         self.wyniki.append(wyn)
         w2 = max(self.stopy_fp, key=lambda r: r["eta"])
         wyn = Wynik("FP", f"Stopy pod legarem pomostu {ozn(w2['wym'][0], w2['wym'][0])} (miarodajna {w2['stopa']})",
@@ -1866,7 +1868,7 @@ class Weryfikacja:
                         f"G {f(R[k][0], 1)} kN + S {f(R[k][1], 1)} kN.", f"§5 poz. {self.bB2['id']}"))
         U(Ustalenie("B", "Brak danych geotechnicznych, płytka woda gruntowa",
                     f"Opór podłoża pod stopami werandy q_Rd = {f(Q_RD_STOPY, 0)} kPa i XPS na pospółce zagęszczonej przyjęte "
-                    "[ZAŁ]; teren: pierwszy poziom wodonośny ≤ 1 m p.p.t. (ONGEO) — spód stóp −1,30 może być pod ZWG.",
+                    "[ZAŁ]; teren: pierwszy poziom wodonośny ≤ 1 m p.p.t. (ONGEO) — spód stóp −1,40 może być pod ZWG.",
                     "Opinia geotechniczna (kat. I) z ZWG przed projektem budowlanym; przy ZWG nad spodem stóp — wypór (§4.2), "
                     "drenaż opaskowy i warstwa odcinająca pod płytą.", "§4"))
 
@@ -1920,9 +1922,10 @@ class Weryfikacja:
         A(f"3. **Posadowienie v0.3:** płyta {self.plyta['id']} ocieplona (XPS pod płytą, opaska przeciwmrozowa) — docisk do XPS "
           f"η = {pct(Wd['XPS'].eta)}. Weranda na stopach {ozn(B_, B_)}×{f(H_ * 100, 0)} z trzonami {ozn(Bt, Bt)} "
           f"(spód {f(self.stopy_wyn[0]['spod'])}): D = {f(min(Ds))}…{f(max(Ds))} m "
-          + ("≥" if min(Ds) >= H_Z - 1e-3 else "<") + f" h_z = {f(H_Z)} m (teren projektowany), docisk η = {pct(Wd['FS'].eta)} "
-          f"(q_Rd [ZAŁ]), stopy pomostu η = {pct(Wd['FP'].eta)}. Tarcze ścian z OSB/3: η = {pct(Wd['TS-y'].eta)} / "
-          f"{pct(Wd['TS-x'].eta)}.")
+          + ("≥" if min(Ds) >= H_Z - 1e-3 else "<") + f" h_z = {f(H_Z)} m (teren projektowany, zapas {round((min(Ds) - H_Z) * 100)}–{round((max(Ds) - H_Z) * 100)} cm), docisk "
+          f"η = {pct(Wd['FS'].warunki[0][3])} (q_Rd [ZAŁ]), odrywanie od ssania η = {pct(Wd['FS'].warunki[1][3])} "
+          f"(przy wyporze wody {pct(Wd['FS'].warunki[2][3])}), stopy pomostu η = {pct(Wd['FP'].eta)}. Tarcze ścian z OSB/3: "
+          f"η = {pct(Wd['TS-y'].eta)} / {pct(Wd['TS-x'].eta)}.")
         A(f"4. **Zastrzały werandy nie są elementem modelu** (tylko wizualizacja). Przy przyjętych 10×10 w przęsłach skrajnych "
           f"η = {pct(Wd['ZS-1'].eta)} — trzeba je wprowadzić do modelu i rysunków. W projekcie konstrukcji zostaje też: "
           "węzły (wieszaki płatwi werandy, stolce na nadprożach, łańcuch kotwień na ssanie), krokwie koszowe, kotwy "
@@ -2107,7 +2110,7 @@ class Weryfikacja:
                 A(f"| {opis} | {E} | {R} | {'**' + pct(eta) + '**' if eta > 1 else pct(eta)} | {pod} |")
             if w.reakcje:
                 A("")
-                A("Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: " +
+                A(f"Reakcje / siły przekazywane (charakterystyczne G; {'Q' if w.id.startswith('PM') else 'S'}) [kN]: " +
                   "; ".join(f"{k}: {f(v[0], 2)}; {f(v[1], 2)}" for k, v in w.reakcje.items()))
             for u in w.uwagi:
                 A("")
