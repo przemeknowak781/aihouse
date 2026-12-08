@@ -407,8 +407,10 @@ def common_notes(ctx: ViewContext, kinds: set, extra=(), units: str | None = Non
             pass
         if H:
             out.append(f"Wysokość budynku wg § 6 WT: od terenu przy najniżej położonym wejściu "
-                       f"({fmt.level(H['z_ent'])}) do wierzchu stropodachu {H['dach']} ({fmt.level(H['z_top'])}) "
-                       f"— H = {fmt.num(H['H'], 2)} m (bez attyk).")
+                       + (f"({fmt.level(H['z_ent'])}) do kalenicy dachu {H['dach']} ({fmt.level(H['z_top'])}) "
+                          f"— H = {fmt.num(H['H'], 2)} m." if H.get("spadzisty") else
+                          f"({fmt.level(H['z_ent'])}) do wierzchu stropodachu {H['dach']} ({fmt.level(H['z_top'])}) "
+                          f"— H = {fmt.num(H['H'], 2)} m (bez attyk)."))
     if "przekroj" in kinds:
         out.append("Opisy warstw: kod i nazwa przegrody z modelu, materiały i grubości wg modelu (od góry / od lewej).")
     if "elewacja" in kinds:

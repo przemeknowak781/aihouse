@@ -1,4 +1,4 @@
-"""Tekstury proceduralne (numpy → PNG) do wizualizacji fotorealistycznej: dachówka karpiówka, deska elewacyjna (siding
+"""Tekstury proceduralne (numpy → PNG) do wizualizacji fotorealistycznej: dachówka karpiówka i płaska zakładkowa, deska elewacyjna (siding
 zakładkowy), deski tarasowe, drewno strugane, igliwie sosny, liście krzewów.
 
 Każda tekstura: albedo (sRGB), chropowatość (non-color), mapa normalnych (OpenGL, +Y) — kafelkowalne (szwy bez przeskoku),
@@ -314,12 +314,56 @@ def liscie(out: Path, seed=5, S=1024, base=(70, 98, 38)):
     img.save(out / "liscie.png")
 
 
+def zakladkowa(out: Path, seed=8, ppm=700, nx=8, ny=8, w=0.30, r=0.335):
+    """Dachówka ceramiczna płaska zakładkowa (krycie w kolumnach, bez przesunięcia): widoczna szerokość ``w``, rzędy co
+    ``r`` (wzdłuż v = w górę połaci); zamek boczny (żeberko), dwa płytkie rowki podłużne, nos z cieniem."""
+    rng = np.random.default_rng(seed)
+    Wm, Hm = nx * w, ny * r
+    W, H = int(round(Wm * ppm)), int(round(Hm * ppm))
+    U, V = _uv_grid(W, H, ppm)
+    col = np.floor(U / w).astype(int)
+    row = np.floor(V / r).astype(int)
+    fu = U / w - col
+    fv = V / r - row
+    tid = np.mod(row, ny) * nx + np.mod(col, nx)
+    nt = nx * ny
+    tilt = 1 + rng.normal(0, 0.12, nt)
+    hoff = rng.normal(0, 0.0012, nt)
+    T = 0.014
+    d = fv * r
+    height = T * (1 - 0.35 * fv) * tilt[tid] + hoff[tid]
+    height *= 0.55 + 0.45 * _smooth(np.clip(d / 0.005, 0, 1))          # zaokrąglony nos
+    rib = _smooth(np.clip((fu - 0.90) / 0.015, 0, 1)) * (1 - _smooth(np.clip((fu - 0.955) / 0.015, 0, 1)))
+    height += 0.0035 * rib                                            # zamek boczny (żeberko)
+    for gc in (0.34, 0.62):                                           # rowki podłużne
+        height -= 0.0014 * np.exp(-((fu - gc) * w / 0.006) ** 2)
+    jw = np.minimum(fu, 1 - fu) * w
+    height -= 0.005 * (1 - _smooth(np.clip(jw / 0.002, 0, 1)))       # styk boczny
+    grain = fbm(H, W, int(Hm * 25), int(Wm * 25), rng, 4)
+    height += (grain - 0.5) * 0.0006
+    pal = _hsv_jitter("#9c412c", nt, rng, 0.003, 0.025, 0.035)
+    col_ = pal[tid]
+    big = fbm(H, W, 3, 3, rng, 3)
+    col_ = col_ * (0.93 + 0.14 * big)[..., None]
+    col_ = col_ * (0.93 + 0.14 * grain)[..., None]
+    shadow = 1 - 0.50 * _smooth(np.clip((d - (r - 0.028)) / 0.028, 0, 1))   # cień pod nosem rzędu wyżej
+    col_ = col_ * shadow[..., None]
+    col_ = col_ * (0.62 + 0.38 * _smooth(np.clip(jw / 0.003, 0, 1)))[..., None]
+    col_ = col_ * (1 + 0.06 * rib)[..., None]
+    rough = 0.58 + 0.12 * (grain - 0.5)
+    _save(col_, out / "zakladkowa_albedo.png")
+    _save(rough, out / "zakladkowa_rough.png")
+    _save(normal_map(height, 1 / ppm, 1.0), out / "zakladkowa_normal.png")
+    return Wm, Hm
+
+
 def generuj(out) -> dict:
     """Zapisuje wszystkie tekstury do ``out``; zwraca wymiary kafli [m]."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     dims = {}
     dims["karpiowka"] = karpiowka(out)
+    dims["zakladkowa"] = zakladkowa(out)
     dims["siding"] = deski(out, "siding", 11, 700, 4.8, 0.13, 8, "#bb8d5f", zakladka=True, T=0.018, dv=0.045)
     dims["taras"] = deski(out, "taras", 12, 700, 3.6, 0.146, 7, "#9a6c45", zakladka=False, gap=0.006, dv=0.12,
                           grey=0.25)

@@ -87,6 +87,14 @@ oslony:              # właściwości optyczne do PN-EN ISO 52022-1 (metoda upro
     f_C_WT: null     # brak w tabeli WT — f_C z PN-EN ISO 52022-1
     status: "[DANE PRZYKŁADOWE – FIKCYJNE]"
     zrodlo: "dane przykładowe typowej rolety aluminiowej (lub równoważna); g_tot wg PN-EN ISO 52022-1"
+  okiennice_zewn:
+    opis: "Okiennice drewniane pełne (deski), zamykane na dzień w okresie letnim"
+    polozenie: zewn
+    tau_e: 0.00
+    rho_e: 0.30
+    f_C_WT: null     # brak w tabeli WT — f_C z PN-EN ISO 52022-1 (jak osłona zewn. nieprzezierna)
+    status: "[DANE PRZYKŁADOWE]"
+    zrodlo: "okiennice z desek modrzewiowych (Dom w Krzemowej Dolinie); g_tot wg PN-EN ISO 52022-1"
   screen_zip:
     opis: "Screen tekstylny ZIP, tkanina szara"
     polozenie: zewn
@@ -170,6 +178,12 @@ zasobnik_cwu:
     strata_W: 55
     status: "[DANE PRZYKŁADOWE – FIKCYJNE]"
     zrodlo: "dane przykładowe z karty typowego zasobnika 250 dm³ klasy B (lub równoważny)"
+  Z150A:
+    opis: "Zasobnik c.w.u. 150 dm³ z wężownicą pod PC, klasa ErP A (izolacja PU ≥ 75 mm)"
+    V_dm3: 150
+    strata_W: 38
+    status: "[DANE PRZYKŁADOWE]"
+    zrodlo: "dane przykładowe typowego zasobnika 150 dm³ klasy A (rozp. UE 812/2013: S < 8,5 + 4,25·V^0,4 = 40 W) (lub równoważny)"
 
 pv:
   modul_430:

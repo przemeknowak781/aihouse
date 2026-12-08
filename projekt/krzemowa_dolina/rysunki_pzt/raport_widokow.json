@@ -1,0 +1,840 @@
+{
+  "model": "model/krzemowa_dolina/budynek.yaml",
+  "dzialka": "model/krzemowa_dolina/dzialka.yaml",
+  "arkusze_cfg": "model/krzemowa_dolina/arkusze_pzt.yaml",
+  "wyposazenie": "model/krzemowa_dolina/wyposazenie.yaml",
+  "walidacja": "Walidacja: 0 błędów, 0 ostrzeżeń, 2 informacji\n  [INFO] budynek.yaml: stolarka: sekcja spoza schematu — ignorowana przez rdzeń modelu\n  [INFO] budynek.yaml: energia: sekcja spoza schematu — ignorowana przez rdzeń modelu",
+  "przekroje": {
+    "A": {
+      "o": [
+        4.372,
+        0.0
+      ],
+      "patrz": [
+        1.0,
+        0.0
+      ]
+    },
+    "B": {
+      "o": [
+        0.0,
+        3.147
+      ],
+      "patrz": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "arkusze": [
+    {
+      "nr": "KD-PZT-01",
+      "tytul": "PLAN ZAGOSPODAROWANIA DZIAŁKI",
+      "format": "420×470",
+      "typ": [
+        "pzt_plan"
+      ],
+      "skala": "1:500",
+      "widoki": [
+        "PLAN ZAGOSPODAROWANIA DZIAŁKI"
+      ],
+      "qa_kind": "PZT",
+      "wymiary_mm": [
+        420.0,
+        470.0
+      ],
+      "pole_m2": 0.1974,
+      "skladanie": {
+        "zgiecia_pionowe": [
+          125.0,
+          230.0
+        ],
+        "zgiecia_poziome": [
+          297.0
+        ],
+        "pasy": [
+          125.0,
+          105.0,
+          190.0
+        ],
+        "rzedy": [
+          297.0,
+          173.0
+        ],
+        "n_pasow": 3,
+        "n_rzedow": 2,
+        "warstwy": 6,
+        "ocena": "poprawne",
+        "ocena_pion": "dobre",
+        "ocena_poziom": "poprawne",
+        "tabliczka_na_wierzchu": true,
+        "uwagi": [
+          "górny rząd 173 mm (niepełny)"
+        ]
+      },
+      "uklad": {
+        "format": "420×470",
+        "wymiary_mm": [
+          420.0,
+          470.0
+        ],
+        "pole_m2": 0.1974,
+        "standardowy": false,
+        "tryb": "ekonomiczny",
+        "koszt": 0.2157,
+        "wypelnienie_szac": 0.824,
+        "uklad_widokow": "wiersz",
+        "skladanie": {
+          "zgiecia_pionowe": [
+            125.0,
+            230.0
+          ],
+          "zgiecia_poziome": [
+            297.0
+          ],
+          "pasy": [
+            125.0,
+            105.0,
+            190.0
+          ],
+          "rzedy": [
+            297.0,
+            173.0
+          ],
+          "n_pasow": 3,
+          "n_rzedow": 2,
+          "warstwy": 6,
+          "ocena": "poprawne",
+          "ocena_pion": "dobre",
+          "ocena_poziom": "poprawne",
+          "tabliczka_na_wierzchu": true,
+          "uwagi": [
+            "górny rząd 173 mm (niepełny)"
+          ]
+        },
+        "czesci_uwag": 2,
+        "kolejnosc_czytania": true,
+        "znaki_rezerwowane": false,
+        "kandydaci": [
+          {
+            "format": "420×470",
+            "wymiary_mm": [
+              420,
+              470
+            ],
+            "koszt": 0.2157,
+            "pole_m2": 0.1974,
+            "skladanie": "poprawne"
+          },
+          {
+            "format": "610×340",
+            "wymiary_mm": [
+              610,
+              340
+            ],
+            "koszt": 0.2373,
+            "pole_m2": 0.2074,
+            "skladanie": "słabe"
+          },
+          {
+            "format": "780×297",
+            "wymiary_mm": [
+              780,
+              297
+            ],
+            "koszt": 0.2482,
+            "pole_m2": 0.2317,
+            "skladanie": "poprawne"
+          },
+          {
+            "format": "A2",
+            "wymiary_mm": [
+              420,
+              594
+            ],
+            "koszt": 0.252,
+            "pole_m2": 0.2495,
+            "skladanie": "dobre"
+          },
+          {
+            "format": "A2",
+            "wymiary_mm": [
+              594,
+              420
+            ],
+            "koszt": 0.2595,
+            "pole_m2": 0.2495,
+            "skladanie": "poprawne"
+          },
+          {
+            "format": "410×610",
+            "wymiary_mm": [
+              410,
+              610
+            ],
+            "koszt": 0.2862,
+            "pole_m2": 0.2501,
+            "skladanie": "słabe"
+          }
+        ],
+        "bloki": [
+          [
+            "tabliczka",
+            [
+              230.0,
+              10.0,
+              410.0,
+              113.0
+            ]
+          ],
+          [
+            "róża i podziałka",
+            [
+              230.0,
+              118.0,
+              407.0,
+              149.0
+            ]
+          ],
+          [
+            "legenda",
+            [
+              43.8,
+              82.4,
+              224.0,
+              213.4
+            ]
+          ],
+          [
+            "oo",
+            [
+              47.0,
+              47.6,
+              224.0,
+              77.4
+            ]
+          ],
+          [
+            "uwagi[1–2]",
+            [
+              47.0,
+              18.5,
+              224.0,
+              42.6
+            ]
+          ],
+          [
+            "uwagi[3–8]",
+            [
+              230.0,
+              160.9,
+              407.0,
+              223.9
+            ]
+          ]
+        ],
+        "kolizje": [],
+        "znaki_centrujace": {
+          "g": 10.0,
+          "d": 7.0,
+          "l": 10.0,
+          "p": 10.0
+        }
+      },
+      "pliki": {
+        "pdf": "projekt/krzemowa_dolina/rysunki_pzt/KD-PZT-01_plan_zagospodarowania_dzialki.pdf",
+        "png": "projekt/krzemowa_dolina/rysunki_pzt/KD-PZT-01_plan_zagospodarowania_dzialki.png",
+        "dxf": "projekt/krzemowa_dolina/rysunki_pzt/KD-PZT-01_plan_zagospodarowania_dzialki.dxf"
+      },
+      "qa": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — [DO UZUPEŁNIENIA] (§ 10 rozp.)"
+        ],
+        "stats": {
+          "prymitywy": 1137,
+          "napisy": 451,
+          "sprawdzone_lancuchy": 0
+        }
+      },
+      "czas_s": 6.9,
+      "png_kontrola": {
+        "px": [
+          2481,
+          2776
+        ],
+        "dpi_eff": [
+          150.0,
+          150.0
+        ],
+        "dpi_meta": [
+          150.01239999999999,
+          150.01239999999999
+        ],
+        "ok": true
+      },
+      "wypelnienie": {
+        "wypelnienie": 0.939,
+        "wypelnienie_rys": 0.932,
+        "wypelnienie_skl": 0.776,
+        "wypelnienie_kontur": 0.753,
+        "pole_arkusza_m2": 0.1974,
+        "pole_ramki_m2": 0.1755,
+        "pusty_prostokat_mm": [
+          20,
+          236
+        ],
+        "przyciety_mm": [
+          412,
+          464
+        ],
+        "metoda": "tools/metryki_arkuszy.py (analyze_pdf)"
+      }
+    },
+    {
+      "nr": "KD-PZT-02",
+      "tytul": "PLAN SZCZEGÓŁOWY — WYMIARY I RZĘDNE",
+      "format": "490×594",
+      "typ": [
+        "pzt_szczegoly"
+      ],
+      "skala": "1:200",
+      "widoki": [
+        "PLAN SZCZEGÓŁOWY — WYMIARY I RZĘDNE"
+      ],
+      "qa_kind": "PZT",
+      "wymiary_mm": [
+        490.0,
+        594.0
+      ],
+      "pole_m2": 0.2911,
+      "skladanie": {
+        "zgiecia_pionowe": [
+          160.0,
+          300.0
+        ],
+        "zgiecia_poziome": [
+          297.0
+        ],
+        "pasy": [
+          160.0,
+          140.0,
+          190.0
+        ],
+        "rzedy": [
+          297.0,
+          297.0
+        ],
+        "n_pasow": 3,
+        "n_rzedow": 2,
+        "warstwy": 6,
+        "ocena": "poprawne",
+        "ocena_pion": "poprawne",
+        "ocena_poziom": "dobre",
+        "tabliczka_na_wierzchu": true,
+        "uwagi": [
+          "najwęższy pas pośredni 140 mm"
+        ]
+      },
+      "uklad": {
+        "format": "490×594",
+        "wymiary_mm": [
+          490.0,
+          594.0
+        ],
+        "pole_m2": 0.2911,
+        "standardowy": false,
+        "tryb": "ekonomiczny",
+        "koszt": 0.3118,
+        "wypelnienie_szac": 0.772,
+        "uklad_widokow": "wiersz",
+        "skladanie": {
+          "zgiecia_pionowe": [
+            160.0,
+            300.0
+          ],
+          "zgiecia_poziome": [
+            297.0
+          ],
+          "pasy": [
+            160.0,
+            140.0,
+            190.0
+          ],
+          "rzedy": [
+            297.0,
+            297.0
+          ],
+          "n_pasow": 3,
+          "n_rzedow": 2,
+          "warstwy": 6,
+          "ocena": "poprawne",
+          "ocena_pion": "poprawne",
+          "ocena_poziom": "dobre",
+          "tabliczka_na_wierzchu": true,
+          "uwagi": [
+            "najwęższy pas pośredni 140 mm"
+          ]
+        },
+        "czesci_uwag": 1,
+        "kolejnosc_czytania": true,
+        "znaki_rezerwowane": true,
+        "kandydaci": [
+          {
+            "format": "490×594",
+            "wymiary_mm": [
+              490,
+              594
+            ],
+            "koszt": 0.3118,
+            "pole_m2": 0.2911,
+            "skladanie": "poprawne"
+          },
+          {
+            "format": "490×610",
+            "wymiary_mm": [
+              490,
+              610
+            ],
+            "koszt": 0.3545,
+            "pole_m2": 0.2989,
+            "skladanie": "słabe"
+          },
+          {
+            "format": "460×841",
+            "wymiary_mm": [
+              460,
+              841
+            ],
+            "koszt": 0.4303,
+            "pole_m2": 0.3869,
+            "skladanie": "poprawne"
+          },
+          {
+            "format": "460×891",
+            "wymiary_mm": [
+              460,
+              891
+            ],
+            "koszt": 0.439,
+            "pole_m2": 0.4099,
+            "skladanie": "poprawne"
+          },
+          {
+            "format": "460×914",
+            "wymiary_mm": [
+              460,
+              914
+            ],
+            "koszt": 0.4937,
+            "pole_m2": 0.4204,
+            "skladanie": "słabe"
+          }
+        ],
+        "bloki": [
+          [
+            "tabliczka",
+            [
+              300.0,
+              10.0,
+              480.0,
+              113.0
+            ]
+          ],
+          [
+            "róża i podziałka",
+            [
+              300.0,
+              118.0,
+              477.0,
+              149.0
+            ]
+          ],
+          [
+            "legenda",
+            [
+              113.8,
+              43.7,
+              294.0,
+              148.7
+            ]
+          ],
+          [
+            "uwagi[1–8]",
+            [
+              300.0,
+              173.7,
+              477.0,
+              254.2
+            ]
+          ]
+        ],
+        "kolizje": [],
+        "znaki_centrujace": {
+          "g": 7.5,
+          "d": 10.0,
+          "l": 7.5,
+          "p": 10.0
+        }
+      },
+      "pliki": {
+        "pdf": "projekt/krzemowa_dolina/rysunki_pzt/KD-PZT-02_plan_szczegolowy_wymiary_i_rzedne.pdf",
+        "png": "projekt/krzemowa_dolina/rysunki_pzt/KD-PZT-02_plan_szczegolowy_wymiary_i_rzedne.png",
+        "dxf": "projekt/krzemowa_dolina/rysunki_pzt/KD-PZT-02_plan_szczegolowy_wymiary_i_rzedne.dxf"
+      },
+      "qa": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — [DO UZUPEŁNIENIA] (§ 10 rozp.)"
+        ],
+        "stats": {
+          "prymitywy": 1118,
+          "napisy": 475,
+          "sprawdzone_lancuchy": 0
+        }
+      },
+      "czas_s": 4.3,
+      "png_kontrola": {
+        "px": [
+          2894,
+          3508
+        ],
+        "dpi_eff": [
+          150.0,
+          150.0
+        ],
+        "dpi_meta": [
+          150.01239999999999,
+          150.01239999999999
+        ],
+        "ok": true
+      },
+      "wypelnienie": {
+        "wypelnienie": 0.936,
+        "wypelnienie_rys": 0.931,
+        "wypelnienie_skl": 0.732,
+        "wypelnienie_kontur": 0.724,
+        "pole_arkusza_m2": 0.2911,
+        "pole_ramki_m2": 0.264,
+        "pusty_prostokat_mm": [
+          66,
+          276
+        ],
+        "przyciety_mm": [
+          482,
+          588
+        ],
+        "metoda": "tools/metryki_arkuszy.py (analyze_pdf)"
+      }
+    },
+    {
+      "nr": "KD-PZT-03",
+      "tytul": "RYSUNEK KOORDYNACYJNY UZBROJENIA TERENU",
+      "format": "490×594",
+      "typ": [
+        "pzt_uzbrojenie"
+      ],
+      "skala": "1:200",
+      "widoki": [
+        "RYSUNEK KOORDYNACYJNY UZBROJENIA TERENU"
+      ],
+      "qa_kind": "PZT",
+      "wymiary_mm": [
+        490.0,
+        594.0
+      ],
+      "pole_m2": 0.2911,
+      "skladanie": {
+        "zgiecia_pionowe": [
+          160.0,
+          300.0
+        ],
+        "zgiecia_poziome": [
+          297.0
+        ],
+        "pasy": [
+          160.0,
+          140.0,
+          190.0
+        ],
+        "rzedy": [
+          297.0,
+          297.0
+        ],
+        "n_pasow": 3,
+        "n_rzedow": 2,
+        "warstwy": 6,
+        "ocena": "poprawne",
+        "ocena_pion": "poprawne",
+        "ocena_poziom": "dobre",
+        "tabliczka_na_wierzchu": true,
+        "uwagi": [
+          "najwęższy pas pośredni 140 mm"
+        ]
+      },
+      "uklad": {
+        "format": "490×594",
+        "wymiary_mm": [
+          490.0,
+          594.0
+        ],
+        "pole_m2": 0.2911,
+        "standardowy": false,
+        "tryb": "ekonomiczny",
+        "koszt": 0.3149,
+        "wypelnienie_szac": 0.78,
+        "uklad_widokow": "wiersz",
+        "skladanie": {
+          "zgiecia_pionowe": [
+            160.0,
+            300.0
+          ],
+          "zgiecia_poziome": [
+            297.0
+          ],
+          "pasy": [
+            160.0,
+            140.0,
+            190.0
+          ],
+          "rzedy": [
+            297.0,
+            297.0
+          ],
+          "n_pasow": 3,
+          "n_rzedow": 2,
+          "warstwy": 6,
+          "ocena": "poprawne",
+          "ocena_pion": "poprawne",
+          "ocena_poziom": "dobre",
+          "tabliczka_na_wierzchu": true,
+          "uwagi": [
+            "najwęższy pas pośredni 140 mm"
+          ]
+        },
+        "czesci_uwag": 1,
+        "kolejnosc_czytania": false,
+        "znaki_rezerwowane": true,
+        "kandydaci": [
+          {
+            "format": "490×594",
+            "wymiary_mm": [
+              490,
+              594
+            ],
+            "koszt": 0.3149,
+            "pole_m2": 0.2911,
+            "skladanie": "poprawne"
+          },
+          {
+            "format": "594×520",
+            "wymiary_mm": [
+              594,
+              520
+            ],
+            "koszt": 0.3408,
+            "pole_m2": 0.3089,
+            "skladanie": "poprawne"
+          },
+          {
+            "format": "490×610",
+            "wymiary_mm": [
+              490,
+              610
+            ],
+            "koszt": 0.351,
+            "pole_m2": 0.2989,
+            "skladanie": "słabe"
+          },
+          {
+            "format": "400×841",
+            "wymiary_mm": [
+              400,
+              841
+            ],
+            "koszt": 0.364,
+            "pole_m2": 0.3364,
+            "skladanie": "poprawne"
+          },
+          {
+            "format": "400×891",
+            "wymiary_mm": [
+              400,
+              891
+            ],
+            "koszt": 0.3708,
+            "pole_m2": 0.3564,
+            "skladanie": "dobre"
+          },
+          {
+            "format": "400×914",
+            "wymiary_mm": [
+              400,
+              914
+            ],
+            "koszt": 0.4184,
+            "pole_m2": 0.3656,
+            "skladanie": "słabe"
+          }
+        ],
+        "bloki": [
+          [
+            "tabliczka",
+            [
+              300.0,
+              10.0,
+              480.0,
+              113.0
+            ]
+          ],
+          [
+            "róża i podziałka",
+            [
+              300.0,
+              118.0,
+              477.0,
+              149.0
+            ]
+          ],
+          [
+            "legenda",
+            [
+              296.8,
+              467.3,
+              477.0,
+              581.0
+            ]
+          ],
+          [
+            "tab_przylacza",
+            [
+              300.0,
+              401.1,
+              477.0,
+              462.3
+            ]
+          ],
+          [
+            "tab_obiekty",
+            [
+              300.0,
+              356.7,
+              477.0,
+              396.1
+            ]
+          ],
+          [
+            "tab_koordynacja",
+            [
+              300.0,
+              232.7,
+              477.0,
+              295.1
+            ]
+          ],
+          [
+            "tab_skrzyzowania",
+            [
+              300.0,
+              322.6,
+              477.0,
+              351.7
+            ]
+          ],
+          [
+            "tab_kolizje",
+            [
+              300.0,
+              300.2,
+              477.0,
+              317.6
+            ]
+          ],
+          [
+            "uwagi[1–8]",
+            [
+              117.0,
+              65.1,
+              294.0,
+              149.7
+            ]
+          ]
+        ],
+        "kolizje": [],
+        "znaki_centrujace": {
+          "g": 7.5,
+          "d": 10.0,
+          "l": 10.0,
+          "p": 10.0
+        }
+      },
+      "pliki": {
+        "pdf": "projekt/krzemowa_dolina/rysunki_pzt/KD-PZT-03_rysunek_koordynacyjny_uzbrojenia_terenu.pdf",
+        "png": "projekt/krzemowa_dolina/rysunki_pzt/KD-PZT-03_rysunek_koordynacyjny_uzbrojenia_terenu.png",
+        "dxf": "projekt/krzemowa_dolina/rysunki_pzt/KD-PZT-03_rysunek_koordynacyjny_uzbrojenia_terenu.dxf"
+      },
+      "qa": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — [DO UZUPEŁNIENIA] (§ 10 rozp.)"
+        ],
+        "stats": {
+          "prymitywy": 834,
+          "napisy": 368,
+          "sprawdzone_lancuchy": 0
+        }
+      },
+      "czas_s": 3.2,
+      "png_kontrola": {
+        "px": [
+          2894,
+          3508
+        ],
+        "dpi_eff": [
+          150.0,
+          150.0
+        ],
+        "dpi_meta": [
+          150.01239999999999,
+          150.01239999999999
+        ],
+        "ok": true
+      },
+      "wypelnienie": {
+        "wypelnienie": 0.893,
+        "wypelnienie_rys": 0.884,
+        "wypelnienie_skl": 0.713,
+        "wypelnienie_kontur": 0.694,
+        "pole_arkusza_m2": 0.2911,
+        "pole_ramki_m2": 0.264,
+        "pusty_prostokat_mm": [
+          198,
+          80
+        ],
+        "przyciety_mm": [
+          480,
+          594
+        ],
+        "metoda": "tools/metryki_arkuszy.py (analyze_pdf)"
+      }
+    }
+  ],
+  "problemy": [],
+  "tom": "projekt/krzemowa_dolina/rysunki_pzt/tom_PZT.pdf",
+  "papier": {
+    "arkuszy": 3,
+    "pole_m2": 0.78,
+    "a4_ekw": 12.5,
+    "warstwy_a4": 18,
+    "skladanie": {
+      "dobre": 0,
+      "poprawne": 3,
+      "słabe": 0
+    },
+    "wypelnienie_wazone": 0.921
+  },
+  "czas_s": 18.1
+}

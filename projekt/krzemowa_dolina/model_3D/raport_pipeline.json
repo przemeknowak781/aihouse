@@ -9,10 +9,10 @@
  },
  "glb": {
   "plik": "projekt/krzemowa_dolina/model_3D/krzemowa_dolina.glb",
-  "bajty": 1088980,
-  "siatki": 135,
-  "trojkaty": 12576,
-  "wezly": 212,
+  "bajty": 1554016,
+  "siatki": 167,
+  "trojkaty": 13784,
+  "wezly": 274,
   "grupy": [
    "budynek",
    "fundamenty",
@@ -21,7 +21,7 @@
    "teren",
    "otoczenie"
   ],
-  "materialy": 33
+  "materialy": 47
  },
  "obj": "projekt/krzemowa_dolina/model_3D/obj/krzemowa_dolina.obj",
  "rendery": {
@@ -33,8 +33,8 @@
    "projekt/krzemowa_dolina/model_3D/rendery/e_aksonometria_rozwarstwiona.png"
   ],
   "bledy_konsoli": [],
-  "czas_s": 65.5
+  "czas_s": 64.9
  },
- "czas_s": 68.2,
+ "czas_s": 69.3,
  "status": "ok"
 }

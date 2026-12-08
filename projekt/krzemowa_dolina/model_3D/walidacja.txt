@@ -1,1 +1,3 @@
-Walidacja: brak uwag.
+Walidacja: 0 błędów, 0 ostrzeżeń, 2 informacji
+  [INFO] budynek.yaml: stolarka: sekcja spoza schematu — ignorowana przez rdzeń modelu
+  [INFO] budynek.yaml: energia: sekcja spoza schematu — ignorowana przez rdzeń modelu

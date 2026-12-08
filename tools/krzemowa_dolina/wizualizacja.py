@@ -38,7 +38,7 @@ import bmesh  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
 import shapely  # noqa: E402
-from shapely.geometry import LineString, Polygon, box  # noqa: E402
+from shapely.geometry import LineString, Point, Polygon, box  # noqa: E402
 from shapely.ops import unary_union  # noqa: E402
 
 import tekstury  # noqa: E402
@@ -391,7 +391,7 @@ class Lib:
     def _make(self, k):
         T = self.tex
         if k == "DACHOWKA":
-            return T(k, "karpiowka", var=0.10, nstr=1.4)
+            return T(k, "zakladkowa", var=0.06, nstr=1.3)
         if k == "DESKA_ELEW":
             return T(k, "siding", var=0.05, nstr=1.2, spec=0.4)
         if k in ("DESKA_WEW", "SZKIELET5"):
@@ -402,7 +402,8 @@ class Lib:
             return T(k, "taras", var=0.10, nstr=1.2)
         if k in ("NAW_PODBUDOWA", "DESKA_CZOLOWA", "KROKWIE_ODK", "DESKOWANIE", "KROKWIE", "LATY", "RUSZT", "MEMBRANA"):
             return T(k, "drewno", var=0.08, tint="#e9d2b8", nstr=0.6)
-        if k in ("SZKIELET14", "DWD16", "PUSTKA_WENT", "PAROIZ", "DREWNO_BELKA", "DESKA_ELEW_OBR"):
+        if k in ("SZKIELET14", "DWD16", "PUSTKA_WENT", "PAROIZ", "DREWNO_BELKA", "DESKA_ELEW_OBR", "WF160", "WF80",
+                 "OSB15", "RUSZT_SC", "WELNA_035", "WYROWNANIE"):
             return T(k, "drewno", var=0.08, tint="#f2dcc3", nstr=0.6)
         if k == "DREWNO_SLUP":
             return T(k, "drewno", rot90=True, var=0.08, tint="#f2dcc3", nstr=0.6)
@@ -414,8 +415,18 @@ class Lib:
             return self.plain(k, "#b8b8b4", rough=0.25, metal=1.0)
         if k == "STAL_KOMIN":
             return self.plain(k, "#1d1e20", rough=0.45, metal=0.6)
-        if k in ("BET_C25", "ZB_C25", "JASTRYCH", "PIASEK", "EPS100", "IZOL_PW"):
+        if k in ("BET_C25", "ZB_C25", "JASTRYCH", "PIASEK", "EPS100", "IZOL_PW", "POSPOLKA", "FOLIA_PE"):
             return self.concrete(k)
+        if k == "XPS300":                              # cokół: tynk mozaikowy grafitowy na XPS
+            return self.plain(k, "#55565a", rough=0.85, spec=0.35, bump=0.25, bump_scale=900)
+        if k == "STAL_OCYNK":
+            return self.plain(k, "#a4a7a8", rough=0.42, metal=0.85)
+        if k == "PLYTY_BET":
+            return self.concrete(k, "#a9a59c")
+        if k == "KOSTKA":
+            return self.concrete(k, "#8a8680")
+        if k == "PC_OBUDOWA":
+            return self.plain(k, "#e6e6e3", rough=0.35, spec=0.5, coat=0.1)
         if k in ("PARAPET_WEWN", "MEBEL_BIALY", "CERAMIKA"):
             return self.plain(k, "#ecebe6", rough=0.25 if k == "CERAMIKA" else 0.45, coat=0.3 if k == "CERAMIKA" else 0)
         if k == "DRZWI_WEWN":
@@ -630,9 +641,9 @@ class Teren:
 
 # --- elementy dodatkowe -------------------------------------------------------------------------------------------
 def slupy_werandy(bud):
-    """wolnostojące słupy werandy (na blokach) — bez słupków w ścianach i stolców pod płatwiami."""
+    """wolnostojące słupy werandy (na stalowych stopach nad pomostem) — bez słupków w ścianach i stolców pod płatwiami."""
     return [s for s in bud.get("slupy", [])
-            if s.get("mat") == "DREWNO_C24" and s["xy"][1] < -1.0 and float(s["z_od"]) < 0]
+            if s.get("mat") == "DREWNO_C24" and s["xy"][1] < -1.0 and float(s["z_od"]) < 0.5]
 
 
 def zastrzaly(lib, bud, coll):
@@ -840,33 +851,93 @@ def weranda_meble(lib, coll, y_slup):
     mesh_obj("MEBLE|poduszki", V, F, lib.get("TKANINA_JASNA"), coll)
 
 
-def otoczenie_domu(lib, ter: Teren, footprint: Polygon, deck: Polygon, coll, rng):
-    """Opaska żwirowa 50 cm wokół ścian (poza werandą) i ścieżka z płyt kamiennych od stopnia na południe."""
+def _kafle(pg: Polygon, a: float, b: float, fuga: float, losowo=None):
+    """Podział wieloboku na kafle a×b (osie budynku) z fugą — lista wieloboków (przycięte do obrysu)."""
+    x0, y0, x1, y1 = pg.bounds
+    out = []
+    for j, y in enumerate(np.arange(y0, y1, b)):
+        off = (a / 2 if (j % 2 and losowo == "cegla") else 0.0)
+        for x in np.arange(x0 - off, x1, a):
+            t = box(x + fuga / 2, y + fuga / 2, x + a - fuga / 2, y + b - fuga / 2).intersection(pg)
+            if not t.is_empty and t.area > 1e-4:
+                out += [g for g in getattr(t, "geoms", [t]) if g.geom_type == "Polygon"]
+    return out
+
+
+def otoczenie_domu(lib, ter: Teren, footprint: Polygon, deck: Polygon, coll, rng, m=None):
+    """Opaska żwirowa 50 cm wokół ścian (poza werandą) i nawierzchnie z PZT (dzialka.yaml: utwardzenia): kostka
+    betonowa (zjazd i miejsce postojowe), płyty betonowe 50×50 (dojścia), płyty w trawie, żwir pod pomostem; jednostka
+    zewnętrzna pompy ciepła, osłona pojemników na odpady, właz szczelnego zbiornika."""
     opaska = footprint.buffer(0.5, join_style=2).difference(footprint).difference(deck.buffer(0.02))
     opaska = shapely.segmentize(opaska, 0.4)
     geoms = getattr(opaska, "geoms", [opaska])
     parts = [poly_mesh(g, lambda x, y: ter.z(x, y) + 0.02) for g in geoms if g.area > 0.01]
     V, F = merge(parts)
     mesh_obj("OPASKA_ZWIR", V, F, lib.get("ZWIR"), coll)
-    # ścieżka
-    sx = (deck.bounds[0] + deck.bounds[2]) / 2
-    y = deck.bounds[1] - 0.45
-    parts = []
-    stones = []
-    for i in range(7):
-        cx = sx + rng.normal(0, 0.08) + 0.12 * math.sin(i * 0.7)
-        w, d = 0.55 + rng.random() * 0.15, 0.42 + rng.random() * 0.12
-        pts = []
-        for t in np.linspace(0, 2 * math.pi, 14, endpoint=False):
-            r = 1 + rng.normal(0, 0.06)
-            pts.append((cx + math.cos(t) * w / 2 * r, y + math.sin(t) * d / 2 * r))
-        pg = Polygon(pts).buffer(0)
-        stones.append(pg)
-        parts.append(poly_mesh(pg, lambda x, y_: ter.z(x, y_) + 0.012, 0.08))
-        y -= d + 0.14 + rng.random() * 0.06
-    V, F = merge(parts)
-    mesh_obj("SCIEZKA", V, F, lib.get("KAMIEN_PLYTY"), coll)
-    return opaska.union(unary_union(stones))
+    zaj = [opaska]
+    dz = m.dz if m is not None else None
+    if dz is None:
+        return unary_union(zaj)
+    raw = dz.raw
+    zc = lambda dzz: (lambda x, y: ter.z(x, y) + dzz)      # noqa: E731
+    grupy = {}
+    for u in raw.get("utwardzenia") or []:
+        pg = Polygon(dz.do_budynku(np.asarray(u["obrys"], float))).buffer(0)
+        if pg.is_empty:
+            continue
+        naw = str(u.get("nawierzchnia", "")).lower()
+        if "fundament" in naw:
+            continue                                     # cokół PC — razem z jednostką
+        if "żwir" in naw:
+            grupy.setdefault("ZWIR", []).append((pg, 0.012, 0.0))
+            zaj.append(pg)
+            continue
+        if "kostk" in naw:
+            for t in _kafle(pg, 0.20, 0.10, 0.004, "cegla"):
+                grupy.setdefault("KOSTKA", []).append((t, 0.02 + rng.normal(0, 0.0015), 0.06))
+        elif "w trawie" in naw or "ażur" in naw:
+            for t in _kafle(pg, 1.0, 0.65, 0.25):
+                grupy.setdefault("PLYTY_BET", []).append((t, 0.015, 0.05))
+        else:
+            for t in _kafle(pg, 0.50, 0.50, 0.008):
+                grupy.setdefault("PLYTY_BET", []).append((t, 0.02 + rng.normal(0, 0.001), 0.05))
+        zaj.append(pg)
+    for mat, lst in grupy.items():
+        parts = [poly_mesh(t, zc(dzz), th) for t, dzz, th in lst]
+        V, F = merge(parts)
+        o = mesh_obj(f"NAW_{mat}", V, F, lib.get(mat), coll)
+        uv_metric(o)
+    uz = raw.get("uzbrojenie") or {}
+    for ob in uz.get("obiekty") or []:
+        xy = dz.do_budynku(np.asarray([ob["xy"]], float))[0]
+        oid = str(ob.get("id", ""))
+        z0 = ter.z(float(xy[0]), float(xy[1]), default=-0.45)
+        if oid.startswith("PC"):                         # jednostka zewn. PC na cokole betonowym
+            w_, d_ = (ob.get("wym") or [1.0, 0.45])[:2]
+            parts = [box_mesh((xy[0], xy[1]), (1, 0, 0), (0, 1, 0), w_ + 0.1, d_ + 0.1, z0, z0 + 0.15)]
+            V, F = merge(parts)
+            mesh_obj("PC_COKOL", V, F, lib.get("BET_C25"), coll)
+            V, F = merge([box_mesh((xy[0], xy[1]), (1, 0, 0), (0, 1, 0), w_, d_ * 0.85, z0 + 0.15, z0 + 0.95)])
+            mesh_obj("PC_JEDNOSTKA", V, F, lib.get("PC_OBUDOWA"), coll)
+            zaj.append(Point(xy).buffer(0.7))
+        elif oid == "SZ":                                # właz zbiornika
+            V, F = merge([cylinder((xy[0], xy[1], z0 - 0.02), (xy[0], xy[1], z0 + 0.05), 0.33, 24)])
+            mesh_obj("SZ_WLAZ", V, F, lib.get("BET_C25"), coll)
+    od = raw.get("odpady")
+    if isinstance(od, dict) and od.get("obrys"):
+        pg = Polygon(dz.do_budynku(np.asarray(od["obrys"], float))).buffer(-0.08)
+        if not pg.is_empty:
+            cx, cy = pg.centroid.x, pg.centroid.y
+            x0, y0, x1, y1 = pg.bounds
+            z0 = ter.z(cx, cy, default=-0.45)
+            parts = []
+            for (ax, ay, bx, by) in ((x0, y1, x1, y1), (x0, y0, x0, y1), (x1, y0, x1, y1)):   # ścianki z desek
+                parts.append(beam_between((ax, ay, z0 + 0.62), (bx, by, z0 + 0.62), 0.025, 1.24, up=(0, 0, 1)))
+            parts.append(box_mesh((cx, cy), (1, 0, 0), (0, 1, 0), x1 - x0 + 0.06, y1 - y0 + 0.06, z0 + 1.24, z0 + 1.27))
+            V, F = merge(parts)
+            o = mesh_obj("OSLONA_ODPADOW", V, F, lib.get("DESKA_ELEW"), coll)
+            uv_metric(o)
+    return unary_union(zaj)
 
 
 def teren_dalszy(lib, ter_objs, c0, coll):
@@ -1350,7 +1421,7 @@ def main(argv=None):
     meble(lib, md / "wyposazenie.yaml", dod)
     if y_slup is not None:
         weranda_meble(lib, dod, y_slup)
-    zajete = otoczenie_domu(lib, ter, footprint, deck, dod, rng)
+    zajete = otoczenie_domu(lib, ter, footprint, deck, dod, rng, m)
     dal, zfar = teren_dalszy(lib, ter_objs, c0, dod)
     ter_all = Teren(ter_objs + [dal])
 

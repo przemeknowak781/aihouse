@@ -348,3 +348,36 @@ tarasy:
 ```
 `plik` — względem katalogu roboczego albo katalogu modelu i jego katalogów nadrzędnych; `szer` — szerokość na arkuszu [mm].
 
+
+## 13. Płyta ocieplona, pomost, teren projektowany w widokach, PZT z mapy rzeczywistej (rozszerzenie 08.12.2026 — „Dom w Krzemowej Dolinie” v0.3)
+Rdzeń: `F["tarasy"]["pomost"]`, `Dzialka.teren_punkty_widokow()`, `SEKCJE_DZIALKA` (`odwodnienia`, `zjazd`, `mapa`); IR:
+`IR._floors_on_ground` (`warstwy_pod`), `IR._tarasy` (`pomost`), `IR._terrain`; PZT: `views.site` (`_frame_and_note`, wiersz
+„Dach”, `_zastap_uwagi`), `views.site_data.linia_zabudowy_spr` (linia łamana); elewacje: `views.elevation.look_dir`;
+energia: `obliczenia.energia.bryla` (`dachy_spadziste`, połacie jako okapy zacieniające), `fizyka.mostki.PSI_DOMYSLNE`
+(`dach_spadzisty_okap`, `dach_spadzisty_szczyt`), `fizyka.warstwy` (płyta WF jako wiatroizolacja).
+```yaml
+# budynek.yaml
+fundamenty:
+  elementy:
+    - {id: PF1, obrys: [[..]], h: 0.20, spod: -0.295, mat: ZB_C25,
+       warstwy_pod: obrys}        # warstwy podłogi spod warstwy konstrukcyjnej (XPS, podsypka) pod CAŁYM obrysem płyty
+                                  # (także pod ścianami) — płyta ocieplona od spodu; domyślnie: pod pomieszczeniami + 0,30 m
+tarasy:
+  - {id: T1, obrys: [[..]], rzedna: -0.02, grubosc: 0.245, pomost: true}   # pomost na stopach — bez podbudowy do terenu
+energia:
+  psi_wariant: dobra_praktyka     # Ψ „dobrej praktyki” (izolacja ciągła); domyślna — PN-EN ISO 14683 zał. C
+# dzialka.yaml
+teren:
+  punkty_projektowane: [[x, y, H], ...]
+  w_widokach: projektowany        # przekroje, elewacje, bryła 3D: punkty projektowane + istniejące odległe o ≥ 2,5 m
+mapa: {tytul: "MAPA DO CELÓW PROJEKTOWYCH …", opis: "…"}   # opis podkładu nad ramką PZT (zamiast „PODKŁAD PRZYKŁADOWY”)
+zjazd: {obrys: [[..]], szer: 2.5, nawierzchnia: "...", decyzja: "...", opis: "..."}
+dzialka:
+  mpzp: {..., dach_kat: [[0.0, 45.0]], dach: "opis"}   # zakresy kąta dachu [°] do kontroli zgodności (bez — „płaski ≤ 12°”)
+odwodnienia: [{id: NC-W, typ: niecka, linia: [[..]], szer: 1.2, spadek: 0.005, odbiornik: "...", opis: "..."}]
+```
+Arkusze PZT — opcje: `uwagi_zastap: {"początek uwagi domyślnej": "nowy tekst" | null}` (podmiana / usunięcie uwag
+generatora pisanych dla projektu referencyjnego), `uwagi_dodaj: [...]`. Elewacje: rzut prostopadły do osi budynku
+najbliższej kierunkowi świata (azymut osi zaokrąglony do 90°); opcja arkusza `kierunek: geograficzny` — rzut dokładnie
+wzdłuż N/S/E/W. Linia zabudowy łamana (końce na granicy działki) dzieli działkę — elementy poza częścią z budynkiem są
+„poza linią zabudowy”.

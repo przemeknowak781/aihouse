@@ -1,19 +1,22 @@
 {
  "rodzaje": {
   "beam": 9,
-  "column": 21,
+  "column": 26,
   "door_leaf": 5,
-  "footing": 15,
+  "fence": 1,
+  "footing": 29,
   "frame": 45,
   "glass": 6,
-  "insulation": 87,
-  "mesh:insulation": 39,
-  "mesh:roof": 60,
-  "mesh:wall": 64,
-  "slab": 18,
-  "terrace": 4,
-  "terrain_triangles": 6474,
-  "wall": 162
+  "insulation": 93,
+  "mesh:insulation": 53,
+  "mesh:roof": 70,
+  "mesh:vehicle": 7,
+  "mesh:wall": 79,
+  "pavement": 46,
+  "slab": 11,
+  "terrace": 6,
+  "terrain_triangles": 6898,
+  "wall": 191
  },
  "meta": {
   "dzialka": {
@@ -43,12 +46,12 @@
      15.844
     ]
    ],
-   "teren_z_budynek": -0.35
+   "teren_z_budynek": -0.45
   },
   "nazwa": "Dom w Krzemowej Dolinie",
-  "wersja": "0.2",
-  "zero_abs": 81.55,
-  "azymut_osi_y": 0.0,
+  "wersja": "0.3",
+  "zero_abs": 81.8,
+  "azymut_osi_y": -8.27,
   "kondygnacje": [
    {
     "id": "P0",
@@ -64,12 +67,12 @@
    "otoczenie"
   ],
   "bbox_budynku": [
-   -0.549,
-   -2.789,
-   -0.51,
-   9.291,
-   6.161,
-   3.95
+   -0.633,
+   -2.969,
+   -0.796,
+   9.375,
+   6.305,
+   4.05
   ],
   "pomieszczenia": [
    {
@@ -77,12 +80,12 @@
     "nazwa": "Pokój dzienny z holem",
     "kond": "P0",
     "xy": [
-     2.8,
-     2.126
+     2.812,
+     2.145
     ],
     "z": 0.0,
-    "wys": 2.69,
-    "pow": 22.34,
+    "wys": 2.65,
+    "pow": 21.73,
     "kategoria": "podstawowa"
    },
    {
@@ -90,11 +93,11 @@
     "nazwa": "Kuchnia",
     "kond": "P0",
     "xy": [
-     1.606,
-     5.079
+     1.625,
+     5.03
     ],
     "z": 0.0,
-    "wys": 2.7,
+    "wys": 2.66,
     "pow": 4.98,
     "kategoria": "podstawowa"
    },
@@ -103,12 +106,12 @@
     "nazwa": "Łazienka",
     "kond": "P0",
     "xy": [
-     4.345,
-     5.061
+     4.338,
+     5.042
     ],
     "z": 0.0,
-    "wys": 2.7,
-    "pow": 3.91,
+    "wys": 2.66,
+    "pow": 3.8,
     "kategoria": "pomocnicza"
    },
    {
@@ -116,12 +119,12 @@
     "nazwa": "Pokój 1",
     "kond": "P0",
     "xy": [
-     7.162,
-     4.466
+     7.143,
+     4.447
     ],
     "z": 0.0,
-    "wys": 2.7,
-    "pow": 8.55,
+    "wys": 2.66,
+    "pow": 8.32,
     "kategoria": "podstawowa"
    },
    {
@@ -129,12 +132,12 @@
     "nazwa": "Pokój 2",
     "kond": "P0",
     "xy": [
-     7.162,
-     1.531
+     7.143,
+     1.55
     ],
     "z": 0.0,
-    "wys": 2.7,
-    "pow": 8.58,
+    "wys": 2.66,
+    "pow": 8.35,
     "kategoria": "podstawowa"
    }
   ],

@@ -11,7 +11,8 @@ z oznaczeniami (numery w sześciokątach) i legendą, rzędne charakterystyczne,
 wg § 6 WT.
 
 Elewacja „S” (południowa) = widok ściany zwróconej na południe (obserwator po stronie południowej patrzy na północ);
-kierunki geograficzne z ``uklad.azymut_osi_y`` modelu.
+kierunki geograficzne z ``uklad.azymut_osi_y`` modelu; rzut prostopadły do najbliższej osi budynku (opcja arkusza
+``kierunek: geograficzny`` — rzut dokładnie wzdłuż N/S/E/W).
 """
 from __future__ import annotations
 
@@ -41,9 +42,15 @@ class ElevationResult:
     extent: tuple | None = None
 
 
-def look_dir(model, side: str) -> np.ndarray:
-    """Kierunek patrzenia dla elewacji strony ``side`` (N/S/E/W) w układzie budynku."""
-    a = math.radians(getattr(model, "azymut_osi_y", 0.0) or 0.0)
+def look_dir(model, side: str, geograficzny: bool = False) -> np.ndarray:
+    """Kierunek patrzenia dla elewacji strony ``side`` (N/S/E/W) w układzie budynku. Domyślnie rzut prostopadły
+    do osi budynku najbliższej kierunkowi geograficznemu (azymut zaokrąglony do 90° — elewacje rysuje się
+    prostopadle do lica ścian, nazwa wg strony świata, którą ściana „ogląda”); ``geograficzny=True`` — rzut
+    dokładnie wzdłuż kierunku N/S/E/W (budynek obrócony o azymut osi)."""
+    az = float(getattr(model, "azymut_osi_y", 0.0) or 0.0)
+    if not geograficzny:
+        az = round(az / 90.0) * 90.0
+    a = math.radians(az)
     N = np.array([-math.sin(a), math.cos(a)])
     Ev = np.array([math.cos(a), math.sin(a)])
     side = side.upper()
@@ -64,7 +71,7 @@ class ElevationBuilder:
     def __init__(self, vp, ctx: ViewContext, side: str, opts: dict):
         self.vp, self.ctx, self.side, self.opts = vp, ctx, side.upper(), opts
         self.m = ctx.model
-        self.L = look_dir(self.m, self.side)
+        self.L = look_dir(self.m, self.side, geograficzny=str(opts.get("kierunek", "")) == "geograficzny")
         self.R = np.array([self.L[1], -self.L[0]])
         x0, y0, x1, y1 = self.m.bbox()
         c = np.array([(x0 + x1) / 2, (y0 + y1) / 2])

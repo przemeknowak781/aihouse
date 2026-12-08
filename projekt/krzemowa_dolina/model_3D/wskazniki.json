@@ -7,17 +7,17 @@
    "rzedna": 0.0
   }
  ],
- "pow_zabudowy_m2": 56.25,
- "pow_zabudowy_z_plytami_m2": 56.25,
+ "pow_zabudowy_m2": 60.72,
+ "pow_zabudowy_z_plytami_m2": 60.72,
  "pow_brutto_kondygnacji_m2": {
-  "P0": 56.25
+  "P0": 60.72
  },
  "kubatura_brutto_m3": {
-  "razem": 177.7,
+  "razem": 196.0,
   "skladniki": {
-   "dach_spadzisty": 24.58,
-   "P0": 152.66,
-   "plyta ST1": 0.46
+   "dach_spadzisty": 34.71,
+   "P0": 160.86,
+   "plyta ST1": 0.47
   }
  },
  "zestawienie_powierzchni": {
@@ -27,11 +27,11 @@
     "kond": "P0",
     "nazwa": "Pokój dzienny z holem",
     "kategoria": "podstawowa",
-    "pow_netto": 22.34,
-    "wysokosc": 2.69,
+    "pow_netto": 21.73,
+    "wysokosc": 2.65,
     "wsp": 1.0,
-    "pow_zaliczona": 22.34,
-    "obwod": 19.17,
+    "pow_zaliczona": 21.73,
+    "obwod": 18.86,
     "pobyt_ludzi": true
    },
    {
@@ -40,10 +40,10 @@
     "nazwa": "Kuchnia",
     "kategoria": "podstawowa",
     "pow_netto": 4.98,
-    "wysokosc": 2.7,
+    "wysokosc": 2.66,
     "wsp": 1.0,
     "pow_zaliczona": 4.98,
-    "obwod": 9.35,
+    "obwod": 9.31,
     "pobyt_ludzi": false
    },
    {
@@ -51,11 +51,11 @@
     "kond": "P0",
     "nazwa": "Łazienka",
     "kategoria": "pomocnicza",
-    "pow_netto": 3.91,
-    "wysokosc": 2.7,
+    "pow_netto": 3.8,
+    "wysokosc": 2.66,
     "wsp": 1.0,
-    "pow_zaliczona": 3.91,
-    "obwod": 8.02,
+    "pow_zaliczona": 3.8,
+    "obwod": 7.91,
     "pobyt_ludzi": false
    },
    {
@@ -63,11 +63,11 @@
     "kond": "P0",
     "nazwa": "Pokój 1",
     "kategoria": "podstawowa",
-    "pow_netto": 8.55,
-    "wysokosc": 2.7,
+    "pow_netto": 8.32,
+    "wysokosc": 2.66,
     "wsp": 1.0,
-    "pow_zaliczona": 8.55,
-    "obwod": 11.7,
+    "pow_zaliczona": 8.32,
+    "obwod": 11.54,
     "pobyt_ludzi": true
    },
    {
@@ -75,26 +75,26 @@
     "kond": "P0",
     "nazwa": "Pokój 2",
     "kategoria": "podstawowa",
-    "pow_netto": 8.58,
-    "wysokosc": 2.7,
+    "pow_netto": 8.35,
+    "wysokosc": 2.66,
     "wsp": 1.0,
-    "pow_zaliczona": 8.58,
-    "obwod": 11.72,
+    "pow_zaliczona": 8.35,
+    "obwod": 11.56,
     "pobyt_ludzi": true
    }
   ],
   "sumy_kategorii": {
-   "podstawowa": 44.45,
-   "pomocnicza": 3.91,
+   "podstawowa": 43.38,
+   "pomocnicza": 3.8,
    "ruchu": 0.0,
    "techniczna": 0.0
   },
-  "pow_uzytkowa_PU": 48.36,
+  "pow_uzytkowa_PU": 47.18,
   "pow_ruchu": 0.0,
   "pow_techniczna": 0.0,
-  "pow_netto_razem": 48.36,
+  "pow_netto_razem": 47.18,
   "per_kondygnacja": {
-   "P0": 48.36
+   "P0": 47.18
   }
  },
  "liczba": {

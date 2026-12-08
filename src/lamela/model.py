@@ -588,7 +588,8 @@ F = {
     "tarasy": {"id": (1, "str"), "obrys": (1, "ring"), "rzedna": (1, "num"), "nawierzchnia": (0, "str?"),
                "grubosc": (0, "num?"),
                "deski": (0, "dict?"),            # pomost: {szer, szczelina, kierunek: x|y} — styki desek na rzucie
-               "mat_podbudowy": (0, "str?")},    # materiał warstwy pod nawierzchnią (np. deska czołowa pomostu)
+               "mat_podbudowy": (0, "str?"),     # materiał warstwy pod nawierzchnią (np. deska czołowa pomostu)
+               "pomost": (0, "bool")},           # pomost na podporach: warstwa pod nawierzchnią tylko na `grubosc` (prześwit nad terenem)
     # wyposażenie zewnętrzne elewacji (wydanie, decyzja Inwestora K-13): kratownica na pnącza na konsolach, osłona lamelowa urządzenia
     "elementy_zewn": {"id": (1, "str"), "typ": (1, "enum:" + ",".join(TYPY_ELEMENTOW_ZEWN)), "linia": (1, "polyline"),
                       "z_od": (1, "num"), "z_do": (1, "num"), "mat": (1, "str"), "elewacja": (0, "str?"), "sciana": (0, "str?"),
@@ -614,7 +615,8 @@ ID_WZORCE = {"sciany": r"^S\d+-\d+[A-Za-z]?$", "otwory": r"^O\d+-\d+[A-Za-z]?$",
 SEKCJE_DZIALKA = {"uklad": "dict", "dzialka": "dict", "sasiedzi": "list", "droga": "dict", "linia_zabudowy": "list",
                   "teren": "dict", "utwardzenia": "list", "zielen": "list", "drzewa": "list", "ogrodzenie": "list",
                   "bramy": "list", "miejsca_postojowe": "list", "odpady": "dict", "uzbrojenie": "dict",
-                  "retencja": "dict", "obszar_oddzialywania": "dict"}
+                  "retencja": "dict", "obszar_oddzialywania": "dict", "odwodnienia": "list", "zjazd": "dict",
+                  "mapa": "dict"}
 WYMAGANE_DZIALKA = ("uklad", "dzialka", "teren")
 F_DZ = {
     "sasiedzi": {"nr": (0, "str"), "obrys": (0, "ring?"), "zabudowa": (0, "any"), "opis": (0, "str?"),
@@ -732,6 +734,25 @@ class Dzialka:
         if not pts:
             return np.zeros((0, 3))
         arr = np.asarray(pts, float)
+        xy = self.do_budynku(arr[:, :2])
+        return np.column_stack([xy, arr[:, 2] - self.zero_abs])
+
+    def teren_punkty_widokow(self) -> np.ndarray:
+        """Punkty terenu dla bryły 3D, przekrojów i elewacji (układ budynku, z względne). Domyślnie teren istniejący;
+        `teren.w_widokach: projektowany` — punkty projektowane + istniejące odległe o ≥ 2,5 m od projektowanych
+        (jak teren projektowany PZT w `views.site_data`)."""
+        t = self.raw.get("teren") or {}
+        pr = [p for p in (t.get("punkty_projektowane") or []) if isinstance(p, (list, tuple)) and len(p) >= 3]
+        if t.get("w_widokach") != "projektowany" or not pr:
+            return self.teren_punkty()
+        pr = np.asarray(pr, float)
+        ex = np.asarray([p for p in (t.get("punkty") or []) if isinstance(p, (list, tuple)) and len(p) >= 3],
+                        float).reshape(-1, 3)
+        if len(ex):
+            d = np.min(np.linalg.norm(ex[:, None, :2] - pr[None, :, :2], axis=2), axis=1)
+            arr = np.vstack([pr, ex[d >= 2.5]])
+        else:
+            arr = pr
         xy = self.do_budynku(arr[:, :2])
         return np.column_stack([xy, arr[:, 2] - self.zero_abs])
 

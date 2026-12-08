@@ -22,7 +22,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 import numpy as np
-from shapely.geometry import LineString, Point
+from shapely.geometry import LineString, Point, Polygon
 from shapely.geometry.polygon import orient
 
 from ..fizyka.okna import Lamele, Okap
@@ -191,6 +191,8 @@ def buduj_bryle(m) -> Bryla:
 
     outline = {k: m.obrys_kondygnacji(k, "zewn") for k in kond_ids}
     plyty = m.plyty()
+    dachy_sp = _dachy_spadziste(m, ostrz)
+    oslony_dachow = _polacie_jako_okapy(m)
 
     def h_kond(pm: PomE, kid: str) -> float:
         """Wysokość „od podłogi do podłogi” (wymiary wewnętrzne całkowite); pod dachem — do spodu płyty."""
@@ -328,7 +330,7 @@ def buduj_bryle(m) -> Bryla:
                     el = Element(oid, rodz, rol, pm.id, sas, Ao, az, 90.0, o.symbol or o.typ, None, None, o, w.id,
                                  o.szer, o.wys)
                     if sas == "zewn" and rodz == "okno":
-                        el.zacienienie = _zacienienie_okna(m, w, o, plyty)
+                        el.zacienienie = _zacienienie_okna(m, w, o, plyty + oslony_dachow)
                     elems.append(el)
                     pm.elementy.append(el)
                     if sas == "zewn" or not (P.get(sas) and P[sas].ogrzewane):
@@ -465,6 +467,38 @@ def buduj_bryle(m) -> Bryla:
                     seg = LineString([tuple(kr["a"]), tuple(kr["b"])])
                     if sl["poly_full"].buffer(0.3).intersection(seg).length > 0.5 * seg.length:
                         add_w("attyka", kr["dl"], "połączenie stropodachu ze ścianą zewnętrzną (attyka / okap)")
+        # dachy spadziste nad kondygnacją najwyższą (izolacja w połaci: przegroda dachu, obrys części ciepłej)
+        if top is None and pozost.area - dachy_pom > 0.05:
+            reszta = pozost
+            for ds in dachy_sp:
+                for pol, ppol, kat, n_out in ds["polacie"]:
+                    inter = reszta.intersection(ppol)
+                    if inter.area < 0.05:
+                        continue
+                    A = inter.area / math.cos(math.radians(kat))
+                    el = Element(eid("R"), "dach", "dach", pm.id, "zewn", A, _az(n_out[0], n_out[1], azy), kat,
+                                 ds["przegroda"], ds["przegroda"])
+                    el.uwagi = f"dach spadzisty {ds['id']} połać {pol.get('id', '?')} ({kat:.1f}°): rzut " \
+                               f"{inter.area:.2f} m² / cos α"
+                    elems.append(el)
+                    pm.elementy.append(el)
+                    dachy_pom += inter.area
+                    reszta = reszta.difference(ppol)
+            if pm.ogrzewane and dachy_sp:
+                # połączenia dach–ściana: okap (krawędź równoległa do okapu połaci) / szczyt (pozostałe)
+                okapy = [np.asarray(pol["okap"][1], float) - np.asarray(pol["okap"][0], float)
+                         for ds in dachy_sp for pol, _pp, _k, _n in ds["polacie"] if pol.get("okap")]
+                for kr in pm.krawedzie:
+                    if not kr.get("zewn"):
+                        continue
+                    dv = np.asarray(kr["b"], float) - np.asarray(kr["a"], float)
+                    L_ = float(np.hypot(*dv)) or 1.0
+                    rown = any(abs(float(dv @ o)) / (L_ * (float(np.hypot(*o)) or 1.0)) > 0.95 for o in okapy)
+                    if rown:
+                        add_w("dach_spadzisty_okap", kr["dl"], "połączenie dachu spadzistego ze ścianą zewnętrzną (okap)")
+                    else:
+                        add_w("dach_spadzisty_szczyt", kr["dl"],
+                              "połączenie dachu spadzistego ze ścianą szczytową (krawędź boczna)")
         if pozost.area - dachy_pom > 0.5 and pm.ogrzewane:
             ostrz.append(f"{pm.id}: {pozost.area - dachy_pom:.2f} m² sufitu bez rozpoznanego elementu nad "
                          "(dach/strop) — sprawdzić model (konwencja: odsłonięte stropy jako `dachy`)")
@@ -529,6 +563,70 @@ def buduj_bryle(m) -> Bryla:
     return Bryla(m, P, elems, wezly_l, ostrz, azy, grunt_dane(True), grunt_dane(False))
 
 
+def _polacie_jako_okapy(m) -> list[dict]:
+    """Połacie dachów spadzistych jako elementy zacieniające okna (okap / dach werandy): wielobok połaci i funkcja
+    rzędnej spodu w punkcie rzutu: z_okap + odl(okap)·tg α − grubość (przegroda okapu) / cos α."""
+    out = []
+    lst = m.dachy_spadziste() if hasattr(m, "dachy_spadziste") else []
+    for d in lst:
+        kod = d.get("przegroda_okapu") or d.get("przegroda")
+        pp = m.przegroda(kod) if kod else None
+        t = float(getattr(pp, "grubosc", 0.0) or 0.30) if pp is not None else 0.30
+        for pol in d.get("polacie") or []:
+            ok_ = pol.get("okap")
+            if not ok_ or len(ok_) < 2 or pol.get("z_okap") is None:
+                continue
+            try:
+                pg = Polygon(pol["obrys"]).buffer(0)
+            except Exception:                                    # noqa: BLE001
+                continue
+            kat = math.radians(float(pol.get("kat") or 0.0))
+            lin = LineString([tuple(ok_[0]), tuple(ok_[1])])
+            z0 = float(pol["z_okap"])
+
+            def spod_f(p, lin=lin, z0=z0, kat=kat, t=t):
+                return z0 + lin.distance(Point(tuple(p))) * math.tan(kat) - t / max(math.cos(kat), 0.2)
+            out.append(dict(id=f"{d.get('id')}:{pol.get('id')}", typ="dach_spadzisty", poly_full=pg, spod=z0,
+                            spod_f=spod_f, raw={}))
+    return out
+
+
+def _dachy_spadziste(m, ostrz: list) -> list[dict]:
+    """Połacie dachów spadzistych (``dachy_spadziste``) w części ciepłej (``obrys_cieply``): wielobok połaci ∩ obrys
+    ciepły, kąt, normalna pozioma w stronę okapu (kierunek spadku → azymut połaci)."""
+    out = []
+    lst = m.dachy_spadziste() if hasattr(m, "dachy_spadziste") else []
+    for d in lst:
+        prz = d.get("przegroda")
+        oc = d.get("obrys_cieply")
+        if not prz or not oc:
+            ostrz.append(f"dach spadzisty {d.get('id')}: brak `przegroda` lub `obrys_cieply` — pominięty w bilansie")
+            continue
+        ocp = Polygon(oc).buffer(0)
+        pols = []
+        for pol in d.get("polacie") or []:
+            try:
+                pp = Polygon(pol["obrys"]).buffer(0).intersection(ocp)
+            except Exception:                                    # noqa: BLE001
+                continue
+            if pp.is_empty or pp.area < 0.05:
+                continue
+            kat = float(pol.get("kat") or 0.0)
+            ok_ = pol.get("okap")
+            if ok_ and len(ok_) >= 2:
+                a, b = np.asarray(ok_[0], float), np.asarray(ok_[1], float)
+                dv = b - a
+                n = np.array([dv[1], -dv[0]]) / (np.hypot(*dv) or 1.0)
+                c = np.asarray(Polygon(pol["obrys"]).centroid.coords[0])
+                if float((c - a) @ n) > 0:
+                    n = -n
+            else:
+                n = np.array([0.0, -1.0])
+            pols.append((pol, pp, kat, (float(n[0]), float(n[1]))))
+        out.append(dict(id=d.get("id"), przegroda=prz, polacie=pols))
+    return out
+
+
 def _strop_pod(m, kid_below: str, region) -> dict | None:
     """Element `stropy` nad kondygnacją `kid_below` pokrywający region (największe przecięcie)."""
     from lamela.model import make_polygon
@@ -566,7 +664,8 @@ def _zacienienie_okna(m, w, o, plyty) -> dict | None:
     wynik = {}
     best = None
     for sl in plyty:
-        if sl["spod"] < o.z1 - 0.05 or sl["spod"] > o.z1 + 3.5:
+        spod_f = sl.get("spod_f")
+        if spod_f is None and (sl["spod"] < o.z1 - 0.05 or sl["spod"] > o.z1 + 3.5):
             continue
         # promień od lica na zewnątrz
         p_face = w.pt(sm, t_face + es * 0.02)
@@ -577,8 +676,13 @@ def _zacienienie_okna(m, w, o, plyty) -> dict | None:
         dl = seg.length if not seg.is_empty else 0.0
         if dl < 0.05:
             continue
+        spod = sl["spod"]
+        if spod_f is not None:          # połać dachu spadzistego: spód na zewnętrznej krawędzi (wysięg)
+            spod = float(spod_f(np.asarray(p_face) + nvec * dl))
+            if spod < o.z1 - 0.05 or spod > o.z1 + 3.5:
+                continue
         P = dl + abs(t_face - t_glass) + 0.02
-        G = sl["spod"] - o.z1
+        G = spod - o.z1
         # przedłużenia boczne wzdłuż ściany (oś s): przecięcie z linią równoległą w połowie wysięgu
         tl = t_face + es * (0.02 + dl / 2)
         line = LineString([tuple(w.pt(-50, tl)), tuple(w.pt(w.L + 50, tl))])

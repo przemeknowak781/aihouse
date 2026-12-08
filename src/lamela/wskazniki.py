@@ -409,17 +409,17 @@ def _wskazniki_cd(model, ir, g, out, A, z0) -> dict:
         h, _a, _b = T.nizsza(q)
         wej.append((float(h[0]), o.id, o.typ))
     from .dach_spadzisty import dachy_spadziste
-    zs = max([(_pokrycie(model, d)[2], str(d.get("id"))) for d in model.dachy()] +
-             [(D.z_max(), D.id) for D in dachy_spadziste(model)], default=(None, None))
+    zs = max([(_pokrycie(model, d)[2], str(d.get("id")), False) for d in model.dachy()] +
+             [(D.z_max(), D.id, True) for D in dachy_spadziste(model)], default=(None, None, False))
     if wej and zs[0] is not None:
         h_we, o_we, t_we = min(wej)
         Hwt = z0 + zs[0] - h_we
         out["wysokosc_WT6"] = _poz(Hwt, "m", POD["WT6"],
                                    "od poziomu terenu (niższa z rzędnych istn./proj., 0,6 m przed licem) przy najniżej "
                                    "położonym wejściu (drzwi, HS, brama parteru) do górnej powierzchni najwyżej "
-                                   "położonego stropodachu z warstwami (maks. klina), bez attyk",
+                                   "położonego stropodachu z warstwami (maks. klina), bez attyk, lub do kalenicy dachu spadzistego",
                                    wejscie=o_we, typ_wejscia=t_we, H_teren=h_we, z_top=zs[0], dach=zs[1],
-                                   grupa="N" if Hwt <= 12.0 else "SW")
+                                   spadzisty=zs[2], grupa="N" if Hwt <= 12.0 else "SW")
     mp = [x for x in raw.get("miejsca_postojowe") or [] if isinstance(x, dict)]
     out["miejsca_postojowe"] = _poz(len(mp), "szt.", POD["WT18"], "stanowiska z dzialka.yaml: miejsca_postojowe",
                                     garaz=sum(1 for x in mp if str(x.get("typ")) in ("garaz", "wiata")),

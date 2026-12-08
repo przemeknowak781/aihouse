@@ -653,7 +653,11 @@ class _Builder:
             for e in plyty:                               # pod każdą płytą od jej spodu (PF1, PF2 obniżona pod garażem)
                 if not _is_num(e.get("spod")):
                     continue
-                pod = clean_geom(region.intersection(make_polygon(e["obrys"]).buffer(0.30, join_style=2)))
+                if e.get("warstwy_pod") == "obrys":
+                    # płyta ocieplona od spodu: XPS i podsypka pod całym obrysem płyty (także pod ścianami)
+                    pod = clean_geom(make_polygon(e["obrys"]))
+                else:
+                    pod = clean_geom(region.intersection(make_polygon(e["obrys"]).buffer(0.30, join_style=2)))
                 if not zebra.is_empty:
                     pod = clean_geom(pod.difference(zebra))
                 for q in plyty:                           # bez nakładania na sąsiednią płytę
@@ -1160,7 +1164,7 @@ class _Builder:
             gr = float(t.get("grubosc") or 0.12)
             z1 = float(t["rzedna"])
             z0 = z1 - gr
-            if self._h is not None:
+            if self._h is not None and not t.get("pomost"):     # taras na gruncie: podbudowa do terenu
                 c = np.asarray(poly.exterior.coords)
                 z0 = min(z0, float(self.hs(c[:, :2]).min()) - 0.05)
             lvl = self.m.kond_poziomu(z1)
@@ -1176,7 +1180,7 @@ class _Builder:
         from scipy.interpolate import LinearNDInterpolator
         from scipy.spatial import Delaunay
         dz = self.m.dz
-        pts = dz.teren_punkty()
+        pts = dz.teren_punkty_widokow()      # istniejący albo projektowany (teren.w_widokach)
         if len(pts) < 3:
             return
         tri0 = Delaunay(pts[:, :2])

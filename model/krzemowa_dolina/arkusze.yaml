@@ -8,18 +8,20 @@ wspolne:
   stadium: KONCEPCJA
   branza: ARCHITEKTURA (AR)
   prefiks_nr: KD-AR
-  data: '2026-12-07'
-  rewizja: '2'
+  data: '2026-12-08'
+  rewizja: '3'
   rewizje:
   - ['0', Model 3D z koncepcji Inwestora — rysunki z modelu, '2026-12-06']
   - ['1', 'Więźba płatwiowa, krokwie 8×20, ściana C nośna', '2026-12-07']
   - ['2', 'Podział desek elewacji i pomostu, arkusz wizualizacji', '2026-12-07']
+  - ['3', 'Korekty po audycie: WF na ścianach i dachu, płyta, weranda, PZT', '2026-12-08']
   skala: 50
   format: auto
   numeracja_pomieszczen: iso
   wysokosc_ciecia: 1.1
-  uwagi: ['Rysunki wygenerowane z modelu 3D (model/krzemowa_dolina) — stadium koncepcji, do weryfikacji.', 'Wymiary w metrach, rzędne względne;
-      ±0,00 = 81,55 m n.p.m. (przyjęto z mapy DXF).']
+  uwagi: ['Rysunki wygenerowane z modelu 3D (model/krzemowa_dolina) — stadium koncepcji, do weryfikacji.', 'Wymiary w metrach; ±0,00 = 81,80 m
+      n.p.m. (PL-EVRF2007-NH) = posadzka parteru; teren projektowany przy budynku −0,45 (81,35).', 'Siatka osi A–C / 1–2: osie ścian szkieletowych
+      (osie słupków 6×14); lico elewacji 0,273 m na zewnątrz osi.', 'Przegrody wg nowych WT (Dz.U. 2026 poz. 1579) — obliczenia U i EP: projekt/krzemowa_dolina/energia.']
 przekroje:
 - {id: A, x: 1.621, patrz: W}
 - {id: B, y: 1.671, patrz: N}

@@ -38,6 +38,9 @@ PSI_DOMYSLNE: dict[str, tuple[float, float, str]] = {
     "plyta_wspornikowa_lacznik": (0.30, 0.15, "płyta wspornikowa z łącznikiem termoizolacyjnym"),
     "polaczenie_nieogrz": (0.20, 0.10, "połączenie przegród dom–garaż nieogrzewany (ściana/strop)"),
     "slup": (0.30, 0.10, "słup/rama przechodząca przez izolację (rama boksu, słup stalowy)"),
+    "dach_spadzisty_okap": (0.10, 0.04, "dach spadzisty (izolacja w połaci i nadkrokwiowa) – ściana z izolacją ciągłą, "
+                                        "okap"),
+    "dach_spadzisty_szczyt": (0.06, 0.02, "dach spadzisty – ściana szczytowa (izolacja ciągła ściany i połaci)"),
 }
 # aliasy typów węzłów (np. klucze katalogu `mostki2d.geometria.PSI_DOMYSLNE_14683`, skrócone nazwy w modelu)
 ALIASY_TYPOW = {"R_attyka": "attyka", "C_naroze_zewn": "naroznik_wypukly", "naroze": "naroznik_wypukly",

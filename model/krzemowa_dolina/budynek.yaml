@@ -2,49 +2,62 @@
 # Schemat: docs/SCHEMAT_MODELU.md (dachy spadziste: §11). Układ: x→E, y→N, z↑; (0,0) = oś A × oś 2; m.
 meta:
   nazwa: Dom w Krzemowej Dolinie
-  wersja: '0.2'
-  data: '2026-12-07'
-  stadium: model koncepcyjny 3D (z koncepcji Inwestora — skany 11.11.2026, szkic, zdjęcie referencyjne)
+  wersja: '0.3'
+  data: '2026-12-08'
+  stadium: model koncepcyjny 3D po audycie przed zgłoszeniem (art. 29 ust. 1 pkt 1 PB) — do PAB
   lokalizacja: 'dz. nr 412/189, obręb Mostki, gm. Lubrza, pow. świebodziński, woj. lubuskie (MPZP: MN1)'
   zrodlo: tools/krzemowa_dolina/buduj_model.py (model parametryczny — NIE EDYTOWAĆ RĘCZNIE)
-  uwagi: ['Rzędna ±0,00 przyjęta z mapy DXF (teren 81,20–81,30 m n.p.m.); w koncepcji podano ±0,00 = 95,55 — niezgodne z mapą, do potwierdzenia
-      przez geodetę.', 'Kalenica dachu werandy na wysokości kalenicy głównej (+3.54) — połacie werandy 17.6° (szkic: 16° i szer. 6,50 — niespójne;
-      przyjęto zgodność kalenic i koszy jak na więźbie).', 'Więźba płatwiowo-kleszczowa wg koncepcji (wersja 0.2, po weryfikacji konstrukcyjnej):
-      płatew kalenicowa B5 12×20 C24, płatwie pośrednie B4/B6 ±1,19 m od kalenicy z drewna klejonego GL24h 20×20 — przęsło A–C 5,59 m bez słupa
-      w osi B (pokój dzienny); słupki 14×14 w szczytach A i D oraz w nośnej ścianie C (SW1 16,4 cm), nad oknami szczytów — stolce na nadprożach.',
-    'Weranda: belka czołowa B1 i murłaty B2/B3 14×20 na słupach SL1–SL5 (spód +2,06), płatwie werandy B7/B8 i kalenicowa B9 12×20 na stolcach
-      (na B1 i w ścianie S0-01), końce na płatwi B4 (wieszak) i B5; płatew B8 leży na koronie ściany C.', 'Krokwie 8×20 C24 co 0,89 m (weranda
-      co 0,95 m) i krokwie koszowe 2×8×20 — warstwy zastępcze połaci (pojedyncze krokwie, kleszcze, łaty i kontrłaty nie modelowane); ściany okapowe
-      do spodu krokwi, S0-01 w strefie dachu poprzecznego jako szczyt do spodu połaci werandy.', 'Sufit: skosy od ścian do płatwi pośrednich,
-      między płatwiami płaski +2,70 (boazeria na dolnej krawędzi płatwi); ścianki S0-07 i S0-08 pod płatwią B6 — szczelina ≥ 25 mm i mocowanie
-      przesuwne (ugięcie płatwi).', 'Bloki werandy 24×24×100, spód −1,20 (poniżej strefy przemarzania 0,8 m); zastrzały słupów werandy — tylko
-      w wizualizacji.']
-uklad: {zero_abs: 81.55, azymut_osi_y: 0.0}
+  uwagi: ['±0,00 = 81.80 m n.p.m. (v0.2: 81,55): teren istniejący przy budynku 81,20–81,30, projektowany 81.35 (−0,45) — nasyp niewysadzinowy;
+      do potwierdzenia niwelacją i opinią geotechniczną (B-02, B-03). Koncepcja: ±0,00 = 95,55 — inna lokalizacja.', 'Obrys po licach elewacji
+      9.29 × 6.54 m = 60.72 m² — powierzchnia kondygnacji ≥ 60,0 m² (intensywność ≥ 0,05, MPZP § 10 pkt 3; audyt D-02, wariant G1).', 'Ściana
+      SZ1 v0.3: WF 160 od zewnątrz zamiast DWD 16, OSB/3 15 od wewnątrz (tarcza, szczelność, sd ≈ 3 m — bez folii PE), ruszt instalacyjny 25;
+      szkielet i osie bez zmian (linia odniesienia = lico konstrukcji v0.2). Ściana C (SW1) z OSB/3 — tarcza (K-B2).', 'Dach DSP1: WF 80 nadkrokwiowo
+      + membrana (pokrycie wstępne), kontrłaty 40 (C-02, C-16); spód krokwi jak w v0.2, okapy 0,46 od lica elewacji (krokwie i płatwie +0,144);
+      kalenica +3.65, okap +2.58; połacie werandy 18.2° (kalenice równe, kosze).', 'Pokrycie: dachówka ceramiczna płaska zakładkowa, czerwona,
+      z dopuszczeniem producenta dla 16° (C-17; karpiówka w koronkę wymaga ≈ 30°).', 'Więźba płatwiowo-kleszczowa: płatew kalenicowa B5 12×20
+      C24, płatwie pośrednie B4/B6 GL28h 20×24 (K-C1) — sufit płaski +2.66; słupki 14×14 w szczytach A, D i ścianie C, nad oknami stolce; czoła
+      płatwi 10 cm za krawędzią połaci (C-08). Jętki 6×14, wiatrownice, oczep ciągły, łączniki krokwiowe i kotwy podwalin (K-B3, K-B6) — w PT,
+      nie modelowane.', 'Posadowienie: płyta ŻB 20 cm na XPS 2×10 i pospółce 30 cm, krawędź XPS 10, opaska przeciwmrozowa XPS 10 × 0,70 m (PN-EN
+      ISO 13793 — wymiarowanie w PT); żebra v0.2 usunięte. Drewno ≥ 35 cm nad terenem (K-B8, C-05). Wariant do potwierdzenia opinią geotechniczną.',
+    'Weranda: słupy 14×14 od +0.13 na stalowych podstawach (SL22–SL26) z trzonów stóp 50×50 (spód −1,30); belka czołowa B1 i murłaty B2/B3 14×20
+      (spód +2.05); zastrzały w płaszczyźnie B1 i B2/B3 (K-B4) — tylko w wizualizacji i obliczeniach; łańcuch kotwień na ssanie (K-B5). Pomost
+      24,5 cm (kontrlegary na sztorc), szczelina 2 cm przy ścianie, stopnie T2/T3 do terenu −0,50.', 'Komin kozy przesunięty do środka pola między
+      krokwiami (K-B7), przejście przez dach systemowe izolowane; ogrzewanie podstawowe: pompa ciepła + rekuperacja + PV (C-11).', 'Sufit: skosy
+      od ścian do płatwi pośrednich, między płatwiami płaski (boazeria na dolnej krawędzi płatwi); ścianki S0-07 i S0-08 pod płatwią B6 — szczelina
+      ≥ 25 mm i mocowanie przesuwne.']
+uklad: {zero_abs: 81.8, azymut_osi_y: -8.27}
 osie:
   x: {A: 0.0, B: 3.151, C: 5.591, D: 8.742}
   y: {'1': -2.299, '2': 0.0, '4': 3.001, '6': 4.191, '7': 5.992}
 kondygnacje:
-- {id: P0, nazwa: Parter, rzedna: 0.0, wys_kondygnacji: 2.715, wys_w_swietle: 2.7, podloga: POD-0}
+- {id: P0, nazwa: Parter, rzedna: 0.0, wys_kondygnacji: 2.675, wys_w_swietle: 2.66, podloga: POD-0}
 materialy:
   DESKA_WEW: {nazwa: 'Boazeria świerkowa 20 mm, lakierowana (okładzina ścian i sufitów)', lambda: 0.13, rho: 450, cp: 1600, mu: 50, kreskowanie: DREWNO_WZDL,
     kolor: '#e2c79a'}
-  PAROIZ: {nazwa: 'Folia paroizolacyjna PE 0,2 mm (sd ≥ 50 m), sklejana na zakładach', lambda: 0.33, rho: 950, cp: 1800, sd: 50.0, mu: 250000,
-    kreskowanie: PAROIZOLACJA, kolor: '#2e7d32', funkcja: paroizolacja}
+  RUSZT_SC: {nazwa: 'Ruszt instalacyjny 25 mm (łaty 25×50 co 0,6 m) — pustka niewentylowana na instalacje', lambda: 0.18, rho: 40, cp: 1600, mu: 1,
+    kreskowanie: POSPOLKA, kolor: '#cfa979'}
+  OSB15: {nazwa: 'OSB/3 15 mm, styki na pióro-wpust klejone taśmą — poszycie usztywniające (tarcze ścian), warstwa szczelna powietrznie i paroizolacyjna
+      (sd ≈ 3 m)', lambda: 0.13, rho: 600, cp: 1700, mu: 200, kreskowanie: PLYTA_DREWNOPOCHODNA, kolor: '#c9a66b'}
+  PAROIZ: {nazwa: 'Folia paroizolacyjna PE 0,2 mm (sd ≥ 50 m), sklejana na zakładach i z OSB ścian', lambda: 0.33, rho: 950, cp: 1800, sd: 50.0,
+    mu: 250000, kreskowanie: PAROIZOLACJA, kolor: '#2e7d32', funkcja: paroizolacja}
   SZKIELET14:
-    nazwa: Szkielet drewniany — słupki 14×14 cm C24 (połączenia ciesielskie) + wełna mineralna 14 cm
-    lambda: 0.048
-    rho: 120
-    cp: 1100
+    nazwa: Szkielet ścian — słupki 6×14 C24 co ≤ 0,625 m (słupy 14×14 pod płatwiami), podwalina i oczep, wełna mineralna 14 cm λ 0,035
+    lambda: 0.056
+    rho: 130
+    cp: 1150
     mu: 2
     kreskowanie: IZOL_MIEKKA
     kolor: '#d9b77e'
     ciezar: 1.5
-    frakcje: {drewno_C24: 0.13, welna_035: 0.87}
+    frakcje: {drewno_C24: 0.22, welna_035: 0.78}
+  WELNA_035: {nazwa: 'Wełna mineralna λ 0,035 (frakcja warstw niejednorodnych)', lambda: 0.035, rho: 35, cp: 1030, mu: 1, kreskowanie: IZOL_MIEKKA,
+    kolor: '#e8d08a'}
   SZKIELET5: {nazwa: 'Ścianka działowa: stelaż drewniany 36 mm + wełna akustyczna', lambda: 0.05, rho: 100, cp: 1100, mu: 2, kreskowanie: IZOL_MIEKKA,
     kolor: '#e3c99a'}
-  DWD16: {nazwa: Płyta drewnopochodna wiatroizolacyjna DWD 16 mm, lambda: 0.1, rho: 550, cp: 1700, mu: 11, kreskowanie: PLYTA_DREWNOPOCHODNA,
-    kolor: '#b7925c'}
-  PUSTKA_WENT: {nazwa: Pustka wentylowana 25 mm (łaty 25×50), lambda: 0.25, rho: 1.2, cp: 1000, mu: 1, kreskowanie: POSPOLKA, kolor: '#ffffff'}
+  WF160: {nazwa: 'Płyta drzewnowłóknista elewacyjna WF 160 mm (λ 0,045, hydrofobizowana) — izolacja i wiatroizolacja, mocowana do słupków', lambda: 0.045,
+    rho: 160, cp: 2100, mu: 5, kreskowanie: IZOL_MIEKKA, kolor: '#a7835a', funkcja: izolacja}
+  PUSTKA_WENT: {nazwa: 'Pustka wentylowana 25 mm (łaty 25×50, siatki na wlocie i wylocie)', lambda: 0.25, rho: 1.2, cp: 1000, mu: 1, kreskowanie: POSPOLKA,
+    kolor: '#ffffff'}
   DESKA_ELEW:
     nazwa: Deska elewacyjna modrzewiowa 18 mm, układ poziomy (szalówka), olejowana
     lambda: 0.13
@@ -58,7 +71,8 @@ materialy:
   DESKA_CZOLOWA: {nazwa: 'Deska czołowa pomostu modrzewiowa 25 mm (osłona legarów i kontrlegarów), olejowana', lambda: 0.13, rho: 600, cp: 1600,
     mu: 50, kreskowanie: DREWNO_POPRZ, kolor: '#a8784c'}
   DACHOWKA:
-    nazwa: 'Dachówka ceramiczna karpiówka w koronkę, czerwona (MPZP § 6: dachówka w odcieniach czerwieni), ok. 0,95 kN/m² połaci'
+    nazwa: Dachówka ceramiczna płaska zakładkowa, czerwona (MPZP § 6), o spadku minimalnym wg producenta ≤ 16° na szczelnym pokryciu wstępnym
+      (WF 80 + membrana), ok. 0,50 kN/m² połaci
     lambda: 1.0
     rho: 1900
     cp: 880
@@ -66,15 +80,19 @@ materialy:
     kreskowanie: PLYTKI
     kolor: '#8e3b2c'
     funkcja: pokrycie
-    ciezar: 31.7
+    ciezar: 16.7
     pbr: {kolor: '#8e3b2c', szorstkosc: 0.72}
-  LATY: {nazwa: Łaty 40×50 i kontrłaty 25×50 (pustka wentylowana pod pokryciem), lambda: 0.25, rho: 60, cp: 1600, mu: 1, kreskowanie: POSPOLKA,
+  LATY: {nazwa: Łaty 30×50 i kontrłaty 40×60 (pustka wentylowana 40 mm pod pokryciem), lambda: 0.25, rho: 60, cp: 1600, mu: 1, kreskowanie: POSPOLKA,
     kolor: '#a67c52'}
-  MEMBRANA: {nazwa: 'Membrana dachowa wysokoparoprzepuszczalna (sd ≈ 0,02 m)', lambda: 0.17, rho: 600, cp: 1000, sd: 0.02, mu: 40, kreskowanie: MEMBRANA_PAROPRZEP,
-    kolor: '#2a4c7a', funkcja: wiatroizolacja}
+  MEMBRANA: {nazwa: 'Membrana dachowa wysokoparoprzepuszczalna (sd ≈ 0,02 m), klejona — szczelne pokrycie wstępne', lambda: 0.17, rho: 600, cp: 1000,
+    sd: 0.02, mu: 40, kreskowanie: MEMBRANA_PAROPRZEP, kolor: '#2a4c7a', funkcja: hydroizolacja}
+  WF80: {nazwa: 'Płyta drzewnowłóknista nadkrokwiowa WF 80 mm (pióro-wpust, hydrofobizowana, λ 0,045)', lambda: 0.045, rho: 230, cp: 2100, mu: 5,
+    kreskowanie: IZOL_MIEKKA, kolor: '#a7835a', funkcja: izolacja}
+  WYROWNANIE: {nazwa: Kontrłata podwyższająca 55 mm na deskowaniu okapów i dachu werandy (wyrównanie do WF 80), lambda: 0.25, rho: 50, cp: 1600,
+    mu: 1, kreskowanie: POSPOLKA, kolor: '#b38b5d'}
   KROKWIE:
-    nazwa: Krokwie 8×20 cm C24 co 0,89 m + wełna mineralna 20 cm między krokwiami
-    lambda: 0.046
+    nazwa: Krokwie 8×20 cm C24 co 0,89 m + wełna mineralna 20 cm λ 0,035 między krokwiami
+    lambda: 0.044
     rho: 110
     cp: 1100
     mu: 2
@@ -88,38 +106,48 @@ materialy:
     cp: 1600, mu: 1, kreskowanie: DREWNO_POPRZ, kolor: '#b88a55'}
   DREWNO_C24: {nazwa: 'Drewno konstrukcyjne C24, struganie czterostronne (słupy i słupki 14×14, płatew kalenicowa i płatwie werandy 12×20, belki
       werandy 14×20, zastrzały)', lambda: 0.13, rho: 450, cp: 1600, mu: 50, kreskowanie: DREWNO_POPRZ, kolor: '#b88a55', ciezar: 4.2}
-  DREWNO_GL24H: {nazwa: 'Drewno klejone warstwowo GL24h, strugane (płatwie pośrednie 20×20 — bez słupa w osi B)', lambda: 0.13, rho: 420, cp: 1600,
-    mu: 50, kreskowanie: DREWNO_POPRZ, kolor: '#c39560', ciezar: 4.2}
-  STAL_KOMIN: {nazwa: 'Komin systemowy stalowy dwuścienny Ø200 (kominek / koza), nasada', lambda: 50.0, rho: 7850, cp: 450, mu: 1000000, kreskowanie: STAL,
-    kolor: '#3a3d40'}
-  ZB_C25: {nazwa: 'Żelbet C25/30, B500SP — płyta fundamentowa 20 cm, siatka Ø10 co 15 cm górą i dołem', lambda: 2.3, rho: 2400, cp: 1000, mu: 130,
-    kreskowanie: ZELBET, kolor: '#b9b6ae', ciezar: 25.0}
-  BET_C25: {nazwa: 'Beton C25/30 — bloki fundamentowe werandy 24×24×100 (spód −1,20, poniżej strefy przemarzania)', lambda: 2.0, rho: 2400, cp: 1000,
-    mu: 130, kreskowanie: BETON, kolor: '#bdbab2'}
-  PIASEK: {nazwa: 'Podsypka piaskowa zagęszczona (I_s ≥ 0,97)', lambda: 2.0, rho: 1900, cp: 1000, mu: 50, kreskowanie: PIASEK, kolor: '#d8c7a0'}
-  IZOL_PW: {nazwa: 'Izolacja przeciwwilgociowa: papa termozgrzewalna SBS 4 mm na płycie', lambda: 0.23, rho: 1100, cp: 1000, mu: 20000, kreskowanie: IZOL_PRZECIWWILGOCIOWA,
-    kolor: '#2f3032', funkcja: przeciwwilgociowa}
-  EPS100: {nazwa: 'Styropian podłogowy EPS 100-036, 9 cm', lambda: 0.036, rho: 18, cp: 1450, mu: 40, kreskowanie: IZOL_TWARDA, kolor: '#ececec',
-    funkcja: izolacja}
-  JASTRYCH: {nazwa: Jastrych cementowy CT-C20-F4 5 cm z ogrzewaniem podłogowym, lambda: 1.2, rho: 2000, cp: 1000, mu: 50, kreskowanie: JASTRYCH,
+  DREWNO_GL28H: {nazwa: 'Drewno klejone warstwowo GL28h, strugane (płatwie pośrednie 20×24 — bez słupa w osi B)', lambda: 0.13, rho: 450, cp: 1600,
+    mu: 50, kreskowanie: DREWNO_POPRZ, kolor: '#c39560', ciezar: 4.6}
+  STAL_KOMIN: {nazwa: 'Komin systemowy stalowy dwuścienny Ø200 (koza — źródło uzupełniające), przejście przez dach izolowane, powietrze do spalania
+      z zewnątrz', lambda: 50.0, rho: 7850, cp: 450, mu: 1000000, kreskowanie: STAL, kolor: '#3a3d40'}
+  STAL_OCYNK: {nazwa: 'Stal S235 ocynkowana ogniowo — podstawy słupów werandy: rura 100×100×5, blacha 200×200×12 z kotwami w trzonie, wsporniki
+      legarów; dystans drewna ≥ 15 cm nad pomostem', lambda: 50.0, rho: 7850, cp: 450, mu: 1000000, kreskowanie: STAL, kolor: '#8d9296'}
+  ZB_C25: {nazwa: 'Żelbet C25/30, B500SP — płyta fundamentowa ocieplona 20 cm, siatki Ø10 co 15 cm górą i dołem, pod ścianami i słupkami dozbrojenie
+      wg PT', lambda: 2.3, rho: 2400, cp: 1000, mu: 130, kreskowanie: ZELBET, kolor: '#b9b6ae', ciezar: 25.0}
+  BET_C25: {nazwa: 'Beton C25/30 — stopy 50×50 i 40×40 werandy z trzonami 30×30 / 25×25 (spód −1,30, pobocznica gładka, zasypka niewysadzinowa)',
+    lambda: 2.0, rho: 2400, cp: 1000, mu: 130, kreskowanie: BETON, kolor: '#bdbab2'}
+  XPS300: {nazwa: 'Polistyren ekstrudowany XPS 300 kPa (λ 0,034) — pod płytą 2×10 cm, krawędź płyty 10 cm, opaska przeciwmrozowa 10 cm; cokół
+      nad terenem — tynk mozaikowy grafitowy na siatce', lambda: 0.034, rho: 33, cp: 1450, mu: 100, kreskowanie: IZOL_XPS, kolor: '#6f706c', funkcja: izolacja}
+  FOLIA_PE: {nazwa: 'Folia PE 0,3 mm na zakład 20 cm (izolacja przeciwwilgociowa i warstwa poślizgowa pod płytą)', lambda: 0.33, rho: 950, cp: 1800,
+    sd: 100.0, mu: 300000, kreskowanie: IZOL_PRZECIWWILGOCIOWA, kolor: '#2f3032', funkcja: przeciwwilgociowa}
+  POSPOLKA: {nazwa: 'Pospółka / żwir 0–31,5 zagęszczony warstwami (I_s ≥ 0,97) na geowłókninie — warstwa odcinająca kapilarnie, nasyp niewysadzinowy',
+    lambda: 2.0, rho: 2000, cp: 1000, mu: 50, kreskowanie: ZWIR, kolor: '#cbbd9c', funkcja: grunt}
+  EPS100: {nazwa: 'Styropian podłogowy EPS 100-036, 3 cm (podkład ogrzewania podłogowego)', lambda: 0.036, rho: 18, cp: 1450, mu: 40, kreskowanie: IZOL_TWARDA,
+    kolor: '#ececec', funkcja: izolacja}
+  JASTRYCH: {nazwa: Jastrych cementowy CT-C20-F4 5 cm z ogrzewaniem podłogowym (pompa ciepła), lambda: 1.2, rho: 2000, cp: 1000, mu: 50, kreskowanie: JASTRYCH,
     kolor: '#c9c5bb', ciezar: 22.0}
   DESKA_POD: {nazwa: 'Deska podłogowa sosnowa / dębowa 15 mm (łazienka: płytki gres)', lambda: 0.15, rho: 600, cp: 1600, mu: 50, kreskowanie: DREWNO_WZDL,
     kolor: '#c49a64'}
   GRES: {nazwa: Płytki gresowe (łazienka), lambda: 1.3, rho: 2300, cp: 840, mu: 200, kreskowanie: PLYTKI, kolor: '#cfc9bf'}
-  KAMIEN: {nazwa: Okładzina cokołu — kamień naturalny łupany (kamień polny) na zaprawie, lambda: 2.3, rho: 2600, cp: 840, mu: 50, kreskowanie: BETON,
-    kolor: '#8d8a84'}
   SZKLO: {nazwa: Szyba zespolona 4/16/4/16/4 (stolarka drewniana), lambda: 1.0, rho: 2500, cp: 750, mu: 1000000, kreskowanie: SZKLO, kolor: '#bcd9e6'}
 przegrody:
   SZ1:
-    nazwa: 'Ściana zewnętrzna szkieletowa 22 cm: boazeria, folia PE, słupki 14×14 + wełna 14, DWD 16, łaty, deska elewacyjna (U ≈ 0,27 W/m²K —
-      do weryfikacji wg WT 2021: U ≤ 0,20)'
+    nazwa: 'Ściana zewnętrzna szkieletowa 40,3 cm: boazeria, ruszt instalacyjny 25, OSB/3 15, słupki 6×14 + wełna 14, WF 160, pustka wentylowana
+      25, deska elewacyjna (U ≈ 0,14 W/m²K)'
     typ: sciana_zewn
     warstwy:
     - {mat: DESKA_WEW, d: 0.02}
-    - {mat: PAROIZ, d: 0.001, funkcja: szczelnosc}
-    - {mat: SZKIELET14, d: 0.14, konstrukcyjna: true}
-    - {mat: DWD16, d: 0.016}
-    - {mat: PUSTKA_WENT, d: 0.025}
+    - {mat: RUSZT_SC, d: 0.025, pustka: nw}
+    - {mat: OSB15, d: 0.015, funkcja: paroizolacja}
+    - mat: SZKIELET14
+      d: 0.14
+      konstrukcyjna: true
+      frakcje:
+      - {mat: WELNA_035, udzial: 0.78}
+      - {mat: DREWNO_C24, udzial: 0.22}
+      grupa: szkielet
+    - {mat: WF160, d: 0.16}
+    - {mat: PUSTKA_WENT, d: 0.025, pustka: dw}
     - {mat: DESKA_ELEW, d: 0.018}
   SD1:
     nazwa: 'Ścianka działowa szkieletowa 6 cm: boazeria 12 mm obustronnie, stelaż 36 mm + wełna'
@@ -129,40 +157,54 @@ przegrody:
     - {mat: SZKIELET5, d: 0.036, konstrukcyjna: true}
     - {mat: DESKA_WEW, d: 0.012}
   POD-0:
-    nazwa: 'Podłoga na gruncie: deska 1,5, jastrych 5, EPS 9, papa SBS na płycie fundamentowej ŻB 20 cm, podsypka piaskowa 15'
+    nazwa: 'Podłoga na płycie fundamentowej ocieplonej: deska 1,5, jastrych z ogrzewaniem 5, EPS 3, płyta ŻB 20, folia PE, XPS 2×10, pospółka
+      30 na geowłókninie'
     typ: podloga_na_gruncie
     warstwy:
     - {mat: DESKA_POD, d: 0.015}
     - {mat: JASTRYCH, d: 0.05}
-    - {mat: EPS100, d: 0.09}
-    - {mat: IZOL_PW, d: 0.005}
+    - {mat: EPS100, d: 0.03}
     - {mat: ZB_C25, d: 0.2, konstrukcyjna: true}
-    - {mat: PIASEK, d: 0.15}
+    - {mat: FOLIA_PE, d: 0.001}
+    - {mat: XPS300, d: 0.2}
+    - {mat: POSPOLKA, d: 0.3}
   DSP1:
-    nazwa: 'Dach nad częścią mieszkalną 16°: dachówka, łaty i kontrłaty, membrana, krokwie 8×20 + wełna 20, folia PE, ruszt, boazeria'
+    nazwa: 'Dach nad częścią mieszkalną 16°: dachówka, łaty i kontrłaty 40, membrana, WF 80, krokwie 8×20 + wełna 20, folia PE, ruszt, boazeria
+      (U ≈ 0,14 W/m²K)'
     typ: dach_spadzisty
     warstwy:
     - {mat: DACHOWKA, d: 0.03}
-    - {mat: LATY, d: 0.04}
+    - {mat: LATY, d: 0.07, pustka: dw}
     - {mat: MEMBRANA, d: 0.001}
-    - {mat: KROKWIE, d: 0.2, konstrukcyjna: true}
+    - {mat: WF80, d: 0.08}
+    - mat: KROKWIE
+      d: 0.2
+      konstrukcyjna: true
+      frakcje:
+      - {mat: WELNA_035, udzial: 0.91}
+      - {mat: DREWNO_C24, udzial: 0.09}
+      grupa: krokwie
     - {mat: PAROIZ, d: 0.001}
-    - {mat: RUSZT, d: 0.025}
+    - {mat: RUSZT, d: 0.025, pustka: nw}
     - {mat: DESKA_WEW, d: 0.015}
   DSP2:
-    nazwa: 'Okapy i dach werandy: dachówka, łaty i kontrłaty, membrana, deskowanie 25 mm na krokwiach 8×20 (krokwie odkryte)'
+    nazwa: 'Okapy i dach werandy: dachówka, łaty i kontrłaty 40, membrana, kontrłata podwyższająca 55, deskowanie 25 mm na krokwiach 8×20 (krokwie
+      odkryte)'
     typ: dach_spadzisty
     warstwy:
     - {mat: DACHOWKA, d: 0.03}
-    - {mat: LATY, d: 0.04}
+    - {mat: LATY, d: 0.07, pustka: dw}
     - {mat: MEMBRANA, d: 0.001}
+    - {mat: WYROWNANIE, d: 0.055}
     - {mat: DESKOWANIE, d: 0.025}
     - {mat: KROKWIE_ODK, d: 0.2, konstrukcyjna: true}
   SW1:
-    nazwa: 'Ściana wewnętrzna nośna szkieletowa 16,4 cm (oś C — podpora płatwi): boazeria 12 mm, słupki 14×14 C24 + wełna 14 cm, boazeria 12 mm'
+    nazwa: 'Ściana wewnętrzna nośna szkieletowa 17,9 cm (oś C — podpora płatwi, tarcza): boazeria 12 mm, OSB/3 15, słupki 14×14 / 6×14 C24 + wełna
+      14 cm, boazeria 12 mm'
     typ: sciana_wewn_nosna
     warstwy:
     - {mat: DESKA_WEW, d: 0.012}
+    - {mat: OSB15, d: 0.015}
     - {mat: SZKIELET14, d: 0.14, konstrukcyjna: true}
     - {mat: DESKA_WEW, d: 0.012}
 sciany:
@@ -177,9 +219,9 @@ sciany:
   z_do: 2.354
   profil_gorny:
   - [0.0, 2.354]
-  - [1.662, 2.354]
-  - [4.371, 3.211]
-  - [7.08, 2.354]
+  - [1.775, 2.354]
+  - [4.371, 3.208]
+  - [6.967, 2.354]
   - [8.742, 2.354]
 - id: S0-02
   kond: P0
@@ -189,15 +231,17 @@ sciany:
   - [8.742, 5.992]
   wnetrze: lewa
   z_od: null
-  z_do: 2.317
+  z_do: 2.276
   profil_gorny:
+  - [-0.273, 2.276]
   - [-0.129, 2.317]
   - [0.0, 2.354]
-  - [1.206, 2.7]
+  - [1.066, 2.66]
   - [2.996, 3.213]
-  - [4.786, 2.7]
+  - [4.926, 2.66]
   - [5.992, 2.354]
   - [6.121, 2.317]
+  - [6.265, 2.276]
 - id: S0-03
   kond: P0
   przegroda: SZ1
@@ -215,15 +259,17 @@ sciany:
   - [0.0, 0.0]
   wnetrze: lewa
   z_od: null
-  z_do: 2.317
+  z_do: 2.276
   profil_gorny:
+  - [-0.273, 2.276]
   - [-0.129, 2.317]
   - [-0.0, 2.354]
-  - [1.206, 2.7]
+  - [1.066, 2.66]
   - [2.996, 3.213]
-  - [4.786, 2.7]
+  - [4.926, 2.66]
   - [5.992, 2.354]
   - [6.121, 2.317]
+  - [6.265, 2.276]
 - id: S0-05
   kond: P0
   przegroda: SW1
@@ -234,10 +280,10 @@ sciany:
   z_od: null
   z_do: 2.354
   profil_gorny:
-  - [0.0, 2.642]
-  - [1.705, 2.642]
-  - [1.706, 2.7]
-  - [4.286, 2.7]
+  - [0.0, 2.65]
+  - [1.705, 2.65]
+  - [1.706, 2.66]
+  - [4.286, 2.66]
   - [4.287, 2.843]
   - [5.992, 2.354]
 - id: S0-06
@@ -248,7 +294,7 @@ sciany:
   - [8.742, 3.001]
   wnetrze: srodek
   z_od: null
-  z_do: 2.7
+  z_do: 2.66
 - id: S0-07
   kond: P0
   przegroda: SD1
@@ -257,7 +303,7 @@ sciany:
   - [5.591, 4.191]
   wnetrze: srodek
   z_od: null
-  z_do: 2.7
+  z_do: 2.66
 - id: S0-08
   kond: P0
   przegroda: SD1
@@ -268,8 +314,8 @@ sciany:
   z_od: null
   z_do: 2.354
   profil_gorny:
-  - [0.0, 2.7]
-  - [0.095, 2.7]
+  - [0.0, 2.66]
+  - [0.095, 2.66]
   - [0.096, 2.843]
   - [1.801, 2.354]
 otwory:
@@ -302,7 +348,7 @@ otwory:
   wys: 1.18
   parapet: 0.92
   otwieranie: *id001
-  oslona: brak
+  oslona: okiennice_zewn
 - id: O0-04
   sciana: S0-02
   symbol: OK1
@@ -312,7 +358,7 @@ otwory:
   wys: 1.18
   parapet: 0.92
   otwieranie: *id001
-  oslona: brak
+  oslona: okiennice_zewn
 - id: O0-05
   sciana: S0-03
   symbol: OK2
@@ -342,7 +388,7 @@ otwory:
   wys: 2.1
   parapet: 0.0
   otwieranie: *id001
-  oslona: brak
+  oslona: okiennice_zewn
 - id: O0-08
   sciana: S0-05
   symbol: DW1
@@ -376,12 +422,12 @@ pomieszczenia:
   nazwa: Pokój dzienny z holem
   punkt: [1.871, 1.871]
   wielobok:
-  - [0.091, 0.091]
-  - [5.509, 0.091]
-  - [5.509, 4.161]
+  - [0.13, 0.13]
+  - [5.494, 0.13]
+  - [5.494, 4.161]
   - [3.121, 4.161]
-  - [3.121, 4.2574]
-  - [0.091, 4.2574]
+  - [3.121, 4.197]
+  - [0.13, 4.197]
   kategoria: podstawowa
   pobyt_ludzi: true
   posadzka: DESKA_POD
@@ -394,10 +440,10 @@ pomieszczenia:
   nazwa: Kuchnia
   punkt: [1.571, 5.171]
   wielobok:
-  - [0.091, 4.2574]
-  - [3.121, 4.2574]
-  - [3.121, 5.901]
-  - [0.091, 5.901]
+  - [0.13, 4.197]
+  - [3.121, 4.197]
+  - [3.121, 5.862]
+  - [0.13, 5.862]
   kategoria: podstawowa
   pobyt_ludzi: false
   posadzka: DESKA_POD
@@ -441,13 +487,13 @@ pomieszczenia:
 stropy:
 - id: ST1
   nad: P0
-  wierzch: 2.715
+  wierzch: 2.675
   grubosc: 0.015
   obrys:
-  - [0.091, 1.706]
-  - [8.651, 1.706]
-  - [8.651, 4.286]
-  - [0.091, 4.286]
+  - [0.13, 1.706]
+  - [8.612, 1.706]
+  - [8.612, 4.286]
+  - [0.13, 4.286]
   mat: DESKA_WEW
 dachy_spadziste:
 - id: DS1
@@ -455,204 +501,234 @@ dachy_spadziste:
   przegroda: DSP1
   przegroda_okapu: DSP2
   obrys_cieply:
-  - [-0.129, -0.129]
-  - [8.871, -0.129]
-  - [8.871, 6.121]
-  - [-0.129, 6.121]
+  - [-0.273, -0.273]
+  - [9.015, -0.273]
+  - [9.015, 6.265]
+  - [-0.273, 6.265]
   polacie:
   - id: N
     obrys:
-    - [-0.589, 2.996]
-    - [9.331, 2.996]
-    - [9.331, 6.581]
-    - [-0.589, 6.581]
+    - [-0.733, 2.996]
+    - [9.475, 2.996]
+    - [9.475, 6.725]
+    - [-0.733, 6.725]
     okap:
-    - [9.331, 6.581]
-    - [-0.589, 6.581]
-    z_okap: 2.51
+    - [9.475, 6.725]
+    - [-0.733, 6.725]
+    z_okap: 2.5831598720649502
     kat: 16.0
   - id: S-W
     obrys:
-    - [-0.589, -0.589]
-    - [1.121, -0.589]
+    - [-0.733, -0.733]
+    - [1.121, -0.733]
     - [4.371, 2.996]
-    - [-0.589, 2.996]
+    - [-0.733, 2.996]
     okap:
-    - [-0.589, -0.589]
-    - [1.121, -0.589]
-    z_okap: 2.51
+    - [-0.733, -0.733]
+    - [1.121, -0.733]
+    z_okap: 2.5831598720649502
     kat: 16.0
   - id: S-E
     obrys:
-    - [7.621, -0.589]
-    - [9.331, -0.589]
-    - [9.331, 2.996]
+    - [7.621, -0.733]
+    - [9.475, -0.733]
+    - [9.475, 2.996]
     - [4.371, 2.996]
     okap:
-    - [7.621, -0.589]
-    - [9.331, -0.589]
-    z_okap: 2.51
+    - [7.621, -0.733]
+    - [9.475, -0.733]
+    z_okap: 2.5831598720649502
     kat: 16.0
   - id: WER-W
     obrys:
     - [1.121, -2.829]
     - [4.371, -2.829]
     - [4.371, 2.996]
-    - [1.121, -0.589]
+    - [1.121, -0.733]
     okap:
-    - [1.121, -0.589]
+    - [1.121, -0.733]
     - [1.121, -2.829]
-    z_okap: 2.51
-    kat: 17.552
+    z_okap: 2.5831598720649502
+    kat: 18.212
   - id: WER-E
     obrys:
     - [4.371, -2.829]
     - [7.621, -2.829]
-    - [7.621, -0.589]
+    - [7.621, -0.733]
     - [4.371, 2.996]
     okap:
     - [7.621, -2.829]
-    - [7.621, -0.589]
-    z_okap: 2.51
-    kat: 17.552
-  pokrycie: dachówka ceramiczna karpiówka, czerwona
+    - [7.621, -0.733]
+    z_okap: 2.5831598720649502
+    kat: 18.212
+  pokrycie: dachówka ceramiczna płaska zakładkowa, czerwona — spadek min. wg producenta ≤ 16°
   szczyty:
   - id: SZ-WER
     linia:
     - [1.261, -2.299]
     - [7.481, -2.299]
-    z_od: 2.26
+    z_od: 2.25
     grubosc: 0.025
     mat: DESKA_ELEW
   rynny:
-  - {opis: 'rynny półokrągłe stalowe Ø125 na okapach N, S oraz werandy; rury spustowe Ø90 do rozsączania'}
+  - {opis: 'rynny półokrągłe stalowe Ø125 na okapach N, S oraz werandy; rury spustowe Ø90 do studzienek SD1/SD2 i niecki chłonnej NC-SE (PZT)'}
 slupy:
 - id: SL1
   xy: [1.331, -2.299]
   przekroj: 140x140
   mat: DREWNO_C24
-  z_od: -0.2
-  z_do: 2.06
+  z_od: 0.13
+  z_do: 2.05
 - id: SL2
   xy: [3.151, -2.299]
   przekroj: 140x140
   mat: DREWNO_C24
-  z_od: -0.2
-  z_do: 2.06
+  z_od: 0.13
+  z_do: 2.05
 - id: SL3
   xy: [4.371, -2.299]
   przekroj: 140x140
   mat: DREWNO_C24
-  z_od: -0.2
-  z_do: 2.06
+  z_od: 0.13
+  z_do: 2.05
 - id: SL4
   xy: [5.591, -2.299]
   przekroj: 140x140
   mat: DREWNO_C24
-  z_od: -0.2
-  z_do: 2.06
+  z_od: 0.13
+  z_do: 2.05
 - id: SL5
   xy: [7.411, -2.299]
   przekroj: 140x140
   mat: DREWNO_C24
-  z_od: -0.2
-  z_do: 2.06
+  z_od: 0.13
+  z_do: 2.05
 - id: SL6
-  xy: [0.471, 4.571]
+  xy: [0.791, 4.571]
   przekroj: fi 200
   mat: STAL_KOMIN
   z_od: 2.45
-  z_do: 3.95
+  z_do: 4.05
 - id: SL7
   xy: [3.151, -2.299]
   przekroj: 140x140
   mat: DREWNO_C24
-  z_od: 2.26
-  z_do: 2.642
+  z_od: 2.25
+  z_do: 2.65
 - id: SL8
   xy: [4.371, -2.299]
   przekroj: 140x140
   mat: DREWNO_C24
-  z_od: 2.26
-  z_do: 3.028
+  z_od: 2.25
+  z_do: 3.051
 - id: SL9
   xy: [5.591, -2.299]
   przekroj: 140x140
   mat: DREWNO_C24
-  z_od: 2.26
-  z_do: 2.642
+  z_od: 2.25
+  z_do: 2.65
 - id: SL10
   xy: [3.151, 0.0]
   przekroj: 140x140
   mat: DREWNO_C24
-  z_od: -0.16
-  z_do: 2.642
+  z_od: -0.095
+  z_do: 2.65
 - id: SL11
   xy: [4.371, 0.0]
   przekroj: 140x140
   mat: DREWNO_C24
   z_od: 2.3
-  z_do: 3.028
+  z_do: 3.051
 - id: SL12
   xy: [5.591, 0.0]
   przekroj: 140x140
   mat: DREWNO_C24
-  z_od: -0.16
-  z_do: 2.642
+  z_od: -0.095
+  z_do: 2.65
 - id: SL13
   xy: [0.0, 1.806]
   przekroj: 140x140
   mat: DREWNO_C24
   z_od: 2.3
-  z_do: 2.715
+  z_do: 2.675
 - id: SL14
   xy: [0.0, 2.996]
   przekroj: 140x140
   mat: DREWNO_C24
-  z_od: -0.16
+  z_od: -0.095
   z_do: 3.056
 - id: SL15
   xy: [0.0, 4.186]
   przekroj: 140x140
   mat: DREWNO_C24
-  z_od: -0.16
-  z_do: 2.715
+  z_od: -0.095
+  z_do: 2.675
 - id: SL16
   xy: [5.591, 1.806]
   przekroj: 140x140
   mat: DREWNO_C24
-  z_od: -0.16
-  z_do: 2.715
+  z_od: -0.095
+  z_do: 2.675
 - id: SL17
   xy: [5.591, 2.996]
   przekroj: 140x140
   mat: DREWNO_C24
-  z_od: -0.16
+  z_od: -0.095
   z_do: 3.056
 - id: SL18
   xy: [5.591, 4.186]
   przekroj: 140x140
   mat: DREWNO_C24
-  z_od: -0.16
-  z_do: 2.715
+  z_od: -0.095
+  z_do: 2.675
 - id: SL19
   xy: [8.742, 1.806]
   przekroj: 140x140
   mat: DREWNO_C24
   z_od: 2.3
-  z_do: 2.715
+  z_do: 2.675
 - id: SL20
   xy: [8.742, 2.996]
   przekroj: 140x140
   mat: DREWNO_C24
-  z_od: -0.16
+  z_od: -0.095
   z_do: 3.056
 - id: SL21
   xy: [8.742, 4.186]
   przekroj: 140x140
   mat: DREWNO_C24
   z_od: 2.3
-  z_do: 2.715
+  z_do: 2.675
+- id: SL22
+  xy: [1.331, -2.299]
+  przekroj: RK 100x100x5
+  mat: STAL_OCYNK
+  z_od: -0.3
+  z_do: 0.13
+- id: SL23
+  xy: [3.151, -2.299]
+  przekroj: RK 100x100x5
+  mat: STAL_OCYNK
+  z_od: -0.3
+  z_do: 0.13
+- id: SL24
+  xy: [4.371, -2.299]
+  przekroj: RK 100x100x5
+  mat: STAL_OCYNK
+  z_od: -0.3
+  z_do: 0.13
+- id: SL25
+  xy: [5.591, -2.299]
+  przekroj: RK 100x100x5
+  mat: STAL_OCYNK
+  z_od: -0.3
+  z_do: 0.13
+- id: SL26
+  xy: [7.411, -2.299]
+  przekroj: RK 100x100x5
+  mat: STAL_OCYNK
+  z_od: -0.3
+  z_do: 0.13
 belki:
 - id: B1
   os:
@@ -660,7 +736,7 @@ belki:
   - [7.481, -2.299]
   b: 0.14
   h: 0.2
-  spod: 2.06
+  spod: 2.05
   mat: DREWNO_C24
   podpory:
   - {typ: slup, id: SL1, s: 0.07}
@@ -670,244 +746,400 @@ belki:
   - {typ: slup, id: SL5, s: 6.15}
 - id: B2
   os:
-  - [1.331, -2.789]
+  - [1.331, -2.729]
   - [1.331, -0.129]
   b: 0.14
   h: 0.2
-  spod: 2.06
+  spod: 2.05
   mat: DREWNO_C24
   podpory:
-  - {typ: slup, id: SL1, s: 0.49}
-  - {typ: sciana, id: S0-01, s: 2.66}
+  - {typ: slup, id: SL1, s: 0.43}
+  - {typ: sciana, id: S0-01, s: 2.6}
 - id: B3
   os:
-  - [7.411, -2.789]
+  - [7.411, -2.729]
   - [7.411, -0.129]
   b: 0.14
   h: 0.2
-  spod: 2.06
+  spod: 2.05
   mat: DREWNO_C24
   podpory:
-  - {typ: slup, id: SL5, s: 0.49}
-  - {typ: sciana, id: S0-01, s: 2.66}
+  - {typ: slup, id: SL5, s: 0.43}
+  - {typ: sciana, id: S0-01, s: 2.6}
 - id: B4
   os:
-  - [-0.549, 1.806]
-  - [9.291, 1.806]
+  - [-0.633, 1.806]
+  - [9.375, 1.806]
   b: 0.2
-  h: 0.2
-  spod: 2.715
-  mat: DREWNO_GL24H
+  h: 0.24
+  spod: 2.675
+  mat: DREWNO_GL28H
   podpory:
-  - {typ: slup, id: SL13, s: 0.549}
-  - {typ: slup, id: SL16, s: 6.14}
-  - {typ: slup, id: SL19, s: 9.291}
+  - {typ: slup, id: SL13, s: 0.633}
+  - {typ: slup, id: SL16, s: 6.224}
+  - {typ: slup, id: SL19, s: 9.375}
 - id: B5
   os:
-  - [-0.549, 2.996]
-  - [9.291, 2.996]
+  - [-0.633, 2.996]
+  - [9.375, 2.996]
   b: 0.12
   h: 0.2
   spod: 3.056
   mat: DREWNO_C24
   podpory:
-  - {typ: slup, id: SL14, s: 0.549}
-  - {typ: slup, id: SL17, s: 6.14}
-  - {typ: slup, id: SL20, s: 9.291}
+  - {typ: slup, id: SL14, s: 0.633}
+  - {typ: slup, id: SL17, s: 6.224}
+  - {typ: slup, id: SL20, s: 9.375}
 - id: B6
   os:
-  - [-0.549, 4.186]
-  - [9.291, 4.186]
+  - [-0.633, 4.186]
+  - [9.375, 4.186]
   b: 0.2
-  h: 0.2
-  spod: 2.715
-  mat: DREWNO_GL24H
+  h: 0.24
+  spod: 2.675
+  mat: DREWNO_GL28H
   podpory:
-  - {typ: slup, id: SL15, s: 0.549}
-  - {typ: slup, id: SL18, s: 6.14}
-  - {typ: slup, id: SL21, s: 9.291}
+  - {typ: slup, id: SL15, s: 0.633}
+  - {typ: slup, id: SL18, s: 6.224}
+  - {typ: slup, id: SL21, s: 9.375}
 - id: B7
   os:
-  - [3.151, -2.789]
+  - [3.151, -2.729]
   - [3.151, 1.706]
   b: 0.12
   h: 0.2
-  spod: 2.642
+  spod: 2.65
   mat: DREWNO_C24
   podpory:
-  - {typ: slup, id: SL7, s: 0.49}
-  - {typ: slup, id: SL10, s: 2.789}
-  - {typ: belka, id: B4, s: 4.495}
+  - {typ: slup, id: SL7, s: 0.43}
+  - {typ: slup, id: SL10, s: 2.729}
+  - {typ: belka, id: B4, s: 4.435}
 - id: B8
   os:
-  - [5.591, -2.789]
+  - [5.591, -2.729]
   - [5.591, 1.706]
   b: 0.12
   h: 0.2
-  spod: 2.642
+  spod: 2.65
   mat: DREWNO_C24
   podpory:
-  - {typ: slup, id: SL9, s: 0.49}
-  - {typ: slup, id: SL12, s: 2.789}
-  - {typ: sciana, id: S0-05, s: 3.642}
-  - {typ: belka, id: B4, s: 4.495}
+  - {typ: slup, id: SL9, s: 0.43}
+  - {typ: slup, id: SL12, s: 2.729}
+  - {typ: sciana, id: S0-05, s: 3.582}
+  - {typ: belka, id: B4, s: 4.435}
 - id: B9
   os:
-  - [4.371, -2.789]
+  - [4.371, -2.729]
   - [4.371, 2.936]
   b: 0.12
   h: 0.2
-  spod: 3.028
+  spod: 3.051
   mat: DREWNO_C24
   podpory:
-  - {typ: slup, id: SL8, s: 0.49}
-  - {typ: slup, id: SL11, s: 2.789}
-  - {typ: belka, id: B5, s: 5.725}
+  - {typ: slup, id: SL8, s: 0.43}
+  - {typ: slup, id: SL11, s: 2.729}
+  - {typ: belka, id: B5, s: 5.665}
 fundamenty:
   typ: plyta
   elementy:
-  - id: F1
-    os:
-    - [-0.004, -0.004]
-    - [8.746, -0.004]
-    b: 0.25
-    h: 0.8
-    spod: -1.16
+  - id: PF1
+    obrys:
+    - [-0.129, -0.129]
+    - [8.871, -0.129]
+    - [8.871, 6.121]
+    - [-0.129, 6.121]
+    h: 0.2
+    spod: -0.295
     mat: ZB_C25
-  - id: F2
+    warstwy_pod: obrys
+  - id: FX1
     os:
-    - [8.746, -0.004]
-    - [8.746, 5.996]
-    b: 0.25
-    h: 0.8
-    spod: -1.16
-    mat: ZB_C25
-  - id: F3
+    - [-0.179, -0.179]
+    - [8.921, -0.179]
+    b: 0.1
+    h: 0.7
+    spod: -0.795
+    mat: XPS300
+  - id: FX2
     os:
-    - [8.746, 5.996]
-    - [-0.004, 5.996]
-    b: 0.25
-    h: 0.8
-    spod: -1.16
-    mat: ZB_C25
-  - id: F4
+    - [8.921, -0.129]
+    - [8.921, 6.121]
+    b: 0.1
+    h: 0.7
+    spod: -0.795
+    mat: XPS300
+  - id: FX3
     os:
-    - [-0.004, 5.996]
-    - [-0.004, -0.004]
-    b: 0.25
-    h: 0.8
-    spod: -1.16
-    mat: ZB_C25
-  - id: F5
+    - [8.921, 6.171]
+    - [-0.179, 6.171]
+    b: 0.1
+    h: 0.7
+    spod: -0.795
+    mat: XPS300
+  - id: FX4
     os:
-    - [5.591, -0.004]
-    - [5.591, 5.996]
-    b: 0.24
-    h: 0.8
-    spod: -1.16
-    mat: ZB_C25
-  - id: FB1a
+    - [-0.179, 6.121]
+    - [-0.179, -0.129]
+    b: 0.1
+    h: 0.7
+    spod: -0.795
+    mat: XPS300
+  - id: FO1
+    os:
+    - [-0.479, -0.479]
+    - [9.221, -0.479]
+    b: 0.7
+    h: 0.1
+    spod: -0.895
+    mat: XPS300
+  - id: FO2
+    os:
+    - [9.221, -0.129]
+    - [9.221, 6.121]
+    b: 0.7
+    h: 0.1
+    spod: -0.895
+    mat: XPS300
+  - id: FO3
+    os:
+    - [9.221, 6.471]
+    - [-0.479, 6.471]
+    b: 0.7
+    h: 0.1
+    spod: -0.895
+    mat: XPS300
+  - id: FO4
+    os:
+    - [-0.479, 6.121]
+    - [-0.479, -0.129]
+    b: 0.7
+    h: 0.1
+    spod: -0.895
+    mat: XPS300
+  - id: FS1
     os:
     - [1.33, -2.299]
     - [1.332, -2.299]
-    b: 0.24
-    h: 1.0
-    spod: -1.2
+    b: 0.5
+    h: 0.25
+    spod: -1.3
     mat: BET_C25
-  - id: FB1b
+  - id: FS1T
     os:
-    - [1.33, -0.529]
-    - [1.332, -0.529]
-    b: 0.24
-    h: 1.0
-    spod: -1.2
+    - [1.33, -2.299]
+    - [1.332, -2.299]
+    b: 0.3
+    h: 0.75
+    spod: -1.05
     mat: BET_C25
-  - id: FB2a
+  - id: FP1
+    os:
+    - [1.33, -1.079]
+    - [1.332, -1.079]
+    b: 0.4
+    h: 0.2
+    spod: -1.3
+    mat: BET_C25
+  - id: FP1T
+    os:
+    - [1.33, -1.079]
+    - [1.332, -1.079]
+    b: 0.25
+    h: 0.835
+    spod: -1.1
+    mat: BET_C25
+  - id: FS2
     os:
     - [3.15, -2.299]
     - [3.152, -2.299]
-    b: 0.24
-    h: 1.0
-    spod: -1.2
+    b: 0.5
+    h: 0.25
+    spod: -1.3
     mat: BET_C25
-  - id: FB2b
+  - id: FS2T
     os:
-    - [3.15, -0.529]
-    - [3.152, -0.529]
-    b: 0.24
-    h: 1.0
-    spod: -1.2
+    - [3.15, -2.299]
+    - [3.152, -2.299]
+    b: 0.3
+    h: 0.75
+    spod: -1.05
     mat: BET_C25
-  - id: FB3a
+  - id: FP2
+    os:
+    - [3.15, -1.079]
+    - [3.152, -1.079]
+    b: 0.4
+    h: 0.2
+    spod: -1.3
+    mat: BET_C25
+  - id: FP2T
+    os:
+    - [3.15, -1.079]
+    - [3.152, -1.079]
+    b: 0.25
+    h: 0.835
+    spod: -1.1
+    mat: BET_C25
+  - id: FS3
     os:
     - [4.37, -2.299]
     - [4.372, -2.299]
-    b: 0.24
-    h: 1.0
-    spod: -1.2
+    b: 0.5
+    h: 0.25
+    spod: -1.3
     mat: BET_C25
-  - id: FB3b
+  - id: FS3T
     os:
-    - [4.37, -0.529]
-    - [4.372, -0.529]
-    b: 0.24
-    h: 1.0
-    spod: -1.2
+    - [4.37, -2.299]
+    - [4.372, -2.299]
+    b: 0.3
+    h: 0.75
+    spod: -1.05
     mat: BET_C25
-  - id: FB4a
+  - id: FP3
+    os:
+    - [4.37, -1.079]
+    - [4.372, -1.079]
+    b: 0.4
+    h: 0.2
+    spod: -1.3
+    mat: BET_C25
+  - id: FP3T
+    os:
+    - [4.37, -1.079]
+    - [4.372, -1.079]
+    b: 0.25
+    h: 0.835
+    spod: -1.1
+    mat: BET_C25
+  - id: FS4
     os:
     - [5.59, -2.299]
     - [5.592, -2.299]
-    b: 0.24
-    h: 1.0
-    spod: -1.2
+    b: 0.5
+    h: 0.25
+    spod: -1.3
     mat: BET_C25
-  - id: FB4b
+  - id: FS4T
     os:
-    - [5.59, -0.529]
-    - [5.592, -0.529]
-    b: 0.24
-    h: 1.0
-    spod: -1.2
+    - [5.59, -2.299]
+    - [5.592, -2.299]
+    b: 0.3
+    h: 0.75
+    spod: -1.05
     mat: BET_C25
-  - id: FB5a
+  - id: FP4
+    os:
+    - [5.59, -1.079]
+    - [5.592, -1.079]
+    b: 0.4
+    h: 0.2
+    spod: -1.3
+    mat: BET_C25
+  - id: FP4T
+    os:
+    - [5.59, -1.079]
+    - [5.592, -1.079]
+    b: 0.25
+    h: 0.835
+    spod: -1.1
+    mat: BET_C25
+  - id: FS5
     os:
     - [7.41, -2.299]
     - [7.412, -2.299]
-    b: 0.24
-    h: 1.0
-    spod: -1.2
+    b: 0.5
+    h: 0.25
+    spod: -1.3
     mat: BET_C25
-  - id: FB5b
+  - id: FS5T
     os:
-    - [7.41, -0.529]
-    - [7.412, -0.529]
-    b: 0.24
-    h: 1.0
-    spod: -1.2
+    - [7.41, -2.299]
+    - [7.412, -2.299]
+    b: 0.3
+    h: 0.75
+    spod: -1.05
+    mat: BET_C25
+  - id: FP5
+    os:
+    - [7.41, -1.079]
+    - [7.412, -1.079]
+    b: 0.4
+    h: 0.2
+    spod: -1.3
+    mat: BET_C25
+  - id: FP5T
+    os:
+    - [7.41, -1.079]
+    - [7.412, -1.079]
+    b: 0.25
+    h: 0.835
+    spod: -1.1
     mat: BET_C25
 tarasy:
 - id: T1
   obrys:
   - [1.261, -2.369]
   - [7.481, -2.369]
-  - [7.481, -0.129]
-  - [1.261, -0.129]
+  - [7.481, -0.293]
+  - [1.261, -0.293]
   rzedna: -0.02
-  grubosc: 0.18
-  nawierzchnia: 'weranda: deski modrzewiowe 2,5×12 na kontrlegarach 5×10 i legarach 10×10 (Σ 18 cm z przekładką 2× papa) na blokach betonowych
-    24×24×100'
+  grubosc: 0.245
+  nawierzchnia: 'weranda: deski modrzewiowe 2,5×12 na kontrlegarach 5×10 na sztorc co 0,48 m i legarach 2×5×12 (Σ 24,5 cm, drewno UC3.2/UC4);
+    legar przedni na wspornikach podstaw słupów, tylny na stopach 40×40; szczelina 2 cm przy ścianie, prześwit wentylowany ≥ 18 cm nad żwirem
+    na geowłókninie'
   deski: {szer: 0.12, szczelina: 0.006, kierunek: x}
   mat_podbudowy: DESKA_CZOLOWA
+  pomost: true
 - id: T2
   obrys:
-  - [3.771, -2.769]
-  - [4.971, -2.769]
+  - [3.771, -2.669]
+  - [4.971, -2.669]
   - [4.971, -2.369]
   - [3.771, -2.369]
-  rzedna: -0.17
+  rzedna: -0.18
   grubosc: 0.1
-  nawierzchnia: stopień wejściowy — deska modrzewiowa (wys. 0,15)
+  nawierzchnia: stopień 1 — deska modrzewiowa (wys. 0,16)
+  deski: {szer: 0.12, szczelina: 0.006, kierunek: x}
+  mat_podbudowy: DESKA_CZOLOWA
+- id: T3
+  obrys:
+  - [3.771, -2.969]
+  - [4.971, -2.969]
+  - [4.971, -2.669]
+  - [3.771, -2.669]
+  rzedna: -0.34
+  grubosc: 0.1
+  nawierzchnia: stopień 2 — deska modrzewiowa (wys. 0,16; teren −0,50)
   deski: {szer: 0.12, szczelina: 0.006, kierunek: x}
   mat_podbudowy: DESKA_CZOLOWA
 balustrady: []
+stolarka:
+  OK1: {wyrob: okno_PVC_3sz, opis: 'Okno drewniane 3-szybowe (sosna klejona ok. 92 mm, ciepła ramka), klasa szczelności 4', U_g: 0.5, U_f: 0.9,
+    psi_g: 0.035, b_f: 0.115, b_s: 0.165, g_n: 0.5}
+  OK2: {wyrob: okno_PVC_3sz, opis: 'Okno drewniane 3-szybowe (sosna klejona ok. 92 mm, ciepła ramka), klasa szczelności 4', U_g: 0.5, U_f: 0.9,
+    psi_g: 0.035, b_f: 0.115, b_s: 0.165, g_n: 0.5}
+  OD1: {wyrob: okno_PVC_3sz, opis: 'Okno drewniane 3-szybowe (sosna klejona ok. 92 mm, ciepła ramka), klasa szczelności 4', U_g: 0.5, U_f: 0.9,
+    psi_g: 0.035, b_f: 0.115, b_s: 0.165, g_n: 0.5}
+  DZ1: {wyrob: drzwi_zewn, opis: 'Drzwi wejściowe drewniane ocieplone, próg ≤ 2 cm z uszczelką EPDM', U_D: 1.0}
+energia:
+  n50: 1.5
+  n50_uwagi: próba szczelności PN-EN ISO 9972 przed odbiorem (rekuperacja) — C-13
+  osoby: 3
+  pojemnosc: srednia
+  psi_wariant: dobra_praktyka
+  psi_uwagi: 'izolacja ciągła: WF 160 na ścianach, WF 80 nad krokwiami, XPS pod płytą i na jej krawędzi, ciepły montaż okien — Ψ wg „dobrej praktyki”;
+    do potwierdzenia obliczeniem ISO 10211 detali (C-07)'
+  grunt:
+    typ: piasek
+    lambda: 2.0
+    izolacja_obwodowa: {typ: pozioma, D: 0.7, d_n: 0.1, lam_n: 0.034}
+  wentylacja:
+    centrala: {V_nom_m3h: 200, V_max_m3h: 250, eta_t: 0.85, SFP_Wh_m3: 0.3, SEC_kWh_m2a: -38}
+    uwagi: rekuperator ścienny/podsufitowy ok. 200 m³/h (C-21), czerpnia na ścianie N, wyrzutnia na ścianie E — ≥ 3 m od siebie; kanały w ruszcie
+      instalacyjnym i nad sufitem ST1
+  ogrzewanie: {zrodlo: PC_R290_monoblok, temp_zasilania: 35, uwagi: 'PC powietrze–woda monoblok (dobór ok. 3–4 kW wg Φ_HL; w bibliotece dane przykładowe
+      7 kW), jednostka zewn. przy ścianie N ≥ 3 m od granicy; koza — źródło uzupełniające (C-11)'}
+  cwu: {zasobnik: Z150A, cyrkulacja: false, uwagi: 'zasobnik 150 dm³ klasy ErP A z wężownicą PC (3 osoby), krótkie przewody bez cyrkulacji'}
+  pv: {moduly: 6, P_modul_Wp: 430, azymut: 172, nachylenie: 16, PR: 0.8, uwagi: '6 × 430 Wp = 2,58 kWp: po 3 moduły pionowo (rzędy 1 + 2) na połaciach
+      S-W i S-E; ≥ 0,4 m od koszy, ≥ 0,3 m od krawędzi i kalenicy; haki systemowe do dachówki; mikroinstalacja ≤ 6,5 kWp'}

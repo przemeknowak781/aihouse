@@ -639,7 +639,8 @@ def wskazniki(s: SiteData) -> dict:
     h = w["wysokosc_zabudowy"]
     wt6 = w.get("wysokosc_WT6")
     wt = None if wt6 is None else dict(H=wt6["wartosc"], wejscie=wt6["wejscie"], H_ent=wt6["H_teren"],
-                                       dach=wt6["dach"], z_top=wt6["z_top"], grupa=wt6["grupa"])
+                                       dach=wt6["dach"], z_top=wt6["z_top"], grupa=wt6["grupa"],
+                                       spadzisty=bool(wt6.get("spadzisty")))
     return dict(A=A, zab=w["pow_zabudowy"]["wartosc"], zab_pl=w["pow_zabudowy_kontrolna"]["wartosc"],
                 zab_p0=float(s.p0.area), udzial_zab=w["udzial_zabudowy"]["wartosc"],
                 utw=w["pow_utwardzona"]["wartosc"], tarasy=w["pow_tarasow"]["wartosc"],
@@ -693,6 +694,16 @@ def odleglosci(s: SiteData, req_otw=4.0, req_bez=3.0, req_wys=1.5) -> list[dict]
     return rows
 
 
+def _przedluz(ls, e):
+    """Linia łamana przedłużona na obu końcach o ``e`` (do podziału wielokąta działki)."""
+    c = [np.asarray(q, float) for q in ls.coords]
+    d0 = c[0] - c[1]
+    d1 = c[-1] - c[-2]
+    c[0] = c[0] + d0 / (np.hypot(*d0) or 1.0) * e
+    c[-1] = c[-1] + d1 / (np.hypot(*d1) or 1.0) * e
+    return LineString([tuple(q) for q in c])
+
+
 def linia_zabudowy_spr(s: SiteData) -> dict:
     """Położenie budynku względem nieprzekraczalnej linii zabudowy: odległość lica ścian, elementy przekraczające."""
     lz = s.linia_zabudowy
@@ -706,9 +717,28 @@ def linia_zabudowy_spr(s: SiteData) -> dict:
         n = -n                                            # n → strona terenu zabudowy
     far = 1e3
     half = Polygon([a - d * far, b + d * far, b + d * far + n * far, a - d * far + n * far])
+    # linia łamana z końcami na granicy działki: teren zabudowy = część działki po stronie budynku (podział
+    # działki linią); w innym przypadku — półpłaszczyzna wyznaczona przez końce linii (linia prosta)
+    allowed = None
+    if len(lz.coords) > 2 and not s.plot.is_empty:
+        from shapely.ops import split
+        ext = _przedluz(lz, 0.10)
+        try:
+            parts = [g for g in split(s.plot, ext).geoms if g.area > 1e-3]
+        except Exception:                                  # noqa: BLE001
+            parts = []
+        if len(parts) >= 2:
+            c_pt = s.footprint.representative_point()
+            allowed = next((g for g in parts if g.buffer(1e-6).contains(c_pt)), None)
     over = []
     for nm, pg in [("obrys ścian", s.footprint)] + [(x["id"], x["poly"]) for x in s.slabs] + \
             [(t["id"], t["poly"]) for t in s.tarasy]:
+        if allowed is not None:
+            ex = pg.difference(allowed.buffer(1e-6))
+            if ex.area > 1e-4:
+                out_pts = [Point(q) for q in np.asarray(pg.exterior.coords) if not allowed.contains(Point(q))]
+                over.append((nm, float(max((allowed.exterior.distance(q) for q in out_pts), default=0.0))))
+            continue
         ex = pg.difference(half)
         if ex.area > 1e-4:
             over.append((nm, float(max(0.0, -min(float((np.asarray(q) - a) @ n)

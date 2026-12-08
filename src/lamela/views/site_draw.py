@@ -1307,6 +1307,7 @@ def legend_items():
     from .site_data import BRANZE
     it = {
         "mapa_ramka": (_lg_sym("mapa_ramka"), "zasięg podkładu mapowego (mapa do celów projektowych — PRZYKŁADOWA)"),
+        "mapa_ramka_model": (_lg_sym("mapa_ramka"), "zasięg podkładu mapowego (mapa do celów projektowych)"),
         "granica": (_lg_sym("granica"), "granica działki budowlanej, punkt graniczny, narożnik (PN-B-01027 poz. 2.7)"),
         "rozgraniczajaca": (_lg_line(0.7, color="#303030", layer="Z-DROGA"),
                             "linia rozgraniczająca drogi publicznej (PN-B-01027 poz. 2.5)"),

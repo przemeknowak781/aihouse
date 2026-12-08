@@ -3,7 +3,7 @@
   "dzialka": "model/krzemowa_dolina/dzialka.yaml",
   "arkusze_cfg": "model/krzemowa_dolina/arkusze.yaml",
   "wyposazenie": "model/krzemowa_dolina/wyposazenie.yaml",
-  "walidacja": "Walidacja: brak uwag.",
+  "walidacja": "Walidacja: 0 błędów, 0 ostrzeżeń, 2 informacji\n  [INFO] budynek.yaml: stolarka: sekcja spoza schematu — ignorowana przez rdzeń modelu\n  [INFO] budynek.yaml: energia: sekcja spoza schematu — ignorowana przez rdzeń modelu",
   "przekroje": {
     "A": {
       "o": [
@@ -30,7 +30,7 @@
     {
       "nr": "KD-AR-01",
       "tytul": "RZUT PARTERU",
-      "format": "420×520",
+      "format": "420×530",
       "typ": [
         "rzut"
       ],
@@ -41,9 +41,9 @@
       "qa_kind": null,
       "wymiary_mm": [
         420.0,
-        520.0
+        530.0
       ],
-      "pole_m2": 0.2184,
+      "pole_m2": 0.2226,
       "skladanie": {
         "zgiecia_pionowe": [
           125.0,
@@ -59,7 +59,7 @@
         ],
         "rzedy": [
           297.0,
-          223.0
+          233.0
         ],
         "n_pasow": 3,
         "n_rzedow": 2,
@@ -69,20 +69,20 @@
         "ocena_poziom": "poprawne",
         "tabliczka_na_wierzchu": true,
         "uwagi": [
-          "górny rząd 223 mm (niepełny)"
+          "górny rząd 233 mm (niepełny)"
         ]
       },
       "uklad": {
-        "format": "420×520",
+        "format": "420×530",
         "wymiary_mm": [
           420.0,
-          520.0
+          530.0
         ],
-        "pole_m2": 0.2184,
+        "pole_m2": 0.2226,
         "standardowy": false,
         "tryb": "ekonomiczny",
-        "koszt": 0.234,
-        "wypelnienie_szac": 0.648,
+        "koszt": 0.2384,
+        "wypelnienie_szac": 0.655,
         "uklad_widokow": "wiersz",
         "skladanie": {
           "zgiecia_pionowe": [
@@ -99,7 +99,7 @@
           ],
           "rzedy": [
             297.0,
-            223.0
+            233.0
           ],
           "n_pasow": 3,
           "n_rzedow": 2,
@@ -109,7 +109,7 @@
           "ocena_poziom": "poprawne",
           "tabliczka_na_wierzchu": true,
           "uwagi": [
-            "górny rząd 223 mm (niepełny)"
+            "górny rząd 233 mm (niepełny)"
           ]
         },
         "czesci_uwag": 1,
@@ -117,33 +117,23 @@
         "znaki_rezerwowane": true,
         "kandydaci": [
           {
-            "format": "420×520",
+            "format": "420×530",
             "wymiary_mm": [
               420,
-              520
+              530
             ],
-            "koszt": 0.234,
-            "pole_m2": 0.2184,
+            "koszt": 0.2384,
+            "pole_m2": 0.2226,
             "skladanie": "poprawne"
           },
           {
-            "format": "594×350",
+            "format": "594×360",
             "wymiary_mm": [
               594,
-              350
+              360
             ],
-            "koszt": 0.2356,
-            "pole_m2": 0.2079,
-            "skladanie": "słabe"
-          },
-          {
-            "format": "610×350",
-            "wymiary_mm": [
-              610,
-              350
-            ],
-            "koszt": 0.2419,
-            "pole_m2": 0.2135,
+            "koszt": 0.2423,
+            "pole_m2": 0.2138,
             "skladanie": "słabe"
           },
           {
@@ -157,13 +147,23 @@
             "skladanie": "dobre"
           },
           {
-            "format": "540×420",
+            "format": "610×360",
             "wymiary_mm": [
-              540,
+              610,
+              360
+            ],
+            "koszt": 0.2488,
+            "pole_m2": 0.2196,
+            "skladanie": "słabe"
+          },
+          {
+            "format": "570×420",
+            "wymiary_mm": [
+              570,
               420
             ],
-            "koszt": 0.2523,
-            "pole_m2": 0.2268,
+            "koszt": 0.2564,
+            "pole_m2": 0.2394,
             "skladanie": "poprawne"
           },
           {
@@ -184,43 +184,43 @@
               230.0,
               10.0,
               410.0,
-              123.0
+              128.0
             ]
           ],
           [
             "róża i podziałka",
             [
               230.0,
-              128.0,
+              133.0,
               407.0,
-              158.8
+              164.0
             ]
           ],
           [
             "rooms",
             [
               47.0,
-              125.7,
+              129.2,
               224.0,
-              179.2
+              182.7
             ]
           ],
           [
             "hatch + lines",
             [
               47.0,
-              62.8,
+              73.1,
               224.0,
-              120.7
+              124.2
             ]
           ],
           [
-            "uwagi[1–8]",
+            "uwagi[1–10]",
             [
               31.2,
-              13.5,
+              17.0,
               208.2,
-              57.8
+              68.1
             ]
           ]
         ],
@@ -244,16 +244,16 @@
           "tabliczka: projektant (imię, nazwisko, nr uprawnień) — [DO UZUPEŁNIENIA] (§ 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 1356,
-          "napisy": 413,
+          "prymitywy": 1443,
+          "napisy": 436,
           "sprawdzone_lancuchy": 14
         }
       },
-      "czas_s": 7.3,
+      "czas_s": 6.2,
       "png_kontrola": {
         "px": [
           2481,
-          3071
+          3130
         ],
         "dpi_eff": [
           150.0,
@@ -266,19 +266,19 @@
         "ok": true
       },
       "wypelnienie": {
-        "wypelnienie": 0.844,
-        "wypelnienie_rys": 0.825,
-        "wypelnienie_skl": 0.731,
-        "wypelnienie_kontur": 0.538,
-        "pole_arkusza_m2": 0.2184,
-        "pole_ramki_m2": 0.195,
+        "wypelnienie": 0.842,
+        "wypelnienie_rys": 0.823,
+        "wypelnienie_skl": 0.744,
+        "wypelnienie_kontur": 0.55,
+        "pole_arkusza_m2": 0.2226,
+        "pole_ramki_m2": 0.1989,
         "pusty_prostokat_mm": [
-          64,
-          348
+          62,
+          354
         ],
         "przyciety_mm": [
           412,
-          514
+          524
         ],
         "metoda": "tools/metryki_arkuszy.py (analyze_pdf)"
       }
@@ -286,7 +286,7 @@
     {
       "nr": "KD-AR-02",
       "tytul": "RZUT DACHU",
-      "format": "420×430",
+      "format": "420×440",
       "typ": [
         "dach"
       ],
@@ -297,9 +297,9 @@
       "qa_kind": null,
       "wymiary_mm": [
         420.0,
-        430.0
+        440.0
       ],
-      "pole_m2": 0.1806,
+      "pole_m2": 0.1848,
       "skladanie": {
         "zgiecia_pionowe": [
           125.0,
@@ -315,7 +315,7 @@
         ],
         "rzedy": [
           297.0,
-          133.0
+          143.0
         ],
         "n_pasow": 3,
         "n_rzedow": 2,
@@ -325,20 +325,20 @@
         "ocena_poziom": "poprawne",
         "tabliczka_na_wierzchu": true,
         "uwagi": [
-          "górny rząd 133 mm (niepełny)"
+          "górny rząd 143 mm (niepełny)"
         ]
       },
       "uklad": {
-        "format": "420×430",
+        "format": "420×440",
         "wymiary_mm": [
           420.0,
-          430.0
+          440.0
         ],
-        "pole_m2": 0.1806,
+        "pole_m2": 0.1848,
         "standardowy": false,
         "tryb": "ekonomiczny",
-        "koszt": 0.1935,
-        "wypelnienie_szac": 0.611,
+        "koszt": 0.198,
+        "wypelnienie_szac": 0.627,
         "uklad_widokow": "wiersz",
         "skladanie": {
           "zgiecia_pionowe": [
@@ -355,7 +355,7 @@
           ],
           "rzedy": [
             297.0,
-            133.0
+            143.0
           ],
           "n_pasow": 3,
           "n_rzedow": 2,
@@ -365,7 +365,7 @@
           "ocena_poziom": "poprawne",
           "tabliczka_na_wierzchu": true,
           "uwagi": [
-            "górny rząd 133 mm (niepełny)"
+            "górny rząd 143 mm (niepełny)"
           ]
         },
         "czesci_uwag": 1,
@@ -373,13 +373,13 @@
         "znaki_rezerwowane": true,
         "kandydaci": [
           {
-            "format": "420×430",
+            "format": "420×440",
             "wymiary_mm": [
               420,
-              430
+              440
             ],
-            "koszt": 0.1935,
-            "pole_m2": 0.1806,
+            "koszt": 0.198,
+            "pole_m2": 0.1848,
             "skladanie": "poprawne"
           },
           {
@@ -393,13 +393,13 @@
             "skladanie": "poprawne"
           },
           {
-            "format": "480×420",
+            "format": "490×420",
             "wymiary_mm": [
-              480,
+              490,
               420
             ],
-            "koszt": 0.2243,
-            "pole_m2": 0.2016,
+            "koszt": 0.2289,
+            "pole_m2": 0.2058,
             "skladanie": "poprawne"
           },
           {
@@ -440,34 +440,34 @@
               230.0,
               10.0,
               410.0,
-              123.0
+              128.0
             ]
           ],
           [
             "lines",
             [
               47.0,
-              86.5,
+              90.8,
               224.0,
-              108.0
+              112.3
             ]
           ],
           [
-            "uwagi[1–4]",
+            "uwagi[1–6]",
             [
               47.0,
-              56.6,
+              54.1,
               224.0,
-              81.5
+              85.8
             ]
           ],
           [
             "róża i podziałka",
             [
               31.2,
-              20.8,
+              18.1,
               208.2,
-              51.6
+              49.1
             ]
           ]
         ],
@@ -491,16 +491,16 @@
           "tabliczka: projektant (imię, nazwisko, nr uprawnień) — [DO UZUPEŁNIENIA] (§ 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 388,
-          "napisy": 166,
+          "prymitywy": 397,
+          "napisy": 177,
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 1.0,
+      "czas_s": 1.9,
       "png_kontrola": {
         "px": [
           2481,
-          2540
+          2599
         ],
         "dpi_eff": [
           150.0,
@@ -513,19 +513,19 @@
         "ok": true
       },
       "wypelnienie": {
-        "wypelnienie": 0.761,
-        "wypelnienie_rys": 0.727,
-        "wypelnienie_skl": 0.717,
-        "wypelnienie_kontur": 0.496,
-        "pole_arkusza_m2": 0.1806,
-        "pole_ramki_m2": 0.1599,
+        "wypelnienie": 0.777,
+        "wypelnienie_rys": 0.744,
+        "wypelnienie_skl": 0.711,
+        "wypelnienie_kontur": 0.509,
+        "pole_arkusza_m2": 0.1848,
+        "pole_ramki_m2": 0.1638,
         "pusty_prostokat_mm": [
-          92,
-          296
+          86,
+          302
         ],
         "przyciety_mm": [
           412,
-          423
+          433
         ],
         "metoda": "tools/metryki_arkuszy.py (analyze_pdf)"
       }
@@ -533,7 +533,7 @@
     {
       "nr": "KD-AR-03",
       "tytul": "PRZEKRÓJ A-A",
-      "format": "500×297",
+      "format": "A4×3",
       "typ": [
         "przekroj"
       ],
@@ -543,20 +543,20 @@
       ],
       "qa_kind": null,
       "wymiary_mm": [
-        500.0,
+        630.0,
         297.0
       ],
-      "pole_m2": 0.1485,
+      "pole_m2": 0.1871,
       "skladanie": {
         "zgiecia_pionowe": [
-          165.0,
-          310.0
+          210.0,
+          420.0
         ],
         "zgiecia_poziome": [],
         "pasy": [
-          165.0,
-          145.0,
-          190.0
+          210.0,
+          210.0,
+          210.0
         ],
         "rzedy": [
           297.0
@@ -564,45 +564,43 @@
         "n_pasow": 3,
         "n_rzedow": 1,
         "warstwy": 3,
-        "ocena": "poprawne",
-        "ocena_pion": "poprawne",
+        "ocena": "dobre",
+        "ocena_pion": "dobre",
         "ocena_poziom": "dobre",
         "tabliczka_na_wierzchu": true,
-        "uwagi": [
-          "najwęższy pas pośredni 145 mm"
-        ]
+        "uwagi": []
       },
       "wysokosc_budynku": {
-        "z_ent": -0.3499999999999943,
+        "z_ent": -0.5999999999999943,
         "wejscie": "O0-02",
-        "z_top": 3.5379822079453263,
+        "z_top": 3.652459813632472,
         "dach": "DS1",
-        "H": 3.8879822079453135,
-        "z_attyka": 3.5379822079453263,
+        "H": 4.25245981363247,
+        "z_attyka": 3.652459813632472,
         "zrodlo": "lamela.wskazniki"
       },
       "uklad": {
-        "format": "500×297",
+        "format": "A4×3",
         "wymiary_mm": [
-          500.0,
+          630.0,
           297.0
         ],
-        "pole_m2": 0.1485,
-        "standardowy": false,
+        "pole_m2": 0.1871,
+        "standardowy": true,
         "tryb": "ekonomiczny",
-        "koszt": 0.1607,
-        "wypelnienie_szac": 0.641,
+        "koszt": 0.1871,
+        "wypelnienie_szac": 0.572,
         "uklad_widokow": "wiersz",
         "skladanie": {
           "zgiecia_pionowe": [
-            165.0,
-            310.0
+            210.0,
+            420.0
           ],
           "zgiecia_poziome": [],
           "pasy": [
-            165.0,
-            145.0,
-            190.0
+            210.0,
+            210.0,
+            210.0
           ],
           "rzedy": [
             297.0
@@ -610,114 +608,112 @@
           "n_pasow": 3,
           "n_rzedow": 1,
           "warstwy": 3,
-          "ocena": "poprawne",
-          "ocena_pion": "poprawne",
+          "ocena": "dobre",
+          "ocena_pion": "dobre",
           "ocena_poziom": "dobre",
           "tabliczka_na_wierzchu": true,
-          "uwagi": [
-            "najwęższy pas pośredni 145 mm"
-          ]
+          "uwagi": []
         },
         "czesci_uwag": 1,
-        "kolejnosc_czytania": false,
+        "kolejnosc_czytania": true,
         "znaki_rezerwowane": true,
         "kandydaci": [
           {
-            "format": "500×297",
+            "format": "A4×3",
             "wymiary_mm": [
-              500,
+              630,
               297
             ],
-            "koszt": 0.1607,
-            "pole_m2": 0.1485,
-            "skladanie": "poprawne"
+            "koszt": 0.1871,
+            "pole_m2": 0.1871,
+            "skladanie": "dobre"
           },
           {
-            "format": "420×360",
+            "format": "594×310",
             "wymiary_mm": [
-              420,
-              360
-            ],
-            "koszt": 0.1713,
-            "pole_m2": 0.1512,
-            "skladanie": "słabe"
-          },
-          {
-            "format": "400×420",
-            "wymiary_mm": [
-              400,
-              420
-            ],
-            "koszt": 0.18,
-            "pole_m2": 0.168,
-            "skladanie": "poprawne"
-          },
-          {
-            "format": "310×594",
-            "wymiary_mm": [
-              310,
-              594
+              594,
+              310
             ],
             "koszt": 0.2086,
             "pole_m2": 0.1841,
             "skladanie": "słabe"
           },
           {
-            "format": "310×610",
+            "format": "460×420",
             "wymiary_mm": [
-              310,
+              460,
+              420
+            ],
+            "koszt": 0.2149,
+            "pole_m2": 0.1932,
+            "skladanie": "poprawne"
+          },
+          {
+            "format": "460×594",
+            "wymiary_mm": [
+              460,
+              594
+            ],
+            "koszt": 0.2927,
+            "pole_m2": 0.2732,
+            "skladanie": "poprawne"
+          },
+          {
+            "format": "460×610",
+            "wymiary_mm": [
+              460,
               610
             ],
-            "koszt": 0.2337,
-            "pole_m2": 0.1891,
+            "koszt": 0.3295,
+            "pole_m2": 0.2806,
             "skladanie": "słabe"
           },
           {
-            "format": "310×841",
+            "format": "460×841",
             "wymiary_mm": [
-              310,
+              460,
               841
             ],
-            "koszt": 0.3061,
-            "pole_m2": 0.2607,
-            "skladanie": "słabe"
+            "koszt": 0.4303,
+            "pole_m2": 0.3869,
+            "skladanie": "poprawne"
           }
         ],
         "bloki": [
           [
             "tabliczka",
             [
-              310.0,
+              440.0,
               10.0,
-              490.0,
-              123.0
+              620.0,
+              128.0
             ]
           ],
           [
             "podziałka",
             [
-              310.0,
-              128.0,
-              487.0,
-              141.0
+              440.0,
+              133.0,
+              617.0,
+              146.0
             ]
           ],
           [
             "hatch",
             [
-              310.0,
-              197.8,
-              487.0,
-              284.0
+              257.0,
+              25.1,
+              434.0,
+              127.9
             ]
           ],
           [
-            "uwagi[1–8]",
+            "uwagi[1–10]",
             [
-              127.0,
-              49.6,
-              304.0,
-              96.8
+              440.0,
+              153.9,
+              617.0,
+              207.9
             ]
           ]
         ],
@@ -741,15 +737,15 @@
           "tabliczka: projektant (imię, nazwisko, nr uprawnień) — [DO UZUPEŁNIENIA] (§ 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 1229,
-          "napisy": 203,
+          "prymitywy": 1371,
+          "napisy": 226,
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 2.2,
+      "czas_s": 3.8,
       "png_kontrola": {
         "px": [
-          2953,
+          3721,
           1754
         ],
         "dpi_eff": [
@@ -763,18 +759,18 @@
         "ok": true
       },
       "wypelnienie": {
-        "wypelnienie": 0.76,
-        "wypelnienie_rys": 0.715,
-        "wypelnienie_skl": 0.679,
-        "wypelnienie_kontur": 0.499,
-        "pole_arkusza_m2": 0.1485,
-        "pole_ramki_m2": 0.1302,
+        "wypelnienie": 0.82,
+        "wypelnienie_rys": 0.793,
+        "wypelnienie_skl": 0.692,
+        "wypelnienie_kontur": 0.464,
+        "pole_arkusza_m2": 0.1871,
+        "pole_ramki_m2": 0.1662,
         "pusty_prostokat_mm": [
-          290,
-          40
+          236,
+          106
         ],
         "przyciety_mm": [
-          490,
+          623,
           297
         ],
         "metoda": "tools/metryki_arkuszy.py (analyze_pdf)"
@@ -783,7 +779,7 @@
     {
       "nr": "KD-AR-04",
       "tytul": "PRZEKRÓJ B-B",
-      "format": "420×340",
+      "format": "490×297",
       "typ": [
         "przekroj"
       ],
@@ -793,85 +789,79 @@
       ],
       "qa_kind": null,
       "wymiary_mm": [
-        420.0,
-        340.0
+        490.0,
+        297.0
       ],
-      "pole_m2": 0.1428,
+      "pole_m2": 0.1455,
       "skladanie": {
         "zgiecia_pionowe": [
-          125.0,
-          230.0
+          160.0,
+          300.0
         ],
-        "zgiecia_poziome": [
-          297.0
-        ],
+        "zgiecia_poziome": [],
         "pasy": [
-          125.0,
-          105.0,
+          160.0,
+          140.0,
           190.0
         ],
         "rzedy": [
-          297.0,
-          43.0
+          297.0
         ],
         "n_pasow": 3,
-        "n_rzedow": 2,
-        "warstwy": 6,
-        "ocena": "słabe",
-        "ocena_pion": "dobre",
-        "ocena_poziom": "słabe",
+        "n_rzedow": 1,
+        "warstwy": 3,
+        "ocena": "poprawne",
+        "ocena_pion": "poprawne",
+        "ocena_poziom": "dobre",
         "tabliczka_na_wierzchu": true,
         "uwagi": [
-          "górny rząd tylko 43 mm (wąski pasek)"
+          "najwęższy pas pośredni 140 mm"
         ]
       },
       "wysokosc_budynku": {
-        "z_ent": -0.3499999999999943,
+        "z_ent": -0.5999999999999943,
         "wejscie": "O0-02",
-        "z_top": 3.5379822079453263,
+        "z_top": 3.652459813632472,
         "dach": "DS1",
-        "H": 3.8879822079453135,
-        "z_attyka": 3.5379822079453263,
+        "H": 4.25245981363247,
+        "z_attyka": 3.652459813632472,
         "zrodlo": "lamela.wskazniki"
       },
       "uklad": {
-        "format": "420×340",
+        "format": "490×297",
         "wymiary_mm": [
-          420.0,
-          340.0
+          490.0,
+          297.0
         ],
-        "pole_m2": 0.1428,
+        "pole_m2": 0.1455,
         "standardowy": false,
         "tryb": "ekonomiczny",
-        "koszt": 0.1618,
-        "wypelnienie_szac": 0.69,
+        "koszt": 0.1559,
+        "wypelnienie_szac": 0.691,
         "uklad_widokow": "wiersz",
         "skladanie": {
           "zgiecia_pionowe": [
-            125.0,
-            230.0
+            160.0,
+            300.0
           ],
-          "zgiecia_poziome": [
-            297.0
-          ],
+          "zgiecia_poziome": [],
           "pasy": [
-            125.0,
-            105.0,
+            160.0,
+            140.0,
             190.0
           ],
           "rzedy": [
-            297.0,
-            43.0
+            297.0
           ],
           "n_pasow": 3,
-          "n_rzedow": 2,
-          "warstwy": 6,
-          "ocena": "słabe",
-          "ocena_pion": "dobre",
-          "ocena_poziom": "słabe",
+          "n_rzedow": 1,
+          "warstwy": 3,
+          "ocena": "poprawne",
+          "ocena_pion": "poprawne",
+          "ocena_poziom": "dobre",
           "tabliczka_na_wierzchu": true,
           "uwagi": [
-            "górny rząd tylko 43 mm (wąski pasek)"
+            "najwęższy pas pośredni 140 mm"
           ]
         },
         "czesci_uwag": 1,
@@ -879,24 +869,24 @@
         "znaki_rezerwowane": true,
         "kandydaci": [
           {
-            "format": "420×340",
+            "format": "490×297",
             "wymiary_mm": [
-              420,
-              340
-            ],
-            "koszt": 0.1618,
-            "pole_m2": 0.1428,
-            "skladanie": "słabe"
-          },
-          {
-            "format": "510×297",
-            "wymiary_mm": [
-              510,
+              490,
               297
             ],
-            "koszt": 0.1623,
-            "pole_m2": 0.1515,
+            "koszt": 0.1559,
+            "pole_m2": 0.1455,
             "skladanie": "poprawne"
+          },
+          {
+            "format": "420×360",
+            "wymiary_mm": [
+              420,
+              360
+            ],
+            "koszt": 0.1713,
+            "pole_m2": 0.1512,
+            "skladanie": "słabe"
           },
           {
             "format": "400×420",
@@ -909,33 +899,33 @@
             "skladanie": "poprawne"
           },
           {
-            "format": "370×594",
+            "format": "330×594",
             "wymiary_mm": [
-              370,
+              330,
               594
             ],
-            "koszt": 0.2354,
-            "pole_m2": 0.2198,
+            "koszt": 0.21,
+            "pole_m2": 0.196,
             "skladanie": "poprawne"
           },
           {
-            "format": "370×610",
+            "format": "330×610",
             "wymiary_mm": [
-              370,
+              330,
               610
             ],
-            "koszt": 0.265,
-            "pole_m2": 0.2257,
+            "koszt": 0.2364,
+            "pole_m2": 0.2013,
             "skladanie": "słabe"
           },
           {
-            "format": "370×841",
+            "format": "330×841",
             "wymiary_mm": [
-              370,
+              330,
               841
             ],
-            "koszt": 0.3461,
-            "pole_m2": 0.3112,
+            "koszt": 0.3087,
+            "pole_m2": 0.2775,
             "skladanie": "poprawne"
           }
         ],
@@ -943,37 +933,37 @@
           [
             "tabliczka",
             [
-              230.0,
+              300.0,
               10.0,
-              410.0,
-              123.0
-            ]
-          ],
-          [
-            "podziałka",
-            [
-              230.0,
-              128.0,
-              407.0,
-              141.0
+              480.0,
+              128.0
             ]
           ],
           [
             "hatch",
             [
-              47.0,
-              73.9,
-              224.0,
-              152.0
+              66.2,
+              17.4,
+              243.2,
+              112.1
             ]
           ],
           [
-            "uwagi[1–8]",
+            "uwagi[1–10]",
             [
-              47.0,
-              21.8,
-              224.0,
-              68.9
+              300.0,
+              230.0,
+              477.0,
+              284.0
+            ]
+          ],
+          [
+            "podziałka",
+            [
+              300.0,
+              212.0,
+              477.0,
+              225.0
             ]
           ]
         ],
@@ -997,16 +987,16 @@
           "tabliczka: projektant (imię, nazwisko, nr uprawnień) — [DO UZUPEŁNIENIA] (§ 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 1354,
-          "napisy": 168,
+          "prymitywy": 1470,
+          "napisy": 208,
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 3.3,
+      "czas_s": 5.4,
       "png_kontrola": {
         "px": [
-          2481,
-          2008
+          2894,
+          1754
         ],
         "dpi_eff": [
           150.0,
@@ -1019,19 +1009,19 @@
         "ok": true
       },
       "wypelnienie": {
-        "wypelnienie": 0.863,
-        "wypelnienie_rys": 0.836,
-        "wypelnienie_skl": 0.736,
-        "wypelnienie_kontur": 0.546,
-        "pole_arkusza_m2": 0.1428,
-        "pole_ramki_m2": 0.1248,
+        "wypelnienie": 0.853,
+        "wypelnienie_rys": 0.824,
+        "wypelnienie_skl": 0.721,
+        "wypelnienie_kontur": 0.576,
+        "pole_arkusza_m2": 0.1455,
+        "pole_ramki_m2": 0.1274,
         "pusty_prostokat_mm": [
-          60,
-          192
+          166,
+          84
         ],
         "przyciety_mm": [
-          412,
-          340
+          480,
+          297
         ],
         "metoda": "tools/metryki_arkuszy.py (analyze_pdf)"
       }
@@ -1039,7 +1029,7 @@
     {
       "nr": "KD-AR-05",
       "tytul": "ELEWACJA POŁUDNIOWA",
-      "format": "400×297",
+      "format": "420×320",
       "typ": [
         "elewacja"
       ],
@@ -1049,99 +1039,119 @@
       ],
       "qa_kind": null,
       "wymiary_mm": [
-        400.0,
-        297.0
+        420.0,
+        320.0
       ],
-      "pole_m2": 0.1188,
+      "pole_m2": 0.1344,
       "skladanie": {
         "zgiecia_pionowe": [
-          115.0,
-          210.0
+          125.0,
+          230.0
         ],
-        "zgiecia_poziome": [],
+        "zgiecia_poziome": [
+          297.0
+        ],
         "pasy": [
-          115.0,
-          95.0,
+          125.0,
+          105.0,
           190.0
         ],
         "rzedy": [
-          297.0
+          297.0,
+          23.0
         ],
         "n_pasow": 3,
-        "n_rzedow": 1,
-        "warstwy": 3,
-        "ocena": "dobre",
+        "n_rzedow": 2,
+        "warstwy": 6,
+        "ocena": "słabe",
         "ocena_pion": "dobre",
-        "ocena_poziom": "dobre",
+        "ocena_poziom": "słabe",
         "tabliczka_na_wierzchu": true,
-        "uwagi": []
+        "uwagi": [
+          "górny rząd tylko 23 mm (wąski pasek)"
+        ]
       },
       "wysokosc_budynku": {
-        "z_ent": -0.3499999999999943,
+        "z_ent": -0.5999999999999943,
         "wejscie": "O0-02",
-        "z_top": 3.5379822079453263,
+        "z_top": 3.652459813632472,
         "dach": "DS1",
-        "H": 3.8879822079453135,
-        "z_attyka": 3.5379822079453263,
+        "H": 4.25245981363247,
+        "z_attyka": 3.652459813632472,
         "zrodlo": "lamela.wskazniki"
       },
       "uklad": {
-        "format": "400×297",
+        "format": "420×320",
         "wymiary_mm": [
-          400.0,
-          297.0
+          420.0,
+          320.0
         ],
-        "pole_m2": 0.1188,
+        "pole_m2": 0.1344,
         "standardowy": false,
         "tryb": "ekonomiczny",
-        "koszt": 0.1224,
-        "wypelnienie_szac": 0.724,
+        "koszt": 0.1553,
+        "wypelnienie_szac": 0.719,
         "uklad_widokow": "wiersz",
         "skladanie": {
           "zgiecia_pionowe": [
-            115.0,
-            210.0
+            125.0,
+            230.0
           ],
-          "zgiecia_poziome": [],
+          "zgiecia_poziome": [
+            297.0
+          ],
           "pasy": [
-            115.0,
-            95.0,
+            125.0,
+            105.0,
             190.0
           ],
           "rzedy": [
-            297.0
+            297.0,
+            23.0
           ],
           "n_pasow": 3,
-          "n_rzedow": 1,
-          "warstwy": 3,
-          "ocena": "dobre",
+          "n_rzedow": 2,
+          "warstwy": 6,
+          "ocena": "słabe",
           "ocena_pion": "dobre",
-          "ocena_poziom": "dobre",
+          "ocena_poziom": "słabe",
           "tabliczka_na_wierzchu": true,
-          "uwagi": []
+          "uwagi": [
+            "górny rząd tylko 23 mm (wąski pasek)"
+          ]
         },
-        "czesci_uwag": 1,
+        "czesci_uwag": 2,
         "kolejnosc_czytania": true,
         "znaki_rezerwowane": false,
         "kandydaci": [
           {
-            "format": "400×297",
+            "format": "420×320",
             "wymiary_mm": [
-              400,
-              297
+              420,
+              320
             ],
-            "koszt": 0.1224,
-            "pole_m2": 0.1188,
-            "skladanie": "dobre"
+            "koszt": 0.1553,
+            "pole_m2": 0.1344,
+            "skladanie": "słabe"
           },
           {
-            "format": "340×420",
+            "format": "480×297",
             "wymiary_mm": [
-              340,
+              480,
+              297
+            ],
+            "koszt": 0.1558,
+            "pole_m2": 0.1426,
+            "skladanie": "poprawne"
+          },
+          {
+            "format": "400×420",
+            "wymiary_mm": [
+              400,
               420
             ],
-            "koszt": 0.1589,
-            "pole_m2": 0.1428,
+            "koszt": 0.1818,
+            "pole_m2": 0.168,
             "skladanie": "poprawne"
           },
           {
@@ -1173,62 +1183,61 @@
             "koszt": 0.3087,
             "pole_m2": 0.2775,
             "skladanie": "poprawne"
-          },
-          {
-            "format": "330×891",
-            "wymiary_mm": [
-              330,
-              891
-            ],
-            "koszt": 0.315,
-            "pole_m2": 0.294,
-            "skladanie": "poprawne"
           }
         ],
         "bloki": [
           [
             "tabliczka",
             [
-              210.0,
+              230.0,
               10.0,
-              390.0,
-              123.0
+              410.0,
+              128.0
             ]
           ],
           [
             "podziałka",
             [
-              210.0,
-              128.0,
-              387.0,
-              141.0
+              230.0,
+              133.0,
+              407.0,
+              146.0
             ]
           ],
           [
             "mats",
             [
-              26.4,
-              67.1,
-              204.0,
-              139.4
+              46.4,
+              64.8,
+              224.0,
+              157.5
             ]
           ],
           [
-            "uwagi[1–7]",
+            "uwagi[1–8]",
             [
-              27.0,
-              21.2,
-              204.0,
-              62.1
+              23.0,
+              15.5,
+              200.0,
+              59.8
+            ]
+          ],
+          [
+            "uwagi[9–9]",
+            [
+              230.0,
+              153.4,
+              407.0,
+              168.0
             ]
           ]
         ],
         "kolizje": [],
         "znaki_centrujace": {
           "g": 10.0,
-          "d": 9.7,
+          "d": 10.0,
           "l": 10.0,
-          "p": 10.0
+          "p": 0.0
         }
       },
       "pliki": {
@@ -1243,19 +1252,19 @@
           "tabliczka: projektant (imię, nazwisko, nr uprawnień) — [DO UZUPEŁNIENIA] (§ 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 724,
-          "napisy": 156,
+          "prymitywy": 828,
+          "napisy": 180,
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 1.6,
+      "czas_s": 2.9,
       "png_kontrola": {
         "px": [
-          2363,
-          1754
+          2481,
+          1890
         ],
         "dpi_eff": [
-          150.1,
+          150.0,
           150.0
         ],
         "dpi_meta": [
@@ -1265,19 +1274,19 @@
         "ok": true
       },
       "wypelnienie": {
-        "wypelnienie": 0.873,
-        "wypelnienie_rys": 0.841,
-        "wypelnienie_skl": 0.727,
-        "wypelnienie_kontur": 0.614,
-        "pole_arkusza_m2": 0.1188,
-        "pole_ramki_m2": 0.1025,
+        "wypelnienie": 0.973,
+        "wypelnienie_rys": 0.968,
+        "wypelnienie_skl": 0.69,
+        "wypelnienie_kontur": 0.63,
+        "pole_arkusza_m2": 0.1344,
+        "pole_ramki_m2": 0.117,
         "pusty_prostokat_mm": [
-          94,
-          148
+          114,
+          140
         ],
         "przyciety_mm": [
-          400,
-          290
+          420,
+          313
         ],
         "metoda": "tools/metryki_arkuszy.py (analyze_pdf)"
       }
@@ -1285,7 +1294,7 @@
     {
       "nr": "KD-AR-06",
       "tytul": "ELEWACJA PÓŁNOCNA",
-      "format": "400×297",
+      "format": "420×300",
       "typ": [
         "elewacja"
       ],
@@ -1295,99 +1304,119 @@
       ],
       "qa_kind": null,
       "wymiary_mm": [
-        400.0,
-        297.0
+        420.0,
+        300.0
       ],
-      "pole_m2": 0.1188,
+      "pole_m2": 0.126,
       "skladanie": {
         "zgiecia_pionowe": [
-          115.0,
-          210.0
+          125.0,
+          230.0
         ],
-        "zgiecia_poziome": [],
+        "zgiecia_poziome": [
+          297.0
+        ],
         "pasy": [
-          115.0,
-          95.0,
+          125.0,
+          105.0,
           190.0
         ],
         "rzedy": [
-          297.0
+          297.0,
+          3.0
         ],
         "n_pasow": 3,
-        "n_rzedow": 1,
-        "warstwy": 3,
-        "ocena": "dobre",
+        "n_rzedow": 2,
+        "warstwy": 6,
+        "ocena": "słabe",
         "ocena_pion": "dobre",
-        "ocena_poziom": "dobre",
+        "ocena_poziom": "słabe",
         "tabliczka_na_wierzchu": true,
-        "uwagi": []
+        "uwagi": [
+          "górny rząd tylko 3 mm (wąski pasek)"
+        ]
       },
       "wysokosc_budynku": {
-        "z_ent": -0.3499999999999943,
+        "z_ent": -0.5999999999999943,
         "wejscie": "O0-02",
-        "z_top": 3.5379822079453263,
+        "z_top": 3.652459813632472,
         "dach": "DS1",
-        "H": 3.8879822079453135,
-        "z_attyka": 3.5379822079453263,
+        "H": 4.25245981363247,
+        "z_attyka": 3.652459813632472,
         "zrodlo": "lamela.wskazniki"
       },
       "uklad": {
-        "format": "400×297",
+        "format": "420×300",
         "wymiary_mm": [
-          400.0,
-          297.0
+          420.0,
+          300.0
         ],
-        "pole_m2": 0.1188,
+        "pole_m2": 0.126,
         "standardowy": false,
         "tryb": "ekonomiczny",
-        "koszt": 0.1224,
-        "wypelnienie_szac": 0.697,
+        "koszt": 0.1428,
+        "wypelnienie_szac": 0.707,
         "uklad_widokow": "wiersz",
         "skladanie": {
           "zgiecia_pionowe": [
-            115.0,
-            210.0
+            125.0,
+            230.0
           ],
-          "zgiecia_poziome": [],
+          "zgiecia_poziome": [
+            297.0
+          ],
           "pasy": [
-            115.0,
-            95.0,
+            125.0,
+            105.0,
             190.0
           ],
           "rzedy": [
-            297.0
+            297.0,
+            3.0
           ],
           "n_pasow": 3,
-          "n_rzedow": 1,
-          "warstwy": 3,
-          "ocena": "dobre",
+          "n_rzedow": 2,
+          "warstwy": 6,
+          "ocena": "słabe",
           "ocena_pion": "dobre",
-          "ocena_poziom": "dobre",
+          "ocena_poziom": "słabe",
           "tabliczka_na_wierzchu": true,
-          "uwagi": []
+          "uwagi": [
+            "górny rząd tylko 3 mm (wąski pasek)"
+          ]
         },
         "czesci_uwag": 1,
         "kolejnosc_czytania": true,
         "znaki_rezerwowane": true,
         "kandydaci": [
           {
-            "format": "400×297",
+            "format": "420×300",
             "wymiary_mm": [
-              400,
-              297
+              420,
+              300
             ],
-            "koszt": 0.1224,
-            "pole_m2": 0.1188,
-            "skladanie": "dobre"
+            "koszt": 0.1428,
+            "pole_m2": 0.126,
+            "skladanie": "słabe"
           },
           {
-            "format": "330×420",
+            "format": "480×297",
             "wymiary_mm": [
-              330,
+              480,
+              297
+            ],
+            "koszt": 0.1527,
+            "pole_m2": 0.1426,
+            "skladanie": "poprawne"
+          },
+          {
+            "format": "400×420",
+            "wymiary_mm": [
+              400,
               420
             ],
-            "koszt": 0.1542,
-            "pole_m2": 0.1386,
+            "koszt": 0.18,
+            "pole_m2": 0.168,
             "skladanie": "poprawne"
           },
           {
@@ -1419,53 +1448,43 @@
             "koszt": 0.3087,
             "pole_m2": 0.2775,
             "skladanie": "poprawne"
-          },
-          {
-            "format": "330×891",
-            "wymiary_mm": [
-              330,
-              891
-            ],
-            "koszt": 0.315,
-            "pole_m2": 0.294,
-            "skladanie": "poprawne"
           }
         ],
         "bloki": [
           [
             "tabliczka",
             [
-              210.0,
+              230.0,
               10.0,
-              390.0,
-              123.0
+              410.0,
+              128.0
             ]
           ],
           [
             "podziałka",
             [
-              210.0,
-              128.0,
-              387.0,
-              141.0
+              230.0,
+              133.0,
+              407.0,
+              146.0
             ]
           ],
           [
             "mats",
             [
-              27.0,
-              87.5,
-              204.0,
-              139.4
+              47.0,
+              71.0,
+              224.0,
+              137.3
             ]
           ],
           [
-            "uwagi[1–7]",
+            "uwagi[1–9]",
             [
-              27.0,
-              41.6,
-              204.0,
-              82.5
+              31.2,
+              18.3,
+              208.2,
+              66.0
             ]
           ]
         ],
@@ -1489,19 +1508,19 @@
           "tabliczka: projektant (imię, nazwisko, nr uprawnień) — [DO UZUPEŁNIENIA] (§ 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 522,
-          "napisy": 141,
+          "prymitywy": 567,
+          "napisy": 161,
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 1.6,
+      "czas_s": 2.2,
       "png_kontrola": {
         "px": [
-          2363,
-          1754
+          2481,
+          1772
         ],
         "dpi_eff": [
-          150.1,
+          150.0,
           150.0
         ],
         "dpi_meta": [
@@ -1511,19 +1530,19 @@
         "ok": true
       },
       "wypelnienie": {
-        "wypelnienie": 0.836,
-        "wypelnienie_rys": 0.795,
-        "wypelnienie_skl": 0.695,
-        "wypelnienie_kontur": 0.586,
-        "pole_arkusza_m2": 0.1188,
-        "pole_ramki_m2": 0.1025,
+        "wypelnienie": 0.78,
+        "wypelnienie_rys": 0.727,
+        "wypelnienie_skl": 0.703,
+        "wypelnienie_kontur": 0.594,
+        "pole_arkusza_m2": 0.126,
+        "pole_ramki_m2": 0.1092,
         "pusty_prostokat_mm": [
-          94,
-          148
+          114,
+          146
         ],
         "przyciety_mm": [
-          400,
-          290
+          412,
+          293
         ],
         "metoda": "tools/metryki_arkuszy.py (analyze_pdf)"
       }
@@ -1531,7 +1550,7 @@
     {
       "nr": "KD-AR-07",
       "tytul": "ELEWACJA WSCHODNIA",
-      "format": "400×297",
+      "format": "420×310",
       "typ": [
         "elewacja"
       ],
@@ -1541,100 +1560,120 @@
       ],
       "qa_kind": null,
       "wymiary_mm": [
-        400.0,
-        297.0
+        420.0,
+        310.0
       ],
-      "pole_m2": 0.1188,
+      "pole_m2": 0.1302,
       "skladanie": {
         "zgiecia_pionowe": [
-          115.0,
-          210.0
+          125.0,
+          230.0
         ],
-        "zgiecia_poziome": [],
+        "zgiecia_poziome": [
+          297.0
+        ],
         "pasy": [
-          115.0,
-          95.0,
+          125.0,
+          105.0,
           190.0
         ],
         "rzedy": [
-          297.0
+          297.0,
+          13.0
         ],
         "n_pasow": 3,
-        "n_rzedow": 1,
-        "warstwy": 3,
-        "ocena": "dobre",
+        "n_rzedow": 2,
+        "warstwy": 6,
+        "ocena": "słabe",
         "ocena_pion": "dobre",
-        "ocena_poziom": "dobre",
+        "ocena_poziom": "słabe",
         "tabliczka_na_wierzchu": true,
-        "uwagi": []
+        "uwagi": [
+          "górny rząd tylko 13 mm (wąski pasek)"
+        ]
       },
       "wysokosc_budynku": {
-        "z_ent": -0.3499999999999943,
+        "z_ent": -0.5999999999999943,
         "wejscie": "O0-02",
-        "z_top": 3.5379822079453263,
+        "z_top": 3.652459813632472,
         "dach": "DS1",
-        "H": 3.8879822079453135,
-        "z_attyka": 3.5379822079453263,
+        "H": 4.25245981363247,
+        "z_attyka": 3.652459813632472,
         "zrodlo": "lamela.wskazniki"
       },
       "uklad": {
-        "format": "400×297",
+        "format": "420×310",
         "wymiary_mm": [
-          400.0,
-          297.0
+          420.0,
+          310.0
         ],
-        "pole_m2": 0.1188,
+        "pole_m2": 0.1302,
         "standardowy": false,
         "tryb": "ekonomiczny",
-        "koszt": 0.1224,
-        "wypelnienie_szac": 0.692,
+        "koszt": 0.1475,
+        "wypelnienie_szac": 0.684,
         "uklad_widokow": "wiersz",
         "skladanie": {
           "zgiecia_pionowe": [
-            115.0,
-            210.0
+            125.0,
+            230.0
           ],
-          "zgiecia_poziome": [],
+          "zgiecia_poziome": [
+            297.0
+          ],
           "pasy": [
-            115.0,
-            95.0,
+            125.0,
+            105.0,
             190.0
           ],
           "rzedy": [
-            297.0
+            297.0,
+            13.0
           ],
           "n_pasow": 3,
-          "n_rzedow": 1,
-          "warstwy": 3,
-          "ocena": "dobre",
+          "n_rzedow": 2,
+          "warstwy": 6,
+          "ocena": "słabe",
           "ocena_pion": "dobre",
-          "ocena_poziom": "dobre",
+          "ocena_poziom": "słabe",
           "tabliczka_na_wierzchu": true,
-          "uwagi": []
+          "uwagi": [
+            "górny rząd tylko 13 mm (wąski pasek)"
+          ]
         },
         "czesci_uwag": 1,
         "kolejnosc_czytania": true,
         "znaki_rezerwowane": true,
         "kandydaci": [
           {
-            "format": "400×297",
+            "format": "420×310",
             "wymiary_mm": [
-              400,
-              297
+              420,
+              310
             ],
-            "koszt": 0.1224,
-            "pole_m2": 0.1188,
-            "skladanie": "dobre"
-          },
-          {
-            "format": "310×420",
-            "wymiary_mm": [
-              310,
-              420
-            ],
-            "koszt": 0.1529,
+            "koszt": 0.1475,
             "pole_m2": 0.1302,
             "skladanie": "słabe"
+          },
+          {
+            "format": "460×297",
+            "wymiary_mm": [
+              460,
+              297
+            ],
+            "koszt": 0.1493,
+            "pole_m2": 0.1366,
+            "skladanie": "poprawne"
+          },
+          {
+            "format": "400×420",
+            "wymiary_mm": [
+              400,
+              420
+            ],
+            "koszt": 0.1818,
+            "pole_m2": 0.168,
+            "skladanie": "poprawne"
           },
           {
             "format": "310×594",
@@ -1665,53 +1704,43 @@
             "koszt": 0.3061,
             "pole_m2": 0.2607,
             "skladanie": "słabe"
-          },
-          {
-            "format": "310×891",
-            "wymiary_mm": [
-              310,
-              891
-            ],
-            "koszt": 0.3129,
-            "pole_m2": 0.2762,
-            "skladanie": "słabe"
           }
         ],
         "bloki": [
           [
             "tabliczka",
             [
-              210.0,
+              230.0,
               10.0,
-              390.0,
-              123.0
+              410.0,
+              128.0
             ]
           ],
           [
             "podziałka",
             [
-              210.0,
-              128.0,
-              387.0,
-              141.0
+              230.0,
+              133.0,
+              407.0,
+              146.0
             ]
           ],
           [
             "mats",
             [
-              27.0,
-              79.1,
-              204.0,
-              139.4
+              46.4,
+              72.0,
+              224.0,
+              146.7
             ]
           ],
           [
-            "uwagi[1–7]",
+            "uwagi[1–9]",
             [
-              27.0,
-              33.2,
-              204.0,
-              74.1
+              31.2,
+              19.3,
+              208.2,
+              67.0
             ]
           ]
         ],
@@ -1735,19 +1764,19 @@
           "tabliczka: projektant (imię, nazwisko, nr uprawnień) — [DO UZUPEŁNIENIA] (§ 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 620,
-          "napisy": 148,
+          "prymitywy": 685,
+          "napisy": 168,
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 1.3,
+      "czas_s": 2.6,
       "png_kontrola": {
         "px": [
-          2363,
-          1754
+          2481,
+          1831
         ],
         "dpi_eff": [
-          150.1,
+          150.0,
           150.0
         ],
         "dpi_meta": [
@@ -1757,19 +1786,19 @@
         "ok": true
       },
       "wypelnienie": {
-        "wypelnienie": 0.851,
-        "wypelnienie_rys": 0.813,
-        "wypelnienie_skl": 0.696,
-        "wypelnienie_kontur": 0.589,
-        "pole_arkusza_m2": 0.1188,
-        "pole_ramki_m2": 0.1025,
+        "wypelnienie": 0.764,
+        "wypelnienie_rys": 0.71,
+        "wypelnienie_skl": 0.659,
+        "wypelnienie_kontur": 0.568,
+        "pole_arkusza_m2": 0.1302,
+        "pole_ramki_m2": 0.1131,
         "pusty_prostokat_mm": [
-          104,
-          148
+          124,
+          156
         ],
         "przyciety_mm": [
-          400,
-          290
+          412,
+          302
         ],
         "metoda": "tools/metryki_arkuszy.py (analyze_pdf)"
       }
@@ -1777,7 +1806,7 @@
     {
       "nr": "KD-AR-08",
       "tytul": "ELEWACJA ZACHODNIA",
-      "format": "400×297",
+      "format": "420×310",
       "typ": [
         "elewacja"
       ],
@@ -1787,100 +1816,120 @@
       ],
       "qa_kind": null,
       "wymiary_mm": [
-        400.0,
-        297.0
+        420.0,
+        310.0
       ],
-      "pole_m2": 0.1188,
+      "pole_m2": 0.1302,
       "skladanie": {
         "zgiecia_pionowe": [
-          115.0,
-          210.0
+          125.0,
+          230.0
         ],
-        "zgiecia_poziome": [],
+        "zgiecia_poziome": [
+          297.0
+        ],
         "pasy": [
-          115.0,
-          95.0,
+          125.0,
+          105.0,
           190.0
         ],
         "rzedy": [
-          297.0
+          297.0,
+          13.0
         ],
         "n_pasow": 3,
-        "n_rzedow": 1,
-        "warstwy": 3,
-        "ocena": "dobre",
+        "n_rzedow": 2,
+        "warstwy": 6,
+        "ocena": "słabe",
         "ocena_pion": "dobre",
-        "ocena_poziom": "dobre",
+        "ocena_poziom": "słabe",
         "tabliczka_na_wierzchu": true,
-        "uwagi": []
+        "uwagi": [
+          "górny rząd tylko 13 mm (wąski pasek)"
+        ]
       },
       "wysokosc_budynku": {
-        "z_ent": -0.3499999999999943,
+        "z_ent": -0.5999999999999943,
         "wejscie": "O0-02",
-        "z_top": 3.5379822079453263,
+        "z_top": 3.652459813632472,
         "dach": "DS1",
-        "H": 3.8879822079453135,
-        "z_attyka": 3.5379822079453263,
+        "H": 4.25245981363247,
+        "z_attyka": 3.652459813632472,
         "zrodlo": "lamela.wskazniki"
       },
       "uklad": {
-        "format": "400×297",
+        "format": "420×310",
         "wymiary_mm": [
-          400.0,
-          297.0
+          420.0,
+          310.0
         ],
-        "pole_m2": 0.1188,
+        "pole_m2": 0.1302,
         "standardowy": false,
         "tryb": "ekonomiczny",
-        "koszt": 0.1224,
-        "wypelnienie_szac": 0.676,
+        "koszt": 0.1475,
+        "wypelnienie_szac": 0.68,
         "uklad_widokow": "wiersz",
         "skladanie": {
           "zgiecia_pionowe": [
-            115.0,
-            210.0
+            125.0,
+            230.0
           ],
-          "zgiecia_poziome": [],
+          "zgiecia_poziome": [
+            297.0
+          ],
           "pasy": [
-            115.0,
-            95.0,
+            125.0,
+            105.0,
             190.0
           ],
           "rzedy": [
-            297.0
+            297.0,
+            13.0
           ],
           "n_pasow": 3,
-          "n_rzedow": 1,
-          "warstwy": 3,
-          "ocena": "dobre",
+          "n_rzedow": 2,
+          "warstwy": 6,
+          "ocena": "słabe",
           "ocena_pion": "dobre",
-          "ocena_poziom": "dobre",
+          "ocena_poziom": "słabe",
           "tabliczka_na_wierzchu": true,
-          "uwagi": []
+          "uwagi": [
+            "górny rząd tylko 13 mm (wąski pasek)"
+          ]
         },
         "czesci_uwag": 1,
         "kolejnosc_czytania": true,
         "znaki_rezerwowane": true,
         "kandydaci": [
           {
-            "format": "400×297",
+            "format": "420×310",
             "wymiary_mm": [
-              400,
-              297
+              420,
+              310
             ],
-            "koszt": 0.1224,
-            "pole_m2": 0.1188,
-            "skladanie": "dobre"
-          },
-          {
-            "format": "310×420",
-            "wymiary_mm": [
-              310,
-              420
-            ],
-            "koszt": 0.1529,
+            "koszt": 0.1475,
             "pole_m2": 0.1302,
             "skladanie": "słabe"
+          },
+          {
+            "format": "460×297",
+            "wymiary_mm": [
+              460,
+              297
+            ],
+            "koszt": 0.1493,
+            "pole_m2": 0.1366,
+            "skladanie": "poprawne"
+          },
+          {
+            "format": "400×420",
+            "wymiary_mm": [
+              400,
+              420
+            ],
+            "koszt": 0.1818,
+            "pole_m2": 0.168,
+            "skladanie": "poprawne"
           },
           {
             "format": "310×594",
@@ -1911,53 +1960,43 @@
             "koszt": 0.3061,
             "pole_m2": 0.2607,
             "skladanie": "słabe"
-          },
-          {
-            "format": "310×891",
-            "wymiary_mm": [
-              310,
-              891
-            ],
-            "koszt": 0.3129,
-            "pole_m2": 0.2762,
-            "skladanie": "słabe"
           }
         ],
         "bloki": [
           [
             "tabliczka",
             [
-              210.0,
+              230.0,
               10.0,
-              390.0,
-              123.0
+              410.0,
+              128.0
             ]
           ],
           [
             "podziałka",
             [
-              210.0,
-              128.0,
-              387.0,
-              141.0
+              230.0,
+              133.0,
+              407.0,
+              146.0
             ]
           ],
           [
             "mats",
             [
-              27.0,
-              87.3,
-              204.0,
-              140.4
+              46.4,
+              72.0,
+              224.0,
+              146.7
             ]
           ],
           [
-            "uwagi[1–7]",
+            "uwagi[1–9]",
             [
-              27.0,
-              41.4,
-              204.0,
-              82.3
+              31.2,
+              19.3,
+              208.2,
+              67.0
             ]
           ]
         ],
@@ -1981,19 +2020,19 @@
           "tabliczka: projektant (imię, nazwisko, nr uprawnień) — [DO UZUPEŁNIENIA] (§ 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 586,
-          "napisy": 144,
+          "prymitywy": 667,
+          "napisy": 168,
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 1.5,
+      "czas_s": 2.3,
       "png_kontrola": {
         "px": [
-          2363,
-          1754
+          2481,
+          1831
         ],
         "dpi_eff": [
-          150.1,
+          150.0,
           150.0
         ],
         "dpi_meta": [
@@ -2003,19 +2042,19 @@
         "ok": true
       },
       "wypelnienie": {
-        "wypelnienie": 0.836,
-        "wypelnienie_rys": 0.795,
-        "wypelnienie_skl": 0.682,
-        "wypelnienie_kontur": 0.574,
-        "pole_arkusza_m2": 0.1188,
-        "pole_ramki_m2": 0.1025,
+        "wypelnienie": 0.764,
+        "wypelnienie_rys": 0.71,
+        "wypelnienie_skl": 0.66,
+        "wypelnienie_kontur": 0.576,
+        "pole_arkusza_m2": 0.1302,
+        "pole_ramki_m2": 0.1131,
         "pusty_prostokat_mm": [
-          104,
-          148
+          124,
+          156
         ],
         "przyciety_mm": [
-          400,
-          290
+          412,
+          302
         ],
         "metoda": "tools/metryki_arkuszy.py (analyze_pdf)"
       }
@@ -2023,7 +2062,7 @@
     {
       "nr": "KD-AR-09",
       "tytul": "WIZUALIZACJE",
-      "format": "610×540",
+      "format": "610×570",
       "typ": [
         "obraz",
         "obraz",
@@ -2040,9 +2079,9 @@
       "qa_kind": "WIZUALIZACJA",
       "wymiary_mm": [
         610.0,
-        540.0
+        570.0
       ],
-      "pole_m2": 0.3294,
+      "pole_m2": 0.3477,
       "skladanie": {
         "zgiecia_pionowe": [
           210.0,
@@ -2058,30 +2097,28 @@
         ],
         "rzedy": [
           297.0,
-          243.0
+          273.0
         ],
         "n_pasow": 3,
         "n_rzedow": 2,
         "warstwy": 6,
-        "ocena": "poprawne",
+        "ocena": "dobre",
         "ocena_pion": "dobre",
-        "ocena_poziom": "poprawne",
+        "ocena_poziom": "dobre",
         "tabliczka_na_wierzchu": true,
-        "uwagi": [
-          "górny rząd 243 mm (niepełny)"
-        ]
+        "uwagi": []
       },
       "uklad": {
-        "format": "610×540",
+        "format": "610×570",
         "wymiary_mm": [
           610.0,
-          540.0
+          570.0
         ],
-        "pole_m2": 0.3294,
+        "pole_m2": 0.3477,
         "standardowy": false,
         "tryb": "ekonomiczny",
-        "koszt": 0.3529,
-        "wypelnienie_szac": 0.748,
+        "koszt": 0.3581,
+        "wypelnienie_szac": 0.713,
         "uklad_widokow": "siatka 2 wiersze",
         "skladanie": {
           "zgiecia_pionowe": [
@@ -2098,32 +2135,30 @@
           ],
           "rzedy": [
             297.0,
-            243.0
+            273.0
           ],
           "n_pasow": 3,
           "n_rzedow": 2,
           "warstwy": 6,
-          "ocena": "poprawne",
+          "ocena": "dobre",
           "ocena_pion": "dobre",
-          "ocena_poziom": "poprawne",
+          "ocena_poziom": "dobre",
           "tabliczka_na_wierzchu": true,
-          "uwagi": [
-            "górny rząd 243 mm (niepełny)"
-          ]
+          "uwagi": []
         },
         "czesci_uwag": 1,
         "kolejnosc_czytania": true,
         "znaki_rezerwowane": true,
         "kandydaci": [
           {
-            "format": "610×540",
+            "format": "610×570",
             "wymiary_mm": [
               610,
-              540
+              570
             ],
-            "koszt": 0.3529,
-            "pole_m2": 0.3294,
-            "skladanie": "poprawne"
+            "koszt": 0.3581,
+            "pole_m2": 0.3477,
+            "skladanie": "dobre"
           },
           {
             "format": "790×420",
@@ -2146,6 +2181,16 @@
             "skladanie": "dobre"
           },
           {
+            "format": "841×420",
+            "wymiary_mm": [
+              841,
+              420
+            ],
+            "koszt": 0.3929,
+            "pole_m2": 0.3532,
+            "skladanie": "poprawne"
+          },
+          {
             "format": "1370×297",
             "wymiary_mm": [
               1370,
@@ -2164,16 +2209,6 @@
             "koszt": 0.4216,
             "pole_m2": 0.3721,
             "skladanie": "słabe"
-          },
-          {
-            "format": "510×841",
-            "wymiary_mm": [
-              510,
-              841
-            ],
-            "koszt": 0.4771,
-            "pole_m2": 0.4289,
-            "skladanie": "poprawne"
           }
         ],
         "bloki": [
@@ -2183,16 +2218,16 @@
               420.0,
               10.0,
               600.0,
-              123.0
+              128.0
             ]
           ],
           [
-            "uwagi[1–4]",
+            "uwagi[1–6]",
             [
               237.0,
-              99.6,
+              122.8,
               414.0,
-              124.5
+              154.5
             ]
           ]
         ],
@@ -2216,16 +2251,16 @@
           "tabliczka: projektant (imię, nazwisko, nr uprawnień) — [DO UZUPEŁNIENIA] (§ 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 236,
-          "napisy": 126,
+          "prymitywy": 244,
+          "napisy": 133,
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 1.7,
+      "czas_s": 1.2,
       "png_kontrola": {
         "px": [
           2402,
-          2126
+          2245
         ],
         "dpi_eff": [
           100.0,
@@ -2238,19 +2273,19 @@
         "ok": true
       },
       "wypelnienie": {
-        "wypelnienie": 0.775,
-        "wypelnienie_rys": 0.759,
-        "wypelnienie_skl": 0.752,
-        "wypelnienie_kontur": 0.714,
-        "pole_arkusza_m2": 0.3294,
-        "pole_ramki_m2": 0.3016,
+        "wypelnienie": 0.753,
+        "wypelnienie_rys": 0.736,
+        "wypelnienie_skl": 0.718,
+        "wypelnienie_kontur": 0.682,
+        "pole_arkusza_m2": 0.3477,
+        "pole_ramki_m2": 0.319,
         "pusty_prostokat_mm": [
           400,
-          88
+          112
         ],
         "przyciety_mm": [
           602,
-          531
+          562
         ],
         "metoda": "tools/metryki_arkuszy.py (analyze_pdf)"
       }
@@ -2260,15 +2295,15 @@
   "tom": "projekt/krzemowa_dolina/rysunki/tom_widoki.pdf",
   "papier": {
     "arkuszy": 9,
-    "pole_m2": 1.495,
-    "a4_ekw": 24.0,
-    "warstwy_a4": 39,
+    "pole_m2": 1.609,
+    "a4_ekw": 25.8,
+    "warstwy_a4": 48,
     "skladanie": {
-      "dobre": 4,
-      "poprawne": 4,
-      "słabe": 1
+      "dobre": 2,
+      "poprawne": 3,
+      "słabe": 4
     },
-    "wypelnienie_wazone": 0.813
+    "wypelnienie_wazone": 0.807
   },
-  "czas_s": 30.0
+  "czas_s": 36.0
 }

@@ -3,7 +3,12 @@
 uklad:
   przesuniecie: [22.009, 12.546]
   obrot: 8.266
-  uwagi: 'układ działki: PL-2000/5 minus (5526665.31, 5791308.94); rzędne PL-EVRF2007-NH (mapa DXF 24.11.2026)'
+  uwagi: 'układ działki: PL-2000/5 minus (5526665.31, 5791308.94); rzędne PL-EVRF2007-NH — mapa do celów projektowych GK.V.6640.1655.2026 z 24.11.2026
+    (DXF, ark. 5.174.24.17.4.1)'
+mapa: {tytul: MAPA DO CELÓW PROJEKTOWYCH GK.V.6640.1655.2026, opis: 'Podkład: mapa do celów projektowych z 24.11.2026, nr ewid. GK.V.6640.1655.2026
+    (PODGiK Świebodzin), arkusz 5.174.24.17.4.1, skala 1:500, układ PL-2000/5, wysokości PL-EVRF2007-NH; służebności: brak, uzgodnienia ZUDP:
+    brak. Postać cyfrowa (DXF) — klauzula urzędowa lub oświadczenie geodety (art. 34b PB) do dołączenia do zgłoszenia. Treść mapy przeniesiona
+    z DXF w zakresie: granice, drogi 412/7 i 412/15, rzędne, kabel nN.'}
 dzialka:
   nr: 412/189
   obreb: Mostki (gm. Lubrza)
@@ -15,6 +20,74 @@ dzialka:
   - [34.53, 34.12]
   - [28.05, 36.95]
   - [-2.47, 25.0]
+  mpzp:
+    symbol: MN1
+    uchwala: XXXV/286/22 Rady Gminy Lubrza z 27.06.2022
+    linia_zabudowy: 4.0
+    max_udzial_zabudowy: 0.6
+    min_udzial_pbc: 0.3
+    intensywnosc: [0.05, 0.6]
+    max_wysokosc: 12.0
+    max_kondygnacji: 2
+    dach_kat:
+    - [0.0, 45.0]
+    dach: 'dwu- lub wielospadowy ≤ 45° (bez minimum), pokrycie: czerwień, brąz, szarość, czerń'
+    min_miejsc_postojowych: 1
+droga:
+  symbol: 412/7
+  nazwa: droga wewnętrzna dz. 412/7 (KDW)
+  nawierzchnia: 'do ustalenia (mapa: brak)'
+  linie_rozgraniczajace:
+  - [43.54, -23.99]
+  - [41.83, -21.34]
+  - [41.32, -17.81]
+  - [41.94, -13.79]
+  - [42.94, -2.2]
+  - [42.61, 6.19]
+  - [41.08, 17.4]
+  - [34.53, 34.12]
+  - [28.05, 36.95]
+  - [21.88, 45.27]
+  - [40.51, 52.57]
+  - [54.6, 58.09]
+  - [60.63, 49.72]
+  - [46.68, 44.25]
+  - [43.89, 37.66]
+  - [50.83, 19.93]
+  - [51.84, 12.52]
+  - [52.58, 7.07]
+  - [52.95, -2.43]
+  - [51.87, -14.98]
+  - [51.44, -17.79]
+  - [53.0, -20.2]
+  - [54.61, -22.38]
+zjazd:
+  obrys:
+  - [38.75, 23.34]
+  - [41.87, 22.78]
+  - [40.64, 27.15]
+  - [37.82, 25.73]
+  szer: 2.5
+  nawierzchnia: kostka betonowa 8 cm, skosy 1,0 m — do krawędzi jezdni (orientacyjnie)
+  decyzja: droga wewnętrzna — zgoda właściciela / współwłaścicieli dz. 412/7 (nie u.d.p. art. 29); D-06
+  opis: zjazd indywidualny z drogi wewnętrznej 412/7
+sasiedzi:
+- nr: 412/15
+  obrys:
+  - [-32.51, 23.98]
+  - [-15.36, 30.68]
+  - [3.26, 37.98]
+  - [21.88, 45.27]
+  - [28.05, 36.95]
+  - [-2.47, 25.0]
+  - [-28.87, 14.67]
+  opis: droga wewnętrzna 412/15 (KDW, szer. 10 m) — „Osiedle Krzemowa Dolina”
+linia_zabudowy:
+- [38.65, 5.61]
+- [37.18, 16.39]
+- [31.41, 31.12]
+- [27.97, 32.62]
+- [-2.06, 20.86]
 teren:
   punkty:
   - [54.92, 56.28, 82.8]
@@ -64,6 +137,158 @@ teren:
   - [10.08, 16.51, 81.5]
   - [16.54, 24.1, 81.2]
   warstwice_co: 0.5
+  punkty_projektowane:
+  - [20.27, 19.13, 81.35]
+  - [21.36, 11.67, 81.35]
+  - [22.89, 19.51, 81.35]
+  - [23.97, 12.05, 81.35]
+  - [25.36, 19.87, 81.35]
+  - [26.45, 12.41, 81.35]
+  - [27.84, 20.23, 81.35]
+  - [28.92, 12.77, 81.35]
+  - [30.45, 20.61, 81.35]
+  - [31.54, 13.15, 81.35]
+  - [21.05, 13.79, 81.35]
+  - [31.23, 15.27, 81.35]
+  - [20.8, 15.47, 81.35]
+  - [30.98, 16.95, 81.35]
+  - [20.54, 17.26, 81.35]
+  - [30.73, 18.73, 81.35]
+  - [23.49, 11.22, 81.35]
+  - [23.71, 9.69, 81.3]
+  - [25.07, 11.45, 81.35]
+  - [25.29, 9.92, 81.3]
+  - [26.55, 11.66, 81.35]
+  - [26.78, 10.14, 81.3]
+  - [28.04, 11.88, 81.35]
+  - [28.26, 10.35, 81.3]
+  - [29.62, 12.11, 81.35]
+  - [29.84, 10.58, 81.3]
+  - [17.6, 21.12, 81.28]
+  - [19.45, 8.41, 81.27]
+  - [21.56, 21.7, 81.28]
+  - [23.41, 8.98, 81.27]
+  - [25.02, 22.2, 81.28]
+  - [26.87, 9.48, 81.27]
+  - [28.49, 22.7, 81.28]
+  - [30.33, 9.99, 81.27]
+  - [32.45, 23.28, 81.28]
+  - [34.29, 10.56, 81.27]
+  - [18.93, 11.97, 81.28]
+  - [33.78, 14.13, 81.28]
+  - [18.47, 15.14, 81.28]
+  - [33.32, 17.29, 81.28]
+  - [18.07, 17.91, 81.28]
+  - [32.91, 20.06, 81.28]
+  - [18.52, 7.87, 81.0]
+  - [17.82, 7.77, 81.35]
+  - [17.94, 11.82, 81.0]
+  - [17.25, 11.72, 81.35]
+  - [17.51, 14.79, 81.0]
+  - [16.82, 14.69, 81.35]
+  - [17.08, 17.76, 81.0]
+  - [16.39, 17.66, 81.35]
+  - [16.58, 21.23, 81.0]
+  - [15.88, 21.13, 81.35]
+  - [34.29, 7.13, 81.25]
+  - [39.23, 7.84, 81.22]
+  - [38.8, 10.81, 81.25]
+  - [33.86, 10.09, 81.27]
+  - [36.55, 8.97, 80.95]
+  - [30.59, 22.15, 81.28]
+  - [30.23, 24.62, 81.28]
+  - [33.06, 22.51, 81.28]
+  - [32.7, 24.98, 81.28]
+  - [35.54, 22.87, 81.24]
+  - [35.18, 25.34, 81.22]
+  - [38.56, 23.31, 81.24]
+  - [38.2, 25.78, 81.22]
+  w_widokach: projektowany
+  uwagi: 'teren projektowany: nasyp niewysadzinowy wokół budynku do −0,45 (81,35), spadek ≥ 2 % od budynku; pierwszy poziom wodonośny ≤ 1 m p.p.t.
+    (ONGEO) — ZWG do ustalenia w opinii'
+utwardzenia:
+- id: U1
+  obrys:
+  - [30.19, 22.09]
+  - [38.75, 23.34]
+  - [37.82, 25.73]
+  - [29.83, 24.57]
+  spadek: 0.02
+  nawierzchnia: zjazd z drogi wewnętrznej 412/7 i miejsce postojowe — kostka betonowa 8 cm na podbudowie, spadek w stronę drogi i trawnika
+- id: U2
+  obrys:
+  - [32.34, 10.08]
+  - [33.53, 10.25]
+  - [31.78, 22.32]
+  - [30.59, 22.15]
+  spadek: 0.02
+  nawierzchnia: dojście — płyty betonowe 50×50 na podsypce, szer. 1,2 m
+- id: U3
+  obrys:
+  - [26.31, 9.2]
+  - [32.34, 10.08]
+  - [32.2, 11.03]
+  - [26.17, 10.15]
+  spadek: 0.02
+  nawierzchnia: dojście do stopni werandy — płyty betonowe
+- id: U4
+  obrys:
+  - [31.81, 24.85]
+  - [32.8, 25.0]
+  - [32.2, 29.15]
+  - [31.21, 29.01]
+  spadek: 0.02
+  nawierzchnia: ścieżka do miejsca na odpady — płyty w trawie (ażur, poza PBC)
+- id: U5
+  obrys:
+  - [31.11, 29.0]
+  - [32.59, 29.21]
+  - [32.41, 30.5]
+  - [30.92, 30.28]
+  spadek: 0.01
+  nawierzchnia: stanowisko pojemników na odpady — płyty betonowe, osłona drewniana
+- id: U6
+  obrys:
+  - [28.23, 20.29]
+  - [29.22, 20.43]
+  - [29.16, 20.88]
+  - [28.17, 20.73]
+  spadek: 0.0
+  nawierzchnia: fundament jednostki zewn. pompy ciepła na wibroizolacji
+- id: U7
+  obrys:
+  - [23.6, 10.38]
+  - [29.75, 11.28]
+  - [29.45, 13.33]
+  - [23.3, 12.44]
+  spadek: 0.02
+  nawierzchnia: 'pod pomostem werandy: żwir 16–32 na geowłókninie (prześwit wentylowany)'
+zielen:
+- id: Z1
+  obrys:
+  - [0.0, 0.0]
+  - [42.61, 6.19]
+  - [41.08, 17.4]
+  - [34.53, 34.12]
+  - [28.05, 36.95]
+  - [-2.47, 25.0]
+  typ: trawnik
+miejsca_postojowe:
+- id: MP1
+  obrys:
+  - [30.19, 22.09]
+  - [35.14, 22.81]
+  - [34.78, 25.29]
+  - [29.83, 24.57]
+  typ: zewn
+odpady:
+  obrys:
+  - [31.11, 29.0]
+  - [32.59, 29.21]
+  - [32.41, 30.5]
+  - [30.92, 30.28]
+  opis: osłona drewniana na 3 pojemniki 120–240 l (segregacja); ≥ 10 m od okien i drzwi, ≥ 3 m od granicy (nowe WT — D-14); dojście z miejsca
+    postojowego
 uzbrojenie:
   istniejace:
   - branza: en
@@ -84,14 +309,102 @@ uzbrojenie:
     - [42.39, -21.15]
     opis: kabel elektroenergetyczny nN (GESUT „eN”), przebieg wzdłuż granicy N/E poza działką; złącze „e” w narożniku SE — pas 15 m z MPZP § 17
       nie dotyczy (brak linii SN)
-zielen:
-- id: Z1
-  obrys:
-  - [0.0, 0.0]
-  - [42.61, 6.19]
-  - [41.08, 17.4]
-  - [34.53, 34.12]
-  - [28.05, 36.95]
-  - [-2.47, 25.0]
-  typ: trawnik
-obszar_oddzialywania: {opis: Obszar oddziaływania obiektu mieści się w granicach działki 412/189.}
+  projektowane:
+  - branza: en
+    linia:
+    - [42.05, 6.54]
+    - [40.68, 12.5]
+    - [32.76, 11.35]
+    - [32.3, 14.52]
+    - [30.86, 14.31]
+    opis: kabel nN od złącza „e” (narożnik SE) do rozdzielnicy RB — wg warunków przyłączenia Enea (D-11)
+  - branza: woda
+    linia:
+    - [38.08, 25.06]
+    - [25.78, 23.27]
+    - [26.32, 19.5]
+    opis: przyłącze wodociągowe PE 40 z sieci w dz. 412/7 (decyzja 220/2025 — sieć do naniesienia na mapę), wodomierz w budynku — wg warunków
+      gminy/ZGK (D-10)
+  - branza: kan_sanit
+    linia:
+    - [24.74, 19.27]
+    - [24.42, 21.46]
+    - [34.12, 22.87]
+    - [36.98, 18.13]
+    dn: 160
+    material: PVC-U
+    spadek: 0.02
+    opis: kanalizacja sanitarna PVC 160 do szczelnego zbiornika SZ (MPZP § 19 — wyłącznie zbiorniki bezodpływowe), studzienka SR1 na załamaniu
+  - branza: kan_deszcz
+    linia:
+    - [20.38, 19.05]
+    - [21.84, 9.06]
+    - [34.25, 10.86]
+    - [34.75, 10.22]
+    dn: 110
+    material: PVC-U
+    spadek: 0.01
+    opis: 'kanalizacja deszczowa: rury spustowe NW, SW i werandy → niecka chłonna NC-SE'
+  - branza: kan_deszcz
+    linia:
+    - [30.43, 20.1]
+    - [31.82, 10.51]
+    dn: 110
+    material: PVC-U
+    spadek: 0.01
+    opis: 'kanalizacja deszczowa: rury spustowe NE i SE → kolektor przed werandą'
+  obiekty:
+  - id: SZ
+    xy: [37.13, 17.14]
+    wym: [2.5, 2.0]
+    opis: 'szczelny zbiornik bezodpływowy na ścieki 8–10 m³ (D-09): ≥ 5 m od okien i drzwi, ≥ 2 m od granicy, dojazd wozu asenizacyjnego z podjazdu'
+  - id: SR1
+    xy: [34.12, 22.87]
+    opis: studzienka rewizyjna kanalizacji sanitarnej Ø425
+  - id: SD1
+    xy: [21.84, 9.06]
+    opis: studzienka deszczowa Ø315 z osadnikiem (włączenie rur spustowych)
+  - id: SD2
+    xy: [31.82, 10.51]
+    opis: studzienka deszczowa Ø315 z osadnikiem (włączenie rur spustowych)
+  - id: PC-JZ
+    xy: [28.7, 20.58]
+    wym: [1.0, 0.45]
+    strefa_r: 1.0
+    opis: jednostka zewn. pompy ciepła powietrze–woda (monoblok R290) przy ścianie N, ≥ 3 m od granicy; strefa R290 1,0 m bez otworów i studzienek
+  - id: ZK
+    xy: [42.05, 6.54]
+    opis: złącze kablowe „e” (istn., mapa DXF) — punkt przyłączenia nN
+retencja:
+  rozsaczanie:
+    typ: niecka
+    obrys:
+    - [34.29, 7.13]
+    - [39.23, 7.84]
+    - [38.8, 10.81]
+    - [33.86, 10.09]
+    glebokosc: 0.3
+    V: 4.5
+    opis: niecka chłonna NC-SE (ogród deszczowy) 15 m², głęb. 0,30 m — wody z dachów ≈ 95 m²; ≥ 3 m od fundamentów, ≥ 2 m od granic; dno ≥ 1 m
+      nad ZWG do potwierdzenia w opinii geotechnicznej (B-10), w razie wysokiej wody — zbiornik z przelewem
+odwodnienia:
+- id: OP
+  typ: opaska_zwirowa
+  szer: 0.5
+  linia:
+  - [21.78, 12.24]
+  - [20.84, 18.71]
+  - [30.03, 20.04]
+  - [30.97, 13.57]
+  opis: opaska żwirowa 0,5 m na geowłókninie wokół budynku (bez werandy), spadek terenu ≥ 2 % od budynku
+- id: NC-W
+  typ: niecka
+  linia:
+  - [16.58, 21.23]
+  - [18.52, 7.87]
+  szer: 1.2
+  spadek: 0.005
+  odbiornik: rozsączanie w dnie niecki
+  opis: niecka trawiasta przechwytująca spływ ze skarpy zachodniej (B-10), głęb. ≈ 0,3 m, ≈ 3,4 m od narożnika NW
+obszar_oddzialywania: {opis: 'Obszar oddziaływania obiektu mieści się w granicach działki 412/189 (art. 3 pkt 20 PB): ściany ≥ 8,8 m od granic
+    (WT: 4 m z oknami), okapy ≥ 8,5 m, budynek ZL IV ≥ 8 m od granic (ppoż.), szambo ≥ 2 m od granicy, wody opadowe zagospodarowane na działce.'}

@@ -282,10 +282,19 @@ def sprawdz_ciaglosc(kod: str, nazwa: str, warstwy: list[dict], materialy: Any, 
         if not zew:
             U.append(Uwaga("BRAK", "zewnetrzna", "brak warstwy zewnętrznej (tynk / wiatroizolacja / okładzina) na izolacji"))
         else:
-            wm = [i for i in idx_iz if re.search(r"we[lł]n|mineral", info[i][0].nazwa.lower())]
+            # warstwa izolacji od strony pustki wentylowanej (najzimniejsza) — wełna wymaga wiatroizolacji;
+            # hydrofobizowana płyta drzewnowłóknista (WF) sama pełni funkcję wiatroizolacji
+            iz_z = iz1 if ciepla_na_poczatku else iz0
+            nz = info[iz_z][0].nazwa.lower() if iz_z is not None else ""
+            wm = bool(re.search(r"we[lł]n|mineral", nz))
+            wf = bool(re.search(r"drzewnow[lł]ókn|\bwf\b", nz)) and "hydrofob" in nz
             pustka_zew = [i for i in range(len(fun)) if po_zimnej(i) and fun[i] == "pustka"]
-            if wm and pustka_zew and not any(fun[i] == "wiatroizolacja" for i in range(len(fun)) if po_zimnej(i)):
+            wiatr = any(fun[i] == "wiatroizolacja" for i in range(len(fun)) if po_zimnej(i))
+            if wm and pustka_zew and not wiatr:
                 U.append(Uwaga("BRAK", "zewnetrzna", "fasada wentylowana na wełnie mineralnej bez wiatroizolacji"))
+            elif wf and pustka_zew and not wiatr:
+                U.append(Uwaga("INFO", "zewnetrzna", "wiatroizolację stanowi hydrofobizowana płyta drzewnowłóknista "
+                               "(łączenia na pióro-wpust, taśmy przy oknach i przejściach)"))
     # paroizolacja po zimnej stronie (błąd kolejności) — ściany/stropy
     if rola != "dach":
         for i in idx_par:

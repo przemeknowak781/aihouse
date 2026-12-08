@@ -157,7 +157,8 @@ def building_height(ctx: ViewContext) -> dict:
             z_att = max([float(sl.get("top_attyki") or sl["top"]) for sl in m.plyty() if sl["typ"] == "dach"]
                         or [float(w6["z_top"])])
             return dict(z_ent=float(w6["H_teren"]) - z0, wejscie=w6.get("wejscie"), z_top=float(w6["z_top"]),
-                        dach=w6.get("dach"), H=float(w6["wartosc"]), z_attyka=z_att, zrodlo="lamela.wskazniki")
+                        dach=w6.get("dach"), spadzisty=bool(w6.get("spadzisty")), H=float(w6["wartosc"]),
+                        z_attyka=z_att, zrodlo="lamela.wskazniki")
     except Exception:  # noqa: BLE001 — metoda zastępcza poniżej
         pass
     terr = ctx.ir.terrain

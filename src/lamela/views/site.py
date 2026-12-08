@@ -153,19 +153,22 @@ def _tabele(vp, opts, tabs, x, y_top, gap=6.0) -> list:
     return []
 
 
-def _frame_and_note(vp, win_b, used):
-    """Ramka podkładu i opis „PODKŁAD PRZYKŁADOWY…” nad ramką (poza treścią mapy)."""
+def _frame_and_note(vp, win_b, used, s=None):
+    """Ramka podkładu i opis nad ramką (poza treścią mapy): z modelu (dzialka.yaml: mapa {tytul, opis}) albo
+    „PODKŁAD PRZYKŁADOWY…” (model bez opisu mapy)."""
     from ..draft.sheet import wrap
     k = vp.k
     x0, y0, x1, y1 = win_b
     vp.rect(x0, y0, x1, y1, "Z-MAPA-RAMKA", pen=0.5, lt="CIAGLA")
-    used.add("mapa_ramka")
+    mapa = (s.raw.get("mapa") if s is not None and isinstance(s.raw.get("mapa"), dict) else None) or {}
+    txt = str(mapa.get("opis") or MAPA_TXT)
+    tyt = str(mapa.get("tytul") or "MAPA DO CELÓW PROJEKTOWYCH — PODKŁAD PRZYKŁADOWY")
+    used.add("mapa_ramka_model" if mapa.get("opis") else "mapa_ramka")
     Wmm = (x1 - x0) / k - 4.0
-    ls = wrap(MAPA_TXT, Wmm, D.H)
+    ls = wrap(txt, Wmm, D.H)
     top = y1 + (4.0 + len(ls) * D.H * 1.45 + 5.0) * k
     vp.rect(x0, y1 + 1.5 * k, x1, top, "Z-MAPA-RAMKA", pen=0.35, lt="CIAGLA")
-    vp.text((x0 + 2.0 * k, top - 5.0 * k), "MAPA DO CELÓW PROJEKTOWYCH — PODKŁAD PRZYKŁADOWY", 3.5, 0.0,
-            "left", "baseline", "Z-MAPA-RAMKA", style="bold")
+    vp.text((x0 + 2.0 * k, top - 5.0 * k), tyt, 3.5, 0.0, "left", "baseline", "Z-MAPA-RAMKA", style="bold")
     for i, s_ in enumerate(ls):
         vp.text((x0 + 2.0 * k, top - (5.0 + 4.5 + i * D.H * 1.45) * k), s_, D.H, 0.0, "left", "baseline",
                 "Z-MAPA-RAMKA")
@@ -234,7 +237,7 @@ def view_plan(ctx, spec, scale, opts):
         D.label_base_map(vp, s, lab, win, used, opts, contours=opts.get("warstwice", True))
         _spots_map(lab, s, win, used, float(opts.get("pikiety_co", 9.0)))
     lab.fix_overlaps()
-    top = _frame_and_note(vp, wb, used)
+    top = _frame_and_note(vp, wb, used, s)
     # --- tabele obok mapy (w rzutni — pismo 2,5 mm)
     x_t = wb[2] + 8.0 * k
     sz = float(opts.get("szer_tabel", 176.0))
@@ -244,7 +247,7 @@ def view_plan(ctx, spec, scale, opts):
     tb = _tabele(vp, opts, tabs, x_t, top)
     res = SiteResult(site=s, braki=s.braki)
     res.column_blocks = [("legenda", D.legend_block(used, order=LEGEND_ORDER_PLAN)), ("oo", _block_oo(s))] + tb
-    res.notes = _notes_plan(s, W, zj_todo, lab)
+    res.notes = _zastap_uwagi(_notes_plan(s, W, zj_todo, lab), opts)
     res.dane = dict(wskazniki={k_: v for k_, v in W.items() if k_ not in ("cover", "green")}, okno=wb)
     if lab.failed:
         ctx.note("PZT-01", f"nie umieszczono {len(lab.failed)} opisów: {[f[0] for f in lab.failed][:8]}")
@@ -262,7 +265,7 @@ def _contour_mask(s):
     return m
 
 
-LEGEND_ORDER_PLAN = ["mapa_ramka", "granica", "rozgraniczajaca", "jezdnia", "bud_sasiedni", "linia_zabudowy",
+LEGEND_ORDER_PLAN = ["mapa_ramka", "mapa_ramka_model", "granica", "rozgraniczajaca", "jezdnia", "bud_sasiedni", "linia_zabudowy",
                      "budynek", "bud_wyzsze", "bud_plyty", "zero", "wejscie", "wjazd", "zjazd"]
 
 
@@ -507,8 +510,16 @@ def _tab_wskazniki(s, W):
     rows.append(["Miejsca postojowe (garaż + zewn.)", f"{W['miejsca']['garaz']} + {W['miejsca']['zewn']}",
                  f"≥ {mpk}" if mpk else "—", _ok(nm >= mpk) if mpk else ""])
     if W["dach_spadek_deg"] is not None:
-        rows.append(["Dach — kąt nachylenia", f"{fmt.num(W['dach_spadek_deg'], 1)}° (płaski)",
-                     str(L.get("dach") or "—"), _ok(W["dach_spadek_deg"] <= 12.0) if L.get("dach") else ""])
+        kat = W["dach_spadek_deg"]
+        spadz = bool(s.m.dachy_spadziste()) if hasattr(s.m, "dachy_spadziste") else False
+        zak = L.get("dach_kat")             # zakresy kąta dachu z MPZP: [[min, max], ...] [°]
+        if zak:
+            zak = [zak] if _is_num_pair(zak) else zak
+            ok = any(float(a) - 1e-6 <= kat <= float(b) + 1e-6 for a, b in zak)
+        else:
+            ok = kat <= 12.0                 # zgodność wsteczna: MPZP „płaski ≤ 12°”
+        rows.append(["Dach — kąt nachylenia (maks.)", f"{fmt.num(kat, 1)}° ({'spadzisty' if spadz else 'płaski'})",
+                     str(L.get("dach") or "—"), _ok(ok) if L.get("dach") or zak else ""])
     spr = linia_zabudowy_spr(s)
     if spr:
         prz = ", ".join(nm_ for nm_, _v in spr["przekroczenia"]) or "brak"
@@ -528,8 +539,10 @@ def _tab_wskazniki(s, W):
              f"(t_min {mm(h['t_min'])}, t_max {mm(h['t_max'])} na obwodzie rzutu ścian zewn.; w każdym punkcie niższa "
              "z rzędnych terenu istniejącego/projektowanego)"
              + (f"; bez założenia: {mm(bz[0])} m ({bz[1]})." if bz else "."),
-             (f"WT § 6: od terenu przy wejściu {W['wt']['wejscie']} ({mm(W['wt']['H_ent'])}) do wierzchu stropodachu "
-              f"{W['wt']['dach']} (bez attyki) — grupa {W['wt']['grupa']}." if W["wt"] else "")]
+             (f"WT § 6: od terenu przy wejściu {W['wt']['wejscie']} ({mm(W['wt']['H_ent'])}) do "
+              + (f"kalenicy dachu {W['wt']['dach']}" if W['wt'].get('spadzisty') else
+                 f"wierzchu stropodachu {W['wt']['dach']} (bez attyki)")
+              + f" — grupa {W['wt']['grupa']}." if W["wt"] else "")]
     return dict(title="ZESTAWIENIE POWIERZCHNI I WSKAŹNIKÓW ZAGOSPODAROWANIA (RPB § 14 pkt 4, MPZP)",
                 cols=[("Wskaźnik / element", 0), ("Projekt", 0), ("MPZP / wymaganie", 0), ("Zgodność", 0)],
                 rows=rows, align=["left", "right", "left", "center"], notes=[n for n in notes if n])
@@ -565,6 +578,24 @@ def _block_oo(s):
 
 
 D_TODO = "[DO UZUPEŁNIENIA]"
+
+
+def _is_num_pair(v):
+    return isinstance(v, (list, tuple)) and len(v) == 2 and all(isinstance(x, (int, float)) for x in v)
+
+
+def _zastap_uwagi(notes, opts):
+    """Opcja arkusza `uwagi_zastap: {początek uwagi: nowy tekst | null}` — podmiana / usunięcie uwag domyślnych
+    generatora (teksty dla projektu referencyjnego) bez zmiany pozostałych; `uwagi_dodaj: [...]` — uwagi dodatkowe."""
+    rep = dict(opts.get("uwagi_zastap") or {})
+    out = []
+    for n in notes:
+        hit = next((k_ for k_ in rep if str(n).startswith(k_)), None)
+        if hit is None:
+            out.append(n)
+        elif rep[hit]:
+            out.append(rep[hit])
+    return out + [str(x) for x in (opts.get("uwagi_dodaj") or [])]
 
 
 def _notes_plan(s, W, zj_todo, lab):
@@ -895,7 +926,7 @@ def view_szczegoly(ctx, spec, scale, opts):
     tb = _tabele(vp, opts, tabs, x_t, wb[3])
     res = SiteResult(site=s, braki=s.braki)
     res.column_blocks = [("legenda", D.legend_block(used))] + tb
-    res.notes = _notes_szczegoly(s, zj_todo)
+    res.notes = _zastap_uwagi(_notes_szczegoly(s, zj_todo), opts)
     if lab.failed:
         ctx.note("PZT-02", f"nie umieszczono {len(lab.failed)} opisów: {[f[0] for f in lab.failed][:8]}")
     return vp, res, title
@@ -1107,7 +1138,7 @@ def view_uzbrojenie(ctx, spec, scale, opts):
     tb = _tabele(vp, opts, tabs, x_t, wb[3], gap=5.0)
     res = SiteResult(site=s, braki=s.braki)
     res.column_blocks = [("legenda", D.legend_block(used))] + tb
-    res.notes = _notes_uzbrojenie(s, K, zj_todo)
+    res.notes = _zastap_uwagi(_notes_uzbrojenie(s, K, zj_todo), opts)
     res.dane = dict(koordynacja=dict(pary=[(r["a"].lit, r["b"].lit, round(r["d"], 3), r["req"], r["ok"])
                                            for r in K["pary"]], kolizje=[c_["opis"] for c_ in kol],
                                      skrzyzowania=len(K["skrzyzowania"])))
