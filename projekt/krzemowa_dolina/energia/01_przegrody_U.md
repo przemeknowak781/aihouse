@@ -10,8 +10,8 @@
 | Kod | Przegroda | Rola | R_T [m²K/W] | ΣΔU | U_c [W/(m²K)] | U_C(max) WT | WT | U cel | cel |
 |:---|:---|:---|---:|---:|---:|---:|:---|---:|:---|
 | POD-0 | Podłoga na płycie fundamentowej ocieplonej: deska 1,5, jastrych z ogrzewaniem 5, EPS 3, płyta ŻB 20, folia PE, XPS 2×10, pospółka 30 na geowłókninie | podłoga na gruncie | R_f = 6,95 | 0,000 | 0,12 | 0,30 | ✔ spełnia | 0,20 | ✔ spełnia |
-| SZ1 | Ściana zewnętrzna szkieletowa 40,3 cm: boazeria, ruszt instalacyjny 25, OSB/3 15, słupki 6×14 + wełna 14, WF 160, pustka wentylowana 25, deska elewacyjna (U ≈ 0,14 W/m²K) | ściana zewnętrzna | 7,07 | 0,015 | 0,16 | 0,20 | ✔ spełnia | 0,15 | ✘ NIE spełnia |
-| DSP1 | Dach nad częścią mieszkalną 16°: dachówka, łaty i kontrłaty 40, membrana, WF 80, krokwie 8×20 + wełna 20, folia PE, ruszt, boazeria (U ≈ 0,14 W/m²K) | stropodach/dach | 7,05 | 0,004 | 0,15 | 0,15 | ✔ spełnia | 0,12 | ✘ NIE spełnia |
+| SZ1 | Ściana zewnętrzna szkieletowa 40,3 cm: boazeria, ruszt instalacyjny 25, OSB/3 15, słupki 6×14 + wełna 14, WF 160, pustka wentylowana 25, deska elewacyjna | ściana zewnętrzna | 7,07 | 0,015 | 0,16 | 0,20 | ✔ spełnia | 0,15 | ✘ NIE spełnia |
+| DSP1 | Dach nad częścią mieszkalną 16°: dachówka, łaty i kontrłaty 40, membrana, WF 80, krokwie 8×20 + wełna 20, folia PE, ruszt, boazeria | stropodach/dach | 7,05 | 0,004 | 0,15 | 0,15 | ✔ spełnia | 0,12 | ✘ NIE spełnia |
 
 ### POD-0 — Podłoga na płycie fundamentowej ocieplonej: deska 1,5, jastrych z ogrzewaniem 5, EPS 3, płyta ŻB 20, folia PE, XPS 2×10, pospółka 30 na geowłókninie (podłoga na gruncie)
 
@@ -32,7 +32,7 @@ Opór warstw podłogi R_f = Σ R_j = 6,947 m²K/W (bez R_si, R_se i gruntu) — 
 **U_equiv = 0,12 W/(m²K)**; wymaganie WT: U ≤ 0,30 (✔ spełnia); cel: 0,20 (✔ spełnia).
 * U_equiv wg PN-EN ISO 13370: A = 47,18 m², P = 27,95 m, B' = 3,38 m, d_t = 14,72 m
 
-### SZ1 — Ściana zewnętrzna szkieletowa 40,3 cm: boazeria, ruszt instalacyjny 25, OSB/3 15, słupki 6×14 + wełna 14, WF 160, pustka wentylowana 25, deska elewacyjna (U ≈ 0,14 W/m²K) (ściana zewnętrzna)
+### SZ1 — Ściana zewnętrzna szkieletowa 40,3 cm: boazeria, ruszt instalacyjny 25, OSB/3 15, słupki 6×14 + wełna 14, WF 160, pustka wentylowana 25, deska elewacyjna (ściana zewnętrzna)
 
 Kierunek strumienia: poziomo; R_si = 0,13 m²K/W, R_se = 0,13 m²K/W.
 
@@ -52,7 +52,7 @@ Poprawki (zał. F): ΔU_g = 0,0025, ΔU_f = 0,0120, ΔU_r = 0,0000 W/(m²K); U_c
 
 **U = 0,16 W/(m²K)**; wymaganie WT: U ≤ 0,20 (✔ spełnia); cel: 0,15 (✘ NIE spełnia). Źródło wymagania: WT zał. 2 pkt 1.1 lp. 1 (t_i ≥ 16 °C) (W-243); cel: R6 3.2 (sprzeczność S-3: R3 0,17) [ZAŁ].
 
-### DSP1 — Dach nad częścią mieszkalną 16°: dachówka, łaty i kontrłaty 40, membrana, WF 80, krokwie 8×20 + wełna 20, folia PE, ruszt, boazeria (U ≈ 0,14 W/m²K) (stropodach/dach)
+### DSP1 — Dach nad częścią mieszkalną 16°: dachówka, łaty i kontrłaty 40, membrana, WF 80, krokwie 8×20 + wełna 20, folia PE, ruszt, boazeria (stropodach/dach)
 
 Kierunek strumienia: gora; R_si = 0,10 m²K/W, R_se = 0,10 m²K/W.
 

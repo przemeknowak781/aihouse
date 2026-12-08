@@ -9,6 +9,8 @@ wspolne:                         # wartości domyślne dla wszystkich arkuszy
   pracownia_adres: "adres pracowni do uzupełnienia"
   inwestor: "(do uzupełnienia)"
   puste_pola: false              # true → pola bez danych puste, bez znaczników [DO UZUPEŁNIENIA] (wydruk do wpisania)
+  wydanie: false                 # true → arkusze do przekazania: puste pola, bez notki o źródle (model, generator),
+                                 #   kodów materiałów i kolorów hex w legendach, kodów roboczych i ID ustaleń
   obiekt: null                   # null → „Budynek mieszkalny jednorodzinny „<meta.nazwa>””
   lokalizacja: null              # null → z dzialka.yaml (nr działki, obręb, adres/gmina jeśli podane)
   kategoria: "I"
@@ -122,9 +124,10 @@ def load_config(path, model) -> dict:
         raw = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
     wsp = dict(DEFAULTS)
     wsp.update(raw.get("wspolne") or {})
-    from ..draft.core import ustaw_puste_pola
+    from ..draft.core import ustaw_puste_pola, ustaw_wydanie
     ustaw_puste_pola(bool(wsp.get("puste_pola")))
-    if wsp.get("puste_pola"):               # pola bez danych puste (bez tekstów zastępczych z DEFAULTS)
+    ustaw_wydanie(bool(wsp.get("wydanie")))
+    if wsp.get("puste_pola") or wsp.get("wydanie"):               # pola bez danych puste (bez tekstów zastępczych z DEFAULTS)
         for kk in ("pracownia", "pracownia_adres", "inwestor"):
             if wsp.get(kk) == DEFAULTS[kk]:
                 wsp[kk] = ""
@@ -354,11 +357,13 @@ def _material_legend(rows, model):
                 sh.fill([(x + 8, yy - 1.2), (x + 20, yy - 1.2), (x + 20, yy + 3.2), (x + 8, yy + 3.2)], "R-LEGENDA",
                         col, z=6)
                 sh.rect(x + 8, yy - 1.2, x + 20, yy + 3.2, layer="R-LEGENDA", pen=0.18)
-                txt = f"{name} [{code}]"
-                ls = _wrap(txt, w - 50.0, 1.8)
+                from ..draft.core import WYDANIE
+                txt = name if WYDANIE else f"{name} [{code}]"
+                ls = _wrap(txt, w - (25.0 if WYDANIE else 50.0), 1.8)
                 for j, s in enumerate(ls):
                     sh.text((x + 23, yy + 1.8 - j * 2.6), s, 1.8)
-                sh.text((x + w - 2, yy + 1.8), f"{col}", 1.8, ha="right", color="#505050")
+                if not WYDANIE:
+                    sh.text((x + w - 2, yy + 1.8), f"{col}", 1.8, ha="right", color="#505050")
                 yy -= max(6.0, 2.6 * len(ls) + 2.0)
         return yy + 2.0
     return fn
@@ -388,6 +393,7 @@ def _scalebar(scale, h: float = 1.8):
 
 
 def common_notes(ctx: ViewContext, kinds: set, extra=(), units: str | None = None) -> list[str]:
+    from ..draft.core import WYDANIE
     m = ctx.model
     w = ctx.cfg
     # ``units`` — własna uwaga o jednostkach z widoku rejestrowanego (np. PZT: wymiary w m z dokł. 0,01 m)
@@ -400,9 +406,10 @@ def common_notes(ctx: ViewContext, kinds: set, extra=(), units: str | None = Non
         out.append("Otwory: licznik — szerokość, mianownik — wysokość w świetle muru, w nawiasie wysokość parapetu; "
                    "symbol stolarki wg zestawienia stolarki.")
         if w.get("numeracja_pomieszczen", "iso") == "iso":
-            out.append("Numeracja pomieszczeń wg PN-B-01025 / PN-EN ISO 4157-2: <nr kondygnacji (parter = 1)>.<nr>; "
-                       "identyfikator w modelu: <kond>.<nr> (parter = 0).")
-        out.append("Drzwi: strona otwierania (lewe/prawe) wg modelu — patrząc od strony, w którą otwiera się skrzydło.")
+            out.append("Numeracja pomieszczeń wg PN-B-01025 / PN-EN ISO 4157-2: <nr kondygnacji (parter = 1)>.<nr>"
+                       + ("." if WYDANIE else "; identyfikator w modelu: <kond>.<nr> (parter = 0)."))
+        out.append("Drzwi: strona otwierania (lewe/prawe)" + ("" if WYDANIE else " wg modelu")
+                   + " — patrząc od strony, w którą otwiera się skrzydło.")
     if "przekroj" in kinds or "elewacja" in kinds:
         out.append("Rzędne: trójkąt zaczerniony — poziom wykończenia, niezaczerniony — konstrukcji, w połowie "
                    "zaczerniony — poziom ±0,000 z rzędną bezwzględną (PN-B-01025).")
@@ -419,11 +426,15 @@ def common_notes(ctx: ViewContext, kinds: set, extra=(), units: str | None = Non
                           f"({fmt.level(H['z_ent'])}) do wierzchu stropodachu {H['dach']} ({fmt.level(H['z_top'])}) "
                           f"— H = {fmt.num(H['H'], 2)} m (bez attyk)."))
     if "przekroj" in kinds:
-        out.append("Opisy warstw: kod i nazwa przegrody z modelu, materiały i grubości wg modelu (od góry / od lewej).")
+        out.append("Opisy warstw: symbol i nazwa przegrody, materiały i grubości (od góry / od lewej)." if WYDANIE else
+                   "Opisy warstw: kod i nazwa przegrody z modelu, materiały i grubości wg modelu (od góry / od lewej).")
     if "elewacja" in kinds:
-        out.append("Kolorystyka orientacyjna wg kolorów materiałów w modelu (do potwierdzenia wzornikiem RAL/NCS).")
+        out.append("Kolorystyka — do potwierdzenia wzornikiem RAL/NCS." if WYDANIE else
+                   "Kolorystyka orientacyjna wg kolorów materiałów w modelu (do potwierdzenia wzornikiem RAL/NCS).")
     out += list(w.get("uwagi") or [])
     out += list(extra)
+    if WYDANIE:                           # arkusz do przekazania — bez notki o źródle (model, generator)
+        return out
     src = ctx.src or "model/budynek.yaml"
     try:                                  # ścieżka względna repozytorium (bez ścieżek lokalnych na arkuszu)
         src = str(Path(src).resolve().relative_to(Path(__file__).resolve().parents[3]))

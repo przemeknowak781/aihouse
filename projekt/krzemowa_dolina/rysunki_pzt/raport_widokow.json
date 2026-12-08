@@ -30,7 +30,7 @@
     {
       "nr": "KD-PZT-01",
       "tytul": "PLAN ZAGOSPODAROWANIA DZIAŁKI",
-      "format": "420×470",
+      "format": "420×460",
       "typ": [
         "pzt_plan"
       ],
@@ -41,9 +41,9 @@
       "qa_kind": "PZT",
       "wymiary_mm": [
         420.0,
-        470.0
+        460.0
       ],
-      "pole_m2": 0.1974,
+      "pole_m2": 0.1932,
       "skladanie": {
         "zgiecia_pionowe": [
           125.0,
@@ -59,7 +59,7 @@
         ],
         "rzedy": [
           297.0,
-          173.0
+          163.0
         ],
         "n_pasow": 3,
         "n_rzedow": 2,
@@ -69,20 +69,20 @@
         "ocena_poziom": "poprawne",
         "tabliczka_na_wierzchu": true,
         "uwagi": [
-          "górny rząd 173 mm (niepełny)"
+          "górny rząd 163 mm (niepełny)"
         ]
       },
       "uklad": {
-        "format": "420×470",
+        "format": "420×460",
         "wymiary_mm": [
           420.0,
-          470.0
+          460.0
         ],
-        "pole_m2": 0.1974,
+        "pole_m2": 0.1932,
         "standardowy": false,
         "tryb": "ekonomiczny",
-        "koszt": 0.2157,
-        "wypelnienie_szac": 0.824,
+        "koszt": 0.207,
+        "wypelnienie_szac": 0.804,
         "uklad_widokow": "wiersz",
         "skladanie": {
           "zgiecia_pionowe": [
@@ -99,7 +99,7 @@
           ],
           "rzedy": [
             297.0,
-            173.0
+            163.0
           ],
           "n_pasow": 3,
           "n_rzedow": 2,
@@ -109,31 +109,31 @@
           "ocena_poziom": "poprawne",
           "tabliczka_na_wierzchu": true,
           "uwagi": [
-            "górny rząd 173 mm (niepełny)"
+            "górny rząd 163 mm (niepełny)"
           ]
         },
-        "czesci_uwag": 2,
+        "czesci_uwag": 1,
         "kolejnosc_czytania": true,
-        "znaki_rezerwowane": false,
+        "znaki_rezerwowane": true,
         "kandydaci": [
           {
-            "format": "420×470",
+            "format": "420×460",
             "wymiary_mm": [
               420,
-              470
+              460
             ],
-            "koszt": 0.2157,
-            "pole_m2": 0.1974,
+            "koszt": 0.207,
+            "pole_m2": 0.1932,
             "skladanie": "poprawne"
           },
           {
-            "format": "610×340",
+            "format": "610×320",
             "wymiary_mm": [
               610,
-              340
+              320
             ],
-            "koszt": 0.2373,
-            "pole_m2": 0.2074,
+            "koszt": 0.2278,
+            "pole_m2": 0.1952,
             "skladanie": "słabe"
           },
           {
@@ -200,43 +200,34 @@
             "legenda",
             [
               43.8,
-              82.4,
+              76.1,
               224.0,
-              213.4
+              207.0
             ]
           ],
           [
             "oo",
             [
               47.0,
-              47.6,
+              41.2,
               224.0,
-              77.4
+              71.1
             ]
           ],
           [
-            "uwagi[1–2]",
-            [
-              47.0,
-              18.5,
-              224.0,
-              42.6
-            ]
-          ],
-          [
-            "uwagi[3–8]",
+            "uwagi[1–7]",
             [
               230.0,
-              160.9,
+              157.7,
               407.0,
-              223.9
+              217.5
             ]
           ]
         ],
         "kolizje": [],
         "znaki_centrujace": {
           "g": 10.0,
-          "d": 7.0,
+          "d": 10.0,
           "l": 10.0,
           "p": 10.0
         }
@@ -253,16 +244,16 @@
           "tabliczka: projektant (imię, nazwisko, nr uprawnień) — pole puste do wpisania (tryb puste_pola; § 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 1128,
-          "napisy": 442,
+          "prymitywy": 1120,
+          "napisy": 434,
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 5.5,
+      "czas_s": 6.4,
       "png_kontrola": {
         "px": [
           2481,
-          2776
+          2717
         ],
         "dpi_eff": [
           150.0,
@@ -275,19 +266,19 @@
         "ok": true
       },
       "wypelnienie": {
-        "wypelnienie": 0.939,
-        "wypelnienie_rys": 0.932,
-        "wypelnienie_skl": 0.776,
-        "wypelnienie_kontur": 0.753,
-        "pole_arkusza_m2": 0.1974,
-        "pole_ramki_m2": 0.1755,
+        "wypelnienie": 0.908,
+        "wypelnienie_rys": 0.896,
+        "wypelnienie_skl": 0.757,
+        "wypelnienie_kontur": 0.725,
+        "pole_arkusza_m2": 0.1932,
+        "pole_ramki_m2": 0.1716,
         "pusty_prostokat_mm": [
-          20,
-          236
+          210,
+          30
         ],
         "przyciety_mm": [
-          412,
-          464
+          411,
+          454
         ],
         "metoda": "tools/metryki_arkuszy.py (analyze_pdf)"
       }
@@ -347,7 +338,7 @@
         "standardowy": false,
         "tryb": "ekonomiczny",
         "koszt": 0.3118,
-        "wypelnienie_szac": 0.772,
+        "wypelnienie_szac": 0.76,
         "uklad_widokow": "wiersz",
         "skladanie": {
           "zgiecia_pionowe": [
@@ -461,10 +452,10 @@
             ]
           ],
           [
-            "uwagi[1–8]",
+            "uwagi[1–7]",
             [
               300.0,
-              173.7,
+              190.4,
               477.0,
               254.2
             ]
@@ -490,12 +481,12 @@
           "tabliczka: projektant (imię, nazwisko, nr uprawnień) — pole puste do wpisania (tryb puste_pola; § 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 1109,
-          "napisy": 466,
+          "prymitywy": 1103,
+          "napisy": 460,
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 3.3,
+      "czas_s": 3.1,
       "png_kontrola": {
         "px": [
           2894,
@@ -512,10 +503,10 @@
         "ok": true
       },
       "wypelnienie": {
-        "wypelnienie": 0.936,
-        "wypelnienie_rys": 0.931,
-        "wypelnienie_skl": 0.732,
-        "wypelnienie_kontur": 0.724,
+        "wypelnienie": 0.871,
+        "wypelnienie_rys": 0.862,
+        "wypelnienie_skl": 0.717,
+        "wypelnienie_kontur": 0.711,
         "pole_arkusza_m2": 0.2911,
         "pole_ramki_m2": 0.264,
         "pusty_prostokat_mm": [
@@ -583,8 +574,8 @@
         "pole_m2": 0.2911,
         "standardowy": false,
         "tryb": "ekonomiczny",
-        "koszt": 0.3149,
-        "wypelnienie_szac": 0.78,
+        "koszt": 0.3118,
+        "wypelnienie_szac": 0.758,
         "uklad_widokow": "wiersz",
         "skladanie": {
           "zgiecia_pionowe": [
@@ -615,7 +606,7 @@
           ]
         },
         "czesci_uwag": 1,
-        "kolejnosc_czytania": false,
+        "kolejnosc_czytania": true,
         "znaki_rezerwowane": true,
         "kandydaci": [
           {
@@ -624,18 +615,38 @@
               490,
               594
             ],
-            "koszt": 0.3149,
+            "koszt": 0.3118,
             "pole_m2": 0.2911,
             "skladanie": "poprawne"
           },
           {
-            "format": "594×520",
+            "format": "420×740",
+            "wymiary_mm": [
+              420,
+              740
+            ],
+            "koszt": 0.3329,
+            "pole_m2": 0.3108,
+            "skladanie": "poprawne"
+          },
+          {
+            "format": "594×510",
             "wymiary_mm": [
               594,
-              520
+              510
             ],
-            "koszt": 0.3408,
-            "pole_m2": 0.3089,
+            "koszt": 0.3342,
+            "pole_m2": 0.3029,
+            "skladanie": "poprawne"
+          },
+          {
+            "format": "610×510",
+            "wymiary_mm": [
+              610,
+              510
+            ],
+            "koszt": 0.3432,
+            "pole_m2": 0.3111,
             "skladanie": "poprawne"
           },
           {
@@ -657,26 +668,6 @@
             "koszt": 0.364,
             "pole_m2": 0.3364,
             "skladanie": "poprawne"
-          },
-          {
-            "format": "400×891",
-            "wymiary_mm": [
-              400,
-              891
-            ],
-            "koszt": 0.3708,
-            "pole_m2": 0.3564,
-            "skladanie": "dobre"
-          },
-          {
-            "format": "400×914",
-            "wymiary_mm": [
-              400,
-              914
-            ],
-            "koszt": 0.4184,
-            "pole_m2": 0.3656,
-            "skladanie": "słabe"
           }
         ],
         "bloki": [
@@ -711,7 +702,7 @@
             "tab_przylacza",
             [
               300.0,
-              401.1,
+              412.0,
               477.0,
               462.3
             ]
@@ -720,51 +711,51 @@
             "tab_obiekty",
             [
               300.0,
-              356.7,
+              367.6,
               477.0,
-              396.1
+              407.0
             ]
           ],
           [
             "tab_koordynacja",
             [
               300.0,
-              232.7,
+              300.1,
               477.0,
-              295.1
+              362.6
             ]
           ],
           [
             "tab_skrzyzowania",
             [
               300.0,
-              322.6,
+              266.1,
               477.0,
-              351.7
+              295.1
             ]
           ],
           [
             "tab_kolizje",
             [
               300.0,
-              300.2,
+              243.6,
               477.0,
-              317.6
+              261.1
             ]
           ],
           [
-            "uwagi[1–8]",
+            "uwagi[1–7]",
             [
-              117.0,
-              65.1,
-              294.0,
-              149.7
+              300.0,
+              174.8,
+              477.0,
+              238.6
             ]
           ]
         ],
         "kolizje": [],
         "znaki_centrujace": {
-          "g": 7.5,
+          "g": 10.0,
           "d": 10.0,
           "l": 10.0,
           "p": 10.0
@@ -782,8 +773,8 @@
           "tabliczka: projektant (imię, nazwisko, nr uprawnień) — pole puste do wpisania (tryb puste_pola; § 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 825,
-          "napisy": 359,
+          "prymitywy": 808,
+          "napisy": 343,
           "sprawdzone_lancuchy": 0
         }
       },
@@ -804,15 +795,15 @@
         "ok": true
       },
       "wypelnienie": {
-        "wypelnienie": 0.893,
-        "wypelnienie_rys": 0.884,
-        "wypelnienie_skl": 0.711,
-        "wypelnienie_kontur": 0.693,
+        "wypelnienie": 0.759,
+        "wypelnienie_rys": 0.741,
+        "wypelnienie_skl": 0.696,
+        "wypelnienie_kontur": 0.669,
         "pole_arkusza_m2": 0.2911,
         "pole_ramki_m2": 0.264,
         "pusty_prostokat_mm": [
-          198,
-          80
+          276,
+          82
         ],
         "przyciety_mm": [
           480,
@@ -826,15 +817,15 @@
   "tom": "projekt/krzemowa_dolina/rysunki_pzt/tom_PZT.pdf",
   "papier": {
     "arkuszy": 3,
-    "pole_m2": 0.78,
-    "a4_ekw": 12.5,
+    "pole_m2": 0.775,
+    "a4_ekw": 12.4,
     "warstwy_a4": 18,
     "skladanie": {
       "dobre": 0,
       "poprawne": 3,
       "słabe": 0
     },
-    "wypelnienie_wazone": 0.921
+    "wypelnienie_wazone": 0.838
   },
-  "czas_s": 14.5
+  "czas_s": 15.1
 }

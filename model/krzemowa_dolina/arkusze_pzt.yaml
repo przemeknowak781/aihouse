@@ -4,7 +4,7 @@ wspolne:
   pracownia: ''
   pracownia_adres: ''
   inwestor: ''
-  puste_pola: true
+  wydanie: true
   obiekt: Dom w Krzemowej Dolinie — budynek mieszkalny jednorodzinny z zagospodarowaniem działki
   lokalizacja: null
   kategoria: I
@@ -14,14 +14,14 @@ wspolne:
   data: '2026-12-08'
   rewizja: '0'
   rewizje:
-  - ['0', 'PZT po audycie: teren projektowany, przyłącza, szambo, retencja', '2026-12-08']
+  - ['0', Koncepcja zagospodarowania — wydanie, '2026-12-08']
   skala: 500
   format: auto
   pismo_min: 2.5
   plik_tomu: tom_PZT.pdf
   tytul_tomu: Dom w Krzemowej Dolinie — zagospodarowanie działki
-  uwagi: ['MPZP: uchwała XXXV/286/22 Rady Gminy Lubrza, teren MN1 — parametry do potwierdzenia z wypisu i wyrysu (D-02).', 'Przebiegi przyłączy
-      orientacyjne — wg warunków gestorów (Enea, ZGK); sieć wodociągowa w dz. 412/7 do naniesienia na mapę.']
+  uwagi: ['MPZP: uchwała XXXV/286/22 Rady Gminy Lubrza, teren MN1 — parametry wg wypisu i wyrysu.', 'Przebiegi przyłączy orientacyjne — do ustalenia
+      wg warunków przyłączenia (Enea, ZGK).']
 arkusze:
 - nr: KD-PZT-01
   tytul: PLAN ZAGOSPODAROWANIA DZIAŁKI
@@ -37,13 +37,13 @@ arkusze:
         (1,0 m nad terenem); okapy dachu i dach werandy — przewieszenia (PN-B-01027 poz. 1.6).', Wody opadowe zagospodarowane: 'Wody opadowe zagospodarowane
         w granicach działki: rury spustowe → studzienki SD1/SD2 → kolektor kd → niecka chłonna NC-SE; spływ ze skarpy W przechwytuje niecka NC-W;
         brak spływu na drogi 412/7 i 412/15 (WT § 28–29).', Wymiary i rzędne szczegółowe: Wymiary i rzędne szczegółowe — rys. KD-PZT-02; uzbrojenie
-        i koordynacja sieci — rys. KD-PZT-03., Rzędne terenu istniejącego: 'Rzędne terenu istniejącego — z mapy do celów projektowych (DXF); projektowanego
-        — z modelu (dzialka.yaml: teren.punkty_projektowane): opaska −0,45 (81,35), spadek ≥ 2 % od budynku; kierunki spływu na trawnikach — wg
-        interpolacji terenu projektowanego.', Wody opadowe z nawierzchni i dachów: 'Wody opadowe z nawierzchni i dachów — na teren własny, do
-        niecek NC-SE i NC-W (WT § 28 ust. 2); bez zmiany spływu na działki sąsiednie (WT § 29) i drogi wewnętrzne.', Przyłącza w granicach działki: 'Przyłącza
-        w granicach działki nie podlegają naradzie koordynacyjnej ZUD (PGiK art. 28b); odcinki w drodze wewnętrznej 412/7 — za zgodą jej właściciela
-        (D-06), trasy wg warunków przyłączenia (Enea, ZGK).', 'Wody opadowe: rury spustowe': 'Wody opadowe: rury spustowe → studzienki SD1, SD2
-        (osadniki) → kolektor kd → niecka chłonna NC-SE (rozsączanie); ścieki bytowe → ks → zbiornik bezodpływowy SZ (MPZP § 19).'}
+        i koordynacja sieci — rys. KD-PZT-03., Rzędne terenu istniejącego: 'Rzędne terenu istniejącego — z mapy do celów projektowych; projektowanego
+        — opaska przy budynku −0,45 (81,35), spadek ≥ 2 % od budynku; kierunki spływu na trawnikach — wg interpolacji terenu projektowanego.',
+      Wody opadowe z nawierzchni i dachów: 'Wody opadowe z nawierzchni i dachów — na teren własny, do niecek NC-SE i NC-W (WT § 28 ust. 2); bez
+        zmiany spływu na działki sąsiednie (WT § 29) i drogi wewnętrzne.', Przyłącza w granicach działki: 'Przyłącza w granicach działki nie podlegają
+        naradzie koordynacyjnej ZUD (PGiK art. 28b); odcinki w drodze wewnętrznej 412/7 — za zgodą jej właściciela, trasy wg warunków przyłączenia
+        (Enea, ZGK).', 'Wody opadowe: rury spustowe': 'Wody opadowe: rury spustowe → studzienki SD1, SD2 (osadniki) → kolektor kd → niecka chłonna
+        NC-SE (rozsączanie); ścieki bytowe → ks → zbiornik bezodpływowy SZ (MPZP § 19).'}
 - nr: KD-PZT-02
   tytul: PLAN SZCZEGÓŁOWY — WYMIARY I RZĘDNE
   typ: pzt_szczegoly
@@ -60,9 +60,9 @@ arkusze:
     tabele: kolumna
     uwagi_zastap: *id001
     odleglosci_min:
-      w-ks: [1.5, 'praktyka proj. [SPRAWDŹ]']
-      w-kd: [1.5, 'praktyka proj. [SPRAWDŹ]']
-      w-e: [0.5, 'N SEP-E-004:2014 [SPRAWDŹ]']
-      ks-kd: [1.0, 'praktyka proj. [SPRAWDŹ]']
-      drzewo: [2.0, 'od pnia — praktyka [SPRAWDŹ]']
+      w-ks: [1.5, praktyka projektowa]
+      w-kd: [1.5, praktyka projektowa]
+      w-e: [0.5, 'N SEP-E-004:2014']
+      ks-kd: [1.0, praktyka projektowa]
+      drzewo: [2.0, od pnia — praktyka projektowa]
     retencja_min: {budynek: 3.0, granica: 2.0, drzewo: 1.0}

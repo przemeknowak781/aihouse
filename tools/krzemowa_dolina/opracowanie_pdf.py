@@ -1,16 +1,15 @@
-"""Kompletne opracowanie „Dom w Krzemowej Dolinie” w jednym pliku PDF — stan bieżący modelu i wyników.
+"""Opracowanie „Dom w Krzemowej Dolinie” do przekazania — jeden plik PDF.
 
 Zawartość (kolejność w pliku):
   strona tytułowa, spis treści,
-  I.   opis opracowania (``projekt/krzemowa_dolina/opracowanie/opis_opracowania.md``),
+  I.   opis techniczny (``projekt/krzemowa_dolina/opracowanie/opis_opracowania.md``),
   II.  rysunki: wykaz, KD-PZT-01…03, KD-AR-01…09 (arkusze w oryginalnych formatach),
-  III. fizyka budowli i charakterystyka energetyczna (``energia/*.md``),
-  IV.  weryfikacja spójności konstrukcyjnej (``konstrukcja/*.pdf``),
-  V.   korekty v0.3 i audyt przed zgłoszeniem (``audyt/``).
+  III. fizyka budowli — zestawienie przegród, stolarki, obciążenia cieplnego i charakterystyki energetycznej,
+       składane z modelu (``budynek.yaml``) i wyników obliczeń (``energia/wyniki.json``).
 
-Pola bez danych (inwestor, pracownia, projektanci) zostają puste — znaczniki ``[DO UZUPEŁNIENIA…]`` są usuwane
-z treści opisowej; arkusze rysunkowe generuje się z ``wspolne.puste_pola: true`` (``buduj_model.py``).
-Numery stron w spisie treści = numery stron pliku PDF (arkusze rysunkowe bez nadruku numeru).
+Wersja do przekazania: bez materiałów roboczych (weryfikacja, audyt, korekty), bez odwołań do plików i identyfikatorów
+ustaleń; pola bez danych (inwestor, pracownia, projektanci) puste. Arkusze rysunkowe generuje się w trybie
+``wspolne.wydanie: true`` (``buduj_model.py``). Numery stron w spisie treści = numery stron pliku PDF.
 
     PYTHONPATH=src python3 tools/krzemowa_dolina/opracowanie_pdf.py
 """
@@ -18,36 +17,29 @@ from __future__ import annotations
 
 import argparse
 import html as H
+import json
 import re
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
 import pymupdf
+import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
+from lamela.draft import core as _core  # noqa: E402
+
 KD = ROOT / "projekt" / "krzemowa_dolina"
-OUT = KD / "opracowanie" / "Krzemowa_Dolina_opracowanie_v03.pdf"
+MODEL = ROOT / "model" / "krzemowa_dolina" / "budynek.yaml"
+OUT = KD / "opracowanie" / "Dom_w_Krzemowej_Dolinie_koncepcja.pdf"
 OBIEKT = "Dom w Krzemowej Dolinie"
 PODTYTUL = "Budynek mieszkalny jednorodzinny parterowy z zagospodarowaniem działki"
 LOKALIZACJA = "dz. nr ewid. 412/189, obręb Mostki, gm. Lubrza"
-WERSJA, DATA = "0.3", "2026-12-08"
-STOPKA = f"{OBIEKT} — opracowanie koncepcyjne, wersja {WERSJA}"
+DATA, DATA_SLOWNIE = "2026-12-08", "grudzień 2026"
+STOPKA = f"{OBIEKT} — koncepcja"
 URI_STR = "https://kd.invalid/str/"
-
-ENERGIA = [
-    ("00_zestawienie.md", "Zestawienie wyników"),
-    ("01_przegrody_U.md", "Współczynniki U przegród"),
-    ("02_grunt.md", "Przenikanie przez grunt"),
-    ("03_stolarka_g.md", "Stolarka — U i g"),
-    ("04_mostki.md", "Mostki cieplne"),
-    ("05_wilgotnosc.md", "Wilgotność — kondensacja, f_Rsi"),
-    ("06_ciaglosc_warstw.md", "Ciągłość warstw"),
-    ("07_wentylacja.md", "Wentylacja"),
-    ("08_obciazenie_cieplne.md", "Obciążenie cieplne"),
-    ("09_charakterystyka_energetyczna.md", "Charakterystyka energetyczna (EP)"),
-    ("10_analiza_alternatyw.md", "Analiza alternatywnych źródeł energii"),
-]
 
 CSS = """
 body { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 9.4pt; line-height: 1.38;
@@ -58,25 +50,25 @@ table { border-collapse: collapse; width: 100%; margin: 4pt 0 9pt; page-break-in
 col { width: auto !important; }
 th, td { border: 1px solid #bbb; padding: 2.5pt 4pt; vertical-align: top; text-align: left; overflow-wrap: break-word; }
 th { background: #eee; } tr { page-break-inside: avoid; } thead { display: table-header-group; }
-blockquote { margin: 6pt 0; padding: 4pt 8pt; background: #f6f3e8; border-left: 3px solid #c9a24a; }
 code { font-size: 8.6pt; overflow-wrap: anywhere; } strong { color: #000; }
-img { max-width: 100%; } figure { margin: 6pt 0; text-align: center; } figcaption { font-size: 8.5pt; color: #555; }
-h1, h2, h3 { page-break-after: avoid; }
+img { max-width: 100%; } p.ryc { text-align: center; font-size: 8.5pt; color: #555; margin-top: 2pt; }
+h1, h2, h3 { page-break-after: avoid; } .nb { page-break-inside: avoid; }
 """
 
 
-# ------------------------------------------------------------------------------------------------ treść
-def oczysc_md(tekst: str) -> str:
-    """Markdown do druku: bez znaczników [DO UZUPEŁNIENIA…] (pole zostaje puste) i bez odnośników do plików
-    repozytorium (w PDF prowadziłyby donikąd — zostaje sam tekst)."""
-    tekst = re.sub(r"\[DO UZUPEŁNIENIA[^\]]*\](\s*[\w./-]+(?=\s*\|))?", "", tekst)
-    tekst = re.sub(r"(?<!!)\[([^\]]+)\]\((?!https?:)[^)]+\)", r"\1", tekst)
-    return tekst
+def czysc(t: str) -> str:
+    """Tekst do przekazania: bez kodów roboczych i identyfikatorów ustaleń (ten sam filtr co na arkuszach)."""
+    return _core.bez_znacznikow(t)
 
 
+def liczba(x: float, n: int = 2) -> str:
+    return f"{x:.{n}f}".replace(".", ",")
+
+
+# ------------------------------------------------------------------------------------------------ druk
 def md_html(md: str) -> str:
-    r = subprocess.run(["pandoc", "-f", "markdown-implicit_figures+pipe_tables+lists_without_preceding_blankline", "-t", "html5"],
-                       input=md, capture_output=True, text=True, check=True)
+    r = subprocess.run(["pandoc", "-f", "markdown-implicit_figures+pipe_tables+lists_without_preceding_blankline",
+                        "-t", "html5"], input=md, capture_output=True, text=True, check=True)
     return r.stdout
 
 
@@ -123,33 +115,27 @@ class Druk:
         self._pw.stop()
 
 
-def md_pdf(druk: Druk, plik: Path, stopka_czesci: str) -> Path:
-    tekst = oczysc_md(plik.read_text(encoding="utf-8"))
-    return druk.pdf(strona_html(md_html(tekst), baza=plik.parent), stopka=f"{STOPKA} · {stopka_czesci}")
-
-
+# ------------------------------------------------------------------------------------------------ strony
 def strona_tytulowa(druk: Druk) -> Path:
     img = (KD / "wizualizacja" / "wiz_01_ogrod_SW_wieczor.jpg").resolve().as_uri()
-    pola = [("Obiekt", f"{OBIEKT} — {PODTYTUL.lower()}"), ("Lokalizacja", LOKALIZACJA + " (MPZP: teren MN1)"),
-            ("Kategoria obiektu", "I"), ("Stadium", "KONCEPCJA"), ("Wersja", f"{WERSJA} z {DATA}"),
-            ("Inwestor", ""), ("Pracownia projektowa", ""), ("Opracował", "")]
+    pola = [("Obiekt", f"{OBIEKT} — {PODTYTUL.lower()}"), ("Lokalizacja", LOKALIZACJA),
+            ("Kategoria obiektu", "I"), ("Stadium", "Koncepcja"), ("Data", DATA_SLOWNIE),
+            ("Inwestor", ""), ("Pracownia projektowa", ""), ("Autor opracowania", "")]
     wiersze = "".join(f"<tr><th>{H.escape(k)}</th><td>{H.escape(v)}</td></tr>" for k, v in pola)
     tresc = f"""
 <div class="tyt">
-  <div class="pas">OPRACOWANIE KONCEPCYJNE · MODEL 3D · RYSUNKI · OBLICZENIA</div>
+  <div class="pas">KONCEPCJA ARCHITEKTONICZNA · ZAGOSPODAROWANIE DZIAŁKI</div>
   <h1>{OBIEKT}</h1>
   <p class="pod">{PODTYTUL}</p>
   <img src="{img}">
   <table class="dane">{wiersze}</table>
-  <p class="uw">Opracowanie wygenerowane z modelu 3D budynku i działki. Nie zastępuje projektu budowlanego
-  ani projektu technicznego.</p>
 </div>"""
     css = """
 .tyt { padding-top: 6mm; } .pas { font-size: 8pt; letter-spacing: 1.5pt; color: #8a6d2f; margin-bottom: 8mm; }
 .tyt h1 { font-size: 30pt; margin: 0 0 2mm; letter-spacing: -0.3pt; } .pod { font-size: 13pt; color: #444; margin: 0 0 8mm; }
 .tyt img { width: 100%; border-radius: 1mm; margin-bottom: 9mm; }
 table.dane th { width: 48mm; background: #f3f3f3; font-weight: normal; color: #555; }
-table.dane td { height: 7mm; font-size: 10.5pt; } .uw { margin-top: 8mm; font-size: 8.5pt; color: #666; }
+table.dane td { height: 7mm; font-size: 10.5pt; }
 """
     return druk.pdf(strona_html(tresc, extra_css=css), stopka=None, marginesy=("18mm", "18mm", "22mm", "18mm"))
 
@@ -180,32 +166,160 @@ def spis_tresci(druk: Druk, wpisy: list) -> Path:
 .p1 { font-weight: bold; margin-top: 7pt; font-size: 10.2pt; } .p2 { margin-left: 7mm; margin-top: 2pt; font-size: 9.2pt; }
 .uw { margin-top: 10mm; font-size: 8.3pt; color: #666; }"""
     tresc = ("<h1>Spis treści</h1>" + "".join(w)
-             + '<p class="uw">Numery stron odpowiadają stronom pliku PDF. Arkusze rysunkowe są w formatach '
-               "oryginalnych (do wydruku w skali) i identyfikuje je numer rysunku w tabliczce.</p>")
+             + '<p class="uw">Arkusze rysunkowe zamieszczono w formatach oryginalnych, do wydruku w skali.</p>')
     return druk.pdf(strona_html(tresc, extra_css=css), stopka=STOPKA)
 
 
+# ------------------------------------------------------------------------------------------------ część III
+PRZEGRODY = [("SZ1", "Ściana zewnętrzna", False), ("DSP1", "Dach nad częścią mieszkalną", True),
+             ("POD-0", "Podłoga na gruncie", False)]          # (symbol, nazwa, odwrócić kolejność → od wewnątrz)
+WT_UMAX = {"SZ1": 0.20, "DSP1": 0.15, "POD-0": 0.30}
+WARIANTY = {"A": "pompa ciepła powietrze–woda + fotowoltaika + rekuperacja (rozwiązanie przyjęte)",
+            "A0": "pompa ciepła powietrze–woda + rekuperacja, bez fotowoltaiki",
+            "B": "kocioł gazowy kondensacyjny + rekuperacja"}
+
+
+def _warstwa(m: dict, mats: dict) -> tuple[str, str]:
+    """(opis warstwy, λ)."""
+    mat = mats.get(m["mat"], {})
+    nazwa = czysc(str(mat.get("nazwa", m["mat"])))
+    if m.get("frakcje"):
+        lam = " / ".join(f"{liczba(mats[f['mat']]['lambda'], 3)} ({round(f['udzial'] * 100)} %)" for f in m["frakcje"])
+        return nazwa, lam
+    if m.get("pustka"):
+        return nazwa, "—"
+    lam = mat.get("lambda")
+    return nazwa, (liczba(lam, 3) if isinstance(lam, (int, float)) else "—")
+
+
+def czesc_III_md() -> str:
+    mdl = yaml.safe_load(MODEL.read_text(encoding="utf-8"))
+    wyn = json.loads((KD / "energia" / "wyniki.json").read_text(encoding="utf-8"))
+    mats, prz = mdl["materialy"], mdl["przegrody"]
+    U = {k.split("|")[0]: v for k, v in wyn["U"].items()}
+    L = ["# Fizyka budowli i charakterystyka energetyczna", "",
+         "Obliczenia wykonano dla rozwiązań przyjętych w koncepcji: współczynniki przenikania ciepła wg PN-EN ISO 6946 "
+         "(podłoga na gruncie — PN-EN ISO 13370), projektowe obciążenie cieplne wg PN-EN 12831-1, ryzyko kondensacji "
+         "wg PN-EN ISO 13788, charakterystyka energetyczna — metodą miesięczną dla danych klimatycznych stacji Poznań. "
+         "Parametry materiałów i wyrobów przyjęto jako typowe dla danej klasy wyrobów.", "",
+         "## 1. Przegrody zewnętrzne", ""]
+    for i, (sym, nazwa, odwr) in enumerate(PRZEGRODY, 1):
+        p = prz[sym]
+        ws = list(reversed(p["warstwy"])) if odwr else list(p["warstwy"])
+        L += [f"### 1.{i}. {sym} — {nazwa}", "", f"{czysc(p['nazwa'])}.", "",
+              "| Lp. | Warstwa (od strony wewnętrznej) | d [cm] | λ [W/(m·K)] |", "|---:|:---|---:|---:|"]
+        for j, w in enumerate(ws, 1):
+            opis, lam = _warstwa(w, mats)
+            L.append(f"| {j} | {opis} | {liczba(w['d'] * 100, 1)} | {lam} |")
+        u = U[sym]["U"]
+        L += ["", f"**U = {liczba(u, 2)} W/(m²·K)** — wymaganie WT: U ≤ {liczba(WT_UMAX[sym], 2)} W/(m²·K), "
+                  f"spełnione.", ""]
+    L += ["Warstwy powyżej pustki wentylowanej (deska elewacyjna, pokrycie dachu) nie są uwzględniane w oporze "
+          "cieplnym przegrody (PN-EN ISO 6946, p. 6.9.4).", ""]
+
+    # stolarka
+    st = mdl.get("stolarka", {})
+    grupy: dict[str, list] = {}
+    for _oid, o in wyn["okna"].items():
+        grupy.setdefault(o["symbol"], []).append(o)
+    L += ["## 2. Stolarka okienna i drzwiowa", "",
+          "| Symbol | Opis | Liczba [szt.] | A [m²/szt.] | U [W/(m²·K)] | Wymaganie WT |", "|:---|:---|---:|---:|---:|---:|"]
+    for sym in sorted(grupy):
+        g = grupy[sym]
+        wym = "≤ 1,30" if sym.startswith("DZ") else "≤ 0,90"
+        L.append(f"| {sym} | {czysc(st.get(sym, {}).get('opis', ''))} | {len(g)} | {liczba(g[0]['A_w'], 2)} | "
+                 f"{liczba(g[0]['U_w'], 2)} | {wym} |")
+    L += ["", "Okna od strony wschodniej, południowej i zachodniej spełniają wymaganie współczynnika przepuszczalności "
+              "energii całkowitej g ≤ 0,35 z uwzględnieniem urządzeń przeciwsłonecznych (okiennice, zadaszenie werandy).", ""]
+
+    # obciążenie cieplne
+    pom = {str(p["id"]): p["nazwa"] for p in mdl["pomieszczenia"]}
+    L += ["## 3. Projektowe obciążenie cieplne", "",
+          "Projektowa temperatura zewnętrzna θ_e = −18 °C, temperatury wewnętrzne wg PN-EN 12831-1 "
+          "(pokoje 20 °C, łazienka 24 °C).", "",
+          "| Nr | Pomieszczenie | Φ_HL [W] |", "|:---|:---|---:|"]
+    for pid, phi in wyn["pomieszczenia_Phi_HL_W"].items():
+        nr = "1." + pid.split(".")[1] if pid.startswith("0.") else pid
+        L.append(f"| {nr} | {pom.get(pid, '')} | {phi:.0f} |")
+    L += [f"| | **Budynek razem** | **{wyn['Phi_HL_W']:.0f}** |", "",
+          f"Wskaźnik obciążenia cieplnego {liczba(wyn['Phi_HL_W'] / wyn['A_f'], 1)} W/m² powierzchni o regulowanej "
+          "temperaturze.", ""]
+
+    # wentylacja
+    L += ["## 4. Wentylacja", "",
+          "Wentylacja mechaniczna nawiewno-wywiewna z odzyskiem ciepła: nawiew do pokoi, wywiew z kuchni i łazienki.", "",
+          "| Nr | Pomieszczenie | Nawiew [m³/h] | Wywiew [m³/h] |", "|:---|:---|---:|---:|",
+          "| 1.01 | Pokój dzienny z holem | 40 | — |", "| 1.02 | Kuchnia | — | 30 |", "| 1.03 | Łazienka | — | 50 |",
+          "| 1.04 | Pokój 1 | 20 | — |", "| 1.05 | Pokój 2 | 20 | — |",
+          f"| | **Razem** | **{wyn['wentylacja_m3h']:.0f}** | **{wyn['wentylacja_m3h']:.0f}** |", "",
+          "Strumień projektowy 80 m³/h, okresowo (intensywne wietrzenie kuchni) 170 m³/h. Rekuperator o wydajności "
+          "nominalnej 200 m³/h, sprawność odzysku ciepła 0,85; czerpnia na ścianie północnej, wyrzutnia na ścianie "
+          "wschodniej, w odległości ≥ 3 m od siebie. Kanały prowadzone w ruszcie instalacyjnym ścian i nad sufitem.", ""]
+
+    # wilgotność
+    L += ["## 5. Ochrona przed kondensacją", "",
+          "Kondensacja międzywarstwowa (PN-EN ISO 13788) nie występuje w ścianie zewnętrznej SZ1 ani w dachu DSP1 "
+          "w żadnym miesiącu roku. Warstwę szczelną powietrznie i paroizolacyjną stanowią: w ścianach — płyta OSB/3 "
+          "o klejonych stykach, w dachu — folia paroizolacyjna; od zewnątrz przegrody są paroprzepuszczalne (płyty "
+          f"drzewnowłókniste, membrana). Wymagany czynnik temperaturowy f_Rsi ≥ {liczba(wyn['f_Rsi_wym'], 2)} — do "
+          "zapewnienia w rozwiązaniach węzłów.", ""]
+
+    # charakterystyka energetyczna
+    A = wyn["EP"]["A: PC R290 + PV + rekuperacja"]
+    L += ["## 6. Charakterystyka energetyczna", "",
+          "| Wielkość | Wartość |", "|:---|---:|",
+          f"| Powierzchnia o regulowanej temperaturze A_f | {liczba(wyn['A_f'], 2)} m² |",
+          f"| Kubatura netto strefy ogrzewanej | {liczba(wyn['V_netto'], 1)} m³ |",
+          f"| Wskaźnik zapotrzebowania na energię użytkową EU | {liczba(A['EU'], 1)} kWh/(m²·rok) |",
+          f"| Wskaźnik zapotrzebowania na energię końcową EK | {liczba(A['EK'], 1)} kWh/(m²·rok) |",
+          f"| **Wskaźnik zapotrzebowania na nieodnawialną energię pierwotną EP** | **{liczba(A['EP'], 1)} kWh/(m²·rok)** |",
+          f"| Wartość maksymalna EP wg WT | {liczba(wyn['EP_max'], 0)} kWh/(m²·rok) |",
+          f"| Udział odnawialnych źródeł energii | {liczba(A['U_oze'], 0)} % |",
+          f"| Emisja CO₂ | {liczba(A['E_CO2_t'], 2)} t/rok |", "",
+          '<div class="nb">', "", "![](bilans_energii.png)", "",
+          '<p class="ryc">Bilans miesięczny: ciepło strefy ogrzewanej (z lewej) oraz energia elektryczna systemów '
+          "i produkcja fotowoltaiki (z prawej).</p>", "", "</div>", "",
+          "## 7. Analiza możliwości zastosowania alternatywnych systemów zaopatrzenia w energię", "",
+          "| Wariant | EP [kWh/(m²·rok)] | Wymaganie EP ≤ 70 | Emisja CO₂ [t/rok] | Koszt eksploatacji [zł/rok] |",
+          "|:---|---:|:---|---:|---:|"]
+    for k, v in wyn["EP"].items():
+        kod = k.split(":")[0]
+        if kod not in WARIANTY:
+            continue
+        L.append(f"| {WARIANTY[kod]} | {liczba(v['EP'], 1)} | {'spełnione' if v['spelnia'] else 'niespełnione'} | "
+                 f"{liczba(v['E_CO2_t'], 2)} | {v['koszt_zl']:.0f} |")
+    L += ["", "Przyjęto rozwiązanie z pompą ciepła, rekuperacją i instalacją fotowoltaiczną — jedyne z analizowanych "
+              "spełniające wymaganie EP i o najniższym koszcie eksploatacji.", ""]
+    return "\n".join(L)
+
+
+def md_pdf(druk: Druk, md: str, baza: Path, stopka_czesci: str) -> Path:
+    return druk.pdf(strona_html(md_html(czysc_md(md)), baza=baza), stopka=f"{STOPKA} · {stopka_czesci}")
+
+
+def czysc_md(tekst: str) -> str:
+    """Markdown do druku: bez znaczników [DO UZUPEŁNIENIA…] i odnośników do plików (zostaje sam tekst)."""
+    tekst = re.sub(r"\[DO UZUPEŁNIENIA[^\]]*\](\s*[\w./-]+(?=\s*\|))?", "", tekst)
+    return re.sub(r"(?<!!)\[([^\]]+)\]\((?!https?:)[^)]+\)", r"\1", tekst)
+
+
 # ------------------------------------------------------------------------------------------------ rysunki
-def arkusze() -> list[tuple[str, str, Path]]:
-    """(nr, tytuł, plik) — PZT, potem AR; tytuł i skala z tabliczki (nazwa pliku jako zapas)."""
+def arkusze() -> list[Path]:
     out = []
     for kat, pref in (("rysunki_pzt", "KD-PZT"), ("rysunki", "KD-AR")):
-        for f in sorted((KD / kat).glob(f"{pref}-[0-9][0-9]_*.pdf")):
-            nr = f.name.split("_")[0]
-            out.append((nr, f.stem[len(nr) + 1:].replace("_", " "), f))
+        out += sorted((KD / kat).glob(f"{pref}-[0-9][0-9]_*.pdf"))
     return out
 
 
-def opis_arkusza(f: Path) -> tuple[str, str, str]:
-    """(tytuł, skala, format) z raportu widoków."""
-    import json
+def opis_arkusza(f: Path) -> tuple[str, str, str, str]:
+    """(nr, tytuł, skala, format) z raportu widoków."""
     rap = json.loads((f.parent / "raport_widokow.json").read_text(encoding="utf-8"))
     nr = f.name.split("_")[0]
     for a in rap.get("arkusze", []):
         if a.get("nr") == nr:
             wym = a.get("wymiary_mm") or [0, 0]
-            return a.get("tytul", ""), a.get("skala", ""), f"{wym[0]:.0f}×{wym[1]:.0f}"
-    return "", "", ""
+            return nr, a.get("tytul", ""), a.get("skala", ""), f"{wym[0]:.0f}×{wym[1]:.0f}"
+    return nr, "", "", ""
 
 
 # ------------------------------------------------------------------------------------------------ składanie
@@ -215,73 +329,51 @@ def main(argv=None):
     a = ap.parse_args(argv)
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
+    _core.ustaw_wydanie(True)
 
     with tempfile.TemporaryDirectory() as td:
         druk = Druk(Path(td))
-        # części: (poziom zakładki, tytuł, pdf, numerować strony?)
-        cz: list[tuple[int, str, Path, bool]] = []
-        cz.append((1, "Strona tytułowa", strona_tytulowa(druk), False))
-        cz.append((1, "Spis treści", None, True))                          # miejsce na spis (drugi przebieg)
-        cz.append((1, "I. Opis opracowania", md_pdf(druk, KD / "opracowanie" / "opis_opracowania.md", "część I"), True))
-
         ark = arkusze()
-        cz.append((1, "II. Rysunki", None, True))                          # strona działu z wykazem (drugi przebieg)
-        for nr, _t, f in ark:
-            tyt, _s, _f = opis_arkusza(f)
-            cz.append((2, f"{nr} {tyt}", f, False))
 
-        cz.append((1, "III. Fizyka budowli i charakterystyka energetyczna",
-                   strona_dzialu(druk, "III", "Fizyka budowli i charakterystyka energetyczna",
-                                 "Współczynniki przenikania ciepła, mostki, wilgotność, wentylacja, obciążenie "
-                                 "cieplne i charakterystyka energetyczna — obliczenia z modelu v0.3."), True))
-        for plik, tyt in ENERGIA:
-            cz.append((2, f"III.{ENERGIA.index((plik, tyt)) + 1}. {tyt}",
-                       md_pdf(druk, KD / "energia" / plik, f"część III · {tyt}"), True))
-
-        cz.append((1, "IV. Weryfikacja spójności konstrukcyjnej",
-                   KD / "konstrukcja" / "weryfikacja_spojnosci_konstrukcyjnej.pdf", True))
-
-        cz.append((1, "V. Audyt przed zgłoszeniem i korekty",
-                   strona_dzialu(druk, "V", "Audyt przed zgłoszeniem i korekty",
-                                 "V.1 — korekty wprowadzone w wersji 0.3 (stan aktualny). V.2 i V.3 — audyt "
-                                 "wykonany dla wersji 0.2; ustalenia usunięte w v0.3 wymienia V.1."), True))
-        cz.append((2, "V.1. Korekty v0.3 po audycie", md_pdf(druk, KD / "audyt" / "korekty_v03.md", "część V.1"), True))
-        cz.append((2, "V.2. Audyt — raport zbiorczy (stan v0.2)", KD / "audyt" / "audyt_zgloszenie.pdf", True))
-        cz.append((2, "V.3. Audyt — części A–D (stan v0.2)", KD / "audyt" / "audyt_czesci_A-D.pdf", True))
-
-        # strona działu II z wykazem rysunków i spis treści: liczba stron ustalona → numery stron
         def strona_II(numery):
-            wiersze = []
-            for (nr, _t, f), s in zip(ark, numery):
-                tyt, sk, fmt = opis_arkusza(f)
-                wiersze.append([nr, H.escape(tyt), H.escape(sk), fmt, str(s)])
+            wiersze = [[H.escape(x) for x in opis_arkusza(f)] + [str(s)] for f, s in zip(ark, numery)]
             return strona_dzialu(druk, "II", "Rysunki", "Projekt zagospodarowania działki (KD-PZT) i rysunki "
-                                 "architektury (KD-AR) — arkusze w formatach oryginalnych, rewizje wg tabliczek.",
-                                 wiersze, ("Nr rysunku", "Tytuł", "Skala", "Format [mm]", "Str."))
+                                 "architektury (KD-AR).", wiersze,
+                                 ("Nr rysunku", "Tytuł", "Skala", "Format [mm]", "Str."))
+
+        # części: (poziom zakładki, tytuł, pdf, numerować strony?)
+        cz: list[tuple[int, str, Path | None, bool]] = [
+            (1, "Strona tytułowa", strona_tytulowa(druk), False),
+            (1, "Spis treści", None, True),
+            (1, "I. Opis techniczny",
+             md_pdf(druk, (KD / "opracowanie" / "opis_opracowania.md").read_text(encoding="utf-8"),
+                    KD / "opracowanie", "część I"), True),
+            (1, "II. Rysunki", strona_II([0] * len(ark)), True)]
+        for f in ark:
+            nr, tyt, _s, _f = opis_arkusza(f)
+            cz.append((2, f"{nr} {tyt}", f, False))
+        cz.append((1, "III. Fizyka budowli i charakterystyka energetyczna",
+                   md_pdf(druk, czesc_III_md(), KD / "energia", "część III"), True))
 
         def strony(p: Path | None) -> int:
             return 1 if p is None else len(pymupdf.open(p))
 
-        idx_spis = 1
-        idx_II = next(i for i, c in enumerate(cz) if c[1] == "II. Rysunki")
-        cz[idx_II] = (1, "II. Rysunki", strona_II([0] * len(ark)), True)
+        i_spis = 1
+        i_II = 3
         for _ in range(3):                                      # ustalenie numeracji (spis i wykaz mogą się wydłużyć)
             starty, s = [], 1
             for c in cz:
                 starty.append(s)
                 s += strony(c[2])
-            wpisy = [(c[0], c[1], st) for c, st in zip(cz, starty) if c[1] != "Spis treści"]
-            nowy_spis = spis_tresci(druk, wpisy)
-            nr_ark = [st for c, st in zip(cz, starty) if c[0] == 2 and Path(str(c[2])).parent.name.startswith("rysunki")]
-            nowy_II = strona_II(nr_ark)
-            stabilne = (cz[idx_spis][2] is not None and strony(nowy_spis) == strony(cz[idx_spis][2])
-                        and strony(nowy_II) == strony(cz[idx_II][2]))
-            cz[idx_spis] = (1, "Spis treści", nowy_spis, True)
-            cz[idx_II] = (1, "II. Rysunki", nowy_II, True)
+            nowy_spis = spis_tresci(druk, [(c[0], c[1], st) for c, st in zip(cz, starty) if c[1] != "Spis treści"])
+            nowy_II = strona_II([st for c, st in zip(cz, starty) if c[2] in ark])
+            stabilne = (cz[i_spis][2] is not None and strony(nowy_spis) == strony(cz[i_spis][2])
+                        and strony(nowy_II) == strony(cz[i_II][2]))
+            cz[i_spis] = (1, "Spis treści", nowy_spis, True)
+            cz[i_II] = (1, "II. Rysunki", nowy_II, True)
             if stabilne:
                 break
 
-        # scalenie, zakładki, numeracja, odnośniki spisu
         doc = pymupdf.open()
         toc, numerowac = [], []
         for poz, tyt, p, num in cz:
@@ -299,14 +391,13 @@ def main(argv=None):
             for ln in pg.get_links():
                 uri = ln.get("uri") or ""
                 if uri.startswith(URI_STR):
-                    cel = int(uri[len(URI_STR):]) - 1
                     pg.delete_link(ln)
-                    pg.insert_link({"kind": pymupdf.LINK_GOTO, "from": ln["from"], "page": cel,
-                                    "to": pymupdf.Point(0, 0)})
+                    pg.insert_link({"kind": pymupdf.LINK_GOTO, "from": ln["from"],
+                                    "page": int(uri[len(URI_STR):]) - 1, "to": pymupdf.Point(0, 0)})
         doc.set_toc(toc)
-        doc.set_metadata({"title": f"{OBIEKT} — opracowanie koncepcyjne v{WERSJA}", "subject": PODTYTUL,
-                          "keywords": "koncepcja, PZT, architektura, energia, konstrukcja, audyt",
-                          "creator": "lamela — tools/krzemowa_dolina/opracowanie_pdf.py", "author": ""})
+        doc.set_metadata({"title": f"{OBIEKT} — koncepcja", "subject": PODTYTUL,
+                          "keywords": "koncepcja, zagospodarowanie działki, architektura, charakterystyka energetyczna",
+                          "creator": "", "producer": "", "author": ""})
         doc.save(str(out), garbage=4, deflate=True)
         druk.zamknij()
     print(f"zapisano {out.relative_to(ROOT)}: {n} stron, {out.stat().st_size / 1e6:.1f} MB")

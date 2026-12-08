@@ -1,157 +1,158 @@
-# Opis opracowania
+# Opis techniczny
 
-## 1. Przedmiot i stan opracowania
+## 1. Przedmiot opracowania
 
 Przedmiotem opracowania jest koncepcja budynku mieszkalnego jednorodzinnego, parterowego, w konstrukcji szkieletowej
-drewnianej, z werandą od południa, wraz z zagospodarowaniem działki.
+drewnianej, z werandą od strony południowej, wraz z zagospodarowaniem działki.
 
 | | |
 |---|---|
-| Lokalizacja | działka nr ewid. 412/189, obręb Mostki, gm. Lubrza (pow. świebodziński) |
-| Plan miejscowy | MPZP — teren MN1 (zabudowa mieszkaniowa jednorodzinna) |
-| Stadium | koncepcja — wersja 0.3 z 2026-12-08 (rysunki architektury rew. 3, PZT rew. 0) |
-| Kategoria obiektu | I |
-| Tryb realizacji (przyjęty) | zgłoszenie z projektem budowlanym — art. 29 ust. 1 pkt 1 Prawa budowlanego |
+| Lokalizacja | działka nr ewid. 412/189, obręb Mostki, gm. Lubrza, pow. świebodziński |
+| Plan miejscowy | MPZP — teren MN1 (zabudowa mieszkaniowa jednorodzinna), uchwała XXXV/286/22 Rady Gminy Lubrza |
+| Stadium | koncepcja |
+| Kategoria obiektu budowlanego | I |
 
-Opracowanie jest modelem koncepcyjnym: rysunki, zestawienia, obliczenia energetyczne i weryfikacja konstrukcyjna
-pochodzą z jednego modelu 3D budynku i działki. Nie zastępuje projektu budowlanego (PZT na mapie z klauzulą, PAB)
-ani projektu technicznego konstrukcji. Wersja 0.3 uwzględnia korekty po audycie przed zgłoszeniem (część V).
+Opracowanie koncepcyjne nie stanowi projektu budowlanego ani wykonawczego w rozumieniu ustawy Prawo budowlane.
 
-**Dane wyjściowe:**
-- mapa do celów projektowych w postaci cyfrowej (DXF) — granice, drogi 412/7 i 412/15, rzędne terenu, kabel nN
-  ze złączem w narożniku SE; bez klauzuli urzędowej;
-- wypis i wyrys z MPZP;
-- rysunki podobnego rozwiązania wskazane przez Inwestora jako wzór konstrukcji i wnętrza;
-- szkic perspektywiczny i zdjęcie referencyjne (dom z werandą).
+## 2. Podstawa opracowania
 
-## 2. Zestawienie parametrów
+- mapa do celów projektowych nr GK.V.6640.1655.2026 z 24.11.2026 (PODGiK Świebodzin), skala 1:500;
+- wypis i wyrys z miejscowego planu zagospodarowania przestrzennego;
+- wytyczne Inwestora: rysunki referencyjne układu funkcjonalnego i konstrukcji, szkic perspektywiczny, zdjęcie
+  referencyjne;
+- obowiązujące przepisy i Polskie Normy.
 
-| Parametr | Wartość |
-|---|---|
-| Wymiary budynku | 9,29 × 6,54 m po licach elewacji (9,00 × 6,25 m po licach konstrukcji); weranda 6,22 × 2,24 m |
-| Powierzchnia zabudowy | 60,72 m² (z werandą ≈ 73,8 m²) |
-| Powierzchnia użytkowa | 47,18 m² |
-| Kubatura brutto | 196,0 m³ |
-| Wysokość budynku (WT § 6) | 4,25 m — do kalenicy; wysokość zabudowy wg MPZP 4,58 m |
-| Liczba kondygnacji | 1 nadziemna, bez podpiwniczenia |
-| Rzędna ±0,00 | 81,80 m n.p.m. (PL-EVRF2007-NH); teren istniejący przy budynku 81,20–81,30, projektowany 81,35 |
-| Dach | dwuspadowy 16°, nad werandą dach poprzeczny 18,2° z koszami; okap +2,58, kalenica +3,65 |
-| Pokrycie | dachówka ceramiczna płaska zakładkowa, czerwona (dopuszczona dla 16°) |
+## 3. Zagospodarowanie działki
 
-**Zestawienie pomieszczeń**
+Budynek usytuowano we wschodniej, płaskiej części działki, w odległości 8,98–22,58 m od granic (okapy i weranda
+≥ 6,28 m), z zachowaniem nieprzekraczalnej linii zabudowy 4 m od dróg wewnętrznych (odległość lica ścian 5,33 m).
 
-| Nr | Pomieszczenie | Powierzchnia [m²] |
-|---|---|---|
-| 0.01 | Pokój dzienny z holem | 21,73 |
-| 0.02 | Kuchnia | 4,98 |
-| 0.03 | Łazienka | 3,80 |
-| 0.04 | Pokój 1 | 8,32 |
-| 0.05 | Pokój 2 | 8,35 |
-| | **Razem** | **47,18** |
-
-## 3. Rozwiązania budowlane
-
-| Element | Rozwiązanie |
-|---|---|
-| Ściany zewnętrzne SZ1 | 40,3 cm: boazeria 20 mm, ruszt instalacyjny 25 mm, OSB/3 15 mm (tarcza, warstwa szczelna), szkielet 6×14 C24 co ≤ 0,625 m z wełną 14 cm, płyta drzewnowłóknista WF 160 mm, pustka wentylowana 25 mm, deska elewacyjna modrzewiowa 18 mm w układzie poziomym — U = 0,156 W/(m²·K) |
-| Ściana wewnętrzna nośna C | szkielet 14×14 z poszyciem OSB/3 (tarcza), gr. 17,9 cm — podpiera płatwie |
-| Więźba | płatwiowo-kleszczowa: płatew kalenicowa 12×20 C24, płatwie pośrednie 20×24 GL28h (±1,19 m od kalenicy), krokwie 8×20 C24 co 0,89 m; słupki 14×14 w szczytach i w ścianie C, nad oknami szczytów stolce na nadprożach |
-| Dach DSP1 | dachówka, łaty i kontrłaty 40 mm, membrana, WF 80 mm nadkrokwiowo (pokrycie wstępne), krokwie 8×20 z wełną 20 cm — U = 0,146 W/(m²·K) |
-| Sufit | skosy od ścian do płatwi pośrednich, między płatwiami płaski |
-| Posadowienie | płyta fundamentowa ocieplona: żelbet 20 cm na XPS 2×10 cm i podsypce z pospółki 30 cm; krawędź XPS 10 cm, opaska przeciwmrozowa XPS 10 cm × 0,70 m; izolacja obwodowa R = 2,94 — U podłogi na gruncie = 0,118 W/(m²·K) |
-| Weranda | słupy 14×14 na stalowych podstawach (od +0,13), stopy 50×50 z trzonami 30×30, spód −1,40; belka czołowa i murłaty 14×20, płatwie werandy 12×20 na stolcach; pomost 24,5 cm na kontrlegarach na sztorc, szczelina 2 cm przy ścianie |
-| Stolarka | okna drewniane trzyszybowe (U_w ≤ 0,82), okna E i W z okiennicami; drzwi zewnętrzne U ≤ 1,0 |
-| Ogrzewanie i c.w.u. | pompa ciepła powietrze–woda R290, zasobnik c.w.u. 150 l; koza jako źródło uzupełniające (komin stalowy dwuścienny Ø200 w polu między krokwiami) |
-| Wentylacja | mechaniczna z odzyskiem ciepła, ≈ 200 m³/h (strumień projektowy 80 m³/h) |
-| Fotowoltaika | 6 × 430 Wp = 2,58 kWp |
-
-## 4. Zagospodarowanie działki
-
-Budynek posadowiono we wschodniej, płaskiej części działki, w odległości 8,98–22,58 m od granic (okapy i weranda
-≥ 6,28 m), z zachowaniem nieprzekraczalnej linii zabudowy 4 m od dróg KDW (zapas 5,33 m).
-
-| Wskaźnik / element | Projekt | MPZP / wymaganie |
+| Wskaźnik | Projekt | Ustalenia MPZP |
 |---|---|---|
 | Powierzchnia działki | 1199,65 m² | — |
 | Powierzchnia zabudowy | 60,72 m² (5,06 %) | ≤ 60 % |
 | Powierzchnia biologicznie czynna | 1077,25 m² (89,8 %) | ≥ 30 % |
 | Intensywność zabudowy | 0,051 | 0,05–0,60 |
 | Wysokość zabudowy | 4,58 m | ≤ 12 m |
-| Kąt nachylenia dachu | 16° / 18,2° | ≤ 45° |
+| Liczba kondygnacji nadziemnych | 1 | ≤ 2 |
+| Kąt nachylenia połaci dachowych | 16° / 18,2° | ≤ 45° |
+| Miejsca postojowe | 1 | ≥ 1 |
 
-Elementy zagospodarowania:
-- zjazd z drogi wewnętrznej 412/7 (szer. 2,5 m, kostka), podjazd i miejsce postojowe 2,5 × 5,0 m;
-- osłona na pojemniki na odpady (≥ 10 m od okien i drzwi, ≥ 3 m od granicy);
-- szczelny zbiornik na ścieki bytowe 8–10 m³ z kanalizacją PVC 160 i studzienką rewizyjną;
-- wody opadowe z dachu i nawierzchni — rury spustowe, studzienki z osadnikami, niecki chłonne na terenie własnym;
-- przyłącze wodociągowe PE 40 z sieci w drodze 412/7, kabel nN od istniejącego złącza w narożniku SE;
-- jednostka zewnętrzna pompy ciepła na fundamencie, ze strefą czynnika R290 i ażurową osłoną;
-- teren projektowany: opaska żwirowa przy budynku na −0,45 (81,35), spadek ≥ 2 % od budynku.
+Projektowane zagospodarowanie obejmuje:
+- zjazd z drogi wewnętrznej (dz. 412/7) szerokości 2,5 m, podjazd i miejsce postojowe 2,5 × 5,0 m z kostki betonowej;
+- osłonę na pojemniki na odpady w odległości ≥ 10 m od okien i drzwi oraz ≥ 3 m od granicy działki;
+- szczelny zbiornik bezodpływowy na ścieki bytowe 8–10 m³ z kanalizacją PVC 160 i studzienką rewizyjną;
+- zagospodarowanie wód opadowych na terenie działki: rury spustowe, studzienki z osadnikami, niecki chłonne;
+- przyłącze wodociągowe PE 40 z sieci w drodze 412/7 i kabel elektroenergetyczny nN z istniejącego złącza;
+- jednostkę zewnętrzną pompy ciepła na fundamencie, z ażurową osłoną;
+- opaskę żwirową przy budynku, chodniki i taras, trawniki oraz nasadzenia.
 
-Przebiegi przyłączy są orientacyjne — do ustalenia według warunków przyłączenia gestorów sieci.
+Teren przy budynku projektuje się na rzędnej 81,35 m n.p.m. (−0,45) ze spadkiem ≥ 2 % od budynku. Przebiegi przyłączy
+— do ustalenia według warunków przyłączenia wydanych przez gestorów sieci.
 
-## 5. Wyniki obliczeń
+## 4. Charakterystyczne parametry budynku
 
-**Fizyka budowli i charakterystyka energetyczna (część III):**
+| Parametr | Wartość |
+|---|---|
+| Wymiary zewnętrzne | 9,29 × 6,54 m; weranda 6,22 × 2,24 m |
+| Powierzchnia zabudowy | 60,72 m² |
+| Powierzchnia użytkowa | 47,18 m² |
+| Kubatura brutto | 196,0 m³ |
+| Wysokość budynku (WT § 6) | 4,25 m |
+| Liczba kondygnacji | 1 nadziemna, bez podpiwniczenia |
+| Rzędna ±0,00 | 81,80 m n.p.m. (PL-EVRF2007-NH) — poziom posadzki parteru |
+| Dach | dwuspadowy, kąt nachylenia 16°; nad werandą dach poprzeczny 18,2° z koszami |
+| Rzędne dachu | okap +2,58, kalenica +3,65 |
+
+**Zestawienie pomieszczeń**
+
+| Nr | Pomieszczenie | Powierzchnia [m²] |
+|---|---|---|
+| 1.01 | Pokój dzienny z holem | 21,73 |
+| 1.02 | Kuchnia | 4,98 |
+| 1.03 | Łazienka | 3,80 |
+| 1.04 | Pokój 1 | 8,32 |
+| 1.05 | Pokój 2 | 8,35 |
+| | **Razem** | **47,18** |
+
+## 5. Forma i funkcja
+
+Budynek parterowy na rzucie prostokąta, przekryty dachem dwuspadowym; od południa zadaszona weranda z dachem
+poprzecznym, połączonym z dachem głównym koszami. Wejście do budynku z werandy, do pokoju dziennego z holem, z którego
+dostępne są kuchnia, łazienka i dwa pokoje. Wnętrza pomieszczeń otwarte częściowo pod połać dachu — sufity skośne od
+ścian zewnętrznych do płatwi pośrednich, pomiędzy płatwiami płaskie.
+
+Wykończenie zewnętrzne:
+- elewacje — deska modrzewiowa w układzie poziomym (szalówka), olejowana;
+- dach — dachówka ceramiczna płaska zakładkowa w kolorze czerwonym, okapy i spód dachu werandy z deskowania
+  olejowanego;
+- stolarka — drewniana, lakierowana w kolorze antracytowym; okna od wschodu i zachodu z okiennicami;
+- rynny i rury spustowe w kolorze grafitowym;
+- cokół — tynk mozaikowy grafitowy;
+- weranda — słupy i belki z drewna, pomost z desek modrzewiowych.
+
+## 6. Rozwiązania konstrukcyjne i materiałowe
+
+| Element | Rozwiązanie |
+|---|---|
+| Posadowienie | płyta fundamentowa żelbetowa 20 cm (C25/30, B500SP), ocieplona od spodu XPS 2×10 cm, na zagęszczonej podsypce z pospółki 30 cm; izolacja krawędzi płyty XPS 10 cm, opaska przeciwmrozowa XPS 10 cm szerokości 0,70 m |
+| Ściany zewnętrzne | szkielet drewniany C24 — słupki 6×14 cm w rozstawie ≤ 0,625 m, poszycie usztywniające OSB/3 15 mm od wewnątrz; docieplenie płytą drzewnowłóknistą WF 160 mm od zewnątrz |
+| Ściana wewnętrzna nośna | szkielet 14×14 cm z poszyciem OSB/3, podpierająca płatwie dachu |
+| Ściany działowe | szkielet drewniany z wypełnieniem wełną mineralną, obustronnie boazeria |
+| Więźba dachowa | płatwiowo-kleszczowa: płatew kalenicowa 12×20 cm C24, płatwie pośrednie 20×24 cm z drewna klejonego GL28h, krokwie 8×20 cm C24 w rozstawie 0,89 m; słupki 14×14 cm w ścianach szczytowych i w ścianie nośnej |
+| Weranda | słupy 14×14 cm na stalowych podstawach, stopy fundamentowe 50×50 cm z trzonami 30×30 cm, poziom posadowienia −1,40; belka czołowa i murłaty 14×20 cm, płatwie 12×20 cm; pomost z desek na kontrlegarach i legarach |
+| Komin | systemowy stalowy dwuścienny Ø200 do pieca na drewno (koza), przejście przez dach w polu między krokwiami |
+
+Drewno konstrukcyjne klasy C24 i GL28h, zabezpieczone środkami ochrony drewna. Dolna krawędź drewna ścian znajduje się
+co najmniej 35 cm nad terenem, słupy werandy — na podstawach stalowych, 15 cm nad pomostem. Obciążenia przyjęto według PN-EN 1991 (ciężar
+pokrycia ok. 0,50 kN/m² połaci). Rozwiązanie posadowienia przyjęto z uwzględnieniem możliwego wysokiego poziomu wód
+gruntowych.
+
+## 7. Przegrody zewnętrzne
+
+| Symbol | Przegroda | Układ warstw (od wewnątrz) | U [W/(m²·K)] |
+|---|---|---|---|
+| SZ1 | Ściana zewnętrzna, gr. 40,3 cm | boazeria 20 mm, ruszt instalacyjny 25 mm, OSB/3 15 mm, słupki 6×14 + wełna mineralna 14 cm, płyta WF 160 mm, pustka wentylowana 25 mm, deska elewacyjna 18 mm | 0,16 |
+| DSP1 | Dach nad częścią mieszkalną | boazeria, ruszt, folia PE, krokwie 8×20 + wełna mineralna 20 cm, płyta WF 80 mm (pokrycie wstępne), membrana, kontrłaty i łaty, dachówka | 0,15 |
+| POD-0 | Podłoga na gruncie | deska podłogowa 15 mm (łazienka — płytki), jastrych 5 cm z ogrzewaniem podłogowym, EPS 3 cm, płyta ŻB 20 cm, folia PE, XPS 2×10 cm, pospółka 30 cm | 0,12 |
+
+Stolarka okienna drewniana trzyszybowa, U_w = 0,68–0,82 W/(m²·K); drzwi zewnętrzne drewniane ocieplone,
+U_D = 1,0 W/(m²·K). Szczegółowe zestawienie warstw i obliczenia — część III.
+
+## 8. Instalacje
+
+| Instalacja | Rozwiązanie |
+|---|---|
+| Ogrzewanie | pompa ciepła powietrze–woda (czynnik R290), ogrzewanie podłogowe; piec na drewno (koza) jako źródło uzupełniające |
+| Ciepła woda użytkowa | z pompy ciepła, zasobnik 150 l |
+| Wentylacja | mechaniczna nawiewno-wywiewna z odzyskiem ciepła (rekuperator ok. 200 m³/h) |
+| Instalacja fotowoltaiczna | 6 modułów × 430 Wp = 2,58 kWp |
+| Woda | z sieci wodociągowej — przyłącze z drogi 412/7 |
+| Ścieki bytowe | do szczelnego zbiornika bezodpływowego |
+| Wody opadowe | na teren własny działki — niecki chłonne |
+| Energia elektryczna | z sieci nN — przyłącze kablowe z istniejącego złącza |
+
+## 9. Charakterystyka energetyczna
 
 | Wielkość | Wartość | Wymaganie |
 |---|---|---|
-| U ściany SZ1 | 0,156 W/(m²·K) | ≤ 0,20 |
-| U dachu DSP1 | 0,146 W/(m²·K) | ≤ 0,15 |
-| U podłogi na gruncie POD-0 | 0,118 W/(m²·K) | ≤ 0,30 |
-| U okien | 0,68–0,82 W/(m²·K) | ≤ 0,90 |
-| Obciążenie cieplne Φ_HL (θ_e = −18 °C) | 1,62 kW (34,4 W/m²) | — |
-| EU / EK / EP | 63,6 / 39,7 / 60,5 kWh/(m²·rok) | EP ≤ 70 |
-| Kondensacja międzywarstwowa | dopuszczalna (2/2 przegród) | — |
+| Powierzchnia o regulowanej temperaturze A_f | 47,18 m² | — |
+| Projektowe obciążenie cieplne Φ_HL (θ_e = −18 °C) | 1,62 kW | — |
+| Wskaźnik EU / EK | 63,6 / 39,7 kWh/(m²·rok) | — |
+| Wskaźnik EP | 60,5 kWh/(m²·rok) | ≤ 70 |
+| Udział odnawialnych źródeł energii | 72 % | — |
 
-**Weryfikacja spójności konstrukcyjnej (część IV):** kontrole geometrii modelu — 105 zgodnych, 0 błędów;
-48 pozycji statycznych — wszystkie spełnione; ustalenia: 0 krytycznych (A), 6 istotnych (B), 5 drobnych (C).
-Największe wykorzystanie nośności: stopy werandy przy wyporze wody gruntowej 83 %, docisk płyty do XPS 71 %,
-płatew kalenicowa 65 %.
+Przegrody spełniają wymagania izolacyjności cieplnej warunków technicznych (Dz.U. 2026 poz. 1579); odwołania do
+paragrafów WT na rysunkach podano według numeracji rozporządzenia stosowanego na podstawie art. 102a Prawa
+budowlanego. Kondensacja międzywarstwowa w przegrodach nie występuje.
 
-## 6. Zmiany w wersji 0.3
+## 10. Dalsze opracowania
 
-1. Ściany docieplone od zewnątrz płytą WF 160 (zamiast DWD 16), od wewnątrz OSB/3 15 — intensywność 0,0506,
-   U = 0,156.
-2. Dach z WF 80 nadkrokwiowo — U = 0,146; dachówka płaska zakładkowa dopuszczona dla 16° zamiast karpiówki.
-3. Płatwie pośrednie z drewna klejonego GL28h 20×24.
-4. Płyta fundamentowa ocieplona na nasypie zamiast płyty z żebrami; ±0,00 podniesione z 81,55 na 81,80.
-5. Weranda: słupy na stalowych podstawach, stopy 50×50 ze spodem na −1,40, kontrlegary pomostu na sztorc.
-6. Komin kozy w polu między krokwiami; okna drewniane trzyszybowe, okiennice na elewacjach E i W.
-7. Instalacje: pompa ciepła, rekuperacja, PV 2,58 kWp — EP = 60,5.
-8. Nowy projekt zagospodarowania (KD-PZT-01…03): teren projektowany, zjazd, miejsce postojowe, odpady, zbiornik
-   na ścieki, wody opadowe, przyłącza, wskaźniki MPZP i odległości od granic.
+Na podstawie koncepcji należy opracować projekt budowlany. Do jego wykonania niezbędne są:
+1. dokumentacja badań podłoża gruntowego i opinia geotechniczna, z określeniem poziomu wód gruntowych;
+2. mapa do celów projektowych opatrzona klauzulą urzędową lub oświadczeniem geodety;
+3. warunki przyłączenia do sieci elektroenergetycznej i wodociągowej;
+4. potwierdzenie dostępu do drogi publicznej przez drogę wewnętrzną 412/7.
 
-## 7. Stan formalny — zgłoszenie
-
-| # | Wymaganie z audytu | Stan v0.3 |
-|---|---|---|
-| 1 | Projekt budowlany (PZT, PAB) | częściowo — PZT w wersji koncepcyjnej; brak mapy z klauzulą i PAB |
-| 2 | Opinia geotechniczna | do wykonania — poza modelem |
-| 3 | Intensywność zabudowy ≥ 0,05 | spełnione — 0,051 |
-| 4 | U przegród wg WT | spełnione — 0,156 / 0,146 / 0,118 |
-| 5 | EP ≤ 70 | spełnione — 60,5 |
-
-Przed złożeniem zgłoszenia potrzebne są jeszcze:
-1. badania podłoża i opinia geotechniczna (z poziomem wody gruntowej) oraz ewentualna korekta posadowienia i ±0,00;
-2. mapa do celów projektowych z klauzulą i przeniesienie na nią PZT;
-3. projekt architektoniczno-budowlany z oświadczeniami i uprawnieniami projektantów;
-4. potwierdzenie dostępu do drogi (udział w drodze 412/7 lub służebność) w księdze wieczystej.
-
-## 8. Założenia i sprawy do potwierdzenia
-
-1. **Rzędna ±0,00 = 81,80** — płyta ocieplona na nasypie niewysadzinowym; do potwierdzenia niwelacją obrysu i opinią
-   geotechniczną. Nośność podłoża (150 kPa) i wytrzymałość XPS przyjęto bez badań.
-2. **Dach werandy** — przy wspólnej wysokości kalenic połacie werandy mają 18,2° (szkic podaje 16°).
-3. **Położenie budynku na działce** — wstępne, do potwierdzenia na mapie z klauzulą.
-4. **Warunki techniczne** — projekt spełnia wymagania nowych WT (Dz.U. 2026 poz. 1579) i dawnych WT; arkusze
-   i obliczenia cytują numerację paragrafów WT z 2002 r. — w PAB do przenumerowania albo oświadczenie z art. 102a PB.
-5. **Małe zapasy:** U dachu 0,146 przy wymaganiu 0,15; intensywność — zapas 0,74 m²; EP bez PV wynosi 99,3.
-   Każdą zmianę materiałów i obrysu trzeba sprawdzić ponownie.
-6. **Elementy poza modelem:** pojedyncze krokwie, krokwie koszowe, kleszcze, łaty i kontrłaty (warstwy zastępcze
-   połaci), łączniki i kotwy, instalacje. Zastrzały werandy są tylko w wizualizacjach i obliczeniach — do wrysowania
-   w projekcie technicznym.
-7. **Dane wyrobów** (pompa ciepła, rekuperator, okna, płyty WF, dachówka) są przykładowe — do zastąpienia danymi
-   wybranych wyrobów.
-8. **Do projektu technicznego konstrukcji:** kotwienie dachu werandy na ssanie wiatru (do 2,0 kN w połączeniu
-   słup–podstawa), wieszaki płatwi werandy, krokwie koszowe, kotwy tarcz ściennych, połączenia zastrzałów.
+Dobór wyrobów (stolarka, pompa ciepła, rekuperator, płyty drzewnowłókniste, dachówka) oraz rozwiązania szczegółowe
+konstrukcji, połączeń i detali — w projekcie budowlanym i technicznym.

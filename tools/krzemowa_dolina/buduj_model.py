@@ -156,6 +156,8 @@ MAT = {
                   "cp": 1600, "mu": 50, "kreskowanie": "DREWNO_WZDL", "kolor": "#c49a64"},
     "GRES": {"nazwa": "Płytki gresowe (łazienka)", "lambda": 1.3, "rho": 2300, "cp": 840, "mu": 200,
              "kreskowanie": "PLYTKI", "kolor": "#cfc9bf"},
+    "RAMA_ALU": {"nazwa": "Stolarka okienna i drzwiowa drewniana (sosna klejona), lakierowana — antracyt", "lambda": 0.13,
+                 "rho": 500, "cp": 1600, "mu": 50, "kreskowanie": "DREWNO_POPRZ", "kolor": "#2b2f33"},
     "SZKLO": {"nazwa": "Szyba zespolona 4/16/4/16/4 (stolarka drewniana)", "lambda": 1.0, "rho": 2500, "cp": 750,
               "mu": 1000000, "kreskowanie": "SZKLO", "kolor": "#bcd9e6"},
 }
@@ -167,7 +169,7 @@ def frakcje(f_drewna):
 
 PRZ = {
     "SZ1": {"nazwa": "Ściana zewnętrzna szkieletowa 40,3 cm: boazeria, ruszt instalacyjny 25, OSB/3 15, słupki 6×14 "
-                     "+ wełna 14, WF 160, pustka wentylowana 25, deska elewacyjna (U ≈ 0,14 W/m²K)",
+                     "+ wełna 14, WF 160, pustka wentylowana 25, deska elewacyjna",
             "typ": "sciana_zewn", "warstwy": [
                 {"mat": "DESKA_WEW", "d": 0.020}, {"mat": "RUSZT_SC", "d": 0.025, "pustka": "nw"},
                 {"mat": "OSB15", "d": 0.015, "funkcja": "paroizolacja"},
@@ -184,7 +186,7 @@ PRZ = {
                 {"mat": "ZB_C25", "d": 0.200, "konstrukcyjna": True}, {"mat": "FOLIA_PE", "d": 0.001},
                 {"mat": "XPS300", "d": 0.200}, {"mat": "POSPOLKA", "d": 0.300}]},
     "DSP1": {"nazwa": "Dach nad częścią mieszkalną 16°: dachówka, łaty i kontrłaty 40, membrana, WF 80, krokwie 8×20 "
-                      "+ wełna 20, folia PE, ruszt, boazeria (U ≈ 0,14 W/m²K)", "typ": "dach_spadzisty", "warstwy": [
+                      "+ wełna 20, folia PE, ruszt, boazeria", "typ": "dach_spadzisty", "warstwy": [
                 {"mat": "DACHOWKA", "d": 0.030}, {"mat": "LATY", "d": 0.070, "pustka": "dw"},
                 {"mat": "MEMBRANA", "d": 0.001}, {"mat": "WF80", "d": 0.080},
                 {"mat": "KROKWIE", "d": H_KR, "konstrukcyjna": True, "frakcje": frakcje(0.09), "grupa": "krokwie"},
@@ -762,9 +764,8 @@ def dzialka() -> dict:
         "mapa": {"tytul": "MAPA DO CELÓW PROJEKTOWYCH GK.V.6640.1655.2026",
                  "opis": "Podkład: mapa do celów projektowych z 24.11.2026, nr ewid. GK.V.6640.1655.2026 (PODGiK "
                          "Świebodzin), arkusz 5.174.24.17.4.1, skala 1:500, układ PL-2000/5, wysokości PL-EVRF2007-NH; "
-                         "służebności: brak, uzgodnienia ZUDP: brak. Postać cyfrowa (DXF) — klauzula urzędowa lub "
-                         "oświadczenie geodety (art. 34b PB) do dołączenia do zgłoszenia. Treść mapy przeniesiona "
-                         "z DXF w zakresie: granice, drogi 412/7 i 412/15, rzędne, kabel nN."},
+                         "służebności: brak, uzgodnienia ZUDP: brak. Treść mapy w zakresie: granice, drogi 412/7 "
+                         "i 412/15, rzędne, kabel nN."},
         "dzialka": {"nr": "412/189", "obreb": "Mostki (gm. Lubrza)", "pow": 1200,
                     "obrys": [loc(p) for p in DZ_OBRYS], "mpzp": MPZP_MN1},
         "droga": {"symbol": "412/7", "nazwa": "droga wewnętrzna dz. 412/7 (KDW)", "nawierzchnia": "do ustalenia (mapa: brak)",
@@ -838,15 +839,14 @@ def dzialka() -> dict:
 WIZ = "projekt/krzemowa_dolina/wizualizacja"     # wizualizacje fotorealistyczne (tools/krzemowa_dolina/wizualizacja.py)
 
 
-REWIZJE = [["0", "Model 3D z koncepcji Inwestora — rysunki z modelu", "2026-12-06"],
-           ["1", "Więźba płatwiowa, krokwie 8×20, ściana C nośna", "2026-12-07"],
-           ["2", "Podział desek elewacji i pomostu, arkusz wizualizacji", "2026-12-07"],
-           ["3", "Korekty po audycie: WF na ścianach i dachu, płyta, weranda, PZT", "2026-12-08"]]
-UWAGI_AR = ["Rysunki wygenerowane z modelu 3D (model/krzemowa_dolina) — stadium koncepcji, do weryfikacji.",
-            "Wymiary w metrach; ±0,00 = 81,80 m n.p.m. (PL-EVRF2007-NH) = posadzka parteru; teren projektowany przy "
-            "budynku −0,45 (81,35).",
+# historia robocza (git): 0 model z koncepcji 06.12 · 1 więźba płatwiowa 07.12 · 2 deski, wizualizacje 07.12 ·
+# 3 korekty po audycie 08.12 — na arkuszach do przekazania jedno wydanie
+REWIZJE = [["0", "Koncepcja — wydanie", "2026-12-08"]]
+UWAGI_AR = ["±0,00 = 81,80 m n.p.m. (PL-EVRF2007-NH) = poziom posadzki parteru; teren projektowany przy budynku "
+            "−0,45 (81,35).",
             "Siatka osi A–C / 1–2: osie ścian szkieletowych (osie słupków 6×14); lico elewacji 0,273 m na zewnątrz osi.",
-            "Przegrody wg nowych WT (Dz.U. 2026 poz. 1579) — obliczenia U i EP: projekt/krzemowa_dolina/energia."]
+            "Izolacyjność cieplna przegród i charakterystyka energetyczna — wg części opisowej.",
+            "Opracowanie koncepcyjne — nie stanowi projektu budowlanego ani wykonawczego."]
 
 
 # podmiana uwag domyślnych generatora PZT (teksty projektu referencyjnego) — lamela.views.site._zastap_uwagi
@@ -860,15 +860,15 @@ UWAGI_PZT = {
                                     "brak spływu na drogi 412/7 i 412/15 (WT § 28–29).",
     "Wymiary i rzędne szczegółowe": "Wymiary i rzędne szczegółowe — rys. KD-PZT-02; uzbrojenie i koordynacja sieci — "
                                     "rys. KD-PZT-03.",
-    "Rzędne terenu istniejącego": "Rzędne terenu istniejącego — z mapy do celów projektowych (DXF); projektowanego — "
-                                  "z modelu (dzialka.yaml: teren.punkty_projektowane): opaska −0,45 (81,35), spadek "
+    "Rzędne terenu istniejącego": "Rzędne terenu istniejącego — z mapy do celów projektowych; projektowanego — "
+                                  "opaska przy budynku −0,45 (81,35), spadek "
                                   "≥ 2 % od budynku; kierunki spływu na trawnikach — wg interpolacji terenu projektowanego.",
     "Wody opadowe z nawierzchni i dachów": "Wody opadowe z nawierzchni i dachów — na teren własny, do niecek NC-SE "
                                            "i NC-W (WT § 28 ust. 2); bez zmiany spływu na działki sąsiednie (WT § 29) "
                                            "i drogi wewnętrzne.",
     "Przyłącza w granicach działki": "Przyłącza w granicach działki nie podlegają naradzie koordynacyjnej ZUD "
-                                     "(PGiK art. 28b); odcinki w drodze wewnętrznej 412/7 — za zgodą jej właściciela "
-                                     "(D-06), trasy wg warunków przyłączenia (Enea, ZGK).",
+                                     "(PGiK art. 28b); odcinki w drodze wewnętrznej 412/7 — za zgodą jej właściciela, "
+                                     "trasy wg warunków przyłączenia (Enea, ZGK).",
     "Wody opadowe: rury spustowe": "Wody opadowe: rury spustowe → studzienki SD1, SD2 (osadniki) → kolektor kd "
                                    "→ niecka chłonna NC-SE (rozsączanie); ścieki bytowe → ks → zbiornik bezodpływowy "
                                    "SZ (MPZP § 19).",
@@ -877,17 +877,15 @@ UWAGI_PZT = {
 
 def arkusze_pzt() -> dict:
     return {
-        "wspolne": {"pracownia": "", "pracownia_adres": "", "inwestor": "", "puste_pola": True,
+        "wspolne": {"pracownia": "", "pracownia_adres": "", "inwestor": "", "wydanie": True,
                     "obiekt": "Dom w Krzemowej Dolinie — budynek mieszkalny jednorodzinny z zagospodarowaniem działki",
                     "lokalizacja": None, "kategoria": "I", "stadium": "KONCEPCJA",
                     "branza": "ZAGOSPODAROWANIE TERENU", "prefiks_nr": "KD-PZT", "data": "2026-12-08", "rewizja": "0",
-                    "rewizje": [["0", "PZT po audycie: teren projektowany, przyłącza, szambo, retencja", "2026-12-08"]],
+                    "rewizje": [["0", "Koncepcja zagospodarowania — wydanie", "2026-12-08"]],
                     "skala": 500, "format": "auto", "pismo_min": 2.5,
                     "plik_tomu": "tom_PZT.pdf", "tytul_tomu": "Dom w Krzemowej Dolinie — zagospodarowanie działki",
-                    "uwagi": ["MPZP: uchwała XXXV/286/22 Rady Gminy Lubrza, teren MN1 — parametry do potwierdzenia "
-                              "z wypisu i wyrysu (D-02).",
-                              "Przebiegi przyłączy orientacyjne — wg warunków gestorów (Enea, ZGK); sieć wodociągowa "
-                              "w dz. 412/7 do naniesienia na mapę."]},
+                    "uwagi": ["MPZP: uchwała XXXV/286/22 Rady Gminy Lubrza, teren MN1 — parametry wg wypisu i wyrysu.",
+                              "Przebiegi przyłączy orientacyjne — do ustalenia wg warunków przyłączenia (Enea, ZGK)."]},
         "arkusze": [
             {"nr": "KD-PZT-01", "tytul": "PLAN ZAGOSPODAROWANIA DZIAŁKI", "typ": "pzt_plan", "skala": 500,
              "opcje": {"podklad": True, "warstwice": True, "pikiety_co": 6.0, "linia_plyt": "PUNKTOWA",
@@ -896,9 +894,9 @@ def arkusze_pzt() -> dict:
              "opcje": {"warstwice": True, "warstwice_projektowane": False, "uwagi_zastap": UWAGI_PZT}},
             {"nr": "KD-PZT-03", "tytul": "RYSUNEK KOORDYNACYJNY UZBROJENIA TERENU", "typ": "pzt_uzbrojenie", "skala": 200,
              "opcje": {"tabele": "kolumna", "uwagi_zastap": UWAGI_PZT,
-                       "odleglosci_min": {"w-ks": [1.50, "praktyka proj. [SPRAWDŹ]"], "w-kd": [1.50, "praktyka proj. [SPRAWDŹ]"],
-                                          "w-e": [0.50, "N SEP-E-004:2014 [SPRAWDŹ]"], "ks-kd": [1.00, "praktyka proj. [SPRAWDŹ]"],
-                                          "drzewo": [2.00, "od pnia — praktyka [SPRAWDŹ]"]},
+                       "odleglosci_min": {"w-ks": [1.50, "praktyka projektowa"], "w-kd": [1.50, "praktyka projektowa"],
+                                          "w-e": [0.50, "N SEP-E-004:2014"], "ks-kd": [1.00, "praktyka projektowa"],
+                                          "drzewo": [2.00, "od pnia — praktyka projektowa"]},
                        "retencja_min": {"budynek": 3.0, "granica": 2.0, "drzewo": 1.0}}},
         ],
     }
@@ -908,9 +906,9 @@ def arkusze() -> dict:
     return {
         "wspolne": {"obiekt": "Dom w Krzemowej Dolinie — budynek mieszkalny jednorodzinny parterowy",
                     "adres": "dz. nr 412/189, obręb Mostki, gm. Lubrza", "pracownia": "", "pracownia_adres": "",
-                    "inwestor": "", "puste_pola": True,
+                    "inwestor": "", "wydanie": True,
                     "kategoria": "I", "stadium": "KONCEPCJA", "branza": "ARCHITEKTURA (AR)", "prefiks_nr": "KD-AR",
-                    "data": "2026-12-08", "rewizja": "3",
+                    "data": "2026-12-08", "rewizja": "0",
                     "rewizje": REWIZJE,
                     "skala": 50, "format": "auto", "numeracja_pomieszczen": "iso", "wysokosc_ciecia": 1.10,
                     "uwagi": UWAGI_AR},

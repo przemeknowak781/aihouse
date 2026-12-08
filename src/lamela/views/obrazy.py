@@ -57,9 +57,14 @@ def view_obraz(ctx: ViewContext, spec: dict, scale: float, opts: dict):
     vp.image(path, 0.0, 0.0, w_mm * k, h_mm * k, layer="A-OBRAZY")
     vp.rect(0.0, 0.0, w_mm * k, h_mm * k, layer="A-OBRAZY", pen="cienka")
     res = ObrazResult(plik=str(path), px=(W, H),
-                      units_note="Wizualizacje poglądowe wygenerowane z modelu 3D — nie są rysunkiem wykonawczym; "
-                                 "obowiązują wymiary i opisy rysunków.")
+                      units_note="Wizualizacje poglądowe" + ("" if _wydanie() else " wygenerowane z modelu 3D")
+                                 + " — nie są rysunkiem wykonawczym; obowiązują wymiary i opisy rysunków.")
     return vp, res, title
 
 
 register_view("obraz", view_obraz, rodzaj="wizualizacja", qa="WIZUALIZACJA")
+
+
+def _wydanie() -> bool:
+    from ..draft import core
+    return core.WYDANIE

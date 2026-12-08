@@ -26,8 +26,14 @@ from .geom import Xf, arr, bbox_of, lines_of, polygons_of, rect_pts
 # Tryb „puste pola” (konfiguracja arkuszy ``wspolne.puste_pola: true``): pola bez danych zostają puste — znaczniki
 # ``[DO UZUPEŁNIENIA…]`` są usuwane z napisów (wydruk do uzupełnienia odręcznego). Domyślnie wyłączony: znacznik
 # zostaje (konwencja W-320 — brak danych widoczny na arkuszu).
+# Tryb „wydanie” (``wspolne.wydanie: true``, obejmuje puste pola): arkusze do przekazania — dodatkowo bez kodów
+# roboczych w nawiasach kwadratowych (kody materiałów, [SPRAWDŹ], [ZAŁ]…) i bez odwołań do identyfikatorów ustaleń
+# w nawiasach okrągłych, np. „(D-09)”, „(K-B4, C-07)”.
 PUSTE_POLA = False
+WYDANIE = False
 _ZNACZNIK = re.compile(r"\s*\[DO UZUPEŁNIENIA[^\]]*\]")
+_KOD = re.compile(r"\s*\[(?:SPRAWDŹ|ZAŁ|NZW|UPR)[^\]]*\]|\s*\[[A-ZĄĆĘŁŃÓŚŹŻ0-9_]{3,}\]")
+_ID_USTALEN = re.compile(r"\s*\((?:[A-Z]{1,2}-[A-Z]?\d{1,2}[a-z]?)(?:,\s*[A-Z]{1,2}-[A-Z]?\d{1,2}[a-z]?)*\)")
 
 
 def ustaw_puste_pola(on: bool) -> None:
@@ -35,11 +41,24 @@ def ustaw_puste_pola(on: bool) -> None:
     PUSTE_POLA = bool(on)
 
 
+def ustaw_wydanie(on: bool) -> None:
+    global WYDANIE
+    WYDANIE = bool(on)
+    if on:
+        ustaw_puste_pola(True)
+
+
 def bez_znacznikow(s):
-    """Napis bez znaczników ``[DO UZUPEŁNIENIA…]``, gdy włączony tryb pustych pól (inaczej bez zmian)."""
-    if not PUSTE_POLA or not isinstance(s, str) or "UZUPEŁNIENIA" not in s:
+    """Napis bez znaczników ``[DO UZUPEŁNIENIA…]`` (tryb pustych pól), a w trybie wydania także bez kodów roboczych
+    i identyfikatorów ustaleń; poza tymi trybami — bez zmian."""
+    if not (PUSTE_POLA or WYDANIE) or not isinstance(s, str):
         return s
-    return re.sub(r"\s+([,.;:)])", r"\1", _ZNACZNIK.sub("", s)).strip()
+    t = _ZNACZNIK.sub("", s) if "UZUPEŁNIENIA" in s else s
+    if WYDANIE and ("[" in t or "(" in t):
+        t = _ID_USTALEN.sub("", _KOD.sub("", t))
+    if t == s:
+        return s
+    return re.sub(r"\s+([,.;:)])", r"\1", t).strip()
 
 
 # ================================================================================================ prymitywy

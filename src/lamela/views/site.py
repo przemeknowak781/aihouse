@@ -543,6 +543,16 @@ def _tab_wskazniki(s, W):
               + (f"kalenicy dachu {W['wt']['dach']}" if W['wt'].get('spadzisty') else
                  f"wierzchu stropodachu {W['wt']['dach']} (bez attyki)")
               + f" — grupa {W['wt']['grupa']}." if W["wt"] else "")]
+    from ..draft.core import WYDANIE
+    if WYDANIE:                              # arkusz do przekazania — bez źródeł danych i identyfikatorów modelu
+        notes = [f"MPZP: {s.mpzp_txt or '—'}.",
+                 "Definicje wskaźników — upzp art. 2 pkt 28–35 (t.j. Dz.U. 2026 poz. 538); PBC bez nawierzchni "
+                 "ażurowych, opaski, pojemników i terenu nad zbiornikiem.",
+                 f"Wysokość zabudowy: najwyższy punkt budynku {mm(h['z_top_abs'])} − średnia rzędna terenu "
+                 f"{mm(h['t_sr'])} (min. {mm(h['t_min'])}, maks. {mm(h['t_max'])} na obwodzie rzutu ścian zewnętrznych).",
+                 (f"Wysokość budynku wg WT § 6: od terenu przy wejściu ({mm(W['wt']['H_ent'])}) do "
+                  + ("kalenicy dachu." if W['wt'].get('spadzisty') else "wierzchu stropodachu (bez attyki).")
+                  if W["wt"] else "")]
     return dict(title="ZESTAWIENIE POWIERZCHNI I WSKAŹNIKÓW ZAGOSPODAROWANIA (RPB § 14 pkt 4, MPZP)",
                 cols=[("Wskaźnik / element", 0), ("Projekt", 0), ("MPZP / wymaganie", 0), ("Zgodność", 0)],
                 rows=rows, align=["left", "right", "left", "center"], notes=[n for n in notes if n])
@@ -578,6 +588,11 @@ def _block_oo(s):
 
 
 D_TODO = "[DO UZUPEŁNIENIA]"
+
+
+def _wydanie() -> bool:
+    from ..draft import core
+    return core.WYDANIE
 
 
 def _is_num_pair(v):
@@ -1156,6 +1171,13 @@ def _tab_przylacza(s):
                      mm(L), mm(float(x.dl)) if x.dl is not None else "—"])
     for x in [q for q in s.sieci if q.istn]:
         rows.append([_sid(x), "istniejąca (mapa)", D.short_desc(x.opis, _BEZ_SKROTU), "—", "—"])
+    from ..draft.core import WYDANIE
+    if WYDANIE:                              # arkusz do przekazania — bez kolumny i uwag o danych modelu
+        return dict(title="SIECI I PRZYŁĄCZA — PROJEKTOWANE I ISTNIEJĄCE",
+                    cols=[("Ozn.", 0), ("Sieć", 0), ("Opis", 0), ("L [m]", 0)],
+                    rows=[r[:4] for r in rows], align=["left", "left", "left", "right"], max_w_mm=150.0,
+                    notes=["L — długość trasy w rzucie (z częścią pod budynkiem, linia kreskowa); średnice, spadki "
+                           "i rzędne dna przewodów — w projekcie przyłączy."])
     return dict(title="SIECI I PRZYŁĄCZA — PROJEKTOWANE I ISTNIEJĄCE",
                 cols=[("Ozn.", 0), ("Sieć", 0), ("Opis", 0), ("L [m]", 0), ("L model [m]", 0)],
                 rows=rows, align=["left", "left", "left", "right", "right"], max_w_mm=150.0,
@@ -1210,7 +1232,9 @@ def _tab_skrzyz(K):
         rows = [["—", "brak skrzyżowań", "", ""]]
     return dict(title="SKRZYŻOWANIA SIECI", cols=[("Nr", 0), ("Sieci", 0), ("x [m]", 0), ("y [m]", 0)], rows=rows,
                 align=["center", "left", "right", "right"], max_w_mm=150.0,
-                notes=[f"Odstępy pionowe na skrzyżowaniach — wg warunków gestorów sieci {D_TODO} (brak rzędnych "
+                notes=["Odstępy pionowe na skrzyżowaniach — wg warunków gestorów sieci; kable w rurach osłonowych "
+                       "w obrębie skrzyżowań." if _wydanie() else
+                       f"Odstępy pionowe na skrzyżowaniach — wg warunków gestorów sieci {D_TODO} (brak rzędnych "
                        "przewodów w modelu); kable w rurach osłonowych w obrębie skrzyżowań."])
 
 
@@ -1232,7 +1256,9 @@ def _tab_retencja(K, s):
     return dict(title="ODLEGŁOŚCI URZĄDZEŃ RETENCJI I PC", cols=[("Element", 0), ("Od", 0), ("d [m]", 0),
                                                                   ("min [m]", 0), ("Zgodność", 0)],
                 rows=rows, align=["left", "left", "right", "right", "center"], max_w_mm=150.0,
-                notes=["Wymagania retencji — założenia projektowe (R8 pkt 3.5, W-144/W-145; nie przepis); zbiornik "
+                notes=["Odległości minimalne urządzeń retencji — założenia projektowe (nie przepis); zbiornik — "
+                       "odległość od środka; strefa R290 — wg wytycznych producenta pompy ciepła." if _wydanie() else
+                       "Wymagania retencji — założenia projektowe (R8 pkt 3.5, W-144/W-145; nie przepis); zbiornik "
                        "— odległość od środka (brak wymiarów w modelu); strefa R290 — W-156 (wytyczne producenta)."])
 
 
