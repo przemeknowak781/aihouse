@@ -386,6 +386,9 @@ def wyniki_json(R) -> dict:
         "EP": {x.system.nazwa: {"EU": x.EU, "EK": x.EK, "EP": x.EP, "spelnia": x.spelnia, "E_CO2_t": x.E_CO2_t,
                                 "U_oze": x.U_oze, "koszt_zl": x.koszt_zl} for x in R["ep_alt"]},
         "EP_projekt": w.EP, "EP_max": w.EP_max,
+        "EP_miesiecznie": {k: [float(x) for x in w.mies[k]] for k in
+                           ("Q_tr", "Q_ve", "Q_int", "Q_sol", "eta", "Q_H_nd", "Q_W_nd", "E_el_sys", "E_PV", "E_PV_sys")
+                           if k in w.mies},
         "glaser": {g.kod: {"kondensacja": g.kondensacja, "wysycha": g.wysycha, "M_a_max_kg_m2": g.M_a_max,
                            "sd_par_wym": g.sd_par_wym} for g in R["glaser"]},
         "f_Rsi_wym": R["frsi"].f_Rsi_wym,

@@ -1,158 +1,296 @@
-# Opis techniczny
+# I. CZĘŚĆ OPISOWA
 
-## 1. Przedmiot opracowania
+## 1. DANE OGÓLNE
 
-Przedmiotem opracowania jest koncepcja budynku mieszkalnego jednorodzinnego, parterowego, w konstrukcji szkieletowej
-drewnianej, z werandą od strony południowej, wraz z zagospodarowaniem działki.
+### 1.1. Przedmiot opracowania
 
-| | |
-|---|---|
-| Lokalizacja | działka nr ewid. 412/189, obręb Mostki, gm. Lubrza, pow. świebodziński |
-| Plan miejscowy | MPZP — teren MN1 (zabudowa mieszkaniowa jednorodzinna), uchwała XXXV/286/22 Rady Gminy Lubrza |
-| Stadium | koncepcja |
-| Kategoria obiektu budowlanego | I |
+Przedmiotem opracowania jest koncepcja architektoniczna budynku mieszkalnego jednorodzinnego wolno stojącego,
+parterowego, niepodpiwniczonego, w konstrukcji szkieletowej drewnianej, wraz z zagospodarowaniem działki i niezbędną
+infrastrukturą techniczną.
 
-Opracowanie koncepcyjne nie stanowi projektu budowlanego ani wykonawczego w rozumieniu ustawy Prawo budowlane.
+### 1.2. Lokalizacja
 
-## 2. Podstawa opracowania
+Działka nr ewid. 412/189, obręb Mostki, gmina Lubrza, powiat świebodziński.
 
-- mapa do celów projektowych nr GK.V.6640.1655.2026 z 24.11.2026 (PODGiK Świebodzin), skala 1:500;
-- wypis i wyrys z miejscowego planu zagospodarowania przestrzennego;
-- wytyczne Inwestora: rysunki referencyjne układu funkcjonalnego i konstrukcji, szkic perspektywiczny, zdjęcie
-  referencyjne;
-- obowiązujące przepisy i Polskie Normy.
+### 1.3. Podstawa opracowania
 
-## 3. Zagospodarowanie działki
+1) Mapa do celów projektowych nr GK.V.6640.1655.2026 z dnia 24.11.2026 r. w skali 1:500.
+2) Wypis i wyrys z miejscowego planu zagospodarowania przestrzennego przyjętego uchwałą nr XXXV/286/22 Rady Gminy
+   Lubrza z dnia 27.06.2022 r.
+3) Wytyczne i materiały przekazane przez Inwestora.
+4) Obowiązujące przepisy prawa oraz Polskie Normy.
 
-Budynek usytuowano we wschodniej, płaskiej części działki, w odległości 8,98–22,58 m od granic (okapy i weranda
-≥ 6,28 m), z zachowaniem nieprzekraczalnej linii zabudowy 4 m od dróg wewnętrznych (odległość lica ścian 5,33 m).
+### 1.4. Zakres opracowania
 
-| Wskaźnik | Projekt | Ustalenia MPZP |
-|---|---|---|
-| Powierzchnia działki | 1199,65 m² | — |
-| Powierzchnia zabudowy | 60,72 m² (5,06 %) | ≤ 60 % |
-| Powierzchnia biologicznie czynna | 1077,25 m² (89,8 %) | ≥ 30 % |
-| Intensywność zabudowy | 0,051 | 0,05–0,60 |
-| Wysokość zabudowy | 4,58 m | ≤ 12 m |
-| Liczba kondygnacji nadziemnych | 1 | ≤ 2 |
-| Kąt nachylenia połaci dachowych | 16° / 18,2° | ≤ 45° |
-| Miejsca postojowe | 1 | ≥ 1 |
+Opracowanie obejmuje część opisową, część rysunkową (projekt zagospodarowania działki, rzuty, przekroje, elewacje
+i wizualizacje) oraz obliczenia z zakresu fizyki budowli i charakterystyki energetycznej budynku, stanowiące
+załącznik nr 1.
 
-Projektowane zagospodarowanie obejmuje:
-- zjazd z drogi wewnętrznej (dz. 412/7) szerokości 2,5 m, podjazd i miejsce postojowe 2,5 × 5,0 m z kostki betonowej;
-- osłonę na pojemniki na odpady w odległości ≥ 10 m od okien i drzwi oraz ≥ 3 m od granicy działki;
-- szczelny zbiornik bezodpływowy na ścieki bytowe 8–10 m³ z kanalizacją PVC 160 i studzienką rewizyjną;
-- zagospodarowanie wód opadowych na terenie działki: rury spustowe, studzienki z osadnikami, niecki chłonne;
-- przyłącze wodociągowe PE 40 z sieci w drodze 412/7 i kabel elektroenergetyczny nN z istniejącego złącza;
-- jednostkę zewnętrzną pompy ciepła na fundamencie, z ażurową osłoną;
-- opaskę żwirową przy budynku, chodniki i taras, trawniki oraz nasadzenia.
+Opracowanie nie stanowi projektu budowlanego w rozumieniu ustawy z dnia 7 lipca 1994 r. – Prawo budowlane.
 
-Teren przy budynku projektuje się na rzędnej 81,35 m n.p.m. (−0,45) ze spadkiem ≥ 2 % od budynku. Przebiegi przyłączy
-— do ustalenia według warunków przyłączenia wydanych przez gestorów sieci.
+### 1.5. Ustalenia miejscowego planu zagospodarowania przestrzennego
 
-## 4. Charakterystyczne parametry budynku
+Działka położona jest na terenie oznaczonym w planie symbolem MN1 – tereny zabudowy mieszkaniowej jednorodzinnej.
+Projektowane zagospodarowanie spełnia ustalenia planu w zakresie wskaźników zagospodarowania, wysokości zabudowy,
+liczby kondygnacji, geometrii dachu, kolorystyki pokrycia dachowego, liczby miejsc postojowych oraz nieprzekraczalnej
+linii zabudowy. Zestawienie wskaźników zawiera tabela 1.
+
+## 2. ZAGOSPODAROWANIE DZIAŁKI
+
+### 2.1. Stan istniejący
+
+Działka o powierzchni 1199,65 m² przylega do dróg wewnętrznych na działkach nr 412/7 i 412/15. Teren we wschodniej
+części działki jest płaski, z rzędnymi 81,20–81,30 m n.p.m.; w części zachodniej występuje skarpa. W narożniku
+południowo-wschodnim działki znajduje się istniejące złącze kablowe sieci elektroenergetycznej niskiego napięcia.
+
+### 2.2. Projektowane zagospodarowanie
+
+Na działce projektuje się:
+
+1) budynek mieszkalny jednorodzinny z werandą;
+2) zjazd z drogi wewnętrznej na działce nr 412/7 o szerokości 2,5 m, podjazd oraz miejsce postojowe o wymiarach
+   2,5 × 5,0 m, o nawierzchni z kostki betonowej;
+3) dojście do budynku z płyt betonowych;
+4) osłonę pojemników na odpady stałe;
+5) szczelny zbiornik bezodpływowy na ścieki bytowe o pojemności 8–10 m³;
+6) urządzenia do zagospodarowania wód opadowych – studzienki z osadnikami oraz niecki chłonne;
+7) przyłącza: wodociągowe, kanalizacyjne do zbiornika bezodpływowego oraz elektroenergetyczne;
+8) fundament jednostki zewnętrznej pompy ciepła wraz z osłoną ażurową;
+9) opaskę żwirową wokół budynku, trawniki oraz nasadzenia zieleni.
+
+### 2.3. Usytuowanie budynku
+
+Budynek usytuowano we wschodniej części działki. Odległość ścian budynku od granic działki wynosi od 8,98 m do
+22,58 m, a okapów dachu i werandy – nie mniej niż 6,28 m. Zachowano nieprzekraczalną linię zabudowy wyznaczoną
+w planie w odległości 4,0 m od dróg wewnętrznych; lico ścian budynku znajduje się w odległości 5,33 m od tej linii.
+
+Osłonę pojemników na odpady usytuowano w odległości nie mniejszej niż 10 m od okien i drzwi budynku oraz 3 m od
+granicy działki, a zbiornik bezodpływowy – w odległości nie mniejszej niż 5 m od okien i drzwi oraz 2 m od granicy
+działki.
+
+### 2.4. Zestawienie powierzchni i wskaźników
+
+| Wskaźnik | Projekt | Ustalenia planu |
+|:---|:---|:---|
+| Powierzchnia działki | 1199,65 m² | – |
+| Powierzchnia zabudowy | 60,72 m² (5,06%) | nie więcej niż 60% |
+| Powierzchnia biologicznie czynna | 1077,25 m² (89,8%) | nie mniej niż 30% |
+| Intensywność zabudowy | 0,051 | od 0,05 do 0,60 |
+| Wysokość zabudowy | 4,58 m | nie więcej niż 12,0 m |
+| Liczba kondygnacji nadziemnych | 1 | nie więcej niż 2 |
+| Dach | dwuspadowy, 16° i 18,2°, pokrycie w kolorze czerwonym | dwu- lub wielospadowy, nie więcej niż 45° |
+| Miejsca postojowe | 1 | nie mniej niż 1 |
+
+: Tabela 1. Zestawienie powierzchni i wskaźników zagospodarowania działki
+
+### 2.5. Ukształtowanie terenu i odprowadzenie wód opadowych
+
+Rzędną posadzki parteru ±0,00 przyjęto na poziomie 81,80 m n.p.m. (układ wysokości PL-EVRF2007-NH). Teren przy
+budynku projektuje się na rzędnej 81,35 m n.p.m., ze spadkiem nie mniejszym niż 2% w kierunku od budynku.
+
+Wody opadowe z dachu odprowadza się rurami spustowymi do studzienek z osadnikami, a następnie kolektorem do niecki
+chłonnej. Wody opadowe z nawierzchni oraz spływające ze skarpy odprowadza się powierzchniowo do niecek chłonnych.
+Wody opadowe zagospodarowuje się w granicach działki, bez zmiany naturalnego spływu na działki sąsiednie i drogi.
+
+### 2.6. Infrastruktura techniczna
+
+Zaopatrzenie budynku w wodę projektuje się z sieci wodociągowej w drodze na działce nr 412/7, przyłączem z rur PE 40.
+Ścieki bytowe odprowadza się przewodem PVC 160 ze studzienką rewizyjną do szczelnego zbiornika bezodpływowego,
+opróżnianego przez uprawniony podmiot. Zasilanie w energię elektryczną projektuje się z sieci niskiego napięcia,
+przyłączem kablowym z istniejącego złącza.
+
+Przebiegi przyłączy należy ustalić zgodnie z warunkami przyłączenia wydanymi przez gestorów sieci.
+
+### 2.7. Obszar oddziaływania obiektu
+
+Obszar oddziaływania obiektu, określony zgodnie z art. 3 pkt 20 ustawy – Prawo budowlane, mieści się w całości
+w granicach działki nr 412/189.
+
+## 3. CHARAKTERYSTYKA BUDYNKU
+
+### 3.1. Funkcja i układ funkcjonalny
+
+Budynek przeznaczony jest na cele mieszkalne dla jednej rodziny. Wejście do budynku zaprojektowano od strony
+południowej, z zadaszonej werandy. Z wejścia prowadzi się do pokoju dziennego z holem, który stanowi centralną część
+układu funkcjonalnego i zapewnia dostęp do kuchni, łazienki oraz dwóch pokoi. Pomieszczenia są częściowo otwarte pod
+połać dachu: sufity skośne od ścian zewnętrznych do płatwi pośrednich, a pomiędzy płatwiami płaskie.
+
+| Nr | Pomieszczenie | Posadzka | Powierzchnia [m²] |
+|:---|:---|:---|---:|
+| 1.01 | Pokój dzienny z holem | deska drewniana | 21,73 |
+| 1.02 | Kuchnia | deska drewniana | 4,98 |
+| 1.03 | Łazienka | płytki gresowe | 3,80 |
+| 1.04 | Pokój 1 | deska drewniana | 8,32 |
+| 1.05 | Pokój 2 | deska drewniana | 8,35 |
+| | **Powierzchnia użytkowa razem** | | **47,18** |
+
+: Tabela 2. Zestawienie pomieszczeń
+
+### 3.2. Podstawowe parametry
 
 | Parametr | Wartość |
-|---|---|
-| Wymiary zewnętrzne | 9,29 × 6,54 m; weranda 6,22 × 2,24 m |
+|:---|:---|
+| Wymiary zewnętrzne budynku | 9,29 × 6,54 m |
+| Wymiary werandy | 6,22 × 2,24 m |
 | Powierzchnia zabudowy | 60,72 m² |
 | Powierzchnia użytkowa | 47,18 m² |
 | Kubatura brutto | 196,0 m³ |
-| Wysokość budynku (WT § 6) | 4,25 m |
-| Liczba kondygnacji | 1 nadziemna, bez podpiwniczenia |
-| Rzędna ±0,00 | 81,80 m n.p.m. (PL-EVRF2007-NH) — poziom posadzki parteru |
-| Dach | dwuspadowy, kąt nachylenia 16°; nad werandą dach poprzeczny 18,2° z koszami |
-| Rzędne dachu | okap +2,58, kalenica +3,65 |
+| Wysokość budynku | 4,25 m |
+| Liczba kondygnacji | 1 nadziemna |
+| Rzędna ±0,00 | 81,80 m n.p.m. |
+| Rzędna okapu / kalenicy | +2,58 m / +3,65 m |
+| Kąt nachylenia połaci dachowych | 16° (dach główny), 18,2° (dach nad werandą) |
+| Kategoria obiektu budowlanego | I |
 
-**Zestawienie pomieszczeń**
+: Tabela 3. Podstawowe parametry budynku
 
-| Nr | Pomieszczenie | Powierzchnia [m²] |
-|---|---|---|
-| 1.01 | Pokój dzienny z holem | 21,73 |
-| 1.02 | Kuchnia | 4,98 |
-| 1.03 | Łazienka | 3,80 |
-| 1.04 | Pokój 1 | 8,32 |
-| 1.05 | Pokój 2 | 8,35 |
-| | **Razem** | **47,18** |
+Wysokość budynku określono zgodnie z § 6 rozporządzenia w sprawie warunków technicznych, jakim powinny odpowiadać
+budynki i ich usytuowanie, jako odległość od poziomu terenu przy najniżej położonym wejściu do budynku do kalenicy
+dachu.
 
-## 5. Forma i funkcja
+### 3.3. Forma architektoniczna i wykończenie zewnętrzne
 
-Budynek parterowy na rzucie prostokąta, przekryty dachem dwuspadowym; od południa zadaszona weranda z dachem
-poprzecznym, połączonym z dachem głównym koszami. Wejście do budynku z werandy, do pokoju dziennego z holem, z którego
-dostępne są kuchnia, łazienka i dwa pokoje. Wnętrza pomieszczeń otwarte częściowo pod połać dachu — sufity skośne od
-ścian zewnętrznych do płatwi pośrednich, pomiędzy płatwiami płaskie.
+Budynek o zwartej bryle, na rzucie prostokąta, przekryty dachem dwuspadowym o kącie nachylenia połaci 16°, z kalenicą
+równoległą do dłuższego boku budynku. Od strony południowej do bryły przylega weranda, przekryta dachem dwuspadowym
+prostopadłym do dachu głównego i połączonym z nim koszami.
 
-Wykończenie zewnętrzne:
-- elewacje — deska modrzewiowa w układzie poziomym (szalówka), olejowana;
-- dach — dachówka ceramiczna płaska zakładkowa w kolorze czerwonym, okapy i spód dachu werandy z deskowania
-  olejowanego;
-- stolarka — drewniana, lakierowana w kolorze antracytowym; okna od wschodu i zachodu z okiennicami;
-- rynny i rury spustowe w kolorze grafitowym;
-- cokół — tynk mozaikowy grafitowy;
-- weranda — słupy i belki z drewna, pomost z desek modrzewiowych.
+Przyjęto następujące wykończenie zewnętrzne:
 
-## 6. Rozwiązania konstrukcyjne i materiałowe
+1) elewacje – deska modrzewiowa w układzie poziomym, olejowana;
+2) cokół – tynk mozaikowy w kolorze grafitowym;
+3) pokrycie dachu – dachówka ceramiczna płaska zakładkowa w kolorze czerwonym;
+4) okapy i spód dachu werandy – deskowanie olejowane;
+5) stolarka okienna i drzwiowa – drewniana, lakierowana w kolorze antracytowym; okna w ścianach wschodniej
+   i zachodniej wyposażone w okiennice;
+6) rynny i rury spustowe – w kolorze grafitowym;
+7) weranda – słupy i belki drewniane, pomost z desek modrzewiowych.
 
-| Element | Rozwiązanie |
-|---|---|
-| Posadowienie | płyta fundamentowa żelbetowa 20 cm (C25/30, B500SP), ocieplona od spodu XPS 2×10 cm, na zagęszczonej podsypce z pospółki 30 cm; izolacja krawędzi płyty XPS 10 cm, opaska przeciwmrozowa XPS 10 cm szerokości 0,70 m |
-| Ściany zewnętrzne | szkielet drewniany C24 — słupki 6×14 cm w rozstawie ≤ 0,625 m, poszycie usztywniające OSB/3 15 mm od wewnątrz; docieplenie płytą drzewnowłóknistą WF 160 mm od zewnątrz |
-| Ściana wewnętrzna nośna | szkielet 14×14 cm z poszyciem OSB/3, podpierająca płatwie dachu |
-| Ściany działowe | szkielet drewniany z wypełnieniem wełną mineralną, obustronnie boazeria |
-| Więźba dachowa | płatwiowo-kleszczowa: płatew kalenicowa 12×20 cm C24, płatwie pośrednie 20×24 cm z drewna klejonego GL28h, krokwie 8×20 cm C24 w rozstawie 0,89 m; słupki 14×14 cm w ścianach szczytowych i w ścianie nośnej |
-| Weranda | słupy 14×14 cm na stalowych podstawach, stopy fundamentowe 50×50 cm z trzonami 30×30 cm, poziom posadowienia −1,40; belka czołowa i murłaty 14×20 cm, płatwie 12×20 cm; pomost z desek na kontrlegarach i legarach |
-| Komin | systemowy stalowy dwuścienny Ø200 do pieca na drewno (koza), przejście przez dach w polu między krokwiami |
+Kolorystykę należy potwierdzić wzornikiem RAL lub NCS na etapie projektu budowlanego.
 
-Drewno konstrukcyjne klasy C24 i GL28h, zabezpieczone środkami ochrony drewna. Dolna krawędź drewna ścian znajduje się
-co najmniej 35 cm nad terenem, słupy werandy — na podstawach stalowych, 15 cm nad pomostem. Obciążenia przyjęto według PN-EN 1991 (ciężar
-pokrycia ok. 0,50 kN/m² połaci). Rozwiązanie posadowienia przyjęto z uwzględnieniem możliwego wysokiego poziomu wód
-gruntowych.
+## 4. ROZWIĄZANIA KONSTRUKCYJNO-MATERIAŁOWE
 
-## 7. Przegrody zewnętrzne
+### 4.1. Ustrój konstrukcyjny
 
-| Symbol | Przegroda | Układ warstw (od wewnątrz) | U [W/(m²·K)] |
-|---|---|---|---|
-| SZ1 | Ściana zewnętrzna, gr. 40,3 cm | boazeria 20 mm, ruszt instalacyjny 25 mm, OSB/3 15 mm, słupki 6×14 + wełna mineralna 14 cm, płyta WF 160 mm, pustka wentylowana 25 mm, deska elewacyjna 18 mm | 0,16 |
-| DSP1 | Dach nad częścią mieszkalną | boazeria, ruszt, folia PE, krokwie 8×20 + wełna mineralna 20 cm, płyta WF 80 mm (pokrycie wstępne), membrana, kontrłaty i łaty, dachówka | 0,15 |
-| POD-0 | Podłoga na gruncie | deska podłogowa 15 mm (łazienka — płytki), jastrych 5 cm z ogrzewaniem podłogowym, EPS 3 cm, płyta ŻB 20 cm, folia PE, XPS 2×10 cm, pospółka 30 cm | 0,12 |
+Budynek zaprojektowano w konstrukcji szkieletowej drewnianej. Obciążenia z dachu przenoszone są przez krokwie na
+płatwie, a za pośrednictwem słupków w ścianach szczytowych i w ścianie wewnętrznej nośnej na płytę fundamentową.
+Sztywność przestrzenną budynku zapewniają tarcze ścian wykonane z płyt OSB/3.
 
-Stolarka okienna drewniana trzyszybowa, U_w = 0,68–0,82 W/(m²·K); drzwi zewnętrzne drewniane ocieplone,
-U_D = 1,0 W/(m²·K). Szczegółowe zestawienie warstw i obliczenia — część III.
+### 4.2. Posadowienie
 
-## 8. Instalacje
+Budynek posadowiono na płycie fundamentowej żelbetowej grubości 20 cm z betonu C25/30, zbrojonej stalą B500SP,
+ocieplonej od spodu dwiema warstwami polistyrenu ekstrudowanego XPS grubości 10 cm każda, ułożonej na zagęszczonej
+podsypce z pospółki grubości 30 cm. Krawędź płyty ocieplono płytami XPS grubości 10 cm, a wokół budynku
+zaprojektowano poziomą izolację przeciwmrozową z płyt XPS grubości 10 cm i szerokości 0,70 m.
 
-| Instalacja | Rozwiązanie |
-|---|---|
-| Ogrzewanie | pompa ciepła powietrze–woda (czynnik R290), ogrzewanie podłogowe; piec na drewno (koza) jako źródło uzupełniające |
-| Ciepła woda użytkowa | z pompy ciepła, zasobnik 150 l |
-| Wentylacja | mechaniczna nawiewno-wywiewna z odzyskiem ciepła (rekuperator ok. 200 m³/h) |
-| Instalacja fotowoltaiczna | 6 modułów × 430 Wp = 2,58 kWp |
-| Woda | z sieci wodociągowej — przyłącze z drogi 412/7 |
-| Ścieki bytowe | do szczelnego zbiornika bezodpływowego |
-| Wody opadowe | na teren własny działki — niecki chłonne |
-| Energia elektryczna | z sieci nN — przyłącze kablowe z istniejącego złącza |
+Rozwiązanie posadowienia przyjęto z uwzględnieniem możliwości występowania wysokiego poziomu wód gruntowych. Warunki
+gruntowo-wodne należy określić w dokumentacji geotechnicznej, a przyjęte rozwiązanie zweryfikować w projekcie
+budowlanym.
 
-## 9. Charakterystyka energetyczna
+### 4.3. Ściany
 
-| Wielkość | Wartość | Wymaganie |
-|---|---|---|
-| Powierzchnia o regulowanej temperaturze A_f | 47,18 m² | — |
-| Projektowe obciążenie cieplne Φ_HL (θ_e = −18 °C) | 1,62 kW | — |
-| Wskaźnik EU / EK | 63,6 / 39,7 kWh/(m²·rok) | — |
-| Wskaźnik EP | 60,5 kWh/(m²·rok) | ≤ 70 |
-| Udział odnawialnych źródeł energii | 72 % | — |
+Ściany zewnętrzne o grubości 40,3 cm zaprojektowano w konstrukcji szkieletowej z drewna klasy C24, ze słupkami
+o przekroju 6×14 cm w rozstawie nie większym niż 62,5 cm. Szkielet poszyto od strony wewnętrznej płytą OSB/3
+grubości 15 mm, a od strony zewnętrznej docieplono płytą drzewnowłóknistą grubości 160 mm.
 
-Przegrody spełniają wymagania izolacyjności cieplnej warunków technicznych (Dz.U. 2026 poz. 1579); odwołania do
-paragrafów WT na rysunkach podano według numeracji rozporządzenia stosowanego na podstawie art. 102a Prawa
-budowlanego. Kondensacja międzywarstwowa w przegrodach nie występuje.
+Ścianę wewnętrzną nośną, podpierającą płatwie dachu, zaprojektowano w konstrukcji szkieletowej ze słupami
+o przekroju 14×14 cm i poszyciem z płyt OSB/3. Ścianki działowe wykonuje się na stelażu drewnianym z wypełnieniem
+wełną mineralną akustyczną, obłożone obustronnie boazerią.
 
-## 10. Dalsze opracowania
+### 4.4. Konstrukcja dachu
 
-Na podstawie koncepcji należy opracować projekt budowlany. Do jego wykonania niezbędne są:
-1. dokumentacja badań podłoża gruntowego i opinia geotechniczna, z określeniem poziomu wód gruntowych;
-2. mapa do celów projektowych opatrzona klauzulą urzędową lub oświadczeniem geodety;
-3. warunki przyłączenia do sieci elektroenergetycznej i wodociągowej;
-4. potwierdzenie dostępu do drogi publicznej przez drogę wewnętrzną 412/7.
+Więźbę dachową zaprojektowano jako płatwiowo-kleszczową. Płatew kalenicową o przekroju 12×20 cm wykonuje się
+z drewna klasy C24, a płatwie pośrednie o przekroju 20×24 cm z drewna klejonego warstwowo klasy GL28h. Krokwie
+o przekroju 8×20 cm z drewna klasy C24 rozmieszczono w rozstawie 0,89 m. Płatwie oparto na słupkach o przekroju
+14×14 cm w ścianach szczytowych i w ścianie wewnętrznej nośnej.
 
-Dobór wyrobów (stolarka, pompa ciepła, rekuperator, płyty drzewnowłókniste, dachówka) oraz rozwiązania szczegółowe
-konstrukcji, połączeń i detali — w projekcie budowlanym i technicznym.
+### 4.5. Weranda
+
+Konstrukcję werandy stanowią słupy o przekroju 14×14 cm, osadzone na stalowych podstawach, oparte na stopach
+fundamentowych o wymiarach 50×50 cm z trzonami 30×30 cm, posadowionych na głębokości 1,40 m poniżej poziomu
+posadzki parteru. Słupy podpierają belkę czołową i murłaty o przekroju 14×20 cm oraz płatwie o przekroju 12×20 cm.
+Pomost werandy wykonuje się z desek modrzewiowych na legarach i kontrlegarach.
+
+### 4.6. Komin
+
+Dla pieca na paliwo stałe projektuje się systemowy komin stalowy dwuścienny o średnicy 200 mm, wyprowadzony przez
+połać dachu w polu między krokwiami.
+
+### 4.7. Zabezpieczenie elementów drewnianych
+
+Elementy drewniane należy zabezpieczyć środkami ochrony drewna przed korozją biologiczną. Dolna krawędź elementów
+drewnianych ścian znajduje się nie niżej niż 35 cm nad poziomem terenu, a słupy werandy oparto na podstawach
+stalowych 15 cm nad poziomem pomostu.
+
+Obciążenia przyjęto zgodnie z normami PN-EN 1991. Obliczenia statyczne i wymiarowanie elementów konstrukcji należy
+wykonać w projekcie budowlanym.
+
+## 5. PRZEGRODY ZEWNĘTRZNE I STOLARKA
+
+| Symbol | Przegroda | Układ warstw od strony wewnętrznej | U [W/(m²·K)] | U~max~ [W/(m²·K)] |
+|:---|:---|:---|---:|---:|
+| SZ1 | Ściana zewnętrzna | boazeria 20 mm, ruszt instalacyjny 25 mm, OSB/3 15 mm, szkielet drewniany z wełną mineralną 140 mm, płyta drzewnowłóknista 160 mm, pustka wentylowana 25 mm, deska elewacyjna 18 mm | 0,16 | 0,20 |
+| DSP1 | Dach | boazeria, ruszt, folia paroizolacyjna, krokwie z wełną mineralną 200 mm, płyta drzewnowłóknista 80 mm, membrana wysokoparoprzepuszczalna, kontrłaty i łaty, dachówka ceramiczna | 0,15 | 0,15 |
+| POD-0 | Podłoga na gruncie | deska podłogowa 15 mm, jastrych z ogrzewaniem podłogowym 50 mm, EPS 30 mm, płyta żelbetowa 200 mm, folia PE, XPS 200 mm, pospółka 300 mm | 0,12 | 0,30 |
+
+: Tabela 4. Przegrody zewnętrzne
+
+Stolarkę okienną zaprojektowano jako drewnianą, z oszkleniem trzyszybowym, o współczynniku przenikania ciepła
+U~w~ od 0,68 do 0,82 W/(m²·K). Drzwi zewnętrzne drewniane ocieplone o współczynniku U~D~ = 1,0 W/(m²·K).
+
+Przegrody zewnętrzne spełniają wymagania izolacyjności cieplnej określone w przepisach techniczno-budowlanych.
+W przegrodach nie występuje kondensacja międzywarstwowa pary wodnej. Obliczenia zawiera załącznik nr 1.
+
+## 6. INSTALACJE
+
+### 6.1. Ogrzewanie i przygotowanie ciepłej wody użytkowej
+
+Źródłem ciepła jest pompa ciepła typu powietrze–woda z czynnikiem chłodniczym R290, z jednostką zewnętrzną
+ustawioną przy ścianie północnej budynku. Ogrzewanie pomieszczeń projektuje się jako podłogowe. Ciepła woda
+użytkowa przygotowywana jest w zasobniku o pojemności 150 l, zasilanym z pompy ciepła. Uzupełniającym źródłem ciepła
+jest piec na paliwo stałe.
+
+### 6.2. Wentylacja
+
+Projektuje się wentylację mechaniczną nawiewno-wywiewną z odzyskiem ciepła, z rekuperatorem o wydajności
+nominalnej 200 m³/h. Powietrze nawiewane jest do pokoi, a usuwane z kuchni i łazienki.
+
+### 6.3. Instalacja fotowoltaiczna
+
+Na połaci dachu projektuje się instalację fotowoltaiczną złożoną z 6 modułów o mocy 430 Wp, o łącznej mocy 2,58 kWp.
+
+### 6.4. Instalacje wodociągowa, kanalizacyjna i elektryczna
+
+Instalację wodociągową zasila się z przyłącza wodociągowego. Ścieki bytowe odprowadza się do szczelnego zbiornika
+bezodpływowego. Instalację elektryczną zasila się z przyłącza kablowego niskiego napięcia. Projekty instalacji należy
+opracować w ramach projektu technicznego.
+
+## 7. CHARAKTERYSTYKA ENERGETYCZNA
+
+| Wielkość | Wartość |
+|:---|---:|
+| Powierzchnia o regulowanej temperaturze powietrza A~f~ | 47,18 m² |
+| Projektowe obciążenie cieplne budynku | 1,62 kW |
+| Wskaźnik rocznego zapotrzebowania na energię użytkową EU | 63,6 kWh/(m²·rok) |
+| Wskaźnik rocznego zapotrzebowania na energię końcową EK | 39,7 kWh/(m²·rok) |
+| Wskaźnik rocznego zapotrzebowania na nieodnawialną energię pierwotną EP | 60,5 kWh/(m²·rok) |
+| Wartość graniczna wskaźnika EP | 70,0 kWh/(m²·rok) |
+| Udział odnawialnych źródeł energii w rocznym zapotrzebowaniu na energię końcową | 72% |
+
+: Tabela 5. Charakterystyka energetyczna budynku
+
+Budynek spełnia wymagania dotyczące oszczędności energii i izolacyjności cieplnej określone w rozporządzeniu
+w sprawie warunków technicznych, jakim powinny odpowiadać budynki i ich usytuowanie (Dz.U. 2026 poz. 1579).
+
+## 8. UWAGI KOŃCOWE
+
+1) Rysunki należy rozpatrywać łącznie z częścią opisową.
+2) Przed przystąpieniem do opracowania projektu budowlanego należy uzyskać:
+   a) dokumentację badań podłoża gruntowego wraz z opinią geotechniczną, z określeniem poziomu wód gruntowych;
+   b) mapę do celów projektowych opatrzoną klauzulą urzędową lub oświadczeniem geodety;
+   c) warunki przyłączenia do sieci elektroenergetycznej i wodociągowej;
+   d) dokument potwierdzający dostęp działki do drogi publicznej przez drogę wewnętrzną na działce nr 412/7.
+3) Dobór wyrobów budowlanych oraz rozwiązania szczegółowe konstrukcji, połączeń i detali należy określić w projekcie
+   budowlanym i projekcie technicznym.
+4) Numery paragrafów warunków technicznych przywołane na rysunkach odnoszą się do rozporządzenia w brzmieniu
+   stosowanym na podstawie art. 102a ustawy – Prawo budowlane.
+5) Zmiana rozwiązań przyjętych w koncepcji wymaga uzgodnienia z autorem opracowania.

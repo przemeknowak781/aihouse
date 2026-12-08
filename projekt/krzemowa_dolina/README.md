@@ -80,17 +80,20 @@ Wersja 0.2 (2026-12-07, po weryfikacji konstrukcyjnej) wprowadziła:
 - poprawki werandy.
 
 ## Wyniki
-* **`opracowanie/Dom_w_Krzemowej_Dolinie_koncepcja.pdf`** — opracowanie do przekazania (23 strony, zakładki, klikalny
-  spis treści):
-  1. strona tytułowa i spis treści;
-  2. część I — opis techniczny (`opracowanie/opis_opracowania.md`);
-  3. część II — rysunki KD-PZT-01…03 i KD-AR-01…09 w formatach oryginalnych, z wykazem;
-  4. część III — fizyka budowli i charakterystyka energetyczna, składana z modelu i `energia/wyniki.json`.
+* **`opracowanie/Dom_w_Krzemowej_Dolinie_koncepcja.pdf`** — opracowanie do przekazania (26 stron, zakładki, klikalny
+  spis zawartości) w układzie dokumentacji projektowej:
+  1. strona tytułowa z metryką (zamierzenie, lokalizacja, kategoria, stadium) i pustą tabelą podpisów; spis zawartości;
+  2. I. część opisowa (`opracowanie/opis_opracowania.md`) — rozdziały 1–8, tabele numerowane, wyliczenia „1)”;
+  3. II. część rysunkowa — wykaz rysunków i arkusze KD-PZT-01…03, KD-AR-01…09 w formatach oryginalnych;
+  4. III. załączniki — załącznik nr 1: obliczenia z zakresu fizyki budowli i charakterystyki energetycznej, składane
+     z modelu i `energia/wyniki.json` (wykres bilansu rysowany czarno-biało z `EP_miesiecznie`).
 
-  Bez materiałów roboczych (weryfikacja konstrukcyjna, audyt, korekty zostają w repozytorium), bez odwołań do plików
-  i identyfikatorów ustaleń; pola bez danych (inwestor, pracownia, projektanci) są puste. Arkusze generuje się
-  w trybie `wspolne.wydanie: true` (`arkusze.yaml`, `arkusze_pzt.yaml`): bez notki o źródle, kodów materiałów
-  i kolorów hex w legendach, jedna rewizja „0 — wydanie”.
+  Skład: A4, Liberation Sans 10 pt, tekst justowany, margines na oprawę 25 mm, nagłówek stron, numeracja
+  „Strona X z Y” (bez strony tytułowej i arkuszy rysunkowych), twarde spacje (liczba–jednostka, „=”, jednoliterowe
+  spójniki). Bez materiałów roboczych (weryfikacja konstrukcyjna, audyt, korekty zostają w repozytorium), bez odwołań
+  do plików i identyfikatorów ustaleń; pola bez danych (inwestor, jednostka projektowa, projektanci) są puste.
+  Arkusze generuje się w trybie `wspolne.wydanie: true` (`arkusze.yaml`, `arkusze_pzt.yaml`): bez notki o źródle,
+  kodów materiałów i kolorów hex w legendach, jedna rewizja „0 — wydanie”.
 * **`rysunki/`** — 9 arkuszy (DXF, PDF, PNG; wydanie — rewizja 0) i `tom_widoki.pdf` ze spisem rysunków:
   * KD-AR-01…08: rzut parteru, rzut dachu, przekroje A-A i B-B, 4 elewacje (1:50);
   * KD-AR-09: wizualizacje — 3 widoki fotorealistyczne i aksonometria rozwarstwiona.
