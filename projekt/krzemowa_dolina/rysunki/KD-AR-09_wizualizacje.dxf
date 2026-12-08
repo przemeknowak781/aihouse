@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461383.1925
+2461383.601597222
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461383.1925
+2461383.601597222
   9
 $TDUUPDATE
  40
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-1AA
+1A1
   9
 $SURFTAB1
  70
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{FD1419BA-B821-4DA8-A360-C829F4D0E425}
+{D93D7BE5-E481-4AF0-8C33-67F3BBC972E1}
   9
 $VERSIONGUID
   2
-{04E23DAA-FB1A-467A-A012-A4EA7AFB929A}
+{A733B0EC-8146-444B-A645-1E07365D596A}
   9
 $EXTNAMES
 290
@@ -5377,7 +5377,7 @@ AcAecLayerStandard
   0
 APPID
   5
-1A7
+19E
 330
 3
 100
@@ -5391,7 +5391,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-1A8
+19F
 330
 3
 100
@@ -5701,7 +5701,7 @@ ENTITIES
   0
 IMAGE
   5
-194
+18B
 330
 17
 100
@@ -5735,7 +5735,7 @@ AcDbRasterImage
  23
 1500.0
 340
-193
+18A
  70
 3
 280
@@ -5747,25 +5747,225 @@ AcDbRasterImage
 283
 0
 360
+18C
+ 71
+1
+ 91
+2
+ 14
+-0.5
+ 24
+-0.5
+ 14
+2399.5
+ 24
+1499.5
+290
+0
+  0
+LWPOLYLINE
+  5
+18D
+330
+17
+100
+AcDbEntity
+  8
+A-OBRAZY
+370
+35
+ 48
+0.05
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+0.0
+ 20
+0.0
+ 10
+13.5
+ 20
+0.0
+ 10
+13.5
+ 20
+8.4375
+ 10
+0.0
+ 20
+8.4375
+  0
+IMAGE
+  5
+190
+330
+17
+100
+AcDbEntity
+  8
+A-OBRAZY
+100
+AcDbRasterImage
+ 90
+0
+ 10
+33.5
+ 20
+0.0
+ 30
+0.0
+ 11
+0.005625
+ 21
+0.0
+ 31
+0.0
+ 12
+3.444319122601931e-19
+ 22
+0.005625
+ 32
+0.0
+ 13
+2400.0
+ 23
+1500.0
+340
+18F
+ 70
+3
+280
+0
+281
+50
+282
+50
+283
+0
+360
+191
+ 71
+1
+ 91
+2
+ 14
+-0.5
+ 24
+-0.5
+ 14
+2399.5
+ 24
+1499.5
+290
+0
+  0
+LWPOLYLINE
+  5
+192
+330
+17
+100
+AcDbEntity
+  8
+A-OBRAZY
+370
+35
+ 48
+0.05
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+33.5
+ 20
+0.0
+ 10
+47.0
+ 20
+0.0
+ 10
+47.0
+ 20
+8.4375
+ 10
+33.5
+ 20
+8.4375
+  0
+IMAGE
+  5
 195
- 71
-1
- 91
-2
- 14
--0.5
- 24
--0.5
- 14
-2399.5
- 24
-1499.5
-290
+330
+17
+100
+AcDbEntity
+  8
+A-OBRAZY
+100
+AcDbRasterImage
+ 90
 0
-  0
-LWPOLYLINE
-  5
+ 10
+67.0
+ 20
+0.0
+ 30
+0.0
+ 11
+0.005625
+ 21
+0.0
+ 31
+0.0
+ 12
+3.444319122601931e-19
+ 22
+0.005625
+ 32
+0.0
+ 13
+2400.0
+ 23
+1500.0
+340
+194
+ 70
+3
+280
+0
+281
+50
+282
+50
+283
+0
+360
 196
+ 71
+1
+ 91
+2
+ 14
+-0.5
+ 24
+-0.5
+ 14
+2399.5
+ 24
+1499.5
+290
+0
+  0
+LWPOLYLINE
+  5
+197
 330
 17
 100
@@ -5783,225 +5983,25 @@ AcDbPolyline
  70
 1
  10
-0.0
+67.0
  20
 0.0
  10
-13.5
+80.5
  20
 0.0
  10
-13.5
+80.5
  20
 8.4375
  10
-0.0
+67.0
  20
 8.4375
   0
 IMAGE
   5
-199
-330
-17
-100
-AcDbEntity
-  8
-A-OBRAZY
-100
-AcDbRasterImage
- 90
-0
- 10
-33.5
- 20
-0.0
- 30
-0.0
- 11
-0.005625
- 21
-0.0
- 31
-0.0
- 12
-3.444319122601931e-19
- 22
-0.005625
- 32
-0.0
- 13
-2400.0
- 23
-1500.0
-340
-198
- 70
-3
-280
-0
-281
-50
-282
-50
-283
-0
-360
 19A
- 71
-1
- 91
-2
- 14
--0.5
- 24
--0.5
- 14
-2399.5
- 24
-1499.5
-290
-0
-  0
-LWPOLYLINE
-  5
-19B
-330
-17
-100
-AcDbEntity
-  8
-A-OBRAZY
-370
-35
- 48
-0.05
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-33.5
- 20
-0.0
- 10
-47.0
- 20
-0.0
- 10
-47.0
- 20
-8.4375
- 10
-33.5
- 20
-8.4375
-  0
-IMAGE
-  5
-19E
-330
-17
-100
-AcDbEntity
-  8
-A-OBRAZY
-100
-AcDbRasterImage
- 90
-0
- 10
-67.0
- 20
-0.0
- 30
-0.0
- 11
-0.005625
- 21
-0.0
- 31
-0.0
- 12
-3.444319122601931e-19
- 22
-0.005625
- 32
-0.0
- 13
-2400.0
- 23
-1500.0
-340
-19D
- 70
-3
-280
-0
-281
-50
-282
-50
-283
-0
-360
-19F
- 71
-1
- 91
-2
- 14
--0.5
- 24
--0.5
- 14
-2399.5
- 24
-1499.5
-290
-0
-  0
-LWPOLYLINE
-  5
-1A0
-330
-17
-100
-AcDbEntity
-  8
-A-OBRAZY
-370
-35
- 48
-0.05
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-67.0
- 20
-0.0
- 10
-80.5
- 20
-0.0
- 10
-80.5
- 20
-8.4375
- 10
-67.0
- 20
-8.4375
-  0
-IMAGE
-  5
-1A3
 330
 17
 100
@@ -6035,7 +6035,7 @@ AcDbRasterImage
  23
 1125.0
 340
-1A2
+199
  70
 3
 280
@@ -6047,7 +6047,7 @@ AcDbRasterImage
 283
 0
 360
-1A4
+19B
  71
 1
  91
@@ -6065,7 +6065,7 @@ AcDbRasterImage
   0
 LWPOLYLINE
   5
-1A5
+19C
 330
 17
 100
@@ -11633,74 +11633,6 @@ R-TABLICZKA
 100
 AcDbText
  10
-421.2
- 20
-96.1
- 30
-0.0
- 40
-2.5
-  1
-PRACOWNIA PROJEKTOWA — nazwa do uzupełnienia
-  7
-PL_ARIAL_B
- 11
-421.2
- 21
-96.1
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-154
-330
-1B
-100
-AcDbEntity
- 67
-1
-  8
-R-TABLICZKA
-100
-AcDbText
- 10
-421.2
- 20
-92.4
- 30
-0.0
- 40
-1.8
-  1
-adres pracowni do uzupełnienia
-  7
-PL_ARIAL
- 11
-421.2
- 21
-92.4
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-155
-330
-1B
-100
-AcDbEntity
- 67
-1
-  8
-R-TABLICZKA
-100
-AcDbText
- 10
 531.2
  20
 100.0
@@ -11723,7 +11655,7 @@ AcDbText
   0
 TEXT
   5
-156
+154
 330
 1B
 100
@@ -11757,7 +11689,7 @@ AcDbText
   0
 TEXT
   5
-157
+155
 330
 1B
 100
@@ -11791,7 +11723,7 @@ AcDbText
   0
 TEXT
   5
-158
+156
 330
 1B
 100
@@ -11825,7 +11757,7 @@ AcDbText
   0
 TEXT
   5
-159
+157
 330
 1B
 100
@@ -11859,41 +11791,7 @@ AcDbText
   0
 TEXT
   5
-15A
-330
-1B
-100
-AcDbEntity
- 67
-1
-  8
-R-TABLICZKA
-100
-AcDbText
- 10
-421.2
- 20
-84.44999999999999
- 30
-0.0
- 40
-2.5
-  1
-(do uzupełnienia)
-  7
-PL_ARIAL
- 11
-421.2
- 21
-84.44999999999999
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-15B
+158
 330
 1B
 100
@@ -11927,7 +11825,7 @@ AcDbText
   0
 TEXT
   5
-15C
+159
 330
 1B
 100
@@ -11961,7 +11859,7 @@ AcDbText
   0
 TEXT
   5
-15D
+15A
 330
 1B
 100
@@ -11995,7 +11893,7 @@ AcDbText
   0
 TEXT
   5
-15E
+15B
 330
 1B
 100
@@ -12029,7 +11927,7 @@ AcDbText
   0
 TEXT
   5
-15F
+15C
 330
 1B
 100
@@ -12063,7 +11961,7 @@ AcDbText
   0
 TEXT
   5
-160
+15D
 330
 1B
 100
@@ -12097,7 +11995,7 @@ AcDbText
   0
 TEXT
   5
-161
+15E
 330
 1B
 100
@@ -12131,7 +12029,7 @@ AcDbText
   0
 TEXT
   5
-162
+15F
 330
 1B
 100
@@ -12165,7 +12063,7 @@ AcDbText
   0
 TEXT
   5
-163
+160
 330
 1B
 100
@@ -12199,7 +12097,7 @@ AcDbText
   0
 TEXT
   5
-164
+161
 330
 1B
 100
@@ -12233,7 +12131,7 @@ AcDbText
   0
 TEXT
   5
-165
+162
 330
 1B
 100
@@ -12267,7 +12165,7 @@ AcDbText
   0
 TEXT
   5
-166
+163
 330
 1B
 100
@@ -12301,75 +12199,7 @@ AcDbText
   0
 TEXT
   5
-167
-330
-1B
-100
-AcDbEntity
- 67
-1
-  8
-R-TABLICZKA
-100
-AcDbText
- 10
-448.2
- 20
-54.25
- 30
-0.0
- 40
-2.5
-  1
-[DO UZUPEŁNIENIA]
-  7
-PL_ARIAL
- 11
-448.2
- 21
-54.25
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-168
-330
-1B
-100
-AcDbEntity
- 67
-1
-  8
-R-TABLICZKA
-100
-AcDbText
- 10
-491.2
- 20
-54.6
- 30
-0.0
- 40
-1.8
-  1
-[DO UZUPEŁNIENIA]
-  7
-PL_ARIAL
- 11
-491.2
- 21
-54.6
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-169
+164
 330
 1B
 100
@@ -12403,75 +12233,7 @@ AcDbText
   0
 TEXT
   5
-16A
-330
-1B
-100
-AcDbEntity
- 67
-1
-  8
-R-TABLICZKA
-100
-AcDbText
- 10
-448.2
- 20
-47.25
- 30
-0.0
- 40
-2.5
-  1
-[DO UZUPEŁNIENIA]
-  7
-PL_ARIAL
- 11
-448.2
- 21
-47.25
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-16B
-330
-1B
-100
-AcDbEntity
- 67
-1
-  8
-R-TABLICZKA
-100
-AcDbText
- 10
-491.2
- 20
-47.6
- 30
-0.0
- 40
-1.8
-  1
-[DO UZUPEŁNIENIA]
-  7
-PL_ARIAL
- 11
-491.2
- 21
-47.6
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-16C
+165
 330
 1B
 100
@@ -12505,7 +12267,7 @@ AcDbText
   0
 TEXT
   5
-16D
+166
 330
 1B
 100
@@ -12539,7 +12301,7 @@ AcDbText
   0
 TEXT
   5
-16E
+167
 330
 1B
 100
@@ -12573,7 +12335,7 @@ AcDbText
   0
 TEXT
   5
-16F
+168
 330
 1B
 100
@@ -12607,75 +12369,7 @@ AcDbText
   0
 TEXT
   5
-170
-330
-1B
-100
-AcDbEntity
- 67
-1
-  8
-R-TABLICZKA
-100
-AcDbText
- 10
-448.2
- 20
-33.25
- 30
-0.0
- 40
-2.5
-  1
-[DO UZUPEŁNIENIA]
-  7
-PL_ARIAL
- 11
-448.2
- 21
-33.25
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-171
-330
-1B
-100
-AcDbEntity
- 67
-1
-  8
-R-TABLICZKA
-100
-AcDbText
- 10
-491.2
- 20
-33.6
- 30
-0.0
- 40
-1.8
-  1
-[DO UZUPEŁNIENIA]
-  7
-PL_ARIAL
- 11
-491.2
- 21
-33.6
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-172
+169
 330
 1B
 100
@@ -12709,7 +12403,7 @@ AcDbText
   0
 TEXT
   5
-173
+16A
 330
 1B
 100
@@ -12743,7 +12437,7 @@ AcDbText
   0
 TEXT
   5
-174
+16B
 330
 1B
 100
@@ -12777,7 +12471,7 @@ AcDbText
   0
 TEXT
   5
-175
+16C
 330
 1B
 100
@@ -12811,7 +12505,7 @@ AcDbText
   0
 TEXT
   5
-176
+16D
 330
 1B
 100
@@ -12845,7 +12539,7 @@ AcDbText
   0
 TEXT
   5
-177
+16E
 330
 1B
 100
@@ -12879,7 +12573,7 @@ AcDbText
   0
 TEXT
   5
-178
+16F
 330
 1B
 100
@@ -12913,7 +12607,7 @@ AcDbText
   0
 TEXT
   5
-179
+170
 330
 1B
 100
@@ -12947,7 +12641,7 @@ AcDbText
   0
 TEXT
   5
-17A
+171
 330
 1B
 100
@@ -12981,7 +12675,7 @@ AcDbText
   0
 TEXT
   5
-17B
+172
 330
 1B
 100
@@ -13015,7 +12709,7 @@ AcDbText
   0
 TEXT
   5
-17C
+173
 330
 1B
 100
@@ -13049,7 +12743,7 @@ AcDbText
   0
 TEXT
   5
-17D
+174
 330
 1B
 100
@@ -13083,7 +12777,7 @@ AcDbText
   0
 TEXT
   5
-17E
+175
 330
 1B
 100
@@ -13117,7 +12811,7 @@ AcDbText
   0
 TEXT
   5
-17F
+176
 330
 1B
 100
@@ -13151,7 +12845,7 @@ AcDbText
   0
 TEXT
   5
-180
+177
 330
 1B
 100
@@ -13185,7 +12879,7 @@ AcDbText
   0
 TEXT
   5
-181
+178
 330
 1B
 100
@@ -13219,7 +12913,7 @@ AcDbText
   0
 TEXT
   5
-182
+179
 330
 1B
 100
@@ -13253,7 +12947,7 @@ AcDbText
   0
 TEXT
   5
-183
+17A
 330
 1B
 100
@@ -13287,7 +12981,7 @@ AcDbText
   0
 TEXT
   5
-184
+17B
 330
 1B
 100
@@ -13321,7 +13015,7 @@ AcDbText
   0
 TEXT
   5
-185
+17C
 330
 1B
 100
@@ -13355,7 +13049,7 @@ AcDbText
   0
 TEXT
   5
-186
+17D
 330
 1B
 100
@@ -13389,7 +13083,7 @@ AcDbText
   0
 TEXT
   5
-187
+17E
 330
 1B
 100
@@ -13423,7 +13117,7 @@ AcDbText
   0
 TEXT
   5
-188
+17F
 330
 1B
 100
@@ -13457,7 +13151,7 @@ AcDbText
   0
 TEXT
   5
-189
+180
 330
 1B
 100
@@ -13491,7 +13185,7 @@ AcDbText
   0
 TEXT
   5
-18A
+181
 330
 1B
 100
@@ -13525,7 +13219,7 @@ AcDbText
   0
 TEXT
   5
-18B
+182
 330
 1B
 100
@@ -13559,7 +13253,7 @@ AcDbText
   0
 TEXT
   5
-18C
+183
 330
 1B
 100
@@ -13593,7 +13287,7 @@ AcDbText
   0
 TEXT
   5
-18D
+184
 330
 1B
 100
@@ -13627,7 +13321,7 @@ AcDbText
   0
 TEXT
   5
-18E
+185
 330
 1B
 100
@@ -13661,7 +13355,7 @@ AcDbText
   0
 TEXT
   5
-18F
+186
 330
 1B
 100
@@ -13695,7 +13389,7 @@ AcDbText
   0
 TEXT
   5
-190
+187
 330
 1B
 100
@@ -13729,7 +13423,7 @@ AcDbText
   0
 VIEWPORT
   5
-197
+18E
 330
 1B
 100
@@ -13833,7 +13527,7 @@ AcDbViewport
   0
 VIEWPORT
   5
-19C
+193
 330
 1B
 100
@@ -13937,7 +13631,7 @@ AcDbViewport
   0
 VIEWPORT
   5
-1A1
+198
 330
 1B
 100
@@ -14041,7 +13735,7 @@ AcDbViewport
   0
 VIEWPORT
   5
-1A6
+19D
 330
 1B
 100
@@ -14209,11 +13903,11 @@ EZDXF_META
   3
 ACAD_IMAGE_VARS
 350
-191
+188
   3
 ACAD_IMAGE_DICT
 350
-192
+189
   0
 DICTIONARY
   5
@@ -15145,7 +14839,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-1A9
+1A0
   0
 DICTIONARYVAR
   5
@@ -15157,11 +14851,11 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-08T04:37:12.088914+00:00
+1.4.5 @ 2026-12-08T14:26:18.348425+00:00
   0
 RASTERVARIABLES
   5
-191
+188
 102
 {ACAD_REACTORS
 330
@@ -15183,7 +14877,7 @@ AcDbRasterVariables
   0
 DICTIONARY
   5
-192
+189
 330
 A
 100
@@ -15193,33 +14887,33 @@ AcDbDictionary
   3
 ../wizualizacja/wiz_01_ogrod_SW_wieczor.jpg
 350
-193
+18A
   3
 ../wizualizacja/wiz_02_weranda.jpg
 350
-198
+18F
   3
 ../wizualizacja/wiz_03_dron_SE.jpg
 350
-19D
+194
   3
 ../model_3D/rendery/e_aksonometria_rozwarstwiona.png
 350
-1A2
+199
   0
 IMAGEDEF
   5
-193
+18A
 102
 {ACAD_REACTORS
 330
-192
+189
 330
-195
+18C
 102
 }
 330
-192
+189
 100
 AcDbRasterImageDef
  90
@@ -15241,29 +14935,29 @@ AcDbRasterImageDef
   0
 IMAGEDEF_REACTOR
   5
-195
+18C
 330
-194
+18B
 100
 AcDbRasterImageDefReactor
  90
 2
 330
-194
+18B
   0
 IMAGEDEF
   5
-198
+18F
 102
 {ACAD_REACTORS
 330
-192
+189
 330
-19A
+191
 102
 }
 330
-192
+189
 100
 AcDbRasterImageDef
  90
@@ -15285,29 +14979,29 @@ AcDbRasterImageDef
   0
 IMAGEDEF_REACTOR
   5
-19A
+191
 330
-199
+190
 100
 AcDbRasterImageDefReactor
  90
 2
 330
-199
+190
   0
 IMAGEDEF
   5
-19D
+194
 102
 {ACAD_REACTORS
 330
-192
+189
 330
-19F
+196
 102
 }
 330
-192
+189
 100
 AcDbRasterImageDef
  90
@@ -15329,29 +15023,29 @@ AcDbRasterImageDef
   0
 IMAGEDEF_REACTOR
   5
-19F
+196
 330
-19E
+195
 100
 AcDbRasterImageDefReactor
  90
 2
 330
-19E
+195
   0
 IMAGEDEF
   5
-1A2
+199
 102
 {ACAD_REACTORS
 330
-192
+189
 330
-1A4
+19B
 102
 }
 330
-192
+189
 100
 AcDbRasterImageDef
  90
@@ -15373,19 +15067,19 @@ AcDbRasterImageDef
   0
 IMAGEDEF_REACTOR
   5
-1A4
+19B
 330
-1A3
+19A
 100
 AcDbRasterImageDefReactor
  90
 2
 330
-1A3
+19A
   0
 DICTIONARYVAR
   5
-1A9
+1A0
 330
 2D
 100
@@ -15393,7 +15087,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-08T04:37:12.104837+00:00
+1.4.5 @ 2026-12-08T14:26:18.374838+00:00
   0
 ENDSEC
   0

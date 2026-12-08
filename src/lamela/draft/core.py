@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import contextlib
 import math
+import re
 from dataclasses import dataclass
 from typing import Sequence
 
@@ -19,6 +20,26 @@ from shapely.geometry.base import BaseGeometry
 
 from . import styles, text as T
 from .geom import Xf, arr, bbox_of, lines_of, polygons_of, rect_pts
+
+
+# ================================================================================================ znaczniki braków
+# Tryb „puste pola” (konfiguracja arkuszy ``wspolne.puste_pola: true``): pola bez danych zostają puste — znaczniki
+# ``[DO UZUPEŁNIENIA…]`` są usuwane z napisów (wydruk do uzupełnienia odręcznego). Domyślnie wyłączony: znacznik
+# zostaje (konwencja W-320 — brak danych widoczny na arkuszu).
+PUSTE_POLA = False
+_ZNACZNIK = re.compile(r"\s*\[DO UZUPEŁNIENIA[^\]]*\]")
+
+
+def ustaw_puste_pola(on: bool) -> None:
+    global PUSTE_POLA
+    PUSTE_POLA = bool(on)
+
+
+def bez_znacznikow(s):
+    """Napis bez znaczników ``[DO UZUPEŁNIENIA…]``, gdy włączony tryb pustych pól (inaczej bez zmian)."""
+    if not PUSTE_POLA or not isinstance(s, str) or "UZUPEŁNIENIA" not in s:
+        return s
+    return re.sub(r"\s+([,.;:)])", r"\1", _ZNACZNIK.sub("", s)).strip()
 
 
 # ================================================================================================ prymitywy
@@ -194,7 +215,9 @@ class Canvas:
              z=None, mask=0.0, runs=None):
         """Napis; h = wysokość wielkich liter [mm papieru]; rot w stopniach."""
         if runs is None:
-            runs = [(str(s), 1.0, 0.0)]
+            runs = [(bez_znacznikow(str(s)), 1.0, 0.0)]
+        elif PUSTE_POLA:
+            runs = [(bez_znacznikow(r[0]),) + tuple(r[1:]) for r in runs]
         return self.add(PText(self._ly(layer), None, None, color, z, np.asarray(pos, float), list(runs), float(h),
                               float(rot), ha, va, style, float(mask)))
 

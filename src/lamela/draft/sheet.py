@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 
 from . import fmt, styles, text as T
-from .core import SheetBase, Viewport
+from .core import SheetBase, Viewport, bez_znacznikow
 from .geom import rect_pts
 
 # ------------------------------------------------------------------------------------------------ formaty
@@ -142,7 +142,7 @@ TB_WIDTH = 180.0  # PN-EN ISO 7200: szerokość tabliczki ≤ 180 mm
 
 
 def wrap(s: str, max_w: float, h: float, style: str = "normal") -> list[str]:
-    words = s.split()
+    words = bez_znacznikow(s).split()
     lines, cur = [], ""
     for w in words:
         t = (cur + " " + w).strip()
@@ -556,7 +556,7 @@ def draw_title_block(sh: Sheet, tb: TitleBlock):
         h = rows["os"]
         for o in osoby:
             y -= h
-            vals = [o.funkcja, o.imie_nazwisko, o.specjalnosc_uprawnienia, o.data, ""]
+            vals = [bez_znacznikow(v) for v in (o.funkcja, o.imie_nazwisko, o.specjalnosc_uprawnienia, o.data, "")]
             xx = x0
             for (name, w), v in zip(cols, vals):
                 if v:

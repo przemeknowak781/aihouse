@@ -80,6 +80,17 @@ Wersja 0.2 (2026-12-07, po weryfikacji konstrukcyjnej) wprowadziła:
 - poprawki werandy.
 
 ## Wyniki
+* **`opracowanie/Krzemowa_Dolina_opracowanie_v03.pdf`** — całe opracowanie w jednym pliku (103 strony, zakładki,
+  klikalny spis treści):
+  1. strona tytułowa i spis treści;
+  2. część I — opis opracowania (`opracowanie/opis_opracowania.md`);
+  3. część II — rysunki KD-PZT-01…03 i KD-AR-01…09 w formatach oryginalnych, z wykazem;
+  4. część III — fizyka budowli i charakterystyka energetyczna;
+  5. część IV — weryfikacja spójności konstrukcyjnej;
+  6. część V — korekty v0.3 oraz audyt przed zgłoszeniem (stan v0.2).
+
+  Pola bez danych (inwestor, pracownia, projektanci) są puste, bez znaczników „[DO UZUPEŁNIENIA]”. Tabliczki arkuszy
+  generuje się w trybie `wspolne.puste_pola: true` (`arkusze.yaml`, `arkusze_pzt.yaml`).
 * **`rysunki/`** — 9 arkuszy (DXF, PDF, PNG, rewizja 3) i `tom_widoki.pdf` ze spisem rysunków:
   * KD-AR-01…08: rzut parteru, rzut dachu, przekroje A-A i B-B, 4 elewacje (1:50);
   * KD-AR-09: wizualizacje — 3 widoki fotorealistyczne i aksonometria rozwarstwiona.
@@ -207,6 +218,7 @@ PYTHONPATH=src python3 -m lamela.obliczenia.fizyka_energia --budynek model/krzem
 PYTHONPATH=src python3 tools/eksport_ifc.py --budynek model/krzemowa_dolina/budynek.yaml --dzialka model/krzemowa_dolina/dzialka.yaml \
     --out projekt/krzemowa_dolina/model_3D/krzemowa_dolina.ifc --geo0 5526665.31 5791308.94
 PYTHONPATH=src python3 tools/krzemowa_dolina/weryfikacja_konstrukcji.py --pdf      # weryfikacja konstrukcyjna (~10 s)
+PYTHONPATH=src python3 tools/krzemowa_dolina/opracowanie_pdf.py      # jeden PDF z całością (~20 s, na końcu)
 ```
 
 ## Założenia i sprawy do potwierdzenia

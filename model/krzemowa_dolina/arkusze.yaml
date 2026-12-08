@@ -3,7 +3,10 @@
 wspolne:
   obiekt: Dom w Krzemowej Dolinie — budynek mieszkalny jednorodzinny parterowy
   adres: dz. nr 412/189, obręb Mostki, gm. Lubrza
-  inwestor: (do uzupełnienia)
+  pracownia: ''
+  pracownia_adres: ''
+  inwestor: ''
+  puste_pola: true
   kategoria: I
   stadium: KONCEPCJA
   branza: ARCHITEKTURA (AR)

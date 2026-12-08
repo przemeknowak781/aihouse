@@ -241,15 +241,15 @@
         "ok": true,
         "errors": [],
         "warnings": [
-          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — [DO UZUPEŁNIENIA] (§ 10 rozp.)"
+          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — pole puste do wpisania (tryb puste_pola; § 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 1443,
-          "napisy": 436,
+          "prymitywy": 1434,
+          "napisy": 427,
           "sprawdzone_lancuchy": 14
         }
       },
-      "czas_s": 4.7,
+      "czas_s": 6.3,
       "png_kontrola": {
         "px": [
           2481,
@@ -488,11 +488,11 @@
         "ok": true,
         "errors": [],
         "warnings": [
-          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — [DO UZUPEŁNIENIA] (§ 10 rozp.)"
+          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — pole puste do wpisania (tryb puste_pola; § 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 397,
-          "napisy": 177,
+          "prymitywy": 388,
+          "napisy": 168,
           "sprawdzone_lancuchy": 0
         }
       },
@@ -735,15 +735,15 @@
         "ok": true,
         "errors": [],
         "warnings": [
-          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — [DO UZUPEŁNIENIA] (§ 10 rozp.)"
+          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — pole puste do wpisania (tryb puste_pola; § 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 1370,
-          "napisy": 225,
+          "prymitywy": 1361,
+          "napisy": 216,
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 3.7,
+      "czas_s": 3.6,
       "png_kontrola": {
         "px": [
           3721,
@@ -986,15 +986,15 @@
         "ok": true,
         "errors": [],
         "warnings": [
-          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — [DO UZUPEŁNIENIA] (§ 10 rozp.)"
+          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — pole puste do wpisania (tryb puste_pola; § 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 1469,
-          "napisy": 207,
+          "prymitywy": 1460,
+          "napisy": 198,
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 5.0,
+      "czas_s": 4.1,
       "png_kontrola": {
         "px": [
           2894,
@@ -1243,11 +1243,11 @@
         "ok": true,
         "errors": [],
         "warnings": [
-          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — [DO UZUPEŁNIENIA] (§ 10 rozp.)"
+          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — pole puste do wpisania (tryb puste_pola; § 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 825,
-          "napisy": 178,
+          "prymitywy": 816,
+          "napisy": 169,
           "sprawdzone_lancuchy": 0
         }
       },
@@ -1500,15 +1500,15 @@
         "ok": true,
         "errors": [],
         "warnings": [
-          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — [DO UZUPEŁNIENIA] (§ 10 rozp.)"
+          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — pole puste do wpisania (tryb puste_pola; § 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 566,
-          "napisy": 160,
+          "prymitywy": 557,
+          "napisy": 151,
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 2.0,
+      "czas_s": 1.9,
       "png_kontrola": {
         "px": [
           2481,
@@ -1751,15 +1751,15 @@
         "ok": true,
         "errors": [],
         "warnings": [
-          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — [DO UZUPEŁNIENIA] (§ 10 rozp.)"
+          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — pole puste do wpisania (tryb puste_pola; § 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 733,
-          "napisy": 194,
+          "prymitywy": 724,
+          "napisy": 185,
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 2.1,
+      "czas_s": 1.8,
       "png_kontrola": {
         "px": [
           2717,
@@ -2002,15 +2002,15 @@
         "ok": true,
         "errors": [],
         "warnings": [
-          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — [DO UZUPEŁNIENIA] (§ 10 rozp.)"
+          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — pole puste do wpisania (tryb puste_pola; § 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 715,
-          "napisy": 194,
+          "prymitywy": 706,
+          "napisy": 185,
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 2.0,
+      "czas_s": 1.6,
       "png_kontrola": {
         "px": [
           2717,
@@ -2233,15 +2233,15 @@
         "ok": true,
         "errors": [],
         "warnings": [
-          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — [DO UZUPEŁNIENIA] (§ 10 rozp.)"
+          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — pole puste do wpisania (tryb puste_pola; § 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 244,
-          "napisy": 133,
+          "prymitywy": 235,
+          "napisy": 124,
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 1.0,
+      "czas_s": 2.2,
       "png_kontrola": {
         "px": [
           2402,
@@ -2290,5 +2290,5 @@
     },
     "wypelnienie_wazone": 0.786
   },
-  "czas_s": 30.0
+  "czas_s": 35.9
 }

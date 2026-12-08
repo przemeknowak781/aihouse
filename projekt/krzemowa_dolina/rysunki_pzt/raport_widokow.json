@@ -250,15 +250,15 @@
         "ok": true,
         "errors": [],
         "warnings": [
-          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — [DO UZUPEŁNIENIA] (§ 10 rozp.)"
+          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — pole puste do wpisania (tryb puste_pola; § 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 1137,
-          "napisy": 451,
+          "prymitywy": 1128,
+          "napisy": 442,
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 7.0,
+      "czas_s": 5.5,
       "png_kontrola": {
         "px": [
           2481,
@@ -487,11 +487,11 @@
         "ok": true,
         "errors": [],
         "warnings": [
-          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — [DO UZUPEŁNIENIA] (§ 10 rozp.)"
+          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — pole puste do wpisania (tryb puste_pola; § 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 1118,
-          "napisy": 475,
+          "prymitywy": 1109,
+          "napisy": 466,
           "sprawdzone_lancuchy": 0
         }
       },
@@ -779,15 +779,15 @@
         "ok": true,
         "errors": [],
         "warnings": [
-          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — [DO UZUPEŁNIENIA] (§ 10 rozp.)"
+          "tabliczka: projektant (imię, nazwisko, nr uprawnień) — pole puste do wpisania (tryb puste_pola; § 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 834,
-          "napisy": 368,
+          "prymitywy": 825,
+          "napisy": 359,
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 2.8,
+      "czas_s": 2.6,
       "png_kontrola": {
         "px": [
           2894,
@@ -806,8 +806,8 @@
       "wypelnienie": {
         "wypelnienie": 0.893,
         "wypelnienie_rys": 0.884,
-        "wypelnienie_skl": 0.713,
-        "wypelnienie_kontur": 0.694,
+        "wypelnienie_skl": 0.711,
+        "wypelnienie_kontur": 0.693,
         "pole_arkusza_m2": 0.2911,
         "pole_ramki_m2": 0.264,
         "pusty_prostokat_mm": [
@@ -836,5 +836,5 @@
     },
     "wypelnienie_wazone": 0.921
   },
-  "czas_s": 16.3
+  "czas_s": 14.5
 }

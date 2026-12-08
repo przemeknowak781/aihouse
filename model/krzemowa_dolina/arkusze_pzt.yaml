@@ -1,9 +1,10 @@
 # Dom w Krzemowej Dolinie — PLIK GENEROWANY: tools/krzemowa_dolina/buduj_model.py (NIE EDYTOWAĆ RĘCZNIE).
 # Schemat: docs/SCHEMAT_MODELU.md (dachy spadziste: §11). Układ: x→E, y→N, z↑; (0,0) = oś A × oś 2; m.
 wspolne:
-  pracownia: PRACOWNIA PROJEKTOWA — nazwa do uzupełnienia
-  pracownia_adres: adres do uzupełnienia
-  inwestor: (do uzupełnienia)
+  pracownia: ''
+  pracownia_adres: ''
+  inwestor: ''
+  puste_pola: true
   obiekt: Dom w Krzemowej Dolinie — budynek mieszkalny jednorodzinny z zagospodarowaniem działki
   lokalizacja: null
   kategoria: I

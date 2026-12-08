@@ -187,7 +187,12 @@ def qa(sheet, kind: str | None = None) -> dict:
             if not getattr(tb, f):
                 errors.append(f"tabliczka: brak pola „{name}”")
         proj = [o for o in tb.osoby if o.funkcja.lower().startswith("projektant")]
-        if not proj or not proj[0].imie_nazwisko or not proj[0].specjalnosc_uprawnienia:
+        from .core import PUSTE_POLA
+        if PUSTE_POLA and (not proj or not proj[0].imie_nazwisko or "DO UZUPEŁNIENIA" in
+                           proj[0].imie_nazwisko + proj[0].specjalnosc_uprawnienia):
+            warnings.append("tabliczka: projektant (imię, nazwisko, nr uprawnień) — pole puste do wpisania "
+                            "(tryb puste_pola; § 10 rozp.)")
+        elif not proj or not proj[0].imie_nazwisko or not proj[0].specjalnosc_uprawnienia:
             errors.append("tabliczka: puste pole projektanta bez znacznika [DO UZUPEŁNIENIA] (RPB § 10 ust. 1 pkt 3, W-320)")
         elif "DO UZUPEŁNIENIA" in proj[0].imie_nazwisko + proj[0].specjalnosc_uprawnienia:
             warnings.append("tabliczka: projektant (imię, nazwisko, nr uprawnień) — [DO UZUPEŁNIENIA] (§ 10 rozp.)")

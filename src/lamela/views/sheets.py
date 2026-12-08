@@ -8,6 +8,7 @@ wspolne:                         # wartości domyślne dla wszystkich arkuszy
   pracownia: "PRACOWNIA PROJEKTOWA — nazwa do uzupełnienia"
   pracownia_adres: "adres pracowni do uzupełnienia"
   inwestor: "(do uzupełnienia)"
+  puste_pola: false              # true → pola bez danych puste, bez znaczników [DO UZUPEŁNIENIA] (wydruk do wpisania)
   obiekt: null                   # null → „Budynek mieszkalny jednorodzinny „<meta.nazwa>””
   lokalizacja: null              # null → z dzialka.yaml (nr działki, obręb, adres/gmina jeśli podane)
   kategoria: "I"
@@ -121,6 +122,12 @@ def load_config(path, model) -> dict:
         raw = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
     wsp = dict(DEFAULTS)
     wsp.update(raw.get("wspolne") or {})
+    from ..draft.core import ustaw_puste_pola
+    ustaw_puste_pola(bool(wsp.get("puste_pola")))
+    if wsp.get("puste_pola"):               # pola bez danych puste (bez tekstów zastępczych z DEFAULTS)
+        for kk in ("pracownia", "pracownia_adres", "inwestor"):
+            if wsp.get(kk) == DEFAULTS[kk]:
+                wsp[kk] = ""
     meta = getattr(model, "meta", {}) or {}
     if not wsp.get("data"):
         wsp["data"] = str(meta.get("data") or _dt.date.today().isoformat())

@@ -877,8 +877,7 @@ UWAGI_PZT = {
 
 def arkusze_pzt() -> dict:
     return {
-        "wspolne": {"pracownia": "PRACOWNIA PROJEKTOWA — nazwa do uzupełnienia", "pracownia_adres": "adres do uzupełnienia",
-                    "inwestor": "(do uzupełnienia)",
+        "wspolne": {"pracownia": "", "pracownia_adres": "", "inwestor": "", "puste_pola": True,
                     "obiekt": "Dom w Krzemowej Dolinie — budynek mieszkalny jednorodzinny z zagospodarowaniem działki",
                     "lokalizacja": None, "kategoria": "I", "stadium": "KONCEPCJA",
                     "branza": "ZAGOSPODAROWANIE TERENU", "prefiks_nr": "KD-PZT", "data": "2026-12-08", "rewizja": "0",
@@ -908,7 +907,8 @@ def arkusze_pzt() -> dict:
 def arkusze() -> dict:
     return {
         "wspolne": {"obiekt": "Dom w Krzemowej Dolinie — budynek mieszkalny jednorodzinny parterowy",
-                    "adres": "dz. nr 412/189, obręb Mostki, gm. Lubrza", "inwestor": "(do uzupełnienia)",
+                    "adres": "dz. nr 412/189, obręb Mostki, gm. Lubrza", "pracownia": "", "pracownia_adres": "",
+                    "inwestor": "", "puste_pola": True,
                     "kategoria": "I", "stadium": "KONCEPCJA", "branza": "ARCHITEKTURA (AR)", "prefiks_nr": "KD-AR",
                     "data": "2026-12-08", "rewizja": "3",
                     "rewizje": REWIZJE,
