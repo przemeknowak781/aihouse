@@ -405,7 +405,7 @@ def zalacznik_1_md(tab: Tabele, wykres: Path) -> tuple[str, list[str]]:
           "o współczynniku U~g~ = 0,5 W/(m²·K) i ramy o współczynniku U~f~ = 0,9 W/(m²·K). Wymaganie dotyczące "
           "współczynnika przepuszczalności energii całkowitej g ≤ 0,35 dla okien w ścianach o orientacji wschodniej, "
           "południowej i zachodniej spełnia się z uwzględnieniem urządzeń przeciwsłonecznych (okiennic) oraz "
-          "zadaszenia werandy.", ""]
+          "zadaszenia tarasu.", ""]
 
     # obciążenie cieplne
     pom = {str(p["id"]): (p["nazwa"], p.get("temp", 20)) for p in mdl["pomieszczenia"]}

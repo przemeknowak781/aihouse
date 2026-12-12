@@ -1,21 +1,21 @@
 {
  "rodzaje": {
-  "beam": 9,
+  "beam": 7,
   "column": 26,
   "door_leaf": 5,
   "fence": 1,
-  "footing": 29,
+  "footing": 51,
   "frame": 45,
   "glass": 6,
   "insulation": 93,
-  "mesh:insulation": 53,
-  "mesh:roof": 70,
+  "mesh:insulation": 46,
+  "mesh:roof": 32,
   "mesh:vehicle": 7,
-  "mesh:wall": 79,
-  "pavement": 46,
+  "mesh:wall": 67,
+  "pavement": 53,
   "slab": 11,
   "terrace": 6,
-  "terrain_triangles": 6898,
+  "terrain_triangles": 6924,
   "wall": 191
  },
  "meta": {
@@ -49,7 +49,7 @@
    "teren_z_budynek": -0.45
   },
   "nazwa": "Dom w Krzemowej Dolinie",
-  "wersja": "0.3",
+  "wersja": "0.4",
   "zero_abs": 81.8,
   "azymut_osi_y": -8.27,
   "kondygnacje": [
@@ -68,7 +68,7 @@
   ],
   "bbox_budynku": [
    -0.633,
-   -2.969,
+   -4.473,
    -0.796,
    9.375,
    6.305,

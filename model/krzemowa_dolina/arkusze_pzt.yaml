@@ -11,10 +11,11 @@ wspolne:
   stadium: KONCEPCJA
   branza: ZAGOSPODAROWANIE TERENU
   prefiks_nr: KD-PZT
-  data: '2026-12-08'
-  rewizja: '0'
+  data: '2026-12-12'
+  rewizja: '1'
   rewizje:
   - ['0', Koncepcja zagospodarowania — wydanie, '2026-12-08']
+  - ['1', Taras zadaszony przed elewacją płd.; kolektor deszczowy i dojście, '2026-12-12']
   skala: 500
   format: auto
   pismo_min: 2.5
@@ -34,16 +35,17 @@ arkusze:
     linia_plyt: PUNKTOWA
     uwagi_zastap: &id001 {'Układ współrzędnych:': 'Układ współrzędnych: lokalny układ działki (x → wschód, y → północ, początek w narożniku A
         = SW); PL-2000/5: Y = x + 5526665.31, X = y + 5791308.94.', Obrys budynku —: 'Obrys budynku — lico zewnętrzne deskowania elewacji parteru
-        (1,0 m nad terenem); okapy dachu i dach werandy — przewieszenia (PN-B-01027 poz. 1.6).', Wody opadowe zagospodarowane: 'Wody opadowe zagospodarowane
-        w granicach działki: rury spustowe → studzienki SD1/SD2 → kolektor kd → niecka chłonna NC-SE; spływ ze skarpy W przechwytuje niecka NC-W;
-        brak spływu na drogi 412/7 i 412/15 (WT § 28–29).', Wymiary i rzędne szczegółowe: Wymiary i rzędne szczegółowe — rys. KD-PZT-02; uzbrojenie
-        i koordynacja sieci — rys. KD-PZT-03., Rzędne terenu istniejącego: 'Rzędne terenu istniejącego — z mapy do celów projektowych; projektowanego
-        — opaska przy budynku −0,45 (81,35), spadek ≥ 2 % od budynku; kierunki spływu na trawnikach — wg interpolacji terenu projektowanego.',
-      Wody opadowe z nawierzchni i dachów: 'Wody opadowe z nawierzchni i dachów — na teren własny, do niecek NC-SE i NC-W (WT § 28 ust. 2); bez
-        zmiany spływu na działki sąsiednie (WT § 29) i drogi wewnętrzne.', Przyłącza w granicach działki: 'Przyłącza w granicach działki nie podlegają
-        naradzie koordynacyjnej ZUD (PGiK art. 28b); odcinki w drodze wewnętrznej 412/7 — za zgodą jej właściciela, trasy wg warunków przyłączenia
-        (Enea, ZGK).', 'Wody opadowe: rury spustowe': 'Wody opadowe: rury spustowe → studzienki SD1, SD2 (osadniki) → kolektor kd → niecka chłonna
-        NC-SE (rozsączanie); ścieki bytowe → ks → zbiornik bezodpływowy SZ (MPZP § 19).'}
+        (1,0 m nad terenem); okapy dachu — przewieszenia (PN-B-01027 poz. 1.6). Taras zadaszony — obiekt odrębny od budynku (art. 29 ust. 2 pkt
+        31 lit. b PB), poza powierzchnią zabudowy budynku.', Wody opadowe zagospodarowane: 'Wody opadowe zagospodarowane w granicach działki:
+        rury spustowe → studzienki SD1/SD2 → kolektor kd → niecka chłonna NC-SE; spływ ze skarpy W przechwytuje niecka NC-W; brak spływu na drogi
+        412/7 i 412/15 (WT § 28–29).', Wymiary i rzędne szczegółowe: Wymiary i rzędne szczegółowe — rys. KD-PZT-02; uzbrojenie i koordynacja sieci
+        — rys. KD-PZT-03., Rzędne terenu istniejącego: 'Rzędne terenu istniejącego — z mapy do celów projektowych; projektowanego — opaska przy
+        budynku −0,45 (81,35), spadek ≥ 2 % od budynku; kierunki spływu na trawnikach — wg interpolacji terenu projektowanego.', Wody opadowe z nawierzchni i dachów: 'Wody
+        opadowe z nawierzchni i dachów — na teren własny, do niecek NC-SE i NC-W (WT § 28 ust. 2); bez zmiany spływu na działki sąsiednie (WT
+        § 29) i drogi wewnętrzne.', Przyłącza w granicach działki: 'Przyłącza w granicach działki nie podlegają naradzie koordynacyjnej ZUD (PGiK
+        art. 28b); odcinki w drodze wewnętrznej 412/7 — za zgodą jej właściciela, trasy wg warunków przyłączenia (Enea, ZGK).', 'Wody opadowe: rury spustowe': 'Wody
+        opadowe: rury spustowe → studzienki SD1, SD2 (osadniki) → kolektor kd → niecka chłonna NC-SE (rozsączanie); ścieki bytowe → ks → zbiornik
+        bezodpływowy SZ (MPZP § 19).'}
 - nr: KD-PZT-02
   tytul: PLAN SZCZEGÓŁOWY — WYMIARY I RZĘDNE
   typ: pzt_szczegoly

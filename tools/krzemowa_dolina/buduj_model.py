@@ -4,17 +4,20 @@
 Źródło: koncepcja z folderu „Krzemowa dolina” (Google Drive): skan „Adobe Scan 11 lis 2026.pdf” (rzut parteru, fundamenty,
 więźba, przekrój, elewacje S/W/E), szkic perspektywiczny, zdjęcie referencyjne, mapa do celów projektowych (DXF), wypis MPZP.
 Parterowy dom w konstrukcji szkieletowej, dach dwuspadowy 16° w dachówce (więźba płatwiowo-kleszczowa: płatwie na słupkach
-w szczytach i w nośnej ścianie C), weranda od południa pod dachem poprzecznym z koszami, na słupach 14×14 z zastrzałami.
+w szczytach i w nośnej ścianie C). Od południa taras zadaszony na całą szerokość elewacji — obiekt odrębny od budynku
+(art. 29 ust. 2 pkt 31 lit. b PB: pomost i dach ≤ 35 m²), na własnych słupach 14×14 z zastrzałami i stopach, z dachem
+jednospadowym 5° niepołączonym z dachem domu.
 
 Wersja 0.3 — korekty po audycie przed zgłoszeniem (projekt/krzemowa_dolina/audyt): ściana docieplona od zewnątrz płytą
 drzewnowłóknistą WF 160 (wariant G1: obrys 9,29 × 6,54 m po licach elewacji → intensywność ≥ 0,05 wg MPZP), poszycie OSB/3
 od wewnątrz (tarcze, szczelność), dach z WF 80 nadkrokwiowo, płyta fundamentowa ocieplona od spodu (XPS) z opaską
-przeciwmrozową na nasypie, ±0,00 podniesione do 81,80, stopy werandy 50×50 z trzonami i stalowymi podstawami słupów.
+przeciwmrozową na nasypie, ±0,00 podniesione do 81,80. Wersja 0.4 — weranda z dachem poprzecznym (kosze) zastąpiona
+tarasem zadaszonym na całą szerokość (wizualizacja inwestora); połać płd. domu ciągła.
 
 Układ pomocniczy (u, v) = linia odniesienia: zewnętrzne lico konstrukcji v0.2 (0,129 m przed osią ściany); szkielet,
 więźba i osie bez zmian względem v0.2. Lico elewacji v0.3 leży DW = 0,144 m przed linią odniesienia: u ∈ [−0,144; 9,144].
 Układ modelu (SCHEMAT §1): początek = oś A (ściana zach.) × oś 2 (ściana płd.) — osie w środku warstwy konstrukcyjnej.
-Oś 1 = rząd słupów werandy (y < 0, numeracja osi jak w koncepcji).
+Oś 1 = rząd przednich słupów tarasu (y < 0, numeracja osi jak w koncepcji).
 
     python3 tools/krzemowa_dolina/buduj_model.py          # zapisuje budynek.yaml, dzialka.yaml, arkusze.yaml, wyposazenie.yaml
 """
@@ -39,11 +42,17 @@ KAT = 16.0                     # nachylenie połaci [°] (przekrój, elewacje)
 OKAP = 0.46                    # wysięg okapów i szczytów od lica elewacji (więźba: 4 + 46 cm)
 OKE = OKAP + DW                # wysięg od linii odniesienia (krokwie i płatwie wydłużone o 0,144)
 Z_KR0 = 2.360                  # spód krokwi w linii odniesienia — więźba i korona ścian jak w v0.2
-WER_U0, WER_U1 = 1.39, 7.61    # weranda — krawędzie pomostu (139 cm od naroży)
-WER_V = -2.24                  # przód pomostu
-WER_SL_V = -2.17               # oś słupów werandy (słup 14×14 licowany z krawędzią pomostu)
-WER_DACH_U0, WER_DACH_U1 = 1.25, 7.75   # okapy dachu werandy (szer. 6,50 — więźba: 4+46+168+107+107+168+46+4)
-WER_DACH_V = -2.70             # krawędź szczytu dachu werandy (wysięg 0,46 przed pomost)
+# taras zadaszony — obiekt odrębny od budynku (art. 29 ust. 2 pkt 31 lit. b PB: pow. zabudowy i dachu ≤ 35 m²): pomost
+# i zadaszenie na własnych słupach i stopach, bez połączenia z budynkiem; dach jednospadowy 5° nad rynną domu
+TAR_U0, TAR_U1 = -DW, LX + DW  # pomost na szerokość elewacji płd. (9,288)
+TAR_V = -DW - 3.60             # przód pomostu (3,60 od lica elewacji)
+TAR_SL_V = TAR_V + 0.07        # oś słupów przednich (lico słupa 14×14 = krawędź pomostu)
+TAR_SLT_V = -DW - 0.80         # oś słupów tylnych (0,80 od lica — 0,13 przed rynną domu)
+TAR_SL_U = (-DW + 0.07, 3.00, 6.00, LX + DW - 0.07)   # rozstaw ≈ 3,0 m; słup u = 3,00 między OD1 a DZ1
+TAR_KAT = 5.0                  # spadek dachu tarasu (blacha na rąbek stojący — spadek min. wg producenta ≤ 5°)
+TAR_DACH_V0 = -DW - 0.62       # tylna krawędź dachu tarasu: 2 cm przed rynną domu (rzuty dachów rozłączne)
+TAR_DACH_V1 = TAR_DACH_V0 - 3.30   # przednia krawędź (okap) 3,92 od lica; dach 10,21 × 3,30 (połać 33,8 m² ≤ 35)
+TAR_Z_B1 = 2.25                # spód belki czołowej 14×20 (prześwit nad pomostem 2,27)
 U_B, U_C = 3.28, 5.72          # osie ścianek działowych B (kuchnia | łazienka), C (hol | pokoje)
 V_POK, V_LAZ = 3.13, 4.32      # ścianka pokój 1 | pokój 2, ścianka łazienki
 H_KR = 0.20                    # krokwie 8×20 C24 (więźba koncepcji)
@@ -109,19 +118,29 @@ MAT = {
     "WF80": {"nazwa": "Płyta drzewnowłóknista nadkrokwiowa WF 80 mm (pióro-wpust, hydrofobizowana, λ 0,045)",
              "lambda": 0.045, "rho": 230, "cp": 2100, "mu": 5, "kreskowanie": "IZOL_MIEKKA", "kolor": "#a7835a",
              "funkcja": "izolacja"},
-    "WYROWNANIE": {"nazwa": "Kontrłata podwyższająca 55 mm na deskowaniu okapów i dachu werandy (wyrównanie do WF 80)",
+    "WYROWNANIE": {"nazwa": "Kontrłata podwyższająca 55 mm na deskowaniu okapów (wyrównanie do WF 80)",
                    "lambda": 0.25, "rho": 50, "cp": 1600, "mu": 1, "kreskowanie": "POSPOLKA", "kolor": "#b38b5d"},
     "KROKWIE": {"nazwa": "Krokwie 8×20 cm C24 co 0,89 m + wełna mineralna 20 cm λ 0,035 między krokwiami", "lambda": 0.044,
                 "rho": 110, "cp": 1100, "mu": 2, "kreskowanie": "IZOL_MIEKKA", "kolor": "#d9b77e",
                 "frakcje": {"drewno_C24": 0.09, "welna_035": 0.91}},
     "RUSZT": {"nazwa": "Ruszt 25×50 (pustka instalacyjna)", "lambda": 0.18, "rho": 40, "cp": 1600, "mu": 1,
               "kreskowanie": "POSPOLKA", "kolor": "#cfa979"},
-    "DESKOWANIE": {"nazwa": "Deskowanie pełne 25 mm (okapy, dach werandy) — widoczne od spodu, olejowane", "lambda": 0.13,
+    "DESKOWANIE": {"nazwa": "Deskowanie pełne 25 mm (okapy domu, zadaszenie tarasu) — widoczne od spodu, olejowane",
+                   "lambda": 0.13,
                    "rho": 500, "cp": 1600, "mu": 50, "kreskowanie": "DREWNO_WZDL", "kolor": "#c9a36b"},
-    "KROKWIE_ODK": {"nazwa": "Krokwie 8×20 cm C24 odkryte (okapy; weranda co 0,95 m) — przestrzeń między krokwiami otwarta",
+    "KROKWIE_ODK": {"nazwa": "Krokwie 8×20 cm C24 odkryte (okapy) — przestrzeń między krokwiami otwarta",
                     "lambda": 0.25, "rho": 60, "cp": 1600, "mu": 1, "kreskowanie": "DREWNO_POPRZ", "kolor": "#b88a55"},
-    "DREWNO_C24": {"nazwa": "Drewno konstrukcyjne C24, struganie czterostronne (słupy i słupki 14×14, płatew kalenicowa "
-                            "i płatwie werandy 12×20, belki werandy 14×20, zastrzały)",
+    "KROKWIE_TAR": {"nazwa": "Krokwie 8×16 cm C24 co ok. 0,64 m — zadaszenie tarasu, odkryte; w osiach słupów krokwie "
+                             "podwójne (zastrzały poprzeczne)", "lambda": 0.25, "rho": 60, "cp": 1600, "mu": 1,
+                    "kreskowanie": "DREWNO_POPRZ", "kolor": "#b88a55"},
+    "BLACHA_RAB": {"nazwa": "Blacha stalowa powlekana 0,6 mm na rąbek stojący, czerwonobrązowa (MPZP § 6: brąz/czerwień), "
+                            "obróbki i rynna Ø125 w kolorze pokrycia", "lambda": 50.0, "rho": 7850, "cp": 450,
+                   "mu": 1000000, "kreskowanie": "STAL", "kolor": "#6b352b", "funkcja": "pokrycie", "ciezar": 78.5,
+                   "pbr": {"kolor": "#6b352b", "szorstkosc": 0.45}},
+    "MATA_STR": {"nazwa": "Mata strukturalna 8 mm z membraną (separacja i odprowadzenie skroplin spod blachy)",
+                 "lambda": 0.20, "rho": 100, "cp": 1400, "mu": 1, "kreskowanie": "MEMBRANA_PAROPRZEP", "kolor": "#3a3d40"},
+    "DREWNO_C24": {"nazwa": "Drewno konstrukcyjne C24, struganie czterostronne (słupki 14×14, płatew kalenicowa 12×20; "
+                            "taras: słupy 14×14, belki 14×20, zastrzały 10×10)",
                    "lambda": 0.13, "rho": 450, "cp": 1600, "mu": 50, "kreskowanie": "DREWNO_POPRZ", "kolor": "#b88a55",
                    "ciezar": 4.2},
     "DREWNO_GL28H": {"nazwa": "Drewno klejone warstwowo GL28h, strugane (płatwie pośrednie 20×24 — bez słupa w osi B)",
@@ -130,13 +149,13 @@ MAT = {
     "STAL_KOMIN": {"nazwa": "Komin systemowy stalowy dwuścienny Ø200 (koza — źródło uzupełniające), przejście przez dach "
                             "izolowane, powietrze do spalania z zewnątrz", "lambda": 50.0,
                    "rho": 7850, "cp": 450, "mu": 1000000, "kreskowanie": "STAL", "kolor": "#3a3d40"},
-    "STAL_OCYNK": {"nazwa": "Stal S235 ocynkowana ogniowo — podstawy słupów werandy: rura 100×100×5, blacha 200×200×12 "
+    "STAL_OCYNK": {"nazwa": "Stal S235 ocynkowana ogniowo — podstawy słupów tarasu: rura 100×100×5, blacha 200×200×12 "
                             "z kotwami w trzonie, wsporniki legarów; dystans drewna ≥ 15 cm nad pomostem",
                    "lambda": 50.0, "rho": 7850, "cp": 450, "mu": 1000000, "kreskowanie": "STAL", "kolor": "#8d9296"},
     "ZB_C25": {"nazwa": "Żelbet C25/30, B500SP — płyta fundamentowa ocieplona 20 cm, siatki Ø10 co 15 cm górą i dołem, "
                         "pod ścianami i słupkami dozbrojenie wg PT",
                "lambda": 2.3, "rho": 2400, "cp": 1000, "mu": 130, "kreskowanie": "ZELBET", "kolor": "#b9b6ae", "ciezar": 25.0},
-    "BET_C25": {"nazwa": "Beton C25/30 — stopy 50×50 i 40×40 werandy z trzonami 30×30 / 25×25 (spód −1,40, pobocznica "
+    "BET_C25": {"nazwa": "Beton C25/30 — stopy 50×50 i 40×40 tarasu z trzonami 30×30 / 25×25 (spód −1,40, pobocznica "
                          "gładka, zasypka niewysadzinowa)", "lambda": 2.0, "rho": 2400, "cp": 1000,
                 "mu": 130, "kreskowanie": "BETON", "kolor": "#bdbab2"},
     "XPS300": {"nazwa": "Polistyren ekstrudowany XPS 300 kPa (λ 0,034) — pod płytą 2×10 cm, krawędź płyty 10 cm, "
@@ -192,11 +211,15 @@ PRZ = {
                 {"mat": "KROKWIE", "d": H_KR, "konstrukcyjna": True, "frakcje": frakcje(0.09), "grupa": "krokwie"},
                 {"mat": "PAROIZ", "d": 0.001}, {"mat": "RUSZT", "d": 0.025, "pustka": "nw"},
                 {"mat": "DESKA_WEW", "d": 0.015}]},
-    "DSP2": {"nazwa": "Okapy i dach werandy: dachówka, łaty i kontrłaty 40, membrana, kontrłata podwyższająca 55, "
+    "DSP2": {"nazwa": "Okapy dachu: dachówka, łaty i kontrłaty 40, membrana, kontrłata podwyższająca 55, "
                       "deskowanie 25 mm na krokwiach 8×20 (krokwie odkryte)", "typ": "dach_spadzisty", "warstwy": [
                 {"mat": "DACHOWKA", "d": 0.030}, {"mat": "LATY", "d": 0.070, "pustka": "dw"},
                 {"mat": "MEMBRANA", "d": 0.001}, {"mat": "WYROWNANIE", "d": 0.055},
                 {"mat": "DESKOWANIE", "d": 0.025}, {"mat": "KROKWIE_ODK", "d": H_KR, "konstrukcyjna": True}]},
+    "DSP3": {"nazwa": "Zadaszenie tarasu 5° (dach zimny, otwarty od spodu): blacha na rąbek stojący, mata strukturalna 8 mm, "
+                      "deskowanie 25 mm na krokwiach 8×16 (krokwie odkryte)", "typ": "dach_spadzisty", "warstwy": [
+                {"mat": "BLACHA_RAB", "d": 0.001}, {"mat": "MATA_STR", "d": 0.008},
+                {"mat": "DESKOWANIE", "d": 0.025}, {"mat": "KROKWIE_TAR", "d": 0.16, "konstrukcyjna": True}]},
     "SW1": {"nazwa": "Ściana wewnętrzna nośna szkieletowa 17,9 cm (oś C — podpora płatwi, tarcza): boazeria 12 mm, "
                      "OSB/3 15, słupki 14×14 / 6×14 C24 + wełna 14 cm, boazeria 12 mm", "typ": "sciana_wewn_nosna",
             "warstwy": [
@@ -212,7 +235,7 @@ def t_krokwi(prz):
     t = 0.0
     for w in PRZ[prz]["warstwy"]:
         t += w["d"]
-        if w["mat"] in ("KROKWIE", "KROKWIE_ODK"):
+        if w["mat"] in ("KROKWIE", "KROKWIE_ODK", "KROKWIE_TAR"):
             return t
     raise ValueError(prz)
 
@@ -220,7 +243,9 @@ def t_krokwi(prz):
 # geometria dachu: spód krokwi jak w v0.2 (Z_KR0 w linii odniesienia), pokrycie wyżej o WF 80 i kontrłaty 40
 Z_OKAP = Z_KR0 - OKE * T1 + t_krokwi("DSP1") / math.cos(math.radians(KAT))   # wierzch pokrycia na krawędzi okapu
 Z_KAL = Z_OKAP + (LY / 2 + OKE) * T1            # wierzch pokrycia w kalenicy
-KAT_W = math.degrees(math.atan((Z_KAL - Z_OKAP) / ((WER_DACH_U1 - WER_DACH_U0) / 2)))   # połacie werandy — kalenica tej samej wysokości
+# dach tarasu: krokwie 8×16 na belce czołowej (spód TAR_Z_B1) i tylnej; wierzch pokrycia na krawędzi okapu
+T1T = math.tan(math.radians(TAR_KAT))
+Z_TAR_OKAP = TAR_Z_B1 + 0.20 - (TAR_SL_V - TAR_DACH_V1) * T1T + t_krokwi("DSP3") / math.cos(math.radians(TAR_KAT))
 
 
 def top_main(v):
@@ -243,20 +268,17 @@ def r3(x):
 
 
 # ------------------------------------------------------------------------------------------------ więźba (koncepcja)
-# Dach płatwiowo-kleszczowy: płatew kalenicowa + dwie pośrednie (±1,19 m), słupki w szczytach A, D i w ścianie C;
-# weranda: murłaty B2/B3, płatwie w osiach B i C, płatew kalenicowa — na słupach i stolcach. Wierzch płatwi = spód krokwi.
-T1W = math.tan(math.radians(KAT_W))
-D_DSP1W = sum(w["d"] for w in PRZ["DSP1"]["warstwy"]) / math.cos(math.radians(KAT_W))   # dach ciepły pod połacią werandy
-X_KW = r3(LX / 2 - OS)                 # kalenica werandy (x modelu)
+# Dach płatwiowo-kleszczowy: płatew kalenicowa + dwie pośrednie (±1,19 m), słupki w szczytach A, D i w ścianie C.
+# Wierzch płatwi = spód krokwi.
 Y_K = r3(LY / 2 - OS)                  # kalenica główna (y modelu)
 Z_PLYTA = -0.095                       # wierzch płyty fundamentowej — podwalina ścian, stopa słupków (podłoga 9,5 cm)
 Z_SPOD_PL = -0.295                     # spód płyty ŻB 20 cm (pod nią XPS 2×10 i pospółka 30)
 Z_NADPR = 0.20                         # nadproże 14×20 nad otworem — stolec od wierzchu nadproża do płatwi
-Z_POMOST = -0.02                       # wierzch pomostu werandy (próg drzwi 2 cm)
+Z_POMOST = -0.02                       # wierzch pomostu tarasu (próg drzwi 2 cm)
 H_POMOST = 0.245                       # deska 2,5 + kontrlegary 5×10 na sztorc + legary 2×5×12 (K-B9)
-Z_SL_WER = 0.13                        # dół drewna słupów werandy — 15 cm nad pomostem (K-B8, B-08)
-Z_TRZON = -0.30                        # wierzch trzonów stóp werandy (≥ 15 cm nad terenem pod pomostem −0,45)
-Z_STOPA = -1.40                        # spód stóp werandy (h_z = 0,8 m od terenu −0,50 przy stopniach + zapas 10 cm)
+Z_SL_TAR = 0.13                        # dół drewna słupów tarasu — 15 cm nad pomostem (K-B8, B-08)
+Z_TRZON = -0.30                        # wierzch trzonów stóp tarasu (≥ 15 cm nad terenem pod pomostem −0,45)
+Z_STOPA = -1.40                        # spód stóp tarasu (h_z = 0,8 m od terenu −0,50 przed tarasem + zapas 10 cm)
 
 
 def spod_kr_main(y):
@@ -264,14 +286,13 @@ def spod_kr_main(y):
     return top_main(y + OS) - t_krokwi("DSP1") / math.cos(math.radians(KAT))
 
 
-def spod_kr_wer(x):
-    """spód krokwi werandy (dach zimny DSP2) w punkcie x modelu."""
-    return Z_KAL - abs(x - X_KW) * T1W - t_krokwi("DSP2") / math.cos(math.radians(KAT_W))
+def spod_kr_tar(v):
+    """spód krokwi dachu tarasu (dach zimny DSP3) w punkcie v linii odniesienia."""
+    return Z_TAR_OKAP + (v - TAR_DACH_V1) * T1T - t_krokwi("DSP3") / math.cos(math.radians(TAR_KAT))
 
 
 Z_SUFIT = r3(spod_kr_main(Y_K - D_PL) - H_PP - 0.015)    # sufit płaski: boazeria pod płatwiami pośrednimi (+2,66)
-X_B2 = M(WER_U0 + 0.07, 0)[0]                             # murłaty werandy B2/B3 nad skrajnymi słupami
-Z_BELKI = math.floor((spod_kr_wer(X_B2) - 0.20) * 100 + 1e-6) / 100   # spód belek werandy 14×20 (wierzch ≤ spód krokwi)
+Z_B7 = math.floor((spod_kr_tar(TAR_SLT_V) - 0.20) * 100 + 1e-6) / 100   # spód belki tylnej tarasu 14×20
 
 
 def budynek() -> dict:
@@ -281,34 +302,22 @@ def budynek() -> dict:
     # płatwie: wierzch = spód krokwi 8×20 w osi płatwi
     y_pS, y_pN = r3(Y_K - D_PL), r3(Y_K + D_PL)
     B_PK, H_PK = 0.12, 0.20              # płatew kalenicowa C24 12×20 (koncepcja)
-    B_PW, H_PW = 0.12, 0.20              # płatwie werandy C24 12×20
     z_pS = r3(spod_kr_main(y_pS) - H_PP)
     z_pK = r3(spod_kr_main(Y_K) - H_PK)
-    x_pW, x_pE = r3(U_B - OS), r3(U_C - OS)
-    z_pW = r3(spod_kr_wer(x_pW) - H_PW)
-    z_pKW = r3(spod_kr_wer(X_KW) - H_PW)
+    x_pE = r3(U_C - OS)
     y_s0, y_s1 = r3(y_pS - B_PP / 2), r3(y_pN + B_PP / 2)      # sufit płaski: między zewn. krawędziami płatwi pośrednich
 
-    def prof_wewn(y0, y1, z_pld=None):
-        """korona ściany wewnętrznej wzdłuż y (s od y0): skos | sufit płaski +2,70 między płatwiami | skos; z_pld —
-        korona na odcinku południowym (pod płatwią werandy)."""
+    def prof_wewn(y0, y1):
+        """korona ściany wewnętrznej wzdłuż y (s od y0): skos | sufit płaski +2,66 między płatwiami | skos."""
         pts = []
         for y in sorted({y0, y1, y_s0 - 0.001, y_s0, y_s1, y_s1 + 0.001}):
             if not (y0 - 1e-9 <= y <= y1 + 1e-9):
                 continue
-            if y_s0 <= y <= y_s1:
-                z = Z_SUFIT
-            elif y < y_s0 and z_pld is not None:
-                z = z_pld
-            else:
-                z = spod_main(y + OS)
+            z = Z_SUFIT if y_s0 <= y <= y_s1 else spod_main(y + OS)
             pts.append([r3(y - y0), r3(z)])
         return pts
 
-    # S0-01 w strefie dachu poprzecznego werandy: szczyt do spodu dachu ciepłego (pod kalenicą werandy)
-    dxw = (Z_KAL - D_DSP1W - zA) / T1W
-    prof_S = [[0.0, zA], [r3(X_KW - dxw), zA], [X_KW, r3(Z_KAL - D_DSP1W)], [r3(X_KW + dxw), zA], [r3(LX - 2 * OS), zA]]
-    prof_C = prof_wewn(0.0, r3(LY - 2 * OS), z_pW)
+    prof_C = prof_wewn(0.0, r3(LY - 2 * OS))
     prof_B = prof_wewn(r3(V_LAZ - OS), r3(LY - 2 * OS))
     # profil korony ścian szczytowych (oś wzdłuż y): s mierzone od p1
     def prof_y(v_from, sign, cap=None):
@@ -322,14 +331,14 @@ def budynek() -> dict:
 
     sciany = [
         {"id": "S0-01", "kond": "P0", "przegroda": "SZ1", "os": [M(OS, OS), M(LX - OS, OS)], "wnetrze": "lewa",
-         "z_od": None, "z_do": zA, "profil_gorny": prof_S},
+         "z_od": None, "z_do": zA},
         {"id": "S0-02", "kond": "P0", "przegroda": "SZ1", "os": [M(LX - OS, OS), M(LX - OS, LY - OS)], "wnetrze": "lewa",
          "z_od": None, "z_do": zmin, "profil_gorny": prof_y(OS, 1)},
         {"id": "S0-03", "kond": "P0", "przegroda": "SZ1", "os": [M(LX - OS, LY - OS), M(OS, LY - OS)], "wnetrze": "lewa",
          "z_od": None, "z_do": zA},
         {"id": "S0-04", "kond": "P0", "przegroda": "SZ1", "os": [M(OS, LY - OS), M(OS, OS)], "wnetrze": "lewa",
          "z_od": None, "z_do": zmin, "profil_gorny": prof_y(LY - OS, -1)},
-        # C — hol | pokoje (oś wzdłuż y, od płd.): ściana nośna — słupki pod płatwiami, płatew werandy E na koronie
+        # C — hol | pokoje (oś wzdłuż y, od płd.): ściana nośna — słupki pod płatwiami
         {"id": "S0-05", "kond": "P0", "przegroda": "SW1", "os": [M(U_C, OS), M(U_C, LY - OS)], "wnetrze": "srodek",
          "z_od": None, "z_do": min(z for _s, z in prof_C), "profil_gorny": prof_C},
         # pokój 1 | pokój 2
@@ -404,31 +413,28 @@ def budynek() -> dict:
     pol = [
         {"id": "N", "obrys": R([(-OKE, LY / 2), (LX + OKE, LY / 2), (LX + OKE, LY + OKE), (-OKE, LY + OKE)]),
          "okap": R([(LX + OKE, LY + OKE), (-OKE, LY + OKE)]), "z_okap": Z_OKAP, "kat": KAT},
-        {"id": "S-W", "obrys": R([(-OKE, -OKE), (WER_DACH_U0, -OKE), (LX / 2, LY / 2), (-OKE, LY / 2)]),
-         "okap": R([(-OKE, -OKE), (WER_DACH_U0, -OKE)]), "z_okap": Z_OKAP, "kat": KAT},
-        {"id": "S-E", "obrys": R([(WER_DACH_U1, -OKE), (LX + OKE, -OKE), (LX + OKE, LY / 2), (LX / 2, LY / 2)]),
-         "okap": R([(WER_DACH_U1, -OKE), (LX + OKE, -OKE)]), "z_okap": Z_OKAP, "kat": KAT},
-        {"id": "WER-W", "obrys": R([(WER_DACH_U0, WER_DACH_V), (LX / 2, WER_DACH_V), (LX / 2, LY / 2), (WER_DACH_U0, -OKE)]),
-         "okap": R([(WER_DACH_U0, -OKE), (WER_DACH_U0, WER_DACH_V)]), "z_okap": Z_OKAP, "kat": r3(KAT_W)},
-        {"id": "WER-E", "obrys": R([(LX / 2, WER_DACH_V), (WER_DACH_U1, WER_DACH_V), (WER_DACH_U1, -OKE), (LX / 2, LY / 2)]),
-         "okap": R([(WER_DACH_U1, WER_DACH_V), (WER_DACH_U1, -OKE)]), "z_okap": Z_OKAP, "kat": r3(KAT_W)},
+        {"id": "S", "obrys": R([(-OKE, -OKE), (LX + OKE, -OKE), (LX + OKE, LY / 2), (-OKE, LY / 2)]),
+         "okap": R([(-OKE, -OKE), (LX + OKE, -OKE)]), "z_okap": Z_OKAP, "kat": KAT},
     ]
-    z_belki = Z_BELKI                    # spód belek werandy 14×20: wierzch ≤ spód krokwi 8×20 nad murłatą
-    dach = {"id": "DS1", "nazwa": "Dach dwuspadowy 16° z dachem poprzecznym werandy (kosze), dachówka ceramiczna",
+    dach = {"id": "DS1", "nazwa": "Dach dwuspadowy 16°, dachówka ceramiczna",
             "przegroda": "DSP1", "przegroda_okapu": "DSP2",
             "obrys_cieply": R([(-DW, -DW), (LX + DW, -DW), (LX + DW, LY + DW), (-DW, LY + DW)]),
             "polacie": pol, "pokrycie": "dachówka ceramiczna płaska zakładkowa, czerwona — spadek min. wg producenta ≤ 16°",
-            "szczyty": [{"id": "SZ-WER", "linia": [M(WER_U0, WER_SL_V), M(WER_U1, WER_SL_V)], "z_od": r3(z_belki + 0.20),
-                         "grubosc": 0.025, "mat": "DESKA_ELEW"}],
-            "rynny": [{"opis": "rynny półokrągłe stalowe Ø125 na okapach N, S oraz werandy; rury spustowe Ø90 do studzienek "
-                                "SD1/SD2 i niecki chłonnej NC-SE (PZT)"}]}
+            "rynny": [{"opis": "rynny półokrągłe stalowe Ø125 na okapach N i S; rury spustowe Ø90 w narożnikach do "
+                                "studzienek SD1/SD2 i niecki chłonnej NC-SE (PZT)"}]}
+    # zadaszenie tarasu — obiekt odrębny: dach jednospadowy 5° (spadek od budynku), rzut rozłączny z dachem domu
+    dach_t = {"id": "DS2", "nazwa": "Zadaszenie tarasu (obiekt odrębny) — dach jednospadowy 5°, blacha na rąbek stojący",
+              "przegroda": "DSP3",
+              "polacie": [{"id": "T", "obrys": R([(-OKE, TAR_DACH_V1), (LX + OKE, TAR_DACH_V1), (LX + OKE, TAR_DACH_V0),
+                                                    (-OKE, TAR_DACH_V0)]),
+                           "okap": R([(-OKE, TAR_DACH_V1), (LX + OKE, TAR_DACH_V1)]), "z_okap": r3(Z_TAR_OKAP),
+                           "kat": TAR_KAT}],
+              "pokrycie": "blacha stalowa powlekana na rąbek stojący, czerwonobrązowa — spadek min. wg producenta ≤ 5°",
+              "rynny": [{"opis": "rynna Ø125 na okapie płd. zadaszenia; rury spustowe Ø90 przy słupach narożnych do "
+                                  "kolektora deszczowego przed tarasem (PZT)"}],
+              "uwagi": "obiekt odrębny od budynku (art. 29 ust. 2 pkt 31 lit. b PB) — bez połączeń z budynkiem"}
 
-    sl_u = [WER_U0 + 0.07, U_B, LX / 2, U_C, WER_U1 - 0.07]
-    slupy = [{"id": f"SL{i + 1}", "xy": M(u, WER_SL_V), "przekroj": "140x140", "mat": "DREWNO_C24", "z_od": Z_SL_WER,
-              "z_do": z_belki} for i, u in enumerate(sl_u)]
-    # komin koza: środek pola między krokwiami (K-B7: x ≈ 0,79), wylot ≈ 0,85 m nad połacią płn. (> 1,0 m w poziomie od połaci)
-    slupy.append({"id": "SL6", "xy": M(0.92, 4.70), "przekroj": "fi 200", "mat": "STAL_KOMIN", "z_od": 2.45,
-                  "z_do": round(top_main(4.70) + 0.85, 2)})
+    slupy = []
     sc_os = {w["id"]: w["os"] for w in sciany}
 
     def z_stopy(sid, xy):
@@ -440,25 +446,29 @@ def budynek() -> dict:
                 return r3(o["parapet"] + o["wys"] + Z_NADPR)
         return Z_PLYTA
 
-    def slup(xy, z_od, z_do):
+    def slup(xy, z_od, z_do, przekroj="140x140", mat="DREWNO_C24"):
         sid = f"SL{len(slupy) + 1}"
-        slupy.append({"id": sid, "xy": [r3(xy[0]), r3(xy[1])], "przekroj": "140x140", "mat": "DREWNO_C24",
+        slupy.append({"id": sid, "xy": [r3(xy[0]), r3(xy[1])], "przekroj": przekroj, "mat": mat,
                       "z_od": r3(z_od), "z_do": r3(z_do)})
         return sid
 
-    y_sl = r3(WER_SL_V - OS)
     x_A, x_D = 0.0, r3(LX - 2 * OS)
-    # stolce na belce czołowej B1 (nad słupami SL2–SL4) pod płatwiami werandy
-    st_W, st_K, st_E = (slup((x, y_sl), z_belki + 0.20, z) for x, z in ((x_pW, z_pW), (X_KW, z_pKW), (x_pE, z_pW)))
-    # słupki w ścianie S0-01 pod płatwiami werandy (pod płatwią kalenicową werandy — stolec nad drzwiami O0-02)
-    s1_W, s1_K, s1_E = (slup((x, 0.0), z_stopy("S0-01", (x, 0.0)), z) for x, z in ((x_pW, z_pW), (X_KW, z_pKW), (x_pE, z_pW)))
-    # słupki pod płatwiami głównymi: szczyt A (S0-04), ściana C (S0-05), szczyt D (S0-02); nad oknami — stolce
+    # SL1–SL9: słupki pod płatwiami głównymi: szczyt A (S0-04), ściana C (S0-05), szczyt D (S0-02); nad oknami — stolce
     pod_pl = {}
     for x, sid in ((x_A, "S0-04"), (x_pE, "S0-05"), (x_D, "S0-02")):
         for y, zp in ((y_pS, z_pS), (Y_K, z_pK), (y_pN, z_pS)):
             pod_pl[(x, y)] = slup((x, y), z_stopy(sid, (x, y)), zp)
-    x0, x1 = r3(-OKE - OS + 0.10), r3(LX + OKE - OS - 0.10)      # płatwie pod okap szczytu, czoła 10 cm za krawędzią (C-08)
-    y_fr = r3(WER_DACH_V - OS + 0.10)                            # belki werandy pod okap szczytu werandy (10 cm za krawędzią)
+    # SL10: komin kozy — środek pola między krokwiami (K-B7: x ≈ 0,79), wylot ≈ 0,85 m nad połacią płn.
+    slup(M(0.92, 4.70), 2.45, round(top_main(4.70) + 0.85, 2), "fi 200", "STAL_KOMIN")
+    # SL11–SL18: słupy tarasu 14×14 (przednie W→E, tylne W→E) od +0,13 na podstawach stalowych SL19–SL26
+    y_f, y_t = r3(TAR_SL_V - OS), r3(TAR_SLT_V - OS)
+    xs_t = [M(u, 0)[0] for u in TAR_SL_U]
+    z_b1, z_b7 = TAR_Z_B1, Z_B7
+    sl_f = [slup((x, y_f), Z_SL_TAR, z_b1) for x in xs_t]
+    sl_t = [slup((x, y_t), Z_SL_TAR, z_b7) for x in xs_t]
+    for x, y in [(x, y_f) for x in xs_t] + [(x, y_t) for x in xs_t]:
+        slup((x, y), Z_TRZON, Z_SL_TAR, "RK 100x100x5", "STAL_OCYNK")
+    x0, x1 = r3(-OKE - OS + 0.10), r3(LX + OKE - OS - 0.10)      # płatwie i belki tarasu: czoła 10 cm za krawędzią (C-08)
 
     def pod(*q):
         return [{"typ": t, "id": i, "s": r3(s_)} for t, i, s_ in q]
@@ -467,33 +477,22 @@ def budynek() -> dict:
         return {"id": id_, "os": [[r3(p0[0]), r3(p0[1])], [r3(p1[0]), r3(p1[1])]], "b": bb, "h": hh, "spod": spod,
                 "mat": mat, "podpory": podpory}
 
-    xs_B1 = [M(u, 0)[0] for u in sl_u]
-    xB1 = M(WER_U0, 0)[0]
+    # B1 — belka czołowa tarasu, B2/B3 — belki poprzeczne skrajne (rama z zastrzałami), B7 — belka tylna
+    y_b0, y_b1 = r3(y_t + 0.07), r3(y_f - 0.07)                  # belki poprzeczne: od lica tylnego do lica przedniego słupa
     belki = [
-        b("B1", (xB1, y_sl), (M(WER_U1, 0)[0], y_sl), 0.14, 0.20, z_belki, "DREWNO_C24",
-          pod(*(("slup", f"SL{i + 1}", x - xB1) for i, x in enumerate(xs_B1)))),
-        b("B2", (xs_B1[0], y_fr), (xs_B1[0], -OS), 0.14, 0.20, z_belki, "DREWNO_C24",
-          pod(("slup", "SL1", y_sl - y_fr), ("sciana", "S0-01", -OS - y_fr))),
-        b("B3", (xs_B1[-1], y_fr), (xs_B1[-1], -OS), 0.14, 0.20, z_belki, "DREWNO_C24",
-          pod(("slup", "SL5", y_sl - y_fr), ("sciana", "S0-01", -OS - y_fr))),
+        b("B1", (x0, y_f), (x1, y_f), 0.14, 0.20, z_b1, "DREWNO_C24",
+          pod(*(("slup", sid, x - x0) for sid, x in zip(sl_f, xs_t)))),
+        b("B2", (xs_t[0], y_b0), (xs_t[0], y_b1), 0.14, 0.20, z_b1, "DREWNO_C24",
+          pod(("slup", sl_t[0], y_b0 - y_t), ("slup", sl_f[0], y_b0 - y_f))),
+        b("B3", (xs_t[-1], y_b0), (xs_t[-1], y_b1), 0.14, 0.20, z_b1, "DREWNO_C24",
+          pod(("slup", sl_t[-1], y_b0 - y_t), ("slup", sl_f[-1], y_b0 - y_f))),
     ]
     for id_, y, bb, hh, z, mat in (("B4", y_pS, B_PP, H_PP, z_pS, "DREWNO_GL28H"), ("B5", Y_K, B_PK, H_PK, z_pK, "DREWNO_C24"),
                                    ("B6", y_pN, B_PP, H_PP, z_pS, "DREWNO_GL28H")):
         belki.append(b(id_, (x0, y), (x1, y), bb, hh, z, mat,
                        pod(*(("slup", pod_pl[(x, y)], x - x0) for x in (x_A, x_pE, x_D)))))
-    belki += [
-        b("B7", (x_pW, y_fr), (x_pW, y_s0), B_PW, H_PW, z_pW, "DREWNO_C24",
-          pod(("slup", st_W, y_sl - y_fr), ("slup", s1_W, -y_fr), ("belka", "B4", y_s0 - y_fr))),
-        b("B8", (x_pE, y_fr), (x_pE, y_s0), B_PW, H_PW, z_pW, "DREWNO_C24",
-          pod(("slup", st_E, y_sl - y_fr), ("slup", s1_E, -y_fr), ("sciana", "S0-05", (y_s0 - y_fr + -y_fr) / 2),
-              ("belka", "B4", y_s0 - y_fr))),
-        b("B9", (X_KW, y_fr), (X_KW, Y_K - B_PK / 2), B_PW, H_PW, z_pKW, "DREWNO_C24",
-          pod(("slup", st_K, y_sl - y_fr), ("slup", s1_K, -y_fr), ("belka", "B5", Y_K - B_PK / 2 - y_fr))),
-    ]
-    # stalowe podstawy słupów werandy (trzon → +0,13; drewno 15 cm nad pomostem) — numeracja po stolcach (SL7–SL21 bez zmian)
-    for u in sl_u:
-        slupy.append({"id": f"SL{len(slupy) + 1}", "xy": M(u, WER_SL_V), "przekroj": "RK 100x100x5", "mat": "STAL_OCYNK",
-                      "z_od": Z_TRZON, "z_do": Z_SL_WER})
+    belki.append(b("B7", (x0, y_t), (x1, y_t), 0.14, 0.20, z_b7, "DREWNO_C24",
+                   pod(*(("slup", sid, x - x0) for sid, x in zip(sl_t, xs_t)))))
 
     # fundamenty (v0.3, audyt B — werdykt pkt 3): płyta ŻB 20 cm ocieplona od spodu (XPS 2×10 i pospółka 30 — warstwy POD-0
     # pod całym obrysem płyty), krawędź XPS 10 pod płytą WF ściany, opaska przeciwmrozowa XPS 10 × 0,70 m (PN-EN ISO 13793)
@@ -509,33 +508,41 @@ def budynek() -> dict:
             fund.append({"id": f"{prefix}{i + 1}", "os": [M(*p0), M(*p1)], "b": b_, "h": h, "spod": spod, "mat": "XPS300"})
     obwod("FX", 0.05, 0.10, z_posp, r3(Z_PLYTA - z_posp))          # XPS krawędzi płyty: od spodu pospółki do wierzchu płyty
     obwod("FO", 0.35, 0.70, r3(z_posp - 0.10), 0.10)                # opaska przeciwmrozowa pod krawędzią
-    # weranda (B-05, B-06, K-B9): stopy słupów 50×50×25 z trzonem 30×30, stopy legara tylnego 40×40×20 z trzonem 25×25;
-    # spód Z_STOPA = −1,40 (≥ 0,90 m pod terenem przy werandzie — zapas na przemarzanie ≥ 10 cm; weryfikacja v0.3);
-    # legar przedni na wspornikach stalowych podstaw słupów
-    V_LEG = -0.95                                  # oś legara tylnego (poza opaską przeciwmrozową)
+    # taras (B-05, B-06, K-B9): stopy słupów FS 50×50×25 z trzonem 30×30; stopy legarów FP 40×40×20 z trzonem 25×25 —
+    # legary w trzech rzędach (tylny w osi słupów tylnych, środkowy, przedni w osi słupów przednich), podpory co ≈ 1,5 m;
+    # legary tylny i przedni przy słupach na wspornikach stalowych podstaw. Spód Z_STOPA = −1,40 (≥ 0,90 m pod terenem)
     z_leg = r3(Z_POMOST - H_POMOST)                # spód pomostu −0,265
-    for i, u in enumerate(sl_u):
-        for fid, v, b_st, h_st, b_tr, z_tr in ((f"FS{i + 1}", WER_SL_V, 0.50, 0.25, 0.30, Z_TRZON),
-                                               (f"FP{i + 1}", V_LEG, 0.40, 0.20, 0.25, z_leg)):
-            fund.append({"id": fid, "os": [M(u - 0.001, v), M(u + 0.001, v)], "b": b_st, "h": h_st, "spod": Z_STOPA,
-                         "mat": "BET_C25"})
-            fund.append({"id": fid + "T", "os": [M(u - 0.001, v), M(u + 0.001, v)], "b": b_tr, "h": r3(z_tr - Z_STOPA - h_st),
-                         "spod": r3(Z_STOPA + h_st), "mat": "BET_C25"})
+    v_mid = (TAR_SLT_V + TAR_SL_V) / 2
+    u_mid = [(a_ + b_) / 2 for a_, b_ in zip(TAR_SL_U, TAR_SL_U[1:])]
+
+    def stopa(fid, u, v, b_st, h_st, b_tr, z_tr):
+        fund.append({"id": fid, "os": [M(u - 0.001, v), M(u + 0.001, v)], "b": b_st, "h": h_st, "spod": Z_STOPA,
+                     "mat": "BET_C25"})
+        fund.append({"id": fid + "T", "os": [M(u - 0.001, v), M(u + 0.001, v)], "b": b_tr, "h": r3(z_tr - Z_STOPA - h_st),
+                     "spod": r3(Z_STOPA + h_st), "mat": "BET_C25"})
+    for i, (u, v) in enumerate([(u, TAR_SL_V) for u in TAR_SL_U] + [(u, TAR_SLT_V) for u in TAR_SL_U]):
+        stopa(f"FS{i + 1}", u, v, 0.50, 0.25, 0.30, Z_TRZON)
+    fp_uv = [(u, TAR_SL_V) for u in u_mid] + [(u, v_mid) for u in sorted(TAR_SL_U + tuple(u_mid))] + \
+            [(u, TAR_SLT_V) for u in u_mid]
+    for i, (u, v) in enumerate(fp_uv):
+        stopa(f"FP{i + 1}", u, v, 0.40, 0.20, 0.25, z_leg)
+    deski = {"szer": 0.12, "szczelina": 0.006, "kierunek": "x"}
     tarasy = [
-        {"id": "T1", "obrys": R([(WER_U0, WER_V), (WER_U1, WER_V), (WER_U1, -DW - 0.02), (WER_U0, -DW - 0.02)]),
+        {"id": "T1", "obrys": R([(TAR_U0, TAR_V), (TAR_U1, TAR_V), (TAR_U1, -DW - 0.02), (TAR_U0, -DW - 0.02)]),
          "rzedna": Z_POMOST, "grubosc": H_POMOST,
-         "nawierzchnia": "weranda: deski modrzewiowe 2,5×12 na kontrlegarach 5×10 na sztorc co 0,48 m i legarach 2×5×12 "
-                         "(Σ 24,5 cm, drewno UC3.2/UC4); legar przedni na wspornikach podstaw słupów, tylny na stopach "
-                         "40×40; szczelina 2 cm przy ścianie, prześwit wentylowany ≥ 18 cm nad żwirem na geowłókninie",
-         "deski": {"szer": 0.12, "szczelina": 0.006, "kierunek": "x"}, "mat_podbudowy": "DESKA_CZOLOWA", "pomost": True},
-        {"id": "T2", "obrys": R([(3.90, WER_V - 0.30), (5.10, WER_V - 0.30), (5.10, WER_V), (3.90, WER_V)]),
+         "nawierzchnia": "taras: deski modrzewiowe 2,5×12 na kontrlegarach 5×10 na sztorc co 0,48 m i legarach 2×5×12 "
+                         "(Σ 24,5 cm, drewno UC3.2/UC4) w trzech rzędach na stopach 40×40 i wspornikach podstaw słupów; "
+                         "szczelina 2 cm przy ścianie (bez połączenia z budynkiem), prześwit wentylowany ≥ 18 cm nad "
+                         "żwirem na geowłókninie",
+         "deski": deski, "mat_podbudowy": "DESKA_CZOLOWA", "pomost": True},
+        {"id": "T2", "obrys": R([(3.90, TAR_V - 0.30), (5.10, TAR_V - 0.30), (5.10, TAR_V), (3.90, TAR_V)]),
          "rzedna": -0.18, "grubosc": 0.10, "nawierzchnia": "stopień 1 — deska modrzewiowa (wys. 0,16)",
-         "deski": {"szer": 0.12, "szczelina": 0.006, "kierunek": "x"}, "mat_podbudowy": "DESKA_CZOLOWA"},
-        {"id": "T3", "obrys": R([(3.90, WER_V - 0.60), (5.10, WER_V - 0.60), (5.10, WER_V - 0.30), (3.90, WER_V - 0.30)]),
+         "deski": deski, "mat_podbudowy": "DESKA_CZOLOWA"},
+        {"id": "T3", "obrys": R([(3.90, TAR_V - 0.60), (5.10, TAR_V - 0.60), (5.10, TAR_V - 0.30), (3.90, TAR_V - 0.30)]),
          "rzedna": -0.34, "grubosc": 0.10, "nawierzchnia": "stopień 2 — deska modrzewiowa (wys. 0,16; teren −0,50)",
-         "deski": {"szer": 0.12, "szczelina": 0.006, "kierunek": "x"}, "mat_podbudowy": "DESKA_CZOLOWA"},
+         "deski": deski, "mat_podbudowy": "DESKA_CZOLOWA"},
     ]
-    balustrady = []      # różnica poziomów pomost–teren 0,48 m < 0,50 m — balustrada niewymagana (teren ≥ −0,50 przy werandzie)
+    balustrady = []      # różnica poziomów pomost–teren 0,48 m < 0,50 m — balustrada niewymagana (teren ≥ −0,50 przy tarasie)
     stolarka = {s_: {"wyrob": "okno_PVC_3sz", "opis": "Okno drewniane 3-szybowe (sosna klejona ok. 92 mm, ciepła ramka), "
                                                       "klasa szczelności 4", "U_g": 0.5, "U_f": 0.90, "psi_g": 0.035,
                      "b_f": 0.115, "b_s": 0.165, "g_n": 0.50} for s_ in ("OK1", "OK2", "OD1")}
@@ -559,14 +566,14 @@ def budynek() -> dict:
         "cwu": {"zasobnik": "Z150A", "cyrkulacja": False,
                 "uwagi": "zasobnik 150 dm³ klasy ErP A z wężownicą PC (3 osoby), krótkie przewody bez cyrkulacji"},
         "pv": {"moduly": 6, "P_modul_Wp": 430, "azymut": 172, "nachylenie": 16, "PR": 0.80,
-               "uwagi": "6 × 430 Wp = 2,58 kWp: po 3 moduły pionowo (rzędy 1 + 2) na połaciach S-W i S-E; ≥ 0,4 m od "
-                        "koszy, ≥ 0,3 m od krawędzi i kalenicy; haki systemowe do dachówki; mikroinstalacja ≤ 6,5 kWp"},
+               "uwagi": "6 × 430 Wp = 2,58 kWp: 2 rzędy po 3 moduły poziomo na ciągłej połaci S, ≥ 0,5 m od okapu, "
+                        "≥ 0,3 m od krawędzi i kalenicy; haki systemowe do dachówki; mikroinstalacja ≤ 6,5 kWp"},
     }
-    for o in otwory:                    # C-12: okna E i W — osłony zewnętrzne (g ≤ 0,35); okna S w cieniu werandy
+    for o in otwory:                    # C-12: okna E i W — osłony zewnętrzne (g ≤ 0,35); okna S w cieniu zadaszenia tarasu
         if o["sciana"] in ("S0-02", "S0-04") and o["typ"] != "drzwi":
             o["oslona"] = "okiennice_zewn"
     return {
-        "meta": {"nazwa": "Dom w Krzemowej Dolinie", "wersja": "0.3", "data": "2026-12-08",
+        "meta": {"nazwa": "Dom w Krzemowej Dolinie", "wersja": "0.4", "data": "2026-12-12",
                  "stadium": "model koncepcyjny 3D po audycie przed zgłoszeniem (art. 29 ust. 1 pkt 1 PB) — do PAB",
                  "lokalizacja": "dz. nr 412/189, obręb Mostki, gm. Lubrza, pow. świebodziński, woj. lubuskie (MPZP: MN1)",
                  "zrodlo": "tools/krzemowa_dolina/buduj_model.py (model parametryczny — NIE EDYTOWAĆ RĘCZNIE)",
@@ -580,7 +587,7 @@ def budynek() -> dict:
                            "= lico konstrukcji v0.2). Ściana C (SW1) z OSB/3 — tarcza (K-B2).",
                            f"Dach DSP1: WF 80 nadkrokwiowo + membrana (pokrycie wstępne), kontrłaty 40 (C-02, C-16); "
                            f"spód krokwi jak w v0.2, okapy 0,46 od lica elewacji (krokwie i płatwie +0,144); kalenica "
-                           f"+{Z_KAL:.2f}, okap +{Z_OKAP:.2f}; połacie werandy {KAT_W:.1f}° (kalenice równe, kosze).",
+                           f"+{Z_KAL:.2f}, okap +{Z_OKAP:.2f}; połać płd. ciągła (v0.4 — bez dachu poprzecznego i koszy).",
                            "Pokrycie: dachówka ceramiczna płaska zakładkowa, czerwona, z dopuszczeniem producenta dla 16° "
                            "(C-17; karpiówka w koronkę wymaga ≈ 30°).",
                            "Więźba płatwiowo-kleszczowa: płatew kalenicowa B5 12×20 C24, płatwie pośrednie B4/B6 GL28h "
@@ -590,22 +597,28 @@ def budynek() -> dict:
                            "Posadowienie: płyta ŻB 20 cm na XPS 2×10 i pospółce 30 cm, krawędź XPS 10, opaska "
                            "przeciwmrozowa XPS 10 × 0,70 m (PN-EN ISO 13793 — wymiarowanie w PT); żebra v0.2 usunięte. "
                            "Drewno ≥ 35 cm nad terenem (K-B8, C-05). Wariant do potwierdzenia opinią geotechniczną.",
-                           f"Weranda: słupy 14×14 od +{Z_SL_WER:.2f} na stalowych podstawach (SL22–SL26) z trzonów stóp "
-                           f"50×50 (spód −1,40); belka czołowa B1 i murłaty B2/B3 14×20 (spód +{Z_BELKI:.2f}); zastrzały "
-                           "w płaszczyźnie B1 i B2/B3 (K-B4) — tylko w wizualizacji i obliczeniach; łańcuch kotwień na "
-                           "ssanie (K-B5). Pomost 24,5 cm (kontrlegary na sztorc), szczelina 2 cm przy ścianie, "
-                           "stopnie T2/T3 do terenu −0,50.",
+                           "Taras zadaszony (v0.4) — obiekt odrębny od budynku (art. 29 ust. 2 pkt 31 lit. b PB): pomost "
+                           f"{TAR_U1 - TAR_U0:.2f} × {-DW - 0.02 - TAR_V:.2f} m + stopnie, dach DS2 "
+                           f"{2 * OKE + LX:.2f} × {TAR_DACH_V0 - TAR_DACH_V1:.2f} m (5°, połać "
+                           f"{(2 * OKE + LX) * (TAR_DACH_V0 - TAR_DACH_V1) / math.cos(math.radians(TAR_KAT)):.1f} m²) — "
+                           "oba ≤ 35 m²; bez połączeń z budynkiem (szczelina pomostu 2 cm, rzut dachu 2 cm przed rynną "
+                           f"domu). Słupy SL11–SL18 14×14 od +{Z_SL_TAR:.2f} na podstawach SL19–SL26 z trzonów stóp FS "
+                           f"50×50 (spód −1,40); belka czołowa B1 (spód +{TAR_Z_B1:.2f}), tylna B7 (spód +{Z_B7:.2f}), "
+                           "belki poprzeczne B2/B3 14×20; zastrzały 10×10 w płaszczyznach B1, B7 i B2/B3 oraz pod "
+                           "krokwiami podwójnymi w osiach słupów (K-B4) — tylko w wizualizacji i obliczeniach; tarcza "
+                           "deskowania dachu; łańcuch kotwień na ssanie (K-B5). Pomost 24,5 cm na legarach w trzech "
+                           "rzędach (stopy FP 40×40), stopnie T2/T3 do terenu −0,50.",
                            "Komin kozy przesunięty do środka pola między krokwiami (K-B7), przejście przez dach "
                            "systemowe izolowane; ogrzewanie podstawowe: pompa ciepła + rekuperacja + PV (C-11).",
                            "Sufit: skosy od ścian do płatwi pośrednich, między płatwiami płaski (boazeria na dolnej "
                            "krawędzi płatwi); ścianki S0-07 i S0-08 pod płatwią B6 — szczelina ≥ 25 mm i mocowanie przesuwne."]},
         "uklad": {"zero_abs": ZERO_ABS, "azymut_osi_y": round(-A_DZ, 2)},
         "osie": {"x": {"A": 0.0, "B": r3(U_B - OS), "C": r3(U_C - OS), "D": r3(LX - 2 * OS)},
-                 "y": {"1": r3(WER_SL_V - OS), "2": 0.0, "4": r3(V_POK - OS), "6": r3(V_LAZ - OS), "7": r3(LY - 2 * OS)}},
+                 "y": {"1": r3(TAR_SL_V - OS), "2": 0.0, "4": r3(V_POK - OS), "6": r3(V_LAZ - OS), "7": r3(LY - 2 * OS)}},
         "kondygnacje": [{"id": "P0", "nazwa": "Parter", "rzedna": 0.0, "wys_kondygnacji": r3(Z_SUFIT + 0.015),
                          "wys_w_swietle": Z_SUFIT, "podloga": "POD-0"}],
         "materialy": MAT, "przegrody": PRZ, "sciany": sciany, "otwory": otwory, "pomieszczenia": pom,
-        "stropy": stropy, "dachy_spadziste": [dach], "slupy": slupy, "belki": belki,
+        "stropy": stropy, "dachy_spadziste": [dach, dach_t], "slupy": slupy, "belki": belki,
         "fundamenty": {"typ": "plyta", "elementy": fund}, "tarasy": tarasy, "balustrady": balustrady,
         "stolarka": stolarka, "energia": energia,
     }
@@ -636,6 +649,7 @@ RZEDNE = [(5526720.23, 5791365.22, 82.8), (5526705.23, 5791365.23, 82.2), (55266
           (5526669.49, 5791328.09, 83.4), (5526668.39, 5791334.25, 83.6), (5526684.82, 5791339.15, 81.2),
           (5526672.88, 5791334.24, 81.3), (5526674.66, 5791328.84, 81.4), (5526675.39, 5791325.45, 81.5),
           (5526681.85, 5791333.04, 81.2)]
+KD_V = TAR_V - 1.40         # kolektor deszczowy przed tarasem (pod dojściem U3) — v linii odniesienia
 DOM_SW = (21.9, 12.4)       # linia odniesienia SW domu w układzie działki — wschodnia, płaska część działki (teren 81,2–81,3)
 A_DZ = math.degrees(math.atan2(5791315.13 - 5791308.94, 5526707.92 - 5526665.31))   # obrót domu: równolegle do granicy płd.
 
@@ -656,7 +670,8 @@ DR_412_15 = [(5526632.8, 5791332.92), (5526649.95, 5791339.62), (5526668.57, 579
 MPZP_MN1 = {"symbol": "MN1", "uchwala": "XXXV/286/22 Rady Gminy Lubrza z 27.06.2022",
             "linia_zabudowy": 4.0, "max_udzial_zabudowy": 0.60, "min_udzial_pbc": 0.30, "intensywnosc": [0.05, 0.60],
             "max_wysokosc": 12.0, "max_kondygnacji": 2, "dach_kat": [[0.0, 45.0]],
-            "dach": "dwu- lub wielospadowy ≤ 45° (bez minimum), pokrycie: czerwień, brąz, szarość, czerń",
+            "dach": "kąt połaci ≤ 45° (§ 10 pkt 9; nie dotyczy połaci nad tarasami i wejściami — § 6 ust. 2), "
+                    "pokrycie: czerwień, brąz, szarość, czerń (§ 6 ust. 1 pkt 1 lit. b)",
             "min_miejsc_postojowych": 1}
 
 
@@ -689,12 +704,12 @@ def teren_projektowany():
         pts += [(u, f1, H(Z_TER)), (u, f0, H(Z_TER))]
     for v in (1.5, 3.2, 5.0):
         pts += [(e0, v, H(Z_TER)), (e1, v, H(Z_TER))]
-    for u in (1.4, 3.0, 4.5, 6.0, 7.6):                        # pod pomostem i przed werandą (stopnie do −0,50)
-        pts += [(u, -1.4, H(Z_TER)), (u, WER_V - 0.70, H(-0.50))]
-    g0, g1, h0, h1 = -3.0, LX + 3.0, -3.6, LY + 3.0            # pierścień 3 m: −0,52 (spadek 2,8 %)
+    for u in (-0.6, 1.5, 3.0, 4.5, 6.0, 7.5, LX + 0.6):        # pod pomostem i przed tarasem (stopnie do −0,50)
+        pts += [(u, -1.6, H(Z_TER)), (u, -2.9, H(Z_TER)), (u, TAR_V - 0.70, H(-0.50))]
+    g0, g1, h0, h1 = -3.0, LX + 3.0, TAR_V - 2.30, LY + 3.0    # pierścień: −0,52 / przed tarasem −0,54 (spadek ≥ 2 %)
     for u in (g0, 1.0, 4.5, 8.0, g1):
-        pts += [(u, h1, H(-0.52)), (u, h0, H(-0.53))]
-    for v in (0.0, 3.2, 6.0):
+        pts += [(u, h1, H(-0.52)), (u, h0, H(-0.54))]
+    for v in (-3.0, 0.0, 3.2, 6.0):
         pts += [(g0, v, H(-0.52)), (g1, v, H(-0.52))]
     for v in (-4.0, 0.0, 3.0, 6.0, 9.5):                       # niecka przechwytująca u podnóża skarpy W (B-10)
         pts += [(-4.0, v, H(-0.80)), (-4.7, v, H(-0.45))]
@@ -743,18 +758,18 @@ def dzialka() -> dict:
         {"id": "U1", "obrys": PR([(9.6, 8.4), (uE(8.4), 8.4), (uE(10.9), 10.9), (9.6, 10.9)]), "spadek": 0.02,
          "nawierzchnia": "zjazd z drogi wewnętrznej 412/7 i miejsce postojowe — kostka betonowa 8 cm na podbudowie, "
                          "spadek w stronę drogi i trawnika"},
-        {"id": "U2", "obrys": prost(10.0, -3.8, 11.2, 8.4), "spadek": 0.02,
+        {"id": "U2", "obrys": prost(10.0, KD_V - 0.50, 11.2, 8.4), "spadek": 0.02,
          "nawierzchnia": "dojście — płyty betonowe 50×50 na podsypce, szer. 1,2 m"},
-        {"id": "U3", "obrys": prost(3.9, -3.8, 10.0, WER_V - 0.60), "spadek": 0.02,
-         "nawierzchnia": "dojście do stopni werandy — płyty betonowe"},
+        {"id": "U3", "obrys": prost(3.9, KD_V - 0.50, 10.0, TAR_V - 0.60), "spadek": 0.02,
+         "nawierzchnia": "dojście do stopni tarasu — płyty betonowe"},
         {"id": "U4", "obrys": prost(11.6, 10.9, 12.6, 15.1), "spadek": 0.02,
          "nawierzchnia": "ścieżka do miejsca na odpady — płyty w trawie (ażur, poza PBC)"},
         {"id": "U5", "obrys": prost(11.5, 15.1, 13.0, 16.4), "spadek": 0.01,
          "nawierzchnia": "stanowisko pojemników na odpady — płyty betonowe, osłona drewniana"},
         {"id": "U6", "obrys": prost(7.4, f1 + 0.50, 8.4, f1 + 0.95), "spadek": 0.0,
          "nawierzchnia": "fundament jednostki zewn. pompy ciepła na wibroizolacji"},
-        {"id": "U7", "obrys": prost(WER_U0, WER_V, WER_U1, f0 - 0.02), "spadek": 0.02,
-         "nawierzchnia": "pod pomostem werandy: żwir 16–32 na geowłókninie (prześwit wentylowany)"},
+        {"id": "U7", "obrys": prost(TAR_U0, TAR_V, TAR_U1, f0 - 0.02), "spadek": 0.02,
+         "nawierzchnia": "żwir pod pomostem tarasu"},
     ]
     kd = {"dn": 110, "material": "PVC-U", "spadek": 0.01}
     return {
@@ -801,31 +816,32 @@ def dzialka() -> dict:
                  "dn": 160, "material": "PVC-U", "spadek": 0.02,
                  "opis": "kanalizacja sanitarna PVC 160 do szczelnego zbiornika SZ (MPZP § 19 — wyłącznie zbiorniki "
                          "bezodpływowe), studzienka SR1 na załamaniu"},
-                {"branza": "kan_deszcz", "linia": PR([(e0 - 0.4, f1 + 0.4), (e0 - 0.4, -3.3), (12.0, -3.3), (12.4, -4.0)]),
-                 **kd, "opis": "kanalizacja deszczowa: rury spustowe NW, SW i werandy → niecka chłonna NC-SE"},
-                {"branza": "kan_deszcz", "linia": PR([(e1 + 0.4, f1), (e1 + 0.4, -3.3)]), **kd,
-                 "opis": "kanalizacja deszczowa: rury spustowe NE i SE → kolektor przed werandą"},
+                {"branza": "kan_deszcz", "linia": PR([(e0 - 0.4, f1 + 0.4), (e0 - 0.4, KD_V), (12.0, KD_V), (12.4, KD_V - 0.7)]),
+                 **kd, "opis": "kanalizacja deszczowa: rury spustowe NW, SW i zadaszenia tarasu → niecka chłonna NC-SE"},
+                {"branza": "kan_deszcz", "linia": PR([(e1 + 0.4, f1), (e1 + 0.4, KD_V)]), **kd,
+                 "opis": "kanalizacja deszczowa: rury spustowe NE i SE → kolektor przed tarasem"},
             ],
             "obiekty": [
                 {"id": "SZ", "xy": P(15.75, 2.5), "wym": [2.5, 2.0],
                  "opis": "szczelny zbiornik bezodpływowy na ścieki 8–10 m³ (D-09): ≥ 5 m od okien i drzwi, ≥ 2 m od "
                          "granicy, dojazd wozu asenizacyjnego z podjazdu"},
                 {"id": "SR1", "xy": P(13.6, 8.6), "opis": "studzienka rewizyjna kanalizacji sanitarnej Ø425"},
-                {"id": "SD1", "xy": P(e0 - 0.4, -3.3), "opis": "studzienka deszczowa Ø315 z osadnikiem (włączenie rur spustowych)"},
-                {"id": "SD2", "xy": P(e1 + 0.4, -3.3), "opis": "studzienka deszczowa Ø315 z osadnikiem (włączenie rur spustowych)"},
+                {"id": "SD1", "xy": P(e0 - 0.4, KD_V), "opis": "studzienka deszczowa Ø315 z osadnikiem (włączenie rur spustowych)"},
+                {"id": "SD2", "xy": P(e1 + 0.4, KD_V), "opis": "studzienka deszczowa Ø315 z osadnikiem (włączenie rur spustowych)"},
                 {"id": "PC-JZ", "xy": P(7.9, f1 + 0.72), "wym": [1.0, 0.45], "strefa_r": 1.0,
                  "opis": "jednostka zewn. pompy ciepła powietrze–woda (monoblok R290) przy ścianie N, ≥ 3 m od granicy; "
                          "strefa R290 1,0 m bez otworów i studzienek"},
                 {"id": "ZK", "xy": P(19.1, -8.7), "opis": "złącze kablowe „e” (istn., mapa DXF) — punkt przyłączenia nN"},
             ]},
         "retencja": {"rozsaczanie": {"typ": "niecka", "obrys": prost(11.5, -7.0, 16.5, -4.0), "glebokosc": 0.30, "V": 4.5,
-                                     "opis": "niecka chłonna NC-SE (ogród deszczowy) 15 m², głęb. 0,30 m — wody z dachów ≈ 95 m²; "
+                                     "opis": "niecka chłonna NC-SE (ogród deszczowy) 15 m², głęb. 0,30 m — wody z dachów ≈ 110 m²; "
                                              "≥ 3 m od fundamentów, ≥ 2 m od granic; dno ≥ 1 m nad ZWG do potwierdzenia w "
                                              "opinii geotechnicznej (B-10), w razie wysokiej wody — zbiornik z przelewem"}},
         "odwodnienia": [
             {"id": "OP", "typ": "opaska_zwirowa", "szer": 0.50,
              "linia": PR([(e0, f0), (e0, f1), (e1, f1), (e1, f0)]),
-             "opis": "opaska żwirowa 0,5 m na geowłókninie wokół budynku (bez werandy), spadek terenu ≥ 2 % od budynku"},
+             "opis": "opaska żwirowa 0,5 m na geowłókninie wokół budynku (od płd. — żwir pod pomostem tarasu), spadek "
+                     "terenu ≥ 2 % od budynku"},
             {"id": "NC-W", "typ": "niecka", "linia": PR([(-4.0, 9.5), (-4.0, -4.0)]), "szer": 1.2, "spadek": 0.005,
              "odbiornik": "rozsączanie w dnie niecki",
              "opis": "niecka trawiasta przechwytująca spływ ze skarpy zachodniej (B-10), głęb. ≈ 0,3 m, ≈ 3,4 m od narożnika NW"},
@@ -841,7 +857,8 @@ WIZ = "projekt/krzemowa_dolina/wizualizacja"     # wizualizacje fotorealistyczne
 
 # historia robocza (git): 0 model z koncepcji 06.12 · 1 więźba płatwiowa 07.12 · 2 deski, wizualizacje 07.12 ·
 # 3 korekty po audycie 08.12 — na arkuszach do przekazania jedno wydanie
-REWIZJE = [["0", "Koncepcja — wydanie", "2026-12-08"]]
+REWIZJE = [["0", "Koncepcja — wydanie", "2026-12-08"],
+           ["1", "Taras zadaszony na całą szerokość elewacji płd. (obiekt odrębny)", "2026-12-12"]]
 UWAGI_AR = ["±0,00 = 81,80 m n.p.m. (PL-EVRF2007-NH) = poziom posadzki parteru; teren projektowany przy budynku "
             "−0,45 (81,35).",
             "Siatka osi A–C / 1–2: osie ścian szkieletowych (osie słupków 6×14); lico elewacji 0,273 m na zewnątrz osi.",
@@ -854,7 +871,8 @@ UWAGI_PZT = {
     "Układ współrzędnych:": f"Układ współrzędnych: lokalny układ działki (x → wschód, y → północ, początek w narożniku A "
                             f"= SW); PL-2000/5: Y = x + {GEO0[0]:.2f}, X = y + {GEO0[1]:.2f}.",
     "Obrys budynku —": "Obrys budynku — lico zewnętrzne deskowania elewacji parteru (1,0 m nad terenem); okapy dachu "
-                       "i dach werandy — przewieszenia (PN-B-01027 poz. 1.6).",
+                       "— przewieszenia (PN-B-01027 poz. 1.6). Taras zadaszony — obiekt odrębny od budynku (art. 29 "
+                       "ust. 2 pkt 31 lit. b PB), poza powierzchnią zabudowy budynku.",
     "Wody opadowe zagospodarowane": "Wody opadowe zagospodarowane w granicach działki: rury spustowe → studzienki SD1/SD2 "
                                     "→ kolektor kd → niecka chłonna NC-SE; spływ ze skarpy W przechwytuje niecka NC-W; "
                                     "brak spływu na drogi 412/7 i 412/15 (WT § 28–29).",
@@ -880,8 +898,9 @@ def arkusze_pzt() -> dict:
         "wspolne": {"pracownia": "", "pracownia_adres": "", "inwestor": "", "wydanie": True,
                     "obiekt": "Dom w Krzemowej Dolinie — budynek mieszkalny jednorodzinny z zagospodarowaniem działki",
                     "lokalizacja": None, "kategoria": "I", "stadium": "KONCEPCJA",
-                    "branza": "ZAGOSPODAROWANIE TERENU", "prefiks_nr": "KD-PZT", "data": "2026-12-08", "rewizja": "0",
-                    "rewizje": [["0", "Koncepcja zagospodarowania — wydanie", "2026-12-08"]],
+                    "branza": "ZAGOSPODAROWANIE TERENU", "prefiks_nr": "KD-PZT", "data": "2026-12-12", "rewizja": "1",
+                    "rewizje": [["0", "Koncepcja zagospodarowania — wydanie", "2026-12-08"],
+                                ["1", "Taras zadaszony przed elewacją płd.; kolektor deszczowy i dojście", "2026-12-12"]],
                     "skala": 500, "format": "auto", "pismo_min": 2.5,
                     "plik_tomu": "tom_PZT.pdf", "tytul_tomu": "Dom w Krzemowej Dolinie — zagospodarowanie działki",
                     "uwagi": ["MPZP: uchwała XXXV/286/22 Rady Gminy Lubrza, teren MN1 — parametry wg wypisu i wyrysu.",
@@ -908,7 +927,7 @@ def arkusze() -> dict:
                     "adres": "dz. nr 412/189, obręb Mostki, gm. Lubrza", "pracownia": "", "pracownia_adres": "",
                     "inwestor": "", "wydanie": True,
                     "kategoria": "I", "stadium": "KONCEPCJA", "branza": "ARCHITEKTURA (AR)", "prefiks_nr": "KD-AR",
-                    "data": "2026-12-08", "rewizja": "0",
+                    "data": "2026-12-12", "rewizja": "1",
                     "rewizje": REWIZJE,
                     "skala": 50, "format": "auto", "numeracja_pomieszczen": "iso", "wysokosc_ciecia": 1.10,
                     "uwagi": UWAGI_AR},
@@ -925,13 +944,13 @@ def arkusze() -> dict:
             {"nr": "KD-AR-09", "tytul": "WIZUALIZACJE", "dpi": 100, "widoki": [
                 {"typ": "obraz", "plik": f"{WIZ}/wiz_01_ogrod_SW_wieczor.jpg", "szer": 270,
                  "tytul_widoku": "WIDOK OD OGRODU (SW)", "opis": "wrzesień, ok. 16:45 — światła we wnętrzu"},
-                {"typ": "obraz", "plik": f"{WIZ}/wiz_02_weranda.jpg", "szer": 270,
-                 "tytul_widoku": "WERANDA OD POŁUDNIA", "opis": "sierpień, 10:00"},
+                {"typ": "obraz", "plik": f"{WIZ}/wiz_02_taras.jpg", "szer": 270,
+                 "tytul_widoku": "TARAS OD POŁUDNIA", "opis": "sierpień, 10:00"},
                 {"typ": "obraz", "plik": f"{WIZ}/wiz_03_dron_SE.jpg", "szer": 270,
                  "tytul_widoku": "WIDOK Z LOTU PTAKA (SE)", "opis": "czerwiec, 11:30"},
                 {"typ": "obraz", "plik": "projekt/krzemowa_dolina/model_3D/rendery/e_aksonometria_rozwarstwiona.png",
                  "szer": 270, "tytul_widoku": "AKSONOMETRIA ROZWARSTWIONA",
-                 "opis": "dach zdjęty — więźba, płatwie, słupki i stolce werandy"},
+                 "opis": "dach zdjęty — więźba, płatwie, słupki; konstrukcja tarasu"},
             ]},
         ],
     }
@@ -968,7 +987,8 @@ def main():
         txt = yaml.safe_dump(data, allow_unicode=True, sort_keys=False, width=140, default_flow_style=None)
         (OUT / name).write_text(hdr + txt, encoding="utf-8")
         print("zapisano", OUT / name)
-    print(f"kalenica +{Z_KAL:.3f}, połacie werandy {KAT_W:.2f}°, grubość pionowa dachu ciepłego {D_DSP1:.3f} m")
+    print(f"kalenica +{Z_KAL:.3f}, okap +{Z_OKAP:.3f}, dach tarasu: okap +{Z_TAR_OKAP:.3f}, belka tylna spód +{Z_B7:.2f}, "
+          f"grubość pionowa dachu ciepłego {D_DSP1:.3f} m")
 
 
 if __name__ == "__main__":

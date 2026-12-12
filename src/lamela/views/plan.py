@@ -1404,6 +1404,62 @@ def draw_roof_plan(vp, ctx: ViewContext, opts: dict | None = None) -> PlanResult
             def fn2(cv, pos, zat=zat):
                 dims.level_plan(cv, pos, zat, style="x")
             placer.place(vp, fn2, cands)
+    # dachy spadziste (SCHEMAT §11): strzałka spadku połaci z kątem, opis dachu, rzędne okapu i kalenicy (wierzch pokrycia)
+    from ..dach_spadzisty import dachy_spadziste
+    for D in dachy_spadziste(m):
+        pols = [P for P in D.polacie if not P.obrys.is_empty and P.obrys.area >= 0.5]
+        for P in pols:
+            pg, dn = P.obrys, -np.asarray(P.n_in, float)          # dn — w dół połaci (do okapu)
+            c = np.asarray(label_point(pg), float)
+            txt = f"{P.kat:.0f}°" if abs(P.kat - round(P.kat)) < 0.05 else f"{P.kat:.1f}°".replace(".", ",")
+
+            def fa(cv, pos, dn=dn, txt=txt):
+                q = np.asarray(pos, float)
+                dims.slope(cv, q - dn * 0.45, q + dn * 0.45, text=txt)
+            inner = pg.buffer(-0.3)
+            placer.place(vp, fa, [p for p in spiral(c, 0.35, 5, 8) if inner.contains(Point(p))] or [tuple(c)])
+            a, b = np.asarray(P.okap[0], float), np.asarray(P.okap[1], float)
+            q = (a + b) / 2 - dn * 0.35
+
+            def fo(cv, pos, z=P.z_okap):
+                dims.level_plan(cv, pos, z, style="x")
+            placer.place(vp, fo, [tuple(q + (b - a) * f) for f in (0.0, 0.2, -0.2, 0.35, -0.35)])
+        if not pols:
+            continue
+        big = max(pols, key=lambda P: P.obrys.area)
+        zk = D.z_max()
+        if len(pols) > 1 and zk > max(P.z_okap for P in pols) + 0.05:   # kalenica — rzędna nad linią grzbietu
+            for e in D.krawedzie():
+                if e.get("typ") == "kalenica":
+                    L = LineString([e["a"], e["b"]])
+                    if L.length > 0.5:
+                        def fk(cv, pos, z=zk):
+                            dims.level_plan(cv, pos, z, style="x")
+                        placer.place(vp, fk, [tuple(L.interpolate(f, normalized=True).coords[0]) for f in
+                                              (0.75, 0.25, 0.6, 0.4)])
+                        break
+        elif len(pols) == 1:                                           # dach jednospadowy — rzędna krawędzi górnej
+            P = pols[0]
+            a, b = np.asarray(P.okap[0], float), np.asarray(P.okap[1], float)
+            dep = max(float((np.asarray(v) - a) @ P.n_in) for v in P.obrys.exterior.coords)
+            q = (a + b) / 2 + P.n_in * (dep - 0.35)
+
+            def fg(cv, pos, z=zk):
+                dims.level_plan(cv, pos, z, style="x")
+            placer.place(vp, fg, [tuple(q + (b - a) * f) for f in (0.0, 0.2, -0.2, 0.35, -0.35)])
+        cb = np.asarray(label_point(big.obrys), float)
+        rows = [D.nazwa] if D.nazwa else []
+        szer = max(40.0, (big.obrys.bounds[2] - big.obrys.bounds[0]) / k - 10.0)
+        from ..draft.sheet import wrap as _wrap
+        rows = [r for s in rows for r in _wrap(s, szer, 2.5)]
+
+        def fd(cv, pos, did=D.id, rows=rows):
+            cv.text(pos, f"DACH {did}", 3.5, 0.0, "center", "baseline", layer="A-OPISY", style="bold", mask=0.8)
+            for j, s in enumerate(rows):
+                cv.text((pos[0], pos[1] - (4.2 + 3.4 * j) * k), s, 2.5, 0.0, "center", "baseline", layer="A-OPISY",
+                        mask=0.8)
+        inner = big.obrys.buffer(-0.2)
+        placer.place(vp, fd, [p for p in spiral(cb, 0.35, 5, 8) if inner.contains(Point(p))] or [tuple(cb)])
     # rzędne wierzchów płyt wspornikowych (balkony, okapy)
     for w in m.wsporniki():
         try:

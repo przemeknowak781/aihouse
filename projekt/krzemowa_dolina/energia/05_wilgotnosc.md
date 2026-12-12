@@ -32,6 +32,7 @@ Miesiąc krytyczny: **II**, f_Rsi,max = **0,661**; wartość dopuszczona przez W
 | AUTO-02 | narożnik zewnętrzny (wypukły) ścian zewnętrznych (naroznik_wypukly) | — | do wyznaczenia — symulacja PN-EN ISO 10211 (mostki2d) | — |
 | AUTO-03 | połączenie ściana zewnętrzna – podłoga na gruncie / płyta fundamentowa (cokół) (sciana_grunt) | — | do wyznaczenia — symulacja PN-EN ISO 10211 (mostki2d) | — |
 | AUTO-04 | połączenie dachu spadzistego ze ścianą zewnętrzną (okap) (dach_spadzisty_okap) | — | do wyznaczenia — symulacja PN-EN ISO 10211 (mostki2d) | — |
+| AUTO-05 | połączenie dachu spadzistego ze ścianą szczytową (krawędź boczna) (dach_spadzisty_szczyt) | — | do wyznaczenia — symulacja PN-EN ISO 10211 (mostki2d) | — |
 
 Dla porównania — klasa wilgotności 3 (PN-EN ISO 13788 zał. A): miesiąc krytyczny 12, f_Rsi,max = 0,800 (informacyjnie; wymaganie WT — φ_i = 50 %).
 
@@ -87,4 +88,4 @@ Wymagane s_d paroizolacji (po ciepłej stronie izolacji): brak kondensacji — 0
 * Dane klimatyczne: typowy rok meteorologiczny ISO (PN-EN ISO 15927-4:2007), stacja Poznań (Ławica) (WMO 12330), okres 1971–2000; Ministerstwo Inwestycji i Rozwoju (archiwum) — „Dane do obliczeń energetycznych budynków”, pliki wmo123300iso.zip (godzinowy) i wmo123300iso_stat.txt (statystyki miesięczne); https://www.gov.pl/web/archiwum-inwestycje-rozwoj/dane-do-obliczen-energetycznych-budynkow (pobrano 2026-09-25)
 
 ---
-*Wygenerowano: 2026-12-08 — biblioteka `lamela.obliczenia` (PRZYKŁAD – NIE DO ZŁOŻENIA; dane wyrobów: [DANE PRZYKŁADOWE – FIKCYJNE]).*
+*Wygenerowano: 2026-12-12 — biblioteka `lamela.obliczenia` (PRZYKŁAD – NIE DO ZŁOŻENIA; dane wyrobów: [DANE PRZYKŁADOWE – FIKCYJNE]).*

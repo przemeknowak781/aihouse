@@ -216,7 +216,7 @@ def deski(out: Path, name, seed, ppm, Wm, pitch, n, base_hex, *, zakladka=True, 
 
 
 def drewno(out: Path, name="drewno", seed=21, base="#b88d62"):
-    """Drewno strugane (konstrukcja werandy, obróbki): słoje wzdłuż u, bez podziału na deski."""
+    """Drewno strugane (konstrukcja tarasu, obróbki): słoje wzdłuż u, bez podziału na deski."""
     rng = np.random.default_rng(seed)
     ppm, Wm, Hm = 700, 2.0, 0.6
     W, H = int(Wm * ppm), int(Hm * ppm)

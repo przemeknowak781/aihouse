@@ -3,7 +3,7 @@
 
 Wejście: model glTF z potoku lamela (``model_3D/krzemowa_dolina.glb`` — budynek + teren z mapy DXF) oraz ``budynek.yaml``
 / ``dzialka.yaml`` / ``wyposazenie.yaml``. Scena dokłada to, czego model rysunkowy nie zawiera: materiały PBR z teksturami
-(tekstury.py), zastrzały werandy (wg szkicu i elewacji wzorcowych), rynny i rury spustowe, meble, trawę (instancje źdźbeł),
+(tekstury.py), krokwie i zastrzały zadaszenia tarasu, rynny i rury spustowe, meble, trawę (instancje źdźbeł),
 las sosnowy w tle (jak w otoczeniu działki na mapie topograficznej), opaskę żwirową i ścieżkę z płyt. Niebo fizyczne
 (Blender „Multiple Scattering”) ze Słońcem w położeniu z ``lamela.sun`` dla daty/godziny widoku i rzeczywistej orientacji
 budynku (``dzialka.yaml: uklad.obrot``).
@@ -55,7 +55,7 @@ GLB = ROOT / "projekt" / "krzemowa_dolina" / "model_3D" / "krzemowa_dolina.glb"
 WIDOKI = {
     "1": dict(nazwa="wiz_01_ogrod_SW_wieczor", pos=(-6.6, -8.9, "zt+1.60"), target=(4.4, 1.4, 2.1), lens=28,
               data="2026-09-18 16:45", ekspozycja=0.0, swiatla_wew=True, dwupunktowa=True),
-    "2": dict(nazwa="wiz_02_weranda", pos=(7.6, -9.4, "zt+1.55"), target=(3.6, -0.6, 1.35), lens=32,
+    "2": dict(nazwa="wiz_02_taras", pos=(13.4, -11.0, "zt+3.40"), target=(4.7, -1.0, 1.30), lens=30,
               data="2026-08-20 10:00", ekspozycja=0.0, swiatla_wew=False, dwupunktowa=True),
     "3": dict(nazwa="wiz_03_dron_SE", pos=(18.5, -14.5, 9.0), target=(4.0, 2.0, 0.4), lens=35,
               data="2026-06-21 11:30", ekspozycja=0.0, swiatla_wew=False, dwupunktowa=False),
@@ -211,6 +211,28 @@ class Lib:
             nrm = b.outputs["Normal"]
         p = bsdf(nt, base=hexc(color) if isinstance(color, str) else color, rough=rough, metal=metal, spec=spec,
                  normal=nrm, coat=coat)
+        nt.links.new(p.outputs[0], out.inputs["Surface"])
+        return m
+
+    def rabek(self, name, color, rozstaw=0.53):
+        """Blacha na rąbek stojący: rąbki co ``rozstaw`` wzdłuż spadku (stałe x układu budynku) — bump z odległości od
+        rąbka, lekka zmienność odcienia arkuszy."""
+        m, nt, out = new_mat(name)
+        pos = world_pos(nt)
+        sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(pos, sep.inputs[0])
+        t = math_n(nt, "FRACT", math_n(nt, "DIVIDE", sep.outputs["X"], rozstaw))
+        d = math_n(nt, "SUBTRACT", 0.5, math_n(nt, "ABSOLUTE", math_n(nt, "SUBTRACT", t, 0.5)))
+        h = maprange(nt, d, 0.0, 0.035, 1.0, 0.0, "SMOOTHSTEP")
+        b = nt.nodes.new("ShaderNodeBump")
+        b.inputs["Strength"].default_value = 0.9
+        b.inputs["Distance"].default_value = 0.02
+        nt.links.new(h, b.inputs["Height"])
+        arkusz = math_n(nt, "FLOOR", math_n(nt, "DIVIDE", sep.outputs["X"], rozstaw))
+        var = maprange(nt, math_n(nt, "FRACT", math_n(nt, "MULTIPLY", math_n(nt, "SINE", arkusz), 43758.5)),
+                       0.0, 1.0, 0.92, 1.06)
+        base = mix_col(nt, 1.0, hexc(color), var, "MULTIPLY")
+        p = bsdf(nt, base=base, rough=0.42, metal=0.35, spec=0.5, normal=b.outputs["Normal"], coat=0.15)
         nt.links.new(p.outputs[0], out.inputs["Surface"])
         return m
 
@@ -400,7 +422,12 @@ class Lib:
             return T(k, "boazeria", var=0.06, tint="#c99a6a", nstr=0.8, coat=0.3)
         if k in ("NAW_DESKA",):
             return T(k, "taras", var=0.10, nstr=1.2)
-        if k in ("NAW_PODBUDOWA", "DESKA_CZOLOWA", "KROKWIE_ODK", "DESKOWANIE", "KROKWIE", "LATY", "RUSZT", "MEMBRANA"):
+        if k == "BLACHA_RAB":
+            return self.rabek(k, "#6b352b")
+        if k == "MATA_STR":
+            return self.plain(k, "#2c2e30", rough=0.8)
+        if k in ("NAW_PODBUDOWA", "DESKA_CZOLOWA", "KROKWIE_ODK", "KROKWIE_TAR", "DESKOWANIE", "KROKWIE", "LATY", "RUSZT",
+                 "MEMBRANA"):
             return T(k, "drewno", var=0.08, tint="#e9d2b8", nstr=0.6)
         if k in ("SZKIELET14", "DWD16", "PUSTKA_WENT", "PAROIZ", "DREWNO_BELKA", "DESKA_ELEW_OBR", "WF160", "WF80",
                  "OSB15", "RUSZT_SC", "WELNA_035", "WYROWNANIE"):
@@ -640,39 +667,89 @@ class Teren:
 
 
 # --- elementy dodatkowe -------------------------------------------------------------------------------------------
-def slupy_werandy(bud):
-    """wolnostojące słupy werandy (na stalowych stopach nad pomostem) — bez słupków w ścianach i stolców pod płatwiami."""
+def slupy_tarasu(bud):
+    """wolnostojące słupy tarasu (drewno na stalowych podstawach nad pomostem) — bez słupków w ścianach i stolców."""
     return [s for s in bud.get("slupy", [])
-            if s.get("mat") == "DREWNO_C24" and s["xy"][1] < -1.0 and float(s["z_od"]) < 0.5]
+            if s.get("mat") == "DREWNO_C24" and s["xy"][1] < -0.5 and float(s["z_od"]) < 0.5]
 
 
-def zastrzaly(lib, bud, coll):
-    """Zastrzały 10×10 cm słup–belka werandy (szkic koncepcji, elewacje wzorcowe): przęsła skrajne + boczne."""
-    slupy = {s["id"]: s for s in slupy_werandy(bud)}
-    if not slupy:
-        return
-    zb = max(float(s["z_do"]) for s in slupy.values())     # wierzch słupów = spód belki czołowej
-    leg, sec = 0.50, 0.10
-    xs = sorted(slupy.values(), key=lambda s: s["xy"][0])
+def dach_tarasu(m):
+    """Dach zadaszenia tarasu — dach spadzisty bez strefy ciepłej (``obrys_cieply``)."""
+    return next((D for D in dachy_spadziste(m) if D.obrys_cieply is None and D.polacie), None)
+
+
+def krokwie_tarasu(lib, m, coll, posts, rozstaw=0.64):
+    """Krokwie 8×16 odkryte pod deskowaniem zadaszenia (model: warstwa zastępcza KROKWIE_TAR — tu pojedyncze sztuki);
+    nad słupami krokwie podwójne. Zwraca funkcję rzędnej spodu krokwi z(x, y)."""
+    D = dach_tarasu(m)
+    if D is None:
+        return None
+    P = D.polacie[0]
+    warstwy = D.prz.warstwy if D.prz is not None else []
+    t_desk = sum(w.d for w in warstwy if w.mat != "KROKWIE_TAR")
+    h = next((w.d for w in warstwy if w.mat == "KROKWIE_TAR"), 0.16)
+    x0, y0, x1, y1 = P.obrys.bounds
+    n = max(2, int(round((x1 - x0 - 0.08) / rozstaw)) + 1)
+    xs = list(np.linspace(x0 + 0.04, x1 - 0.04, n))
+    for px in sorted({round(q[0], 3) for q in posts}):
+        xs = [x for x in xs if abs(x - px) > 0.16] + [px - 0.045, px + 0.045]
+    c = P.cos
     parts = []
-    y0 = xs[0]["xy"][1]
-    pairs = []
-    if len(xs) >= 2:
-        pairs += [(xs[0], +1), (xs[1], -1), (xs[-1], -1), (xs[-2], +1)]
-    for s, sgn in pairs:
-        px, py = s["xy"]
-        a = (px + sgn * 0.04, py, zb - leg - 0.03)
-        b = (px + sgn * (0.07 + leg + 0.03), py, zb + 0.03)
-        parts.append(beam_between(a, b, sec, sec, up=(0, 1, 0)))
-    for s in (xs[0], xs[-1]):                     # boczne (w stronę ściany)
-        px, py = s["xy"]
-        a = (px, py + 0.04, zb - leg - 0.03)
-        b = (px, py + 0.07 + leg + 0.03, zb + 0.03)
-        parts.append(beam_between(a, b, sec, sec, up=(1, 0, 0)))
+    for x in xs:
+        za = P.z_top(x, y1) - (t_desk + h / 2) / c
+        zb = P.z_top(x, y0) - (t_desk + h / 2) / c
+        parts.append(beam_between((x, y1, za), (x, y0, zb), 0.08 if all(abs(x - q[0]) > 0.05 for q in posts) else 0.05,
+                                  h, up=(0, 0, 1)))
+    V, F = merge(parts)
+    o = mesh_obj("KR|krokwie_tarasu", V, F, lib.get("KROKWIE_TAR"), coll)
+    uv_metric(o)
+    return lambda x, y: float(P.z_top(x, y)) - (t_desk + h) / c
+
+
+def zastrzaly(lib, bud, coll, z_kr=None):
+    """Zastrzały 10×10 cm (wizualizacja inwestora): w płaszczyznach belek B1 (przód) i B7 (tył) przy każdym słupie
+    w stronę sąsiednich przęseł, w ramach skrajnych do belek poprzecznych B2/B3, w ramach pośrednich — do krokwi
+    podwójnych nad słupami."""
+    sl = slupy_tarasu(bud)
+    if not sl:
+        return None
+    leg, sec = 0.55, 0.10
+    y_f = min(s["xy"][1] for s in sl)
+    rzedy = {}
+    for s_ in sl:
+        rzedy.setdefault(round(s_["xy"][1], 2), []).append(s_)
+    belki = {str(b["id"]): b for b in bud.get("belki", [])}
+    z_pop = float(belki["B2"]["spod"]) if "B2" in belki else None
+    parts = []
+    for y, rz in rzedy.items():
+        rz = sorted(rz, key=lambda q: q["xy"][0])
+        przod = abs(y - y_f) < 0.05
+        for i, s_ in enumerate(rz):
+            px, py = s_["xy"]
+            zb = float(s_["z_do"])
+            for sgn in (-1, 1):                                 # w płaszczyźnie belki podłużnej
+                if (i == 0 and sgn < 0) or (i == len(rz) - 1 and sgn > 0):
+                    continue
+                a = (px + sgn * 0.04, py, zb - leg - 0.03)
+                b = (px + sgn * (0.07 + leg + 0.03), py, zb + 0.03)
+                parts.append(beam_between(a, b, sec, sec, up=(0, 1, 0)))
+            sy = 1 if przod else -1                             # poprzecznie — w stronę drugiego rzędu
+            skrajny = i in (0, len(rz) - 1)
+            if skrajny and z_pop is not None:
+                a = (px, py + sy * 0.04, z_pop - leg - 0.03)
+                b = (px, py + sy * (0.07 + leg + 0.03), z_pop + 0.03)
+            elif z_kr is not None:
+                yb = py + sy * (0.07 + leg)
+                zt = z_kr(px, yb)
+                a = (px, py + sy * 0.04, min(zb, zt) - leg - 0.03)
+                b = (px, yb + sy * 0.03, zt + 0.03)
+            else:
+                continue
+            parts.append(beam_between(a, b, sec, sec, up=(1, 0, 0)))
     V, F = merge(parts)
     o = mesh_obj("ZS|zastrzaly", V, F, lib.get("DREWNO_C24", "ZS"), coll)
     uv_metric(o)
-    return y0
+    return y_f
 
 
 def rynny(lib, m, ter: Teren, coll, footprint=None, posts=()):
@@ -680,7 +757,7 @@ def rynny(lib, m, ter: Teren, coll, footprint=None, posts=()):
     parts = []
     mat = lib.get("RYNNA")
     for D in dachy_spadziste(m):
-        cx, cy = D.rzut().centroid.coords[0]
+        dom = D.obrys_cieply is not None
         for P in D.polacie:
             (x1, y1), (x2, y2) = P.okap[0][:2], P.okap[1][:2]
             d = np.array([x2 - x1, y2 - y1], float)
@@ -694,19 +771,17 @@ def rynny(lib, m, ter: Teren, coll, footprint=None, posts=()):
             b = (x2 + off[0] + d[0] * 0.03, y2 + off[1] + d[1] * 0.03, z)
             parts.append(cylinder(a, b, 0.0625, 14))
             ends = [(x1, y1), (x2, y2)]
-            far = sorted(ends, key=lambda p: -math.hypot(p[0] - cx, p[1] - cy))
-            sel = ends if P.id.upper().startswith("N") else far[:1]
-            for ex, ey_ in sel:
+            for ex, ey_ in ends:
                 k = 1 if (ex, ey_) == (x2, y2) else -1
                 gx, gy = ex + off[0] - k * d[0] * 0.10, ey_ + off[1] - k * d[1] * 0.10   # wylot z rynny
                 cand = []
-                if footprint is not None:
+                if footprint is not None and dom:
                     from shapely.ops import nearest_points
                     q = nearest_points(footprint.exterior, shapely.Point(gx, gy))[0]
                     v = np.array([gx - q.x, gy - q.y])
                     v = v / (np.linalg.norm(v) or 1)
                     cand.append(np.array([q.x, q.y]) + v * 0.06)
-                for sxy in posts:
+                for sxy in (() if dom else posts):
                     v = np.array([gx - sxy[0], gy - sxy[1]])
                     v = v / (np.linalg.norm(v) or 1)
                     cand.append(np.asarray(sxy, float) + v * 0.13)
@@ -816,10 +891,12 @@ def meble(lib, path: Path, coll):
         uv_metric(o)
 
 
-def weranda_meble(lib, coll, y_slup):
-    """Dwa fotele ogrodowe i stolik na werandzie (aranżacja jak na zdjęciu referencyjnym)."""
+def taras_meble(lib, coll, y_slup, grupy=((1.55, 2.6), (6.35, 7.4))):
+    """Fotele ogrodowe ze stolikami na tarasie (aranżacja jak na wizualizacji inwestora): dwie grupy po dwa fotele."""
+    fot = [(c, ang) for g in grupy for c, ang in zip(g, (-0.35, 0.30))]
+    stoliki = [sum(g) / 2 for g in grupy]
     parts = []
-    for cx, ang in ((2.05, -0.35), (3.1, 0.30)):
+    for cx, ang in fot:
         f = np.array([math.sin(ang), -math.cos(ang)])      # przód fotela (na ogród)
         fx = np.array([-f[1], f[0]])
         c = np.array([cx, y_slup + 1.05])
@@ -830,17 +907,19 @@ def weranda_meble(lib, coll, y_slup):
         for i in range(5):
             z0 = 0.42 + i * 0.12
             parts.append(box_mesh(c - f * (0.36 + i * 0.03), fx, f, 0.62, 0.025, z0, z0 + 0.10))
-    parts.append(box_mesh((2.6, y_slup + 0.55), (1, 0, 0), (0, 1, 0), 0.5, 0.5, 0.40, 0.44))
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            parts.append(box_mesh((2.6 + sx * 0.21, y_slup + 0.55 + sy * 0.21), (1, 0, 0), (0, 1, 0), 0.04, 0.04, 0, 0.40))
+    for tx in stoliki:
+        parts.append(box_mesh((tx, y_slup + 0.55), (1, 0, 0), (0, 1, 0), 0.5, 0.5, 0.40, 0.44))
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                parts.append(box_mesh((tx + sx * 0.21, y_slup + 0.55 + sy * 0.21), (1, 0, 0), (0, 1, 0), 0.04, 0.04, 0,
+                                      0.40))
     V, F = merge(parts)
     z0 = -0.02
     V = [(x, y, z + z0) for x, y, z in V]
-    o = mesh_obj("MEBLE|weranda", V, F, lib.get("NAW_DESKA"), coll)
+    o = mesh_obj("MEBLE|taras", V, F, lib.get("NAW_DESKA"), coll)
     uv_metric(o)
     poduszki = []
-    for cx, ang in ((2.05, -0.35), (3.1, 0.30)):
+    for cx, ang in fot:
         f = np.array([math.sin(ang), -math.cos(ang)])
         fx = np.array([-f[1], f[0]])
         c = np.array([cx, y_slup + 1.05])
@@ -865,7 +944,7 @@ def _kafle(pg: Polygon, a: float, b: float, fuga: float, losowo=None):
 
 
 def otoczenie_domu(lib, ter: Teren, footprint: Polygon, deck: Polygon, coll, rng, m=None):
-    """Opaska żwirowa 50 cm wokół ścian (poza werandą) i nawierzchnie z PZT (dzialka.yaml: utwardzenia): kostka
+    """Opaska żwirowa 50 cm wokół ścian (poza tarasem) i nawierzchnie z PZT (dzialka.yaml: utwardzenia): kostka
     betonowa (zjazd i miejsce postojowe), płyty betonowe 50×50 (dojścia), płyty w trawie, żwir pod pomostem; jednostka
     zewnętrzna pompy ciepła, osłona pojemników na odpady, właz szczelnego zbiornika."""
     opaska = footprint.buffer(0.5, join_style=2).difference(footprint).difference(deck.buffer(0.02))
@@ -1415,12 +1494,16 @@ def main(argv=None):
 
     dod = bpy.data.collections.new("DODATKI")
     sc.collection.children.link(dod)
-    y_slup = zastrzaly(lib, bud, dod)
-    posts = [tuple(q["xy"]) for q in slupy_werandy(bud)]
+    posts = [tuple(q["xy"]) for q in slupy_tarasu(bud)]
+    for o in [o for o in bud_objs if code_of(o) == "KROKWIE_TAR"]:      # warstwa zastępcza → pojedyncze krokwie
+        bud_objs.remove(o)
+        bpy.data.objects.remove(o, do_unlink=True)
+    z_kr = krokwie_tarasu(lib, m, dod, posts)
+    y_slup = zastrzaly(lib, bud, dod, z_kr)
     rynny(lib, m, ter, dod, footprint, posts)
     meble(lib, md / "wyposazenie.yaml", dod)
     if y_slup is not None:
-        weranda_meble(lib, dod, y_slup)
+        taras_meble(lib, dod, y_slup)
     zajete = otoczenie_domu(lib, ter, footprint, deck, dod, rng, m)
     dal, zfar = teren_dalszy(lib, ter_objs, c0, dod)
     ter_all = Teren(ter_objs + [dal])

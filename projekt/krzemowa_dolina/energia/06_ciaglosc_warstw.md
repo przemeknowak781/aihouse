@@ -10,7 +10,7 @@
 |:---|:---|:---|---:|:---|:---|:---|
 | SZ1 | Ściana zewnętrzna szkieletowa 40,3 cm: boazer | sciana_zewn | 9 | ✔ | — | — |
 | POD-0 | Podłoga na płycie fundamentowej ocieplonej: d | podloga_grunt | 5 | ✔ | — | brak warstwy paroizolacyjnej/rozdzielającej nad izolacją (folia PE pod jastrychem) — szczelność zapewnia płyta żelbetowa pod izolacją? |
-| DSP1 | Dach nad częścią mieszkalną 16°: dachówka, ła | dach | 10 | ✔ | — | — |
+| DSP1 | Dach nad częścią mieszkalną 16°: dachówka, ła | dach | 6 | ✔ | — | — |
 
 * **SZ1** (sciana_zewn): warstwy — DESKA_WEW [konstrukcja] 2.0 cm, RUSZT_SC [pustka] 2.5 cm, OSB15 [paroizolacja] 1.5 cm, SZKIELET14 [izolacja] 14.0 cm, WF160 [izolacja] 16.0 cm, PUSTKA_WENT [pustka] 2.5 cm, DESKA_ELEW [konstrukcja] 1.8 cm
   * informacja: wiatroizolację stanowi hydrofobizowana płyta drzewnowłóknista (łączenia na pióro-wpust, taśmy przy oknach i przejściach)
@@ -18,4 +18,4 @@
 * **DSP1** (dach): warstwy — DACHOWKA [pokrycie] 3.0 cm, LATY [pustka] 7.0 cm, MEMBRANA [hydroizolacja] 0.1 cm, WF80 [izolacja] 8.0 cm, KROKWIE [izolacja] 20.0 cm, PAROIZ [paroizolacja] 0.1 cm, RUSZT [pustka] 2.5 cm, DESKA_WEW [konstrukcja] 1.5 cm
 
 ---
-*Wygenerowano: 2026-12-08 — biblioteka `lamela.obliczenia` (PRZYKŁAD – NIE DO ZŁOŻENIA; dane wyrobów: [DANE PRZYKŁADOWE – FIKCYJNE]).*
+*Wygenerowano: 2026-12-12 — biblioteka `lamela.obliczenia` (PRZYKŁAD – NIE DO ZŁOŻENIA; dane wyrobów: [DANE PRZYKŁADOWE – FIKCYJNE]).*

@@ -2,14 +2,15 @@
 
 Działka nr **412/189**, obręb Mostki, gm. Lubrza (MPZP: MN1). Budynek mieszkalny jednorodzinny, parterowy, szkieletowy.
 
-**Stan opracowania: wersja 0.3 (2026-12-08).** Model, rysunki AR, PZT, IFC, obliczenia energetyczne,
-wizualizacje i weryfikacja konstrukcyjna uwzględniają korekty po audycie przed zgłoszeniem. Opracowanie jest modelem
+**Stan opracowania: wersja 0.4 (2026-12-12).** Model, rysunki AR, PZT, IFC, obliczenia energetyczne,
+wizualizacje i weryfikacja konstrukcyjna uwzględniają korekty po audycie przed zgłoszeniem (v0.3) oraz taras
+zadaszony na całą szerokość elewacji południowej w miejsce werandy (v0.4). Opracowanie jest modelem
 koncepcyjnym i nie zastępuje projektu budowlanego ani projektu konstrukcji.
 
 **Zgłoszenie (art. 29 ust. 1 pkt 1 PB).** Z pięciu blokad wskazanych w audycie trzy usunięto w modelu:
 - intensywność zabudowy wynosi 0,051 (wymagane ≥ 0,05);
 - U ściany wynosi 0,156, a U dachu 0,146;
-- EP wynosi 60,5 (wymagane ≤ 70).
+- EP wynosi 58,7 (wymagane ≤ 70).
 
 Do złożenia zgłoszenia brakuje jeszcze:
 - opinii geotechnicznej;
@@ -35,18 +36,41 @@ Szczegóły zawiera [`audyt/korekty_v03.md`](audyt/korekty_v03.md).
 
 | parametr | wartość |
 |---|---|
-| wymiary | 9,29 × 6,54 m po licach elewacji (szkielet i osie jak w v0.2: 9,00 × 6,25 po licach konstrukcji); weranda 6,22 × 2,24 m |
+| wymiary | 9,29 × 6,54 m po licach elewacji (szkielet i osie jak w v0.2: 9,00 × 6,25 po licach konstrukcji); taras (obiekt odrębny) 9,29 × 3,58 m, zadaszenie 10,21 × 3,30 m |
 | ściany zewn. SZ1 | 40,3 cm: boazeria 20, ruszt instalacyjny 25, OSB/3 15, szkielet 6×14 C24 co ≤ 0,625 m z wełną 14, **WF 160**, pustka wentylowana 25, deska elewacyjna 18 — U = 0,156 |
 | ściana C (oś C) | nośna, szkielet 14×14 z OSB/3 (tarcza) — gr. 17,9 cm, podpiera płatwie |
-| dach | dwuspadowy 16°, dachówka ceramiczna płaska zakładkowa (≈ 0,50 kN/m²); WF 80 nadkrokwiowo, krokwie 8×20 z wełną 20 — U = 0,146; okap +2,58, kalenica +3,65; nad werandą dach poprzeczny z koszami (18,2°) |
+| dach | dwuspadowy 16°, dachówka ceramiczna płaska zakładkowa (≈ 0,50 kN/m²); WF 80 nadkrokwiowo, krokwie 8×20 z wełną 20 — U = 0,146; okap +2,58, kalenica +3,65; połacie N i S ciągłe (bez koszy) |
 | więźba | płatwiowo-kleszczowa: płatew kalenicowa 12×20 C24, płatwie pośrednie **20×24 GL28h** (±1,19 m od kalenicy), krokwie 8×20 C24 co 0,89 m (wydłużone o 0,144 m); słupki 14×14 w szczytach A, D i w ścianie C, nad oknami szczytów stolce na nadprożach |
-| weranda | słupy 14×14 od +0,13 na stalowych podstawach; belka czołowa i murłaty 14×20; płatwie werandy 12×20 na stolcach; pomost 24,5 cm (kontrlegary na sztorc) |
+| taras zadaszony | obiekt odrębny (art. 29 ust. 2 pkt 31 lit. b PB): 2 rzędy po 4 słupy 14×14 od +0,13 na stalowych podstawach (oś 1 = rząd przedni, tylny rząd 0,80 m od lica); belki 14×20 (B1 przód, B7 tył, B2/B3 poprzeczne); krokwie 8×16 co ≈ 0,64 m, deskowanie, blacha na rąbek czerwonobrązowa, 5°, okap +2,61, krawędź tylna +2,90 (0,16 m przed rynną domu); zastrzały 10×10; pomost 33,97 m² na legarach i stopach 40×40 |
 | sufit | skosy od ścian do płatwi pośrednich, między płatwiami płaski |
-| posadowienie | **płyta fundamentowa ocieplona** ŻB 20 cm na XPS 2×10 i pospółce 30 cm, krawędź XPS 10, opaska przeciwmrozowa XPS 10 × 0,70 m; weranda na stopach 50×50 z trzonami 30×30 (spód −1,40) |
+| posadowienie | **płyta fundamentowa ocieplona** ŻB 20 cm na XPS 2×10 i pospółce 30 cm, krawędź XPS 10, opaska przeciwmrozowa XPS 10 × 0,70 m; słupy tarasu na stopach 50×50 z trzonami 30×30, pomost na stopach 40×40 z trzonami 25×25 (spód −1,40) |
 | ±0,00 | **81,80 m n.p.m.**; teren istniejący przy budynku 81,20–81,30, projektowany 81,35 (−0,45) |
 | pomieszczenia | pokój dzienny z holem 21,73 · kuchnia 4,98 · łazienka 3,80 · pokój 1 8,32 · pokój 2 8,35 m² (PU 47,18 m²) |
-| zabudowa / kubatura | 60,72 m² / 196,0 m³; intensywność 0,051; wysokość wg § 6 WT 4,25 m |
+| zabudowa / kubatura | budynek 60,72 m² / 202,4 m³ (taras poza Pz i kubaturą budynku); intensywność 0,051; wysokość wg § 6 WT 4,25 m; PBC 1052,59 m² (87,7 %) |
 | instalacje (energia) | pompa ciepła powietrze–woda R290, rekuperacja ≈ 200 m³/h, PV 6 × 430 Wp = 2,58 kWp, zasobnik c.w.u. 150 l; koza jako źródło uzupełniające |
+
+### Zmiany w wersji 0.4 — taras zadaszony (2026-12-12)
+Inwestor chce taras na całą szerokość elewacji, jak na swojej wizualizacji. Taras zaprojektowano jako **przydomowy
+taras naziemny zadaszony** — obiekt odrębny od budynku, zwolniony z pozwolenia i zgłoszenia (art. 29 ust. 2 pkt 31
+lit. b PB: powierzchnia zabudowy ≤ 35 m² i powierzchnia dachu ≤ 35 m²). Dzięki temu nie wchodzi do powierzchni
+zabudowy budynku (60,72 m² bez zmian).
+1. **Taras:** pomost 9,29 × 3,58 m + stopnie = 33,97 m²; dach jednospadowy 5°, 10,21 × 3,30 m = 33,68 m² w rzucie,
+   33,8 m² w połaci. Zapas do 35 m²: 1,0 m² (pomost) i 1,2 m² (dach).
+2. **Odrębność konstrukcyjna:** własne słupy, belki, zastrzały i stopy; pomost 2 cm od ściany; krawędź dachu 0,16 m
+   przed okapem domu (rynna domu i rynna tarasu osobno); żadnych połączeń z budynkiem.
+3. **Dach domu:** zniknęła weranda z dachem poprzecznym i koszami — połacie N i S są ciągłe, szczyt S0-01 ma zwykłą
+   koronę. PV (6 modułów) na ciągłej połaci S. Kubatura brutto 202,4 m³ (było 196,0: przestrzeń pod dawnymi połaciami
+   werandy nad szczytem nie była liczona — teraz dach ciągły).
+4. **MPZP:** § 6 ust. 2 wyłącza połacie nad tarasami z wymagań geometrii dachu; pokrycie czerwonobrązowe mieści się
+   w § 6 ust. 1 pkt 1 lit. b. Linia zabudowy (4 m od KDW) dotyczy strony N — taras jest od S.
+5. **Odległości od granicy S:** zadaszenie 5,06 m, pomost 5,37 m, stopnie 4,78 m (ściany 8,98 m).
+6. **PZT:** PBC 1052,59 m² (87,7 %); dojście z płyt do stopni tarasu (U3), żwir pod pomostem (U7), kolektor deszczowy
+   i studzienki SD1/SD2 przesunięte przed taras.
+7. **Energia:** EP 58,7 (było 60,5), EU 62,0, EK 38,9, Φ_HL 1,62 kW — zniknęły kosze i szczyt pod werandą, zadaszenie
+   tarasu liczone tylko jako element zacieniający okna S.
+8. **Rzut dachu (silnik):** strzałki spadku z kątem, rzędne okapów i kalenicy/krawędzi górnej, etykieta dachu.
+
+Gdyby taras miał być większy niż 35 m² (przy dachu ≤ 50 m²), wymaga zgłoszenia (art. 29 ust. 1 pkt 22 PB).
 
 ### Zmiany w wersji 0.3 (po audycie przed zgłoszeniem)
 1. **Ściany docieplone od zewnątrz (wariant G1).** Płyta WF 160 zastępuje DWD 16, a od wewnątrz jest OSB/3 15 (tarcze,
@@ -181,16 +205,16 @@ Ogólny silnik `lamela.obliczenia.konstrukcja` dotyczy budynków murowano-żelbe
 Blender 5 (moduł `bpy`, `pip install bpy`), Cycles CPU. Niebo jest fizyczne, a Słońce stoi w położeniu astronomicznym
 dla daty i godziny widoku, z uwzględnieniem obrotu budynku na działce. Teren pochodzi z mapy DXF.
 * `wiz_01_ogrod_SW_wieczor.jpg` — od ogrodu (SW), wrzesień, ok. 16:45, światła we wnętrzu;
-* `wiz_02_weranda.jpg` — weranda od południa, sierpień, 10:00;
+* `wiz_02_taras.jpg` — taras zadaszony od SE, sierpień, 10:00;
 * `wiz_03_dron_SE.jpg` — z lotu ptaka od SE, czerwiec, 11:30.
 
 Skrypt: `tools/krzemowa_dolina/wizualizacja.py`; tekstury proceduralne generuje `tekstury.py` (m.in. dachówka
 zakładkowa).
 
 Nawierzchnie, pompa ciepła, osłona na odpady i właz zbiornika pochodzą z modelu działki (PZT). Tylko w wizualizacji są:
-- zastrzały słup–belka werandy;
+- pojedyncze krokwie zadaszenia tarasu (w modelu warstwa zastępcza) i zastrzały 10×10;
 - rynny i rury spustowe;
-- meble (wg `wyposazenie.yaml`) i fotele na werandzie;
+- meble (wg `wyposazenie.yaml`) i fotele na tarasie;
 - trawa i las sosnowy w tle — aranżacja poglądowa; według mapy topograficznej otoczenie działki to łąki i lasy.
 
 ```bash
@@ -228,8 +252,13 @@ PYTHONPATH=src python3 tools/krzemowa_dolina/opracowanie_pdf.py      # PDF do pr
 1. **Rzędna ±0,00 = 81,80** (v0.2: 81,55; koncepcja: 95,55, czyli inna lokalizacja). Płyta ocieplona leży na nasypie
    niewysadzinowym. Rzędną trzeba potwierdzić niwelacją obrysu i opinią geotechniczną (pierwszy poziom wodonośny
    ≤ 1 m p.p.t. według ONGEO).
-2. **Dach werandy** — przyjęto wspólną wysokość kalenic, więc połacie werandy mają 18,2° (w v0.2 było 17,6°: lico
-   elewacji jest teraz 0,144 m dalej). Szkic podaje 16° i szerokość 6,50 m.
+2. **Taras zadaszony** jest obiektem odrębnym tylko wtedy, gdy na budowie nie powstanie żadne połączenie
+   z budynkiem (ani konstrukcyjne, ani pokrycia). Powierzchnie mają zapas ≈ 1 m² do 35 m² — przy zmianach wymiarów
+   pomostu lub okapów trzeba je sprawdzić ponownie. Powierzchnię zabudowy tarasu liczy się jak dla budynku wg
+   PN-ISO 9836 — rzut pomostu ze stopniami (33,97 m²), bez występów dachu. Przy interpretacji ostrej (suma rzutów
+   pomostu i dachu) wychodzi 39,6 m² — wtedy taras wymaga zgłoszenia z art. 29 ust. 1 pkt 22 (dach 33,7 m² ≤ 50 m²),
+   które można złożyć razem ze zgłoszeniem domu; Pz budynku (60,72 m²) się nie zmienia w żadnym wariancie.
+   Interpretację warto potwierdzić w starostwie.
 3. **Położenie domu na działce** jest wstępne: wschodnia, płaska część działki, ściany 8,98 m i więcej od granic, linia
    zabudowy 4 m od dróg KDW. Pas 15 m z MPZP § 17 nie dotyczy działki, bo na mapie jest tylko kabel nN.
 4. **Warunki techniczne.** Model spełnia wymagania nowych WT (Dz.U. 2026 poz. 1579): U, EP, odpady ≥ 10 m od okien,
@@ -238,7 +267,7 @@ PYTHONPATH=src python3 tools/krzemowa_dolina/opracowanie_pdf.py      # PDF do pr
 5. **Zapasy są małe:**
    - U dachu 0,146 przy wymaganiu 0,15;
    - intensywność ma zapas 0,74 m²;
-   - EP bez PV wynosi 99,3.
+   - EP bez PV wynosi 97,3.
 
    Zmiany materiałów trzeba sprawdzać ponownie (`audyt/korekty_v03.md` §6).
 6. **Nie modelowano:**
@@ -246,6 +275,6 @@ PYTHONPATH=src python3 tools/krzemowa_dolina/opracowanie_pdf.py      # PDF do pr
    - jętek, wiatrownic, łączników i kotew (opisane w modelu, do PT);
    - instalacji.
 
-   Zastrzały werandy są tylko w wizualizacji i w obliczeniach weryfikacji.
+   Zastrzały i pojedyncze krokwie tarasu są tylko w wizualizacji i w obliczeniach weryfikacji.
 7. **Dane wyrobów** (pompa ciepła, rekuperator, okna, płyty WF) pochodzą z biblioteki przykładowej `lamela`. Trzeba je
    zastąpić danymi wybranych wyrobów w PAB.

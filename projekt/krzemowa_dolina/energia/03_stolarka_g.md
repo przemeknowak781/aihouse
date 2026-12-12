@@ -23,21 +23,21 @@ Dane wyrobów:
 
 | Otwór | Symbol | Orientacja | A [m²] | g_n | Osłona | f_C | g = f_C·g_n | F_sh,lato | Zwolnienie / wykazanie | Wynik |
 |:---|:---|:---|---:|---:|:---|---:|---:|---:|:---|:---|
-| O0-01 | OD1 | S (172°) | 2,73 | 0,50 | brak | — | 0,50 | 0,48 | element zacieniający stały: g·F_sh,lato = 0,24 ≤ 0,35 (pkt 2.1.4) [INT] | ✔ spełnia |
+| O0-01 | OD1 | S (172°) | 2,73 | 0,50 | brak | — | 0,50 | 0,74 | — | ✘ NIE spełnia |
 | O0-07 | OD1 | W (262°) | 2,73 | 0,50 | okiennice_zewn | 0,06 | 0,03 | 0,93 | — | ✔ spełnia |
 | O0-06 | OK1 | N (352°) | 1,53 | 0,50 | brak | — | — | 0,71 | orientacja N ± 45° (pkt 2.1.4) | ✔ spełnia |
 | O0-05 | OK2 | N (352°) | 0,77 | 0,50 | brak | — | — | 0,71 | orientacja N ± 45° (pkt 2.1.4) | ✔ spełnia |
 | O0-04 | OK1 | E (82°) | 1,53 | 0,50 | okiennice_zewn | 0,06 | 0,03 | 0,90 | — | ✔ spełnia |
 | O0-03 | OK1 | E (82°) | 1,53 | 0,50 | okiennice_zewn | 0,06 | 0,03 | 0,90 | — | ✔ spełnia |
 
+* brak osłony
 * f_C = g_tot/g_n, g_tot wg PN-EN ISO 52022-1 (metoda uproszczona) [NZW]
-* zacienienie stałe (TMY VI–VIII)
 
 ### Zacienienie stałe — współczynniki miesięczne F_sh (TMY Poznań, okap/lamele)
 
 | Otwór | I | II | III | IV | V | VI | VII | VIII | IX | X | XI | XII | VI–VIII |
 |:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
-| O0-01 | 0,73 | 0,61 | 0,52 | 0,46 | 0,45 | 0,48 | 0,48 | 0,47 | 0,48 | 0,60 | 0,72 | 0,66 | 0,48 |
+| O0-01 | 0,90 | 0,86 | 0,81 | 0,77 | 0,72 | 0,72 | 0,73 | 0,75 | 0,79 | 0,84 | 0,89 | 0,86 | 0,74 |
 | O0-07 | 0,95 | 0,94 | 0,94 | 0,93 | 0,93 | 0,93 | 0,93 | 0,93 | 0,93 | 0,94 | 0,95 | 0,94 | 0,93 |
 | O0-06 | 0,72 | 0,72 | 0,73 | 0,72 | 0,72 | 0,71 | 0,71 | 0,72 | 0,72 | 0,71 | 0,72 | 0,70 | 0,71 |
 | O0-05 | 0,72 | 0,72 | 0,73 | 0,72 | 0,71 | 0,70 | 0,70 | 0,71 | 0,72 | 0,71 | 0,72 | 0,70 | 0,71 |
@@ -45,4 +45,4 @@ Dane wyrobów:
 | O0-03 | 0,91 | 0,91 | 0,91 | 0,90 | 0,90 | 0,90 | 0,91 | 0,90 | 0,89 | 0,90 | 0,91 | 0,90 | 0,90 |
 
 ---
-*Wygenerowano: 2026-12-08 — biblioteka `lamela.obliczenia` (PRZYKŁAD – NIE DO ZŁOŻENIA; dane wyrobów: [DANE PRZYKŁADOWE – FIKCYJNE]).*
+*Wygenerowano: 2026-12-12 — biblioteka `lamela.obliczenia` (PRZYKŁAD – NIE DO ZŁOŻENIA; dane wyrobów: [DANE PRZYKŁADOWE – FIKCYJNE]).*

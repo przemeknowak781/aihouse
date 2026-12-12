@@ -8,12 +8,12 @@
 
 | Pom. | Nazwa | θ_int [°C] | A [m²] | Φ_T [W] | q_inf [m³/h] | q_su [m³/h] | q_tr [m³/h] | Φ_V [W] | Φ_RH [W] | Φ_HL [W] | [W/m²] |
 |:---|:---|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0.01 | Pokój dzienny z holem | 20 | 21,7 | 598 | 5,2 | 40 | 0 | 113 | 0 | 711 | 32,7 |
-| 0.02 | Kuchnia | 20 | 5,0 | 168 | 0,8 | 0 | 30 | 10 | 0 | 178 | 35,8 |
-| 0.03 | Łazienka | 24 | 3,8 | 158 | 0,6 | 0 | 50 | 75 | 0 | 233 | 61,3 |
-| 0.04 | Pokój 1 | 20 | 8,3 | 236 | 1,3 | 20 | 0 | 41 | 0 | 277 | 33,2 |
-| 0.05 | Pokój 2 | 20 | 8,3 | 244 | 1,3 | 20 | 0 | 41 | 0 | 285 | 34,1 |
-|  | **Budynek** |  | 47,2 | 1 404 |  |  |  | 221 | 0 | **1 624** | 34,4 |
+| 0.01 | Pokój dzienny z holem | 20 | 21,7 | 594 | 5,2 | 40 | 0 | 113 | 0 | 707 | 32,6 |
+| 0.02 | Kuchnia | 20 | 5,0 | 167 | 0,8 | 0 | 30 | 10 | 0 | 177 | 35,5 |
+| 0.03 | Łazienka | 24 | 3,8 | 157 | 0,6 | 0 | 50 | 75 | 0 | 232 | 61,1 |
+| 0.04 | Pokój 1 | 20 | 8,3 | 234 | 1,3 | 20 | 0 | 41 | 0 | 275 | 33,0 |
+| 0.05 | Pokój 2 | 20 | 8,3 | 242 | 1,3 | 20 | 0 | 41 | 0 | 283 | 33,9 |
+|  | **Budynek** |  | 47,2 | 1 394 |  |  |  | 221 | 0 | **1 615** | 34,2 |
 
 θ_e = −18 °C; nawiew po odzysku θ_su = 16,4 °C (η = 0,85); n50 = 1,5 h⁻¹. Budynek: infiltracja z wsp. jednoczesności 0,5.
 
@@ -33,7 +33,7 @@ Charakterystyka mocy PC — interpolacja liniowa punktów A−15/A−7/A2 (W35) 
 
 ### Składniki strat przez przenikanie (pomieszczenia)
 
-**0.01 Pokój dzienny z holem** (θ = 20 °C): Φ_T = 598 W
+**0.01 Pokój dzienny z holem** (θ = 20 °C): Φ_T = 594 W
 
 | Element | Opis | A [m²] | U [W/(m²K)] | ΔT [K] | Φ [W] |
 |:---|:---|---:|---:|---:|---:|
@@ -45,60 +45,56 @@ Charakterystyka mocy PC — interpolacja liniowa punktów A−15/A−7/A2 (W35) 
 | W004 | sciana_zewn SZ1 | 8,09 | 0,156 | 38,0 | 48 |
 | F005 | grunt POD-0 (f_g1·f_g2·G_w = 0,462) | 21,73 | 0,118 | 38,0 | 45 |
 | R006 | dach DSP1 | 6,61 | 0,146 | 38,0 | 37 |
-| R007 | dach DSP1 | 8,92 | 0,146 | 38,0 | 50 |
-| R008 | dach DSP1 | 0,75 | 0,146 | 38,0 | 4 |
-| R009 | dach DSP1 | 3,77 | 0,146 | 38,0 | 21 |
-| R010 | dach DSP1 | 2,63 | 0,146 | 38,0 | 15 |
-| TB | mostki (H_TB rozdzielone proporcjonalnie do pola obudowy) | 69,50 | — | 38,0 | 116 |
+| R007 | dach DSP1 | 15,99 | 0,146 | 38,0 | 89 |
+| TB | mostki (H_TB rozdzielone proporcjonalnie do pola obudowy) | 69,42 | — | 38,0 | 112 |
 
-**0.02 Kuchnia** (θ = 20 °C): Φ_T = 168 W
+**0.02 Kuchnia** (θ = 20 °C): Φ_T = 167 W
 
 | Element | Opis | A [m²] | U [W/(m²K)] | ΔT [K] | Φ [W] |
 |:---|:---|---:|---:|---:|---:|
-| W011 | sciana_wewn → 0.03 (24 °C) | 4,43 | 0,862 | −4,0 | −15 |
+| W008 | sciana_wewn → 0.03 (24 °C) | 4,43 | 0,862 | −4,0 | −15 |
 | O0-06 | okno OK1 | 1,53 | 0,727 | 38,0 | 42 |
-| W012 | sciana_zewn SZ1 | 6,42 | 0,156 | 38,0 | 38 |
-| W013 | sciana_zewn SZ1 | 4,43 | 0,156 | 38,0 | 26 |
-| F014 | grunt POD-0 (f_g1·f_g2·G_w = 0,462) | 4,98 | 0,118 | 38,0 | 10 |
-| R015 | dach DSP1 | 5,18 | 0,146 | 38,0 | 29 |
-| TB | mostki (H_TB rozdzielone proporcjonalnie do pola obudowy) | 22,55 | — | 38,0 | 38 |
+| W009 | sciana_zewn SZ1 | 6,42 | 0,156 | 38,0 | 38 |
+| W010 | sciana_zewn SZ1 | 4,43 | 0,156 | 38,0 | 26 |
+| F011 | grunt POD-0 (f_g1·f_g2·G_w = 0,462) | 4,98 | 0,118 | 38,0 | 10 |
+| R012 | dach DSP1 | 5,18 | 0,146 | 38,0 | 29 |
+| TB | mostki (H_TB rozdzielone proporcjonalnie do pola obudowy) | 22,55 | — | 38,0 | 36 |
 
-**0.03 Łazienka** (θ = 24 °C): Φ_T = 158 W
+**0.03 Łazienka** (θ = 24 °C): Φ_T = 157 W
 
 | Element | Opis | A [m²] | U [W/(m²K)] | ΔT [K] | Φ [W] |
 |:---|:---|---:|---:|---:|---:|
+| W013 | sciana_wewn → 0.04 (20 °C) | 4,37 | 0,328 | 4,0 | 6 |
 | O0-05 | okno OK2 | 0,77 | 0,817 | 42,0 | 26 |
-| W016 | sciana_zewn SZ1 | 5,39 | 0,156 | 42,0 | 35 |
-| W017 | sciana_wewn → 0.02 (20 °C) | 4,37 | 0,862 | 4,0 | 15 |
-| W018 | sciana_wewn → 0.01 (20 °C) | 4,31 | 0,862 | 4,0 | 15 |
-| W019 | sciana_wewn → 0.04 (20 °C) | 4,37 | 0,328 | 4,0 | 6 |
-| F020 | grunt POD-0 (f_g1·f_g2·G_w = 0,556) | 3,80 | 0,118 | 42,0 | 10 |
-| R021 | dach DSP1 | 3,95 | 0,146 | 42,0 | 24 |
-| TB | mostki (H_TB rozdzielone proporcjonalnie do pola obudowy) | 13,90 | — | 42,0 | 26 |
+| W014 | sciana_zewn SZ1 | 5,39 | 0,156 | 42,0 | 35 |
+| W015 | sciana_wewn → 0.02 (20 °C) | 4,37 | 0,862 | 4,0 | 15 |
+| W016 | sciana_wewn → 0.01 (20 °C) | 4,31 | 0,862 | 4,0 | 15 |
+| F017 | grunt POD-0 (f_g1·f_g2·G_w = 0,556) | 3,80 | 0,118 | 42,0 | 10 |
+| R018 | dach DSP1 | 3,95 | 0,146 | 42,0 | 24 |
+| TB | mostki (H_TB rozdzielone proporcjonalnie do pola obudowy) | 13,90 | — | 42,0 | 25 |
 
-**0.04 Pokój 1** (θ = 20 °C): Φ_T = 236 W
+**0.04 Pokój 1** (θ = 20 °C): Φ_T = 234 W
 
 | Element | Opis | A [m²] | U [W/(m²K)] | ΔT [K] | Φ [W] |
 |:---|:---|---:|---:|---:|---:|
-| W022 | sciana_zewn SZ1 | 7,82 | 0,156 | 38,0 | 46 |
-| W023 | sciana_wewn → 0.03 (24 °C) | 5,69 | 0,328 | −4,0 | −7 |
 | O0-04 | okno OK1 | 1,53 | 0,727 | 38,0 | 42 |
-| W025 | sciana_zewn SZ1 | 6,00 | 0,156 | 38,0 | 36 |
-| F026 | grunt POD-0 (f_g1·f_g2·G_w = 0,462) | 8,32 | 0,118 | 38,0 | 17 |
-| R027 | dach DSP1 | 8,66 | 0,146 | 38,0 | 48 |
-| TB | mostki (H_TB rozdzielone proporcjonalnie do pola obudowy) | 32,32 | — | 38,0 | 54 |
+| W019 | sciana_zewn SZ1 | 6,00 | 0,156 | 38,0 | 36 |
+| W020 | sciana_zewn SZ1 | 7,82 | 0,156 | 38,0 | 46 |
+| W021 | sciana_wewn → 0.03 (24 °C) | 5,69 | 0,328 | −4,0 | −7 |
+| F023 | grunt POD-0 (f_g1·f_g2·G_w = 0,462) | 8,32 | 0,118 | 38,0 | 17 |
+| R024 | dach DSP1 | 8,66 | 0,146 | 38,0 | 48 |
+| TB | mostki (H_TB rozdzielone proporcjonalnie do pola obudowy) | 32,32 | — | 38,0 | 52 |
 
-**0.05 Pokój 2** (θ = 20 °C): Φ_T = 244 W
+**0.05 Pokój 2** (θ = 20 °C): Φ_T = 242 W
 
 | Element | Opis | A [m²] | U [W/(m²K)] | ΔT [K] | Φ [W] |
 |:---|:---|---:|---:|---:|---:|
-| W029 | sciana_zewn SZ1 | 7,82 | 0,156 | 38,0 | 46 |
+| W026 | sciana_zewn SZ1 | 7,82 | 0,156 | 38,0 | 46 |
 | O0-03 | okno OK1 | 1,53 | 0,727 | 38,0 | 42 |
-| W030 | sciana_zewn SZ1 | 6,02 | 0,156 | 38,0 | 36 |
-| F032 | grunt POD-0 (f_g1·f_g2·G_w = 0,462) | 8,35 | 0,118 | 38,0 | 17 |
-| R033 | dach DSP1 | 7,83 | 0,146 | 38,0 | 43 |
-| R034 | dach DSP1 | 0,86 | 0,146 | 38,0 | 5 |
-| TB | mostki (H_TB rozdzielone proporcjonalnie do pola obudowy) | 32,42 | — | 38,0 | 54 |
+| W027 | sciana_zewn SZ1 | 6,02 | 0,156 | 38,0 | 36 |
+| F029 | grunt POD-0 (f_g1·f_g2·G_w = 0,462) | 8,35 | 0,118 | 38,0 | 17 |
+| R030 | dach DSP1 | 8,69 | 0,146 | 38,0 | 48 |
+| TB | mostki (H_TB rozdzielone proporcjonalnie do pola obudowy) | 32,41 | — | 38,0 | 52 |
 
 **Założenia i dane wejściowe:**
 
@@ -107,4 +103,4 @@ Charakterystyka mocy PC — interpolacja liniowa punktów A−15/A−7/A2 (W35) 
 * Nawiew po odzysku: θ_su = θ_e + η·(θ_ex − θ_e) = 16,4 °C (η = 0,85; bez nagrzewnicy wtórnej); powietrze transferowe do łazienek o θ = 20,0 °C [ZAŁ]
 
 ---
-*Wygenerowano: 2026-12-08 — biblioteka `lamela.obliczenia` (PRZYKŁAD – NIE DO ZŁOŻENIA; dane wyrobów: [DANE PRZYKŁADOWE – FIKCYJNE]).*
+*Wygenerowano: 2026-12-12 — biblioteka `lamela.obliczenia` (PRZYKŁAD – NIE DO ZŁOŻENIA; dane wyrobów: [DANE PRZYKŁADOWE – FIKCYJNE]).*

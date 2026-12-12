@@ -5,8 +5,8 @@
 ### 1.1. Przedmiot opracowania
 
 Przedmiotem opracowania jest koncepcja architektoniczna budynku mieszkalnego jednorodzinnego wolno stojącego,
-parterowego, niepodpiwniczonego, w konstrukcji szkieletowej drewnianej, wraz z zagospodarowaniem działki i niezbędną
-infrastrukturą techniczną.
+parterowego, niepodpiwniczonego, w konstrukcji szkieletowej drewnianej, wraz z przydomowym tarasem naziemnym
+zadaszonym, zagospodarowaniem działki i niezbędną infrastrukturą techniczną.
 
 ### 1.2. Lokalizacja
 
@@ -47,52 +47,76 @@ południowo-wschodnim działki znajduje się istniejące złącze kablowe sieci 
 
 Na działce projektuje się:
 
-1) budynek mieszkalny jednorodzinny z werandą;
-2) zjazd z drogi wewnętrznej na działce nr 412/7 o szerokości 2,5 m, podjazd oraz miejsce postojowe o wymiarach
+1) budynek mieszkalny jednorodzinny;
+2) przydomowy taras naziemny zadaszony przed elewacją południową budynku;
+3) zjazd z drogi wewnętrznej na działce nr 412/7 o szerokości 2,5 m, podjazd oraz miejsce postojowe o wymiarach
    2,5 × 5,0 m, o nawierzchni z kostki betonowej;
-3) dojście do budynku z płyt betonowych;
-4) osłonę pojemników na odpady stałe;
-5) szczelny zbiornik bezodpływowy na ścieki bytowe o pojemności 8–10 m³;
-6) urządzenia do zagospodarowania wód opadowych – studzienki z osadnikami oraz niecki chłonne;
-7) przyłącza: wodociągowe, kanalizacyjne do zbiornika bezodpływowego oraz elektroenergetyczne;
-8) fundament jednostki zewnętrznej pompy ciepła wraz z osłoną ażurową;
-9) opaskę żwirową wokół budynku, trawniki oraz nasadzenia zieleni.
+4) dojście do budynku i do tarasu z płyt betonowych;
+5) osłonę pojemników na odpady stałe;
+6) szczelny zbiornik bezodpływowy na ścieki bytowe o pojemności 8–10 m³;
+7) urządzenia do zagospodarowania wód opadowych – studzienki z osadnikami oraz niecki chłonne;
+8) przyłącza: wodociągowe, kanalizacyjne do zbiornika bezodpływowego oraz elektroenergetyczne;
+9) fundament jednostki zewnętrznej pompy ciepła wraz z osłoną ażurową;
+10) opaskę żwirową wokół budynku, trawniki oraz nasadzenia zieleni.
 
 ### 2.3. Usytuowanie budynku
 
 Budynek usytuowano we wschodniej części działki. Odległość ścian budynku od granic działki wynosi od 8,98 m do
-22,58 m, a okapów dachu i werandy – nie mniej niż 6,28 m. Zachowano nieprzekraczalną linię zabudowy wyznaczoną
+22,58 m, a okapów dachu – nie mniej niż 8,52 m. Zadaszenie tarasu znajduje się w odległości nie mniejszej niż 5,06 m,
+a stopnie tarasu – 4,78 m od południowej granicy działki. Zachowano nieprzekraczalną linię zabudowy wyznaczoną
 w planie w odległości 4,0 m od dróg wewnętrznych; lico ścian budynku znajduje się w odległości 5,33 m od tej linii.
 
 Osłonę pojemników na odpady usytuowano w odległości nie mniejszej niż 10 m od okien i drzwi budynku oraz 3 m od
 granicy działki, a zbiornik bezodpływowy – w odległości nie mniejszej niż 5 m od okien i drzwi oraz 2 m od granicy
 działki.
 
-### 2.4. Zestawienie powierzchni i wskaźników
+### 2.4. Taras zadaszony
+
+Przed elewacją południową, na całej szerokości budynku, projektuje się przydomowy taras naziemny zadaszony. Pomost
+tarasu o wymiarach 9,29 × 3,58 m wraz ze stopniami ma powierzchnię zabudowy 33,97 m². Zadaszenie o wymiarach w rzucie
+10,21 × 3,30 m i kącie nachylenia połaci 5° ma powierzchnię dachu 33,8 m². Powierzchnię zabudowy tarasu określono
+jako rzut pionowy pomostu wraz ze stopniami; występów dachu poza obrysem pomostu nie wlicza się do powierzchni
+zabudowy (PN-ISO 9836).
+
+Taras stanowi obiekt budowlany odrębny od budynku. Ma własną konstrukcję nośną i własne fundamenty, a jego dach nie
+jest połączony z dachem budynku: krawędź zadaszenia znajduje się przed rynną budynku, a pomost oddzielono od ściany
+szczeliną. Taras nie jest wliczany do powierzchni zabudowy, powierzchni kondygnacji ani kubatury budynku.
+
+Budowa przydomowego tarasu naziemnego zadaszonego o powierzchni zabudowy nie większej niż 35 m² i powierzchni dachu
+nie większej niż 35 m² nie wymaga decyzji o pozwoleniu na budowę ani zgłoszenia (art. 29 ust. 2 pkt 31 lit. b ustawy
+– Prawo budowlane). Powiększenie tarasu ponad 35 m² powierzchni zabudowy, przy powierzchni dachu nie większej niż
+50 m², wymaga zgłoszenia (art. 29 ust. 1 pkt 22 ustawy – Prawo budowlane).
+
+Zgodnie z § 6 ust. 2 planu miejscowego wymagania dotyczące geometrii dachu nie dotyczą połaci dachowych nad tarasami.
+Pokrycie zadaszenia z blachy w kolorze czerwonobrązowym spełnia wymagania § 6 ust. 1 pkt 1 lit. b planu.
+
+### 2.5. Zestawienie powierzchni i wskaźników
 
 | Wskaźnik | Projekt | Ustalenia planu |
 |:---|:---|:---|
 | Powierzchnia działki | 1199,65 m² | – |
-| Powierzchnia zabudowy | 60,72 m² (5,06%) | nie więcej niż 60% |
-| Powierzchnia biologicznie czynna | 1077,25 m² (89,8%) | nie mniej niż 30% |
+| Powierzchnia zabudowy budynku | 60,72 m² (5,06%) | nie więcej niż 60% |
+| Powierzchnia zabudowy łącznie z tarasem | 94,69 m² (7,89%) | nie więcej niż 60% |
+| Powierzchnia biologicznie czynna | 1052,59 m² (87,7%) | nie mniej niż 30% |
 | Intensywność zabudowy | 0,051 | od 0,05 do 0,60 |
 | Wysokość zabudowy | 4,58 m | nie więcej niż 12,0 m |
 | Liczba kondygnacji nadziemnych | 1 | nie więcej niż 2 |
-| Dach | dwuspadowy, 16° i 18,2°, pokrycie w kolorze czerwonym | dwu- lub wielospadowy, nie więcej niż 45° |
+| Dach | budynek: dwuspadowy, 16°, pokrycie w kolorze czerwonym; zadaszenie tarasu: jednospadowe, 5°, pokrycie w kolorze czerwonobrązowym | kąt nachylenia połaci nie większy niż 45°, z wyłączeniem połaci nad tarasami; pokrycie w odcieniach czerwieni, brązu, szarości lub czerni |
 | Miejsca postojowe | 1 | nie mniej niż 1 |
 
 : Tabela 1. Zestawienie powierzchni i wskaźników zagospodarowania działki
 
-### 2.5. Ukształtowanie terenu i odprowadzenie wód opadowych
+### 2.6. Ukształtowanie terenu i odprowadzenie wód opadowych
 
 Rzędną posadzki parteru ±0,00 przyjęto na poziomie 81,80 m n.p.m. (układ wysokości PL-EVRF2007-NH). Teren przy
 budynku projektuje się na rzędnej 81,35 m n.p.m., ze spadkiem nie mniejszym niż 2% w kierunku od budynku.
 
-Wody opadowe z dachu odprowadza się rurami spustowymi do studzienek z osadnikami, a następnie kolektorem do niecki
-chłonnej. Wody opadowe z nawierzchni oraz spływające ze skarpy odprowadza się powierzchniowo do niecek chłonnych.
+Wody opadowe z dachu budynku i z zadaszenia tarasu odprowadza się rurami spustowymi do studzienek z osadnikami,
+a następnie kolektorem do niecki chłonnej. Wody opadowe z nawierzchni oraz spływające ze skarpy odprowadza się
+powierzchniowo do niecek chłonnych.
 Wody opadowe zagospodarowuje się w granicach działki, bez zmiany naturalnego spływu na działki sąsiednie i drogi.
 
-### 2.6. Infrastruktura techniczna
+### 2.7. Infrastruktura techniczna
 
 Zaopatrzenie budynku w wodę projektuje się z sieci wodociągowej w drodze na działce nr 412/7, przyłączem z rur PE 40.
 Ścieki bytowe odprowadza się przewodem PVC 160 ze studzienką rewizyjną do szczelnego zbiornika bezodpływowego,
@@ -101,7 +125,7 @@ przyłączem kablowym z istniejącego złącza.
 
 Przebiegi przyłączy należy ustalić zgodnie z warunkami przyłączenia wydanymi przez gestorów sieci.
 
-### 2.7. Obszar oddziaływania obiektu
+### 2.8. Obszar oddziaływania obiektu
 
 Obszar oddziaływania obiektu, określony zgodnie z art. 3 pkt 20 ustawy – Prawo budowlane, mieści się w całości
 w granicach działki nr 412/189.
@@ -111,7 +135,7 @@ w granicach działki nr 412/189.
 ### 3.1. Funkcja i układ funkcjonalny
 
 Budynek przeznaczony jest na cele mieszkalne dla jednej rodziny. Wejście do budynku zaprojektowano od strony
-południowej, z zadaszonej werandy. Z wejścia prowadzi się do pokoju dziennego z holem, który stanowi centralną część
+południowej, z tarasu zadaszonego. Z wejścia prowadzi się do pokoju dziennego z holem, który stanowi centralną część
 układu funkcjonalnego i zapewnia dostęp do kuchni, łazienki oraz dwóch pokoi. Pomieszczenia są częściowo otwarte pod
 połać dachu: sufity skośne od ścian zewnętrznych do płatwi pośrednich, a pomiędzy płatwiami płaskie.
 
@@ -131,15 +155,14 @@ połać dachu: sufity skośne od ścian zewnętrznych do płatwi pośrednich, a 
 | Parametr | Wartość |
 |:---|:---|
 | Wymiary zewnętrzne budynku | 9,29 × 6,54 m |
-| Wymiary werandy | 6,22 × 2,24 m |
 | Powierzchnia zabudowy | 60,72 m² |
 | Powierzchnia użytkowa | 47,18 m² |
-| Kubatura brutto | 196,0 m³ |
+| Kubatura brutto | 202,4 m³ |
 | Wysokość budynku | 4,25 m |
 | Liczba kondygnacji | 1 nadziemna |
 | Rzędna ±0,00 | 81,80 m n.p.m. |
 | Rzędna okapu / kalenicy | +2,58 m / +3,65 m |
-| Kąt nachylenia połaci dachowych | 16° (dach główny), 18,2° (dach nad werandą) |
+| Kąt nachylenia połaci dachowych | 16° |
 | Kategoria obiektu budowlanego | I |
 
 : Tabela 3. Podstawowe parametry budynku
@@ -151,19 +174,22 @@ dachu.
 ### 3.3. Forma architektoniczna i wykończenie zewnętrzne
 
 Budynek o zwartej bryle, na rzucie prostokąta, przekryty dachem dwuspadowym o kącie nachylenia połaci 16°, z kalenicą
-równoległą do dłuższego boku budynku. Od strony południowej do bryły przylega weranda, przekryta dachem dwuspadowym
-prostopadłym do dachu głównego i połączonym z nim koszami.
+równoległą do dłuższego boku budynku. Przed elewacją południową, na całej jej szerokości, usytuowano taras
+zadaszony dachem jednospadowym o kącie nachylenia 5°, stanowiący obiekt odrębny od budynku (pkt 2.4). Połać
+zadaszenia opada w kierunku ogrodu, a jej tylna krawędź znajduje się powyżej okapu budynku, bez połączenia z dachem
+budynku.
 
 Przyjęto następujące wykończenie zewnętrzne:
 
 1) elewacje – deska modrzewiowa w układzie poziomym, olejowana;
 2) cokół – tynk mozaikowy w kolorze grafitowym;
-3) pokrycie dachu – dachówka ceramiczna płaska zakładkowa w kolorze czerwonym;
-4) okapy i spód dachu werandy – deskowanie olejowane;
-5) stolarka okienna i drzwiowa – drewniana, lakierowana w kolorze antracytowym; okna w ścianach wschodniej
+3) pokrycie dachu budynku – dachówka ceramiczna płaska zakładkowa w kolorze czerwonym;
+4) pokrycie zadaszenia tarasu – blacha stalowa powlekana na rąbek stojący w kolorze czerwonobrązowym;
+5) okapy i spód zadaszenia tarasu – deskowanie olejowane na odkrytych krokwiach;
+6) stolarka okienna i drzwiowa – drewniana, lakierowana w kolorze antracytowym; okna w ścianach wschodniej
    i zachodniej wyposażone w okiennice;
-6) rynny i rury spustowe – w kolorze grafitowym;
-7) weranda – słupy i belki drewniane, pomost z desek modrzewiowych.
+7) rynny i rury spustowe – w kolorze grafitowym;
+8) taras – słupy, belki i zastrzały drewniane, pomost z desek modrzewiowych.
 
 Kolorystykę należy potwierdzić wzornikiem RAL lub NCS na etapie projektu budowlanego.
 
@@ -173,7 +199,8 @@ Kolorystykę należy potwierdzić wzornikiem RAL lub NCS na etapie projektu budo
 
 Budynek zaprojektowano w konstrukcji szkieletowej drewnianej. Obciążenia z dachu przenoszone są przez krokwie na
 płatwie, a za pośrednictwem słupków w ścianach szczytowych i w ścianie wewnętrznej nośnej na płytę fundamentową.
-Sztywność przestrzenną budynku zapewniają tarcze ścian wykonane z płyt OSB/3.
+Sztywność przestrzenną budynku zapewniają tarcze ścian wykonane z płyt OSB/3. Konstrukcja tarasu i jego zadaszenia
+jest niezależna od konstrukcji budynku.
 
 ### 4.2. Posadowienie
 
@@ -201,14 +228,23 @@ wełną mineralną akustyczną, obłożone obustronnie boazerią.
 Więźbę dachową zaprojektowano jako płatwiowo-kleszczową. Płatew kalenicową o przekroju 12×20 cm wykonuje się
 z drewna klasy C24, a płatwie pośrednie o przekroju 20×24 cm z drewna klejonego warstwowo klasy GL28h. Krokwie
 o przekroju 8×20 cm z drewna klasy C24 rozmieszczono w rozstawie 0,89 m. Płatwie oparto na słupkach o przekroju
-14×14 cm w ścianach szczytowych i w ścianie wewnętrznej nośnej.
+14×14 cm w ścianach szczytowych i w ścianie wewnętrznej nośnej. Na połaci południowej, nad okapem, przewiduje się
+płotki przeciwśniegowe chroniące zadaszenie tarasu przed zsuwającym się śniegiem.
 
-### 4.5. Weranda
+### 4.5. Taras zadaszony
 
-Konstrukcję werandy stanowią słupy o przekroju 14×14 cm, osadzone na stalowych podstawach, oparte na stopach
-fundamentowych o wymiarach 50×50 cm z trzonami 30×30 cm, posadowionych na głębokości 1,40 m poniżej poziomu
-posadzki parteru. Słupy podpierają belkę czołową i murłaty o przekroju 14×20 cm oraz płatwie o przekroju 12×20 cm.
-Pomost werandy wykonuje się z desek modrzewiowych na legarach i kontrlegarach.
+Konstrukcję zadaszenia tarasu stanowią słupy o przekroju 14×14 cm z drewna klasy C24, w dwóch rzędach po cztery,
+w rozstawie około 3,0 m, osadzone na stalowych podstawach i oparte na stopach fundamentowych o wymiarach 50×50 cm
+z trzonami 30×30 cm, posadowionych na głębokości 1,40 m poniżej poziomu posadzki parteru. Słupy podpierają belki
+podłużne i poprzeczne o przekroju 14×20 cm, na których oparto krokwie o przekroju 8×16 cm w rozstawie około 0,64 m
+z pełnym deskowaniem. Stateczność konstrukcji zapewniają zastrzały w płaszczyznach belek oraz w ramach poprzecznych,
+a także tarcza z deskowania dachu.
+
+Pomost wykonuje się z desek modrzewiowych na kontrlegarach i legarach, opartych na stopach fundamentowych o wymiarach
+40×40 cm. Prześwit pod pomostem jest wentylowany.
+
+Konstrukcji tarasu i jego zadaszenia nie łączy się z konstrukcją budynku. Pomost oddziela się od ściany budynku
+szczeliną o szerokości 2 cm.
 
 ### 4.6. Komin
 
@@ -218,7 +254,7 @@ połać dachu w polu między krokwiami.
 ### 4.7. Zabezpieczenie elementów drewnianych
 
 Elementy drewniane należy zabezpieczyć środkami ochrony drewna przed korozją biologiczną. Dolna krawędź elementów
-drewnianych ścian znajduje się nie niżej niż 35 cm nad poziomem terenu, a słupy werandy oparto na podstawach
+drewnianych ścian znajduje się nie niżej niż 35 cm nad poziomem terenu, a słupy tarasu oparto na podstawach
 stalowych 15 cm nad poziomem pomostu.
 
 Obciążenia przyjęto zgodnie z normami PN-EN 1991. Obliczenia statyczne i wymiarowanie elementów konstrukcji należy
@@ -256,7 +292,8 @@ nominalnej 200 m³/h. Powietrze nawiewane jest do pokoi, a usuwane z kuchni i ł
 
 ### 6.3. Instalacja fotowoltaiczna
 
-Na połaci dachu projektuje się instalację fotowoltaiczną złożoną z 6 modułów o mocy 430 Wp, o łącznej mocy 2,58 kWp.
+Na południowej połaci dachu budynku projektuje się instalację fotowoltaiczną złożoną z 6 modułów o mocy 430 Wp,
+o łącznej mocy 2,58 kWp.
 
 ### 6.4. Instalacje wodociągowa, kanalizacyjna i elektryczna
 
@@ -270,11 +307,11 @@ opracować w ramach projektu technicznego.
 |:---|---:|
 | Powierzchnia o regulowanej temperaturze powietrza A~f~ | 47,18 m² |
 | Projektowe obciążenie cieplne budynku | 1,62 kW |
-| Wskaźnik rocznego zapotrzebowania na energię użytkową EU | 63,6 kWh/(m²·rok) |
-| Wskaźnik rocznego zapotrzebowania na energię końcową EK | 39,7 kWh/(m²·rok) |
-| Wskaźnik rocznego zapotrzebowania na nieodnawialną energię pierwotną EP | 60,5 kWh/(m²·rok) |
+| Wskaźnik rocznego zapotrzebowania na energię użytkową EU | 62,0 kWh/(m²·rok) |
+| Wskaźnik rocznego zapotrzebowania na energię końcową EK | 38,9 kWh/(m²·rok) |
+| Wskaźnik rocznego zapotrzebowania na nieodnawialną energię pierwotną EP | 58,7 kWh/(m²·rok) |
 | Wartość graniczna wskaźnika EP | 70,0 kWh/(m²·rok) |
-| Udział odnawialnych źródeł energii w rocznym zapotrzebowaniu na energię końcową | 72% |
+| Udział odnawialnych źródeł energii w rocznym zapotrzebowaniu na energię końcową | 73% |
 
 : Tabela 5. Charakterystyka energetyczna budynku
 
@@ -293,4 +330,6 @@ w sprawie warunków technicznych, jakim powinny odpowiadać budynki i ich usytuo
    budowlanym i projekcie technicznym.
 4) Numery paragrafów warunków technicznych przywołane na rysunkach odnoszą się do rozporządzenia w brzmieniu
    stosowanym na podstawie art. 102a ustawy – Prawo budowlane.
-5) Zmiana rozwiązań przyjętych w koncepcji wymaga uzgodnienia z autorem opracowania.
+5) Taras zadaszony należy wykonać bez połączeń konstrukcyjnych z budynkiem. Każda zmiana wymiarów pomostu lub
+   zadaszenia wymaga ponownego sprawdzenia powierzchni zabudowy i powierzchni dachu tarasu (pkt 2.4).
+6) Zmiana rozwiązań przyjętych w koncepcji wymaga uzgodnienia z autorem opracowania.

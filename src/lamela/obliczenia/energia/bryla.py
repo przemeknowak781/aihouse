@@ -599,6 +599,10 @@ def _dachy_spadziste(m, ostrz: list) -> list[dict]:
     for d in lst:
         prz = d.get("przegroda")
         oc = d.get("obrys_cieply")
+        if prz and not oc:
+            ostrz.append(f"dach spadzisty {d.get('id')}: bez `obrys_cieply` — zadaszenie poza strefą ogrzewaną, poza "
+                         "bilansem przegród (uwzględniony jako element zacieniający okna)")
+            continue
         if not prz or not oc:
             ostrz.append(f"dach spadzisty {d.get('id')}: brak `przegroda` lub `obrys_cieply` — pominięty w bilansie")
             continue

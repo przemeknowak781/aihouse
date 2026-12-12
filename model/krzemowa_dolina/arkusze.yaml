@@ -11,10 +11,11 @@ wspolne:
   stadium: KONCEPCJA
   branza: ARCHITEKTURA (AR)
   prefiks_nr: KD-AR
-  data: '2026-12-08'
-  rewizja: '0'
+  data: '2026-12-12'
+  rewizja: '1'
   rewizje:
   - ['0', Koncepcja — wydanie, '2026-12-08']
+  - ['1', Taras zadaszony na całą szerokość elewacji płd. (obiekt odrębny), '2026-12-12']
   skala: 50
   format: auto
   numeracja_pomieszczen: iso
@@ -40,9 +41,8 @@ arkusze:
   widoki:
   - {typ: obraz, plik: projekt/krzemowa_dolina/wizualizacja/wiz_01_ogrod_SW_wieczor.jpg, szer: 270, tytul_widoku: WIDOK OD OGRODU (SW), opis: 'wrzesień,
       ok. 16:45 — światła we wnętrzu'}
-  - {typ: obraz, plik: projekt/krzemowa_dolina/wizualizacja/wiz_02_weranda.jpg, szer: 270, tytul_widoku: WERANDA OD POŁUDNIA, opis: 'sierpień,
-      10:00'}
+  - {typ: obraz, plik: projekt/krzemowa_dolina/wizualizacja/wiz_02_taras.jpg, szer: 270, tytul_widoku: TARAS OD POŁUDNIA, opis: 'sierpień, 10:00'}
   - {typ: obraz, plik: projekt/krzemowa_dolina/wizualizacja/wiz_03_dron_SE.jpg, szer: 270, tytul_widoku: WIDOK Z LOTU PTAKA (SE), opis: 'czerwiec,
       11:30'}
   - {typ: obraz, plik: projekt/krzemowa_dolina/model_3D/rendery/e_aksonometria_rozwarstwiona.png, szer: 270, tytul_widoku: AKSONOMETRIA ROZWARSTWIONA,
-    opis: 'dach zdjęty — więźba, płatwie, słupki i stolce werandy'}
+    opis: 'dach zdjęty — więźba, płatwie, słupki; konstrukcja tarasu'}

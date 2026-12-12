@@ -318,6 +318,10 @@ sciany:
   - {id: S0-04, ..., z_do: 2.338, profil_gorny: [[s, z], ...]}   # ściana szczytowa: korona wg łamanej (s — od p1 osi);
                                                                # ponad z_do bryła o pochyłym wierzchu
 ```
+Dach bez `obrys_cieply` (np. zadaszenie tarasu na własnych słupach) — cały w przegrodzie `przegroda`, poza bilansem
+przegród (`bryla._dachy_spadziste`), uwzględniany jako element zacieniający okna (`bryla._polacie_jako_okapy`). Rzut dachu
+(`plan.draw_roof_plan`): strzałka spadku z kątem na każdej połaci, opis „DACH <id>” z nazwą, rzędne wierzchu pokrycia —
+okapy, kalenica (dach wielospadowy) lub krawędź górna (dach jednospadowy).
 Ograniczenia: otwory w trójkątnej części ściany szczytowej nie są obsługiwane; połacie muszą być płaskie i wypukłe lub
 wklęsłe bez samoprzecięć (triangulacja z ograniczeniami); kolejność zasłaniania na elewacjach — „od najbliższych” wg
 najbliższego punktu grupy (dla prostych brył wystarczające; złożone dachy wielospadowe sprawdzić wizualnie).
