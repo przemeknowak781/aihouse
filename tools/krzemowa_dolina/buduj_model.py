@@ -130,17 +130,14 @@ MAT = {
                    "rho": 500, "cp": 1600, "mu": 50, "kreskowanie": "DREWNO_WZDL", "kolor": "#c9a36b"},
     "KROKWIE_ODK": {"nazwa": "Krokwie 8×20 cm C24 odkryte (okapy) — przestrzeń między krokwiami otwarta",
                     "lambda": 0.25, "rho": 60, "cp": 1600, "mu": 1, "kreskowanie": "DREWNO_POPRZ", "kolor": "#b88a55"},
-    "KROKWIE_TAR": {"nazwa": "Krokwie 8×16 cm C24 co ok. 0,64 m — zadaszenie tarasu, odkryte; w osiach słupów krokwie "
-                             "podwójne (zastrzały poprzeczne)", "lambda": 0.25, "rho": 60, "cp": 1600, "mu": 1,
+    "KROKWIE_TAR": {"nazwa": "Krokwie 8×16 C24 co ok. 0,64 m — zadaszenie tarasu, odkryte", "lambda": 0.25, "rho": 60, "cp": 1600, "mu": 1,
                     "kreskowanie": "DREWNO_POPRZ", "kolor": "#b88a55"},
-    "BLACHA_RAB": {"nazwa": "Blacha stalowa powlekana 0,6 mm na rąbek stojący, czerwonobrązowa (MPZP § 6: brąz/czerwień), "
-                            "obróbki i rynna Ø125 w kolorze pokrycia", "lambda": 50.0, "rho": 7850, "cp": 450,
+    "BLACHA_RAB": {"nazwa": "Blacha stalowa powlekana 0,6 mm na rąbek stojący, czerwonobrązowa (MPZP § 6)", "lambda": 50.0, "rho": 7850, "cp": 450,
                    "mu": 1000000, "kreskowanie": "STAL", "kolor": "#6b352b", "funkcja": "pokrycie", "ciezar": 78.5,
                    "pbr": {"kolor": "#6b352b", "szorstkosc": 0.45}},
-    "MATA_STR": {"nazwa": "Mata strukturalna 8 mm z membraną (separacja i odprowadzenie skroplin spod blachy)",
+    "MATA_STR": {"nazwa": "Mata strukturalna 8 mm z membraną (odprowadzenie skroplin)",
                  "lambda": 0.20, "rho": 100, "cp": 1400, "mu": 1, "kreskowanie": "MEMBRANA_PAROPRZEP", "kolor": "#3a3d40"},
-    "DREWNO_C24": {"nazwa": "Drewno konstrukcyjne C24, struganie czterostronne (słupki 14×14, płatew kalenicowa 12×20; "
-                            "taras: słupy 14×14, belki 14×20, zastrzały 10×10)",
+    "DREWNO_C24": {"nazwa": "Drewno konstrukcyjne C24 strugane — słupki, płatew kalenicowa; taras: słupy, belki, zastrzały",
                    "lambda": 0.13, "rho": 450, "cp": 1600, "mu": 50, "kreskowanie": "DREWNO_POPRZ", "kolor": "#b88a55",
                    "ciezar": 4.2},
     "DREWNO_GL28H": {"nazwa": "Drewno klejone warstwowo GL28h, strugane (płatwie pośrednie 20×24 — bez słupa w osi B)",
@@ -149,16 +146,15 @@ MAT = {
     "STAL_KOMIN": {"nazwa": "Komin systemowy stalowy dwuścienny Ø200 (koza — źródło uzupełniające), przejście przez dach "
                             "izolowane, powietrze do spalania z zewnątrz", "lambda": 50.0,
                    "rho": 7850, "cp": 450, "mu": 1000000, "kreskowanie": "STAL", "kolor": "#3a3d40"},
-    "STAL_OCYNK": {"nazwa": "Stal S235 ocynkowana ogniowo — podstawy słupów tarasu: rura 100×100×5, blacha 200×200×12 "
-                            "z kotwami w trzonie, wsporniki legarów; dystans drewna ≥ 15 cm nad pomostem",
+    "STAL_OCYNK": {"nazwa": "Stal S235 ocynkowana — podstawy słupów tarasu RK 100×100×5, blacha 200×200×12, kotwy",
                    "lambda": 50.0, "rho": 7850, "cp": 450, "mu": 1000000, "kreskowanie": "STAL", "kolor": "#8d9296"},
     "ZB_C25": {"nazwa": "Żelbet C25/30, B500SP — płyta fundamentowa ocieplona 20 cm, siatki Ø10 co 15 cm górą i dołem, "
                         "pod ścianami i słupkami dozbrojenie wg PT",
                "lambda": 2.3, "rho": 2400, "cp": 1000, "mu": 130, "kreskowanie": "ZELBET", "kolor": "#b9b6ae", "ciezar": 25.0},
-    "BET_C25": {"nazwa": "Beton C25/30 — stopy tarasu: pod słupami 100×100×30 zbrojone siatką (ciężar na ssanie "
-                         "wiatru), pod legarami 40×40×20; trzony 30×30 / 25×25 (spód −1,40, pobocznica gładka, zasypka "
-                         "niewysadzinowa)", "lambda": 2.0, "rho": 2400, "cp": 1000,
+    "BET_C25": {"nazwa": "Beton C25/30 — stopy tarasu 100×100×30 (zbrojone) i 40×40×20 z trzonami, spód −1,40", "lambda": 2.0, "rho": 2400, "cp": 1000,
                 "mu": 130, "kreskowanie": "BETON", "kolor": "#bdbab2"},
+    "KAMIEN_PLYTY": {"nazwa": "Stopnie tarasu — bloki kamienne (piaskowiec) 16 cm na podbudowie betonowej",
+                     "lambda": 2.3, "rho": 2300, "cp": 1000, "mu": 50, "kreskowanie": "KAMIEN", "kolor": "#9a9283"},
     "XPS300": {"nazwa": "Polistyren ekstrudowany XPS 300 kPa (λ 0,034) — pod płytą 2×10 cm, krawędź płyty 10 cm, "
                         "opaska przeciwmrozowa 10 cm; cokół nad terenem — tynk mozaikowy grafitowy na siatce", "lambda": 0.034,
                "rho": 33, "cp": 1450, "mu": 100, "kreskowanie": "IZOL_XPS", "kolor": "#6f706c", "funkcja": "izolacja"},
@@ -942,6 +938,7 @@ def arkusze() -> dict:
                     "data": "2026-12-12", "rewizja": "1",
                     "rewizje": REWIZJE,
                     "skala": 50, "format": "auto", "numeracja_pomieszczen": "iso", "wysokosc_ciecia": 1.10,
+                    "kara_skladania": {"słabe": 0.40},      # bez wąskich pasków przy składaniu (np. 420×300)
                     "uwagi": UWAGI_AR},
         "przekroje": [{"id": "A", "x": r3(1.75 - OS), "patrz": "W"}, {"id": "B", "y": r3(1.80 - OS), "patrz": "N"}],
         "arkusze": [
@@ -957,7 +954,7 @@ def arkusze() -> dict:
                 {"typ": "obraz", "plik": f"{WIZ}/wiz_01_ogrod_SW_wieczor.jpg", "szer": 270,
                  "tytul_widoku": "WIDOK OD OGRODU (SW)", "opis": "wrzesień, ok. 16:45 — światła we wnętrzu"},
                 {"typ": "obraz", "plik": f"{WIZ}/wiz_02_taras.jpg", "szer": 270,
-                 "tytul_widoku": "TARAS OD POŁUDNIA", "opis": "sierpień, 10:00"},
+                 "tytul_widoku": "TARAS ZADASZONY (SE)", "opis": "sierpień, 10:00"},
                 {"typ": "obraz", "plik": f"{WIZ}/wiz_03_dron_SE.jpg", "szer": 270,
                  "tytul_widoku": "WIDOK Z LOTU PTAKA (SE)", "opis": "czerwiec, 11:30"},
                 {"typ": "obraz", "plik": "projekt/krzemowa_dolina/model_3D/rendery/e_aksonometria_rozwarstwiona.png",

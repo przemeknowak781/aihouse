@@ -258,7 +258,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 3.8,
+      "czas_s": 4.7,
       "png_kontrola": {
         "px": [
           2481,
@@ -495,7 +495,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 2.6,
+      "czas_s": 3.0,
       "png_kontrola": {
         "px": [
           2894,
@@ -836,5 +836,5 @@
     },
     "wypelnienie_wazone": 0.866
   },
-  "czas_s": 11.2
+  "czas_s": 12.9
 }

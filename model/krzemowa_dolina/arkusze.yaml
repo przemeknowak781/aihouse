@@ -20,6 +20,7 @@ wspolne:
   format: auto
   numeracja_pomieszczen: iso
   wysokosc_ciecia: 1.1
+  kara_skladania: {słabe: 0.4}
   uwagi: ['±0,00 = 81,80 m n.p.m. (PL-EVRF2007-NH) = poziom posadzki parteru; teren projektowany przy budynku −0,45 (81,35).', 'Siatka osi A–C
       / 1–2: osie ścian szkieletowych (osie słupków 6×14); lico elewacji 0,273 m na zewnątrz osi.', Izolacyjność cieplna przegród i charakterystyka
       energetyczna — wg części opisowej., Opracowanie koncepcyjne — nie stanowi projektu budowlanego ani wykonawczego.]
@@ -41,7 +42,8 @@ arkusze:
   widoki:
   - {typ: obraz, plik: projekt/krzemowa_dolina/wizualizacja/wiz_01_ogrod_SW_wieczor.jpg, szer: 270, tytul_widoku: WIDOK OD OGRODU (SW), opis: 'wrzesień,
       ok. 16:45 — światła we wnętrzu'}
-  - {typ: obraz, plik: projekt/krzemowa_dolina/wizualizacja/wiz_02_taras.jpg, szer: 270, tytul_widoku: TARAS OD POŁUDNIA, opis: 'sierpień, 10:00'}
+  - {typ: obraz, plik: projekt/krzemowa_dolina/wizualizacja/wiz_02_taras.jpg, szer: 270, tytul_widoku: TARAS ZADASZONY (SE), opis: 'sierpień,
+      10:00'}
   - {typ: obraz, plik: projekt/krzemowa_dolina/wizualizacja/wiz_03_dron_SE.jpg, szer: 270, tytul_widoku: WIDOK Z LOTU PTAKA (SE), opis: 'czerwiec,
       11:30'}
   - {typ: obraz, plik: projekt/krzemowa_dolina/model_3D/rendery/e_aksonometria_rozwarstwiona.png, szer: 270, tytul_widoku: AKSONOMETRIA ROZWARSTWIONA,

@@ -10,7 +10,7 @@
     "data": "2026-03-21",
     "godz": "12:00"
    },
-   "czas_s": 12.3
+   "czas_s": 13.0
   },
   {
    "plik": "projekt/krzemowa_dolina/model_3D/rendery/b_lotniczy_SW.png",
@@ -21,7 +21,7 @@
     "data": "2026-06-21",
     "godz": "15:00"
    },
-   "czas_s": 11.4
+   "czas_s": 12.4
   },
   {
    "plik": "projekt/krzemowa_dolina/model_3D/rendery/c_ogrod_S_poziom_oczu.png",
@@ -32,7 +32,7 @@
     "data": "2026-06-21",
     "godz": "15:00"
    },
-   "czas_s": 10.1
+   "czas_s": 10.4
   },
   {
    "plik": "projekt/krzemowa_dolina/model_3D/rendery/d_ulica_N.png",
@@ -43,7 +43,7 @@
     "data": "2026-06-21",
     "godz": "19:30"
    },
-   "czas_s": 8.2
+   "czas_s": 8.3
   },
   {
    "plik": "projekt/krzemowa_dolina/model_3D/rendery/e_aksonometria_rozwarstwiona.png",
@@ -54,7 +54,7 @@
     "data": "2026-03-21",
     "godz": "12:00"
    },
-   "czas_s": 9.1
+   "czas_s": 10.6
   }
  ],
  "info": {
@@ -84,5 +84,5 @@
   ]
  },
  "konsola_bledy": [],
- "czas_s": 52.1
+ "czas_s": 55.6
 }
