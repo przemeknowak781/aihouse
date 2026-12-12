@@ -189,7 +189,7 @@ Przyjęto następujące wykończenie zewnętrzne:
 6) stolarka okienna i drzwiowa – drewniana, lakierowana w kolorze antracytowym; okna w ścianach wschodniej
    i zachodniej wyposażone w okiennice;
 7) rynny i rury spustowe – w kolorze grafitowym;
-8) taras – słupy, belki i zastrzały drewniane, pomost z desek modrzewiowych.
+8) taras – słupy, belki i zastrzały drewniane, pomost z desek modrzewiowych, stopnie z bloków kamiennych.
 
 Kolorystykę należy potwierdzić wzornikiem RAL lub NCS na etapie projektu budowlanego.
 
@@ -234,14 +234,19 @@ płotki przeciwśniegowe chroniące zadaszenie tarasu przed zsuwającym się śn
 ### 4.5. Taras zadaszony
 
 Konstrukcję zadaszenia tarasu stanowią słupy o przekroju 14×14 cm z drewna klasy C24, w dwóch rzędach po cztery,
-w rozstawie około 3,0 m, osadzone na stalowych podstawach i oparte na stopach fundamentowych o wymiarach 50×50 cm
-z trzonami 30×30 cm, posadowionych na głębokości 1,40 m poniżej poziomu posadzki parteru. Słupy podpierają belki
-podłużne i poprzeczne o przekroju 14×20 cm, na których oparto krokwie o przekroju 8×16 cm w rozstawie około 0,64 m
-z pełnym deskowaniem. Stateczność konstrukcji zapewniają zastrzały w płaszczyznach belek oraz w ramach poprzecznych,
-a także tarcza z deskowania dachu.
+w rozstawie około 3,0 m, osadzone na stalowych podstawach. Słupy podpierają belkę przednią i belkę tylną o przekroju
+14×20 cm, na których oparto krokwie o przekroju 8×16 cm w rozstawie około 0,64 m z pełnym deskowaniem. W każdej
+ramie poprzecznej słupy łączy belka poprzeczna o przekroju 14×20 cm. Stateczność konstrukcji zapewniają zastrzały
+w płaszczyznach belek podłużnych i belek poprzecznych oraz tarcza z deskowania dachu. Połączenia krokwi z belkami
+i słupów z podstawami należy wykonać z łącznikami przenoszącymi ssanie wiatru.
+
+Słupy oparto na żelbetowych stopach fundamentowych o wymiarach 100×100×30 cm z trzonami 30×30 cm, posadowionych na
+głębokości 1,40 m poniżej poziomu posadzki parteru. Wymiary stóp wynikają z konieczności zrównoważenia ssania wiatru
+działającego na zadaszenie. Stopy tylnego rzędu, położone w pobliżu krawędzi płyty fundamentowej budynku, należy
+wykonać przed wykonaniem nasypu i płyty.
 
 Pomost wykonuje się z desek modrzewiowych na kontrlegarach i legarach, opartych na stopach fundamentowych o wymiarach
-40×40 cm. Prześwit pod pomostem jest wentylowany.
+40×40 cm. Prześwit pod pomostem jest wentylowany. Stopnie wykonuje się z bloków kamiennych na podbudowie betonowej.
 
 Konstrukcji tarasu i jego zadaszenia nie łączy się z konstrukcją budynku. Pomost oddziela się od ściany budynku
 szczeliną o szerokości 2 cm.

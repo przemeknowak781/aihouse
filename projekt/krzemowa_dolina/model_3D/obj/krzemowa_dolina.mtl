@@ -186,16 +186,6 @@ Tr 0.000
 illum 2
 map_Kd NAW_DESKA.png
 
-newmtl NAW_KOSTKA
-Ka 0.000 0.000 0.000
-Kd 0.4235 0.4314 0.4431
-Ks 0.070 0.070 0.070
-Ns 37.5
-d 1.000
-Tr 0.000
-illum 2
-map_Kd NAW_KOSTKA.png
-
 newmtl NAW_PLYTY
 Ka 0.000 0.000 0.000
 Kd 0.7412 0.7255 0.6902
@@ -205,6 +195,16 @@ d 1.000
 Tr 0.000
 illum 2
 map_Kd NAW_PLYTY.png
+
+newmtl NAW_KOSTKA
+Ka 0.000 0.000 0.000
+Kd 0.4235 0.4314 0.4431
+Ks 0.070 0.070 0.070
+Ns 37.5
+d 1.000
+Tr 0.000
+illum 2
+map_Kd NAW_KOSTKA.png
 
 newmtl NAW_KRATKA
 Ka 0.000 0.000 0.000

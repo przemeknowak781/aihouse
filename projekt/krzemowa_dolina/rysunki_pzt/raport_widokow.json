@@ -253,7 +253,7 @@
           "tabliczka: projektant (imię, nazwisko, nr uprawnień) — pole puste do wpisania (tryb puste_pola; § 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 1165,
+          "prymitywy": 1163,
           "napisy": 439,
           "sprawdzone_lancuchy": 0
         }
@@ -787,7 +787,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 2.3,
+      "czas_s": 2.2,
       "png_kontrola": {
         "px": [
           2894,
@@ -836,5 +836,5 @@
     },
     "wypelnienie_wazone": 0.866
   },
-  "czas_s": 11.3
+  "czas_s": 11.2
 }

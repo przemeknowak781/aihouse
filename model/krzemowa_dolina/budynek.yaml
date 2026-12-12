@@ -21,12 +21,15 @@ meta:
       m (PN-EN ISO 13793 — wymiarowanie w PT); żebra v0.2 usunięte. Drewno ≥ 35 cm nad terenem (K-B8, C-05). Wariant do potwierdzenia opinią geotechniczną.',
     'Taras zadaszony (v0.4) — obiekt odrębny od budynku (art. 29 ust. 2 pkt 31 lit. b PB): pomost 9.29 × 3.58 m + stopnie, dach DS2 10.21 × 3.30
       m (5°, połać 33.8 m²) — oba ≤ 35 m²; bez połączeń z budynkiem (szczelina pomostu 2 cm, rzut dachu 2 cm przed rynną domu). Słupy SL11–SL18
-      14×14 od +0.13 na podstawach SL19–SL26 z trzonów stóp FS 50×50 (spód −1,40); belka czołowa B1 (spód +2.25), tylna B7 (spód +2.48), belki
-      poprzeczne B2/B3 14×20; zastrzały 10×10 w płaszczyznach B1, B7 i B2/B3 oraz pod krokwiami podwójnymi w osiach słupów (K-B4) — tylko w wizualizacji
-      i obliczeniach; tarcza deskowania dachu; łańcuch kotwień na ssanie (K-B5). Pomost 24,5 cm na legarach w trzech rzędach (stopy FP 40×40),
-      stopnie T2/T3 do terenu −0,50.', 'Komin kozy przesunięty do środka pola między krokwiami (K-B7), przejście przez dach systemowe izolowane;
-      ogrzewanie podstawowe: pompa ciepła + rekuperacja + PV (C-11).', 'Sufit: skosy od ścian do płatwi pośrednich, między płatwiami płaski (boazeria
-      na dolnej krawędzi płatwi); ścianki S0-07 i S0-08 pod płatwią B6 — szczelina ≥ 25 mm i mocowanie przesuwne.']
+      14×14 od +0.13 na podstawach SL19–SL26 z trzonów stóp FS 100×100×30 ŻB (spód −1,40; ciężar równoważy ssanie wiatru także przy wyporze wody);
+      belka czołowa B1 (spód +2.25), tylna B7 (spód +2.48); belki poprzeczne 14×20 w każdej ramie (B2, B3 skrajne, B8, B9 pośrednie) od słupa
+      tylnego (połączenie boczne — kleszcze lub wrąb) do lica B1 (wieszak); zastrzały 10×10 w płaszczyznach B1, B7 i belek poprzecznych (K-B4)
+      — tylko w wizualizacji i obliczeniach; tarcza deskowania dachu; łańcuch kotwień na ssanie (K-B5). Stopy tylne FS5–FS8 leżą w strefie 1:1
+      krawędzi płyty domu — wykonać je przed nasypem i płytą. Pomost 24,5 cm na legarach w trzech rzędach (stopy FP 40×40), stopnie T2/T3 z bloków
+      kamiennych na podbudowie betonowej do terenu −0,50. Na połaci płd. domu płotki przeciwśniegowe (śnieg zsuwający się na zadaszenie).', 'Komin
+      kozy przesunięty do środka pola między krokwiami (K-B7), przejście przez dach systemowe izolowane; ogrzewanie podstawowe: pompa ciepła +
+      rekuperacja + PV (C-11).', 'Sufit: skosy od ścian do płatwi pośrednich, między płatwiami płaski (boazeria na dolnej krawędzi płatwi); ścianki
+      S0-07 i S0-08 pod płatwią B6 — szczelina ≥ 25 mm i mocowanie przesuwne.']
 uklad: {zero_abs: 81.8, azymut_osi_y: -8.27}
 osie:
   x: {A: 0.0, B: 3.151, C: 5.591, D: 8.742}
@@ -131,8 +134,8 @@ materialy:
       legarów; dystans drewna ≥ 15 cm nad pomostem', lambda: 50.0, rho: 7850, cp: 450, mu: 1000000, kreskowanie: STAL, kolor: '#8d9296'}
   ZB_C25: {nazwa: 'Żelbet C25/30, B500SP — płyta fundamentowa ocieplona 20 cm, siatki Ø10 co 15 cm górą i dołem, pod ścianami i słupkami dozbrojenie
       wg PT', lambda: 2.3, rho: 2400, cp: 1000, mu: 130, kreskowanie: ZELBET, kolor: '#b9b6ae', ciezar: 25.0}
-  BET_C25: {nazwa: 'Beton C25/30 — stopy 50×50 i 40×40 tarasu z trzonami 30×30 / 25×25 (spód −1,40, pobocznica gładka, zasypka niewysadzinowa)',
-    lambda: 2.0, rho: 2400, cp: 1000, mu: 130, kreskowanie: BETON, kolor: '#bdbab2'}
+  BET_C25: {nazwa: 'Beton C25/30 — stopy tarasu: pod słupami 100×100×30 zbrojone siatką (ciężar na ssanie wiatru), pod legarami 40×40×20; trzony
+      30×30 / 25×25 (spód −1,40, pobocznica gładka, zasypka niewysadzinowa)', lambda: 2.0, rho: 2400, cp: 1000, mu: 130, kreskowanie: BETON, kolor: '#bdbab2'}
   XPS300: {nazwa: 'Polistyren ekstrudowany XPS 300 kPa (λ 0,034) — pod płytą 2×10 cm, krawędź płyty 10 cm, opaska przeciwmrozowa 10 cm; cokół
       nad terenem — tynk mozaikowy grafitowy na siatce', lambda: 0.034, rho: 33, cp: 1450, mu: 100, kreskowanie: IZOL_XPS, kolor: '#6f706c', funkcja: izolacja}
   FOLIA_PE: {nazwa: 'Folia PE 0,3 mm na zakład 20 cm (izolacja przeciwwilgociowa i warstwa poślizgowa pod płytą)', lambda: 0.33, rho: 950, cp: 1800,
@@ -744,25 +747,25 @@ belki:
 - id: B2
   os:
   - [-0.203, -1.003]
-  - [-0.203, -3.873]
+  - [-0.203, -3.733]
   b: 0.14
   h: 0.2
   spod: 2.25
   mat: DREWNO_C24
   podpory:
   - {typ: slup, id: SL15, s: 0.07}
-  - {typ: slup, id: SL11, s: 2.8}
+  - {typ: belka, id: B1, s: 2.73}
 - id: B3
   os:
   - [8.945, -1.003]
-  - [8.945, -3.873]
+  - [8.945, -3.733]
   b: 0.14
   h: 0.2
   spod: 2.25
   mat: DREWNO_C24
   podpory:
   - {typ: slup, id: SL18, s: 0.07}
-  - {typ: slup, id: SL14, s: 2.8}
+  - {typ: belka, id: B1, s: 2.73}
 - id: B4
   os:
   - [-0.633, 1.806]
@@ -812,6 +815,28 @@ belki:
   - {typ: slup, id: SL16, s: 3.504}
   - {typ: slup, id: SL17, s: 6.504}
   - {typ: slup, id: SL18, s: 9.578}
+- id: B8
+  os:
+  - [2.871, -1.003]
+  - [2.871, -3.733]
+  b: 0.14
+  h: 0.2
+  spod: 2.25
+  mat: DREWNO_C24
+  podpory:
+  - {typ: slup, id: SL16, s: 0.07}
+  - {typ: belka, id: B1, s: 2.73}
+- id: B9
+  os:
+  - [5.871, -1.003]
+  - [5.871, -3.733]
+  b: 0.14
+  h: 0.2
+  spod: 2.25
+  mat: DREWNO_C24
+  podpory:
+  - {typ: slup, id: SL17, s: 0.07}
+  - {typ: belka, id: B1, s: 2.73}
 fundamenty:
   typ: plyta
   elementy:
@@ -893,8 +918,8 @@ fundamenty:
     os:
     - [-0.204, -3.803]
     - [-0.202, -3.803]
-    b: 0.5
-    h: 0.25
+    b: 1.0
+    h: 0.3
     spod: -1.4
     mat: BET_C25
   - id: FS1T
@@ -902,15 +927,15 @@ fundamenty:
     - [-0.204, -3.803]
     - [-0.202, -3.803]
     b: 0.3
-    h: 0.85
-    spod: -1.15
+    h: 0.8
+    spod: -1.1
     mat: BET_C25
   - id: FS2
     os:
     - [2.87, -3.803]
     - [2.872, -3.803]
-    b: 0.5
-    h: 0.25
+    b: 1.0
+    h: 0.3
     spod: -1.4
     mat: BET_C25
   - id: FS2T
@@ -918,15 +943,15 @@ fundamenty:
     - [2.87, -3.803]
     - [2.872, -3.803]
     b: 0.3
-    h: 0.85
-    spod: -1.15
+    h: 0.8
+    spod: -1.1
     mat: BET_C25
   - id: FS3
     os:
     - [5.87, -3.803]
     - [5.872, -3.803]
-    b: 0.5
-    h: 0.25
+    b: 1.0
+    h: 0.3
     spod: -1.4
     mat: BET_C25
   - id: FS3T
@@ -934,15 +959,15 @@ fundamenty:
     - [5.87, -3.803]
     - [5.872, -3.803]
     b: 0.3
-    h: 0.85
-    spod: -1.15
+    h: 0.8
+    spod: -1.1
     mat: BET_C25
   - id: FS4
     os:
     - [8.944, -3.803]
     - [8.946, -3.803]
-    b: 0.5
-    h: 0.25
+    b: 1.0
+    h: 0.3
     spod: -1.4
     mat: BET_C25
   - id: FS4T
@@ -950,15 +975,15 @@ fundamenty:
     - [8.944, -3.803]
     - [8.946, -3.803]
     b: 0.3
-    h: 0.85
-    spod: -1.15
+    h: 0.8
+    spod: -1.1
     mat: BET_C25
   - id: FS5
     os:
     - [-0.204, -1.073]
     - [-0.202, -1.073]
-    b: 0.5
-    h: 0.25
+    b: 1.0
+    h: 0.3
     spod: -1.4
     mat: BET_C25
   - id: FS5T
@@ -966,15 +991,15 @@ fundamenty:
     - [-0.204, -1.073]
     - [-0.202, -1.073]
     b: 0.3
-    h: 0.85
-    spod: -1.15
+    h: 0.8
+    spod: -1.1
     mat: BET_C25
   - id: FS6
     os:
     - [2.87, -1.073]
     - [2.872, -1.073]
-    b: 0.5
-    h: 0.25
+    b: 1.0
+    h: 0.3
     spod: -1.4
     mat: BET_C25
   - id: FS6T
@@ -982,15 +1007,15 @@ fundamenty:
     - [2.87, -1.073]
     - [2.872, -1.073]
     b: 0.3
-    h: 0.85
-    spod: -1.15
+    h: 0.8
+    spod: -1.1
     mat: BET_C25
   - id: FS7
     os:
     - [5.87, -1.073]
     - [5.872, -1.073]
-    b: 0.5
-    h: 0.25
+    b: 1.0
+    h: 0.3
     spod: -1.4
     mat: BET_C25
   - id: FS7T
@@ -998,15 +1023,15 @@ fundamenty:
     - [5.87, -1.073]
     - [5.872, -1.073]
     b: 0.3
-    h: 0.85
-    spod: -1.15
+    h: 0.8
+    spod: -1.1
     mat: BET_C25
   - id: FS8
     os:
     - [8.944, -1.073]
     - [8.946, -1.073]
-    b: 0.5
-    h: 0.25
+    b: 1.0
+    h: 0.3
     spod: -1.4
     mat: BET_C25
   - id: FS8T
@@ -1014,8 +1039,8 @@ fundamenty:
     - [8.944, -1.073]
     - [8.946, -1.073]
     b: 0.3
-    h: 0.85
-    spod: -1.15
+    h: 0.8
+    spod: -1.1
     mat: BET_C25
   - id: FP1
     os:
@@ -1237,7 +1262,7 @@ tarasy:
   nawierzchnia: 'taras: deski modrzewiowe 2,5×12 na kontrlegarach 5×10 na sztorc co 0,48 m i legarach 2×5×12 (Σ 24,5 cm, drewno UC3.2/UC4) w trzech
     rzędach na stopach 40×40 i wspornikach podstaw słupów; szczelina 2 cm przy ścianie (bez połączenia z budynkiem), prześwit wentylowany ≥ 18
     cm nad żwirem na geowłókninie'
-  deski: &id002 {szer: 0.12, szczelina: 0.006, kierunek: x}
+  deski: {szer: 0.12, szczelina: 0.006, kierunek: x}
   mat_podbudowy: DESKA_CZOLOWA
   pomost: true
 - id: T2
@@ -1247,10 +1272,9 @@ tarasy:
   - [4.971, -3.873]
   - [3.771, -3.873]
   rzedna: -0.18
-  grubosc: 0.1
-  nawierzchnia: stopień 1 — deska modrzewiowa (wys. 0,16)
-  deski: *id002
-  mat_podbudowy: DESKA_CZOLOWA
+  grubosc: 0.16
+  nawierzchnia: stopień 1 — blok kamienny (piaskowiec) 120×30×16 na podbudowie z betonu (wys. 0,16)
+  mat_podbudowy: KAMIEN_PLYTY
 - id: T3
   obrys:
   - [3.771, -4.473]
@@ -1258,10 +1282,9 @@ tarasy:
   - [4.971, -4.173]
   - [3.771, -4.173]
   rzedna: -0.34
-  grubosc: 0.1
-  nawierzchnia: stopień 2 — deska modrzewiowa (wys. 0,16; teren −0,50)
-  deski: *id002
-  mat_podbudowy: DESKA_CZOLOWA
+  grubosc: 0.16
+  nawierzchnia: stopień 2 — blok kamienny (piaskowiec) 120×30×16 na podbudowie z betonu (wys. 0,16; teren −0,50)
+  mat_podbudowy: KAMIEN_PLYTY
 balustrady: []
 stolarka:
   OK1: {wyrob: okno_PVC_3sz, opis: 'Okno drewniane 3-szybowe (sosna klejona ok. 92 mm, ciepła ramka), klasa szczelności 4', U_g: 0.5, U_f: 0.9,

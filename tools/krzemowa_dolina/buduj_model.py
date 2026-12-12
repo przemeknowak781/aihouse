@@ -155,8 +155,9 @@ MAT = {
     "ZB_C25": {"nazwa": "Żelbet C25/30, B500SP — płyta fundamentowa ocieplona 20 cm, siatki Ø10 co 15 cm górą i dołem, "
                         "pod ścianami i słupkami dozbrojenie wg PT",
                "lambda": 2.3, "rho": 2400, "cp": 1000, "mu": 130, "kreskowanie": "ZELBET", "kolor": "#b9b6ae", "ciezar": 25.0},
-    "BET_C25": {"nazwa": "Beton C25/30 — stopy 50×50 i 40×40 tarasu z trzonami 30×30 / 25×25 (spód −1,40, pobocznica "
-                         "gładka, zasypka niewysadzinowa)", "lambda": 2.0, "rho": 2400, "cp": 1000,
+    "BET_C25": {"nazwa": "Beton C25/30 — stopy tarasu: pod słupami 100×100×30 zbrojone siatką (ciężar na ssanie "
+                         "wiatru), pod legarami 40×40×20; trzony 30×30 / 25×25 (spód −1,40, pobocznica gładka, zasypka "
+                         "niewysadzinowa)", "lambda": 2.0, "rho": 2400, "cp": 1000,
                 "mu": 130, "kreskowanie": "BETON", "kolor": "#bdbab2"},
     "XPS300": {"nazwa": "Polistyren ekstrudowany XPS 300 kPa (λ 0,034) — pod płytą 2×10 cm, krawędź płyty 10 cm, "
                         "opaska przeciwmrozowa 10 cm; cokół nad terenem — tynk mozaikowy grafitowy na siatce", "lambda": 0.034,
@@ -477,15 +478,18 @@ def budynek() -> dict:
         return {"id": id_, "os": [[r3(p0[0]), r3(p0[1])], [r3(p1[0]), r3(p1[1])]], "b": bb, "h": hh, "spod": spod,
                 "mat": mat, "podpory": podpory}
 
-    # B1 — belka czołowa tarasu, B2/B3 — belki poprzeczne skrajne (rama z zastrzałami), B7 — belka tylna
-    y_b0, y_b1 = r3(y_t + 0.07), r3(y_f - 0.07)                  # belki poprzeczne: od lica tylnego do lica przedniego słupa
+    # B1 — belka czołowa tarasu, B2/B3 (ramy skrajne) i B8/B9 (ramy pośrednie) — belki poprzeczne ram z zastrzałami:
+    # od tylnego lica słupa tylnego (połączenie boczne — kleszcze/wrąb, słup tylny biegnie do B7) do lica B1 (wieszak);
+    # B7 — belka tylna
+    y_b0, y_b1 = r3(y_t + 0.07), r3(y_f + 0.07)
+
+    def b_pop(id_, i):
+        return b(id_, (xs_t[i], y_b0), (xs_t[i], y_b1), 0.14, 0.20, z_b1, "DREWNO_C24",
+                 pod(("slup", sl_t[i], y_b0 - y_t), ("belka", "B1", y_b0 - y_b1)))
     belki = [
         b("B1", (x0, y_f), (x1, y_f), 0.14, 0.20, z_b1, "DREWNO_C24",
           pod(*(("slup", sid, x - x0) for sid, x in zip(sl_f, xs_t)))),
-        b("B2", (xs_t[0], y_b0), (xs_t[0], y_b1), 0.14, 0.20, z_b1, "DREWNO_C24",
-          pod(("slup", sl_t[0], y_b0 - y_t), ("slup", sl_f[0], y_b0 - y_f))),
-        b("B3", (xs_t[-1], y_b0), (xs_t[-1], y_b1), 0.14, 0.20, z_b1, "DREWNO_C24",
-          pod(("slup", sl_t[-1], y_b0 - y_t), ("slup", sl_f[-1], y_b0 - y_f))),
+        b_pop("B2", 0), b_pop("B3", len(xs_t) - 1),
     ]
     for id_, y, bb, hh, z, mat in (("B4", y_pS, B_PP, H_PP, z_pS, "DREWNO_GL28H"), ("B5", Y_K, B_PK, H_PK, z_pK, "DREWNO_C24"),
                                    ("B6", y_pN, B_PP, H_PP, z_pS, "DREWNO_GL28H")):
@@ -493,6 +497,7 @@ def budynek() -> dict:
                        pod(*(("slup", pod_pl[(x, y)], x - x0) for x in (x_A, x_pE, x_D)))))
     belki.append(b("B7", (x0, y_t), (x1, y_t), 0.14, 0.20, z_b7, "DREWNO_C24",
                    pod(*(("slup", sid, x - x0) for sid, x in zip(sl_t, xs_t)))))
+    belki += [b_pop(f"B{8 + k}", i) for k, i in enumerate(range(1, len(xs_t) - 1))]
 
     # fundamenty (v0.3, audyt B — werdykt pkt 3): płyta ŻB 20 cm ocieplona od spodu (XPS 2×10 i pospółka 30 — warstwy POD-0
     # pod całym obrysem płyty), krawędź XPS 10 pod płytą WF ściany, opaska przeciwmrozowa XPS 10 × 0,70 m (PN-EN ISO 13793)
@@ -508,7 +513,8 @@ def budynek() -> dict:
             fund.append({"id": f"{prefix}{i + 1}", "os": [M(*p0), M(*p1)], "b": b_, "h": h, "spod": spod, "mat": "XPS300"})
     obwod("FX", 0.05, 0.10, z_posp, r3(Z_PLYTA - z_posp))          # XPS krawędzi płyty: od spodu pospółki do wierzchu płyty
     obwod("FO", 0.35, 0.70, r3(z_posp - 0.10), 0.10)                # opaska przeciwmrozowa pod krawędzią
-    # taras (B-05, B-06, K-B9): stopy słupów FS 50×50×25 z trzonem 30×30; stopy legarów FP 40×40×20 z trzonem 25×25 —
+    # taras (B-05, B-06, K-B9): stopy słupów FS 100×100×30 (ŻB — ciężar na ssanie wiatru zadaszenia, także przy wyporze
+    # wody) z trzonem 30×30; stopy legarów FP 40×40×20 z trzonem 25×25 —
     # legary w trzech rzędach (tylny w osi słupów tylnych, środkowy, przedni w osi słupów przednich), podpory co ≈ 1,5 m;
     # legary tylny i przedni przy słupach na wspornikach stalowych podstaw. Spód Z_STOPA = −1,40 (≥ 0,90 m pod terenem)
     z_leg = r3(Z_POMOST - H_POMOST)                # spód pomostu −0,265
@@ -521,7 +527,7 @@ def budynek() -> dict:
         fund.append({"id": fid + "T", "os": [M(u - 0.001, v), M(u + 0.001, v)], "b": b_tr, "h": r3(z_tr - Z_STOPA - h_st),
                      "spod": r3(Z_STOPA + h_st), "mat": "BET_C25"})
     for i, (u, v) in enumerate([(u, TAR_SL_V) for u in TAR_SL_U] + [(u, TAR_SLT_V) for u in TAR_SL_U]):
-        stopa(f"FS{i + 1}", u, v, 0.50, 0.25, 0.30, Z_TRZON)
+        stopa(f"FS{i + 1}", u, v, 1.00, 0.30, 0.30, Z_TRZON)
     fp_uv = [(u, TAR_SL_V) for u in u_mid] + [(u, v_mid) for u in sorted(TAR_SL_U + tuple(u_mid))] + \
             [(u, TAR_SLT_V) for u in u_mid]
     for i, (u, v) in enumerate(fp_uv):
@@ -536,11 +542,13 @@ def budynek() -> dict:
                          "żwirem na geowłókninie",
          "deski": deski, "mat_podbudowy": "DESKA_CZOLOWA", "pomost": True},
         {"id": "T2", "obrys": R([(3.90, TAR_V - 0.30), (5.10, TAR_V - 0.30), (5.10, TAR_V), (3.90, TAR_V)]),
-         "rzedna": -0.18, "grubosc": 0.10, "nawierzchnia": "stopień 1 — deska modrzewiowa (wys. 0,16)",
-         "deski": deski, "mat_podbudowy": "DESKA_CZOLOWA"},
+         "rzedna": -0.18, "grubosc": 0.16, "nawierzchnia": "stopień 1 — blok kamienny (piaskowiec) 120×30×16 na podbudowie "
+                                                          "z betonu (wys. 0,16)",
+         "mat_podbudowy": "KAMIEN_PLYTY"},
         {"id": "T3", "obrys": R([(3.90, TAR_V - 0.60), (5.10, TAR_V - 0.60), (5.10, TAR_V - 0.30), (3.90, TAR_V - 0.30)]),
-         "rzedna": -0.34, "grubosc": 0.10, "nawierzchnia": "stopień 2 — deska modrzewiowa (wys. 0,16; teren −0,50)",
-         "deski": deski, "mat_podbudowy": "DESKA_CZOLOWA"},
+         "rzedna": -0.34, "grubosc": 0.16, "nawierzchnia": "stopień 2 — blok kamienny (piaskowiec) 120×30×16 na podbudowie "
+                                                          "z betonu (wys. 0,16; teren −0,50)",
+         "mat_podbudowy": "KAMIEN_PLYTY"},
     ]
     balustrady = []      # różnica poziomów pomost–teren 0,48 m < 0,50 m — balustrada niewymagana (teren ≥ −0,50 przy tarasie)
     stolarka = {s_: {"wyrob": "okno_PVC_3sz", "opis": "Okno drewniane 3-szybowe (sosna klejona ok. 92 mm, ciepła ramka), "
@@ -603,11 +611,15 @@ def budynek() -> dict:
                            f"{(2 * OKE + LX) * (TAR_DACH_V0 - TAR_DACH_V1) / math.cos(math.radians(TAR_KAT)):.1f} m²) — "
                            "oba ≤ 35 m²; bez połączeń z budynkiem (szczelina pomostu 2 cm, rzut dachu 2 cm przed rynną "
                            f"domu). Słupy SL11–SL18 14×14 od +{Z_SL_TAR:.2f} na podstawach SL19–SL26 z trzonów stóp FS "
-                           f"50×50 (spód −1,40); belka czołowa B1 (spód +{TAR_Z_B1:.2f}), tylna B7 (spód +{Z_B7:.2f}), "
-                           "belki poprzeczne B2/B3 14×20; zastrzały 10×10 w płaszczyznach B1, B7 i B2/B3 oraz pod "
-                           "krokwiami podwójnymi w osiach słupów (K-B4) — tylko w wizualizacji i obliczeniach; tarcza "
-                           "deskowania dachu; łańcuch kotwień na ssanie (K-B5). Pomost 24,5 cm na legarach w trzech "
-                           "rzędach (stopy FP 40×40), stopnie T2/T3 do terenu −0,50.",
+                           f"100×100×30 ŻB (spód −1,40; ciężar równoważy ssanie wiatru także przy wyporze wody); "
+                           f"belka czołowa B1 (spód +{TAR_Z_B1:.2f}), tylna B7 (spód +{Z_B7:.2f}); belki poprzeczne "
+                           "14×20 w każdej ramie (B2, B3 skrajne, B8, B9 pośrednie) od słupa tylnego (połączenie boczne "
+                           "— kleszcze lub wrąb) do lica B1 (wieszak); zastrzały 10×10 w płaszczyznach B1, B7 i belek "
+                           "poprzecznych (K-B4) — tylko w wizualizacji i obliczeniach; tarcza deskowania dachu; łańcuch "
+                           "kotwień na ssanie (K-B5). Stopy tylne FS5–FS8 leżą w strefie 1:1 krawędzi płyty domu — "
+                           "wykonać je przed nasypem i płytą. Pomost 24,5 cm na legarach w trzech rzędach (stopy FP "
+                           "40×40), stopnie T2/T3 z bloków kamiennych na podbudowie betonowej do terenu −0,50. Na połaci "
+                           "płd. domu płotki przeciwśniegowe (śnieg zsuwający się na zadaszenie).",
                            "Komin kozy przesunięty do środka pola między krokwiami (K-B7), przejście przez dach "
                            "systemowe izolowane; ogrzewanie podstawowe: pompa ciepła + rekuperacja + PV (C-11).",
                            "Sufit: skosy od ścian do płatwi pośrednich, między płatwiami płaski (boazeria na dolnej "

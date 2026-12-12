@@ -41,9 +41,9 @@ Szczegóły zawiera [`audyt/korekty_v03.md`](audyt/korekty_v03.md).
 | ściana C (oś C) | nośna, szkielet 14×14 z OSB/3 (tarcza) — gr. 17,9 cm, podpiera płatwie |
 | dach | dwuspadowy 16°, dachówka ceramiczna płaska zakładkowa (≈ 0,50 kN/m²); WF 80 nadkrokwiowo, krokwie 8×20 z wełną 20 — U = 0,146; okap +2,58, kalenica +3,65; połacie N i S ciągłe (bez koszy) |
 | więźba | płatwiowo-kleszczowa: płatew kalenicowa 12×20 C24, płatwie pośrednie **20×24 GL28h** (±1,19 m od kalenicy), krokwie 8×20 C24 co 0,89 m (wydłużone o 0,144 m); słupki 14×14 w szczytach A, D i w ścianie C, nad oknami szczytów stolce na nadprożach |
-| taras zadaszony | obiekt odrębny (art. 29 ust. 2 pkt 31 lit. b PB): 2 rzędy po 4 słupy 14×14 od +0,13 na stalowych podstawach (oś 1 = rząd przedni, tylny rząd 0,80 m od lica); belki 14×20 (B1 przód, B7 tył, B2/B3 poprzeczne); krokwie 8×16 co ≈ 0,64 m, deskowanie, blacha na rąbek czerwonobrązowa, 5°, okap +2,61, krawędź tylna +2,90 (0,16 m przed rynną domu); zastrzały 10×10; pomost 33,97 m² na legarach i stopach 40×40 |
+| taras zadaszony | obiekt odrębny (art. 29 ust. 2 pkt 31 lit. b PB): 2 rzędy po 4 słupy 14×14 od +0,13 na stalowych podstawach (oś 1 = rząd przedni, tylny rząd 0,80 m od lica); belki 14×20 (B1 przód, B7 tył; poprzeczne w każdej ramie: B2, B3 skrajne, B8, B9 pośrednie — od słupa tylnego do lica B1); krokwie 8×16 co ≈ 0,64 m, deskowanie, blacha na rąbek czerwonobrązowa, 5°, okap +2,61, krawędź tylna +2,90 (0,16 m przed rynną domu); zastrzały 10×10; pomost 33,97 m² na legarach i stopach 40×40; stopnie z bloków kamiennych |
 | sufit | skosy od ścian do płatwi pośrednich, między płatwiami płaski |
-| posadowienie | **płyta fundamentowa ocieplona** ŻB 20 cm na XPS 2×10 i pospółce 30 cm, krawędź XPS 10, opaska przeciwmrozowa XPS 10 × 0,70 m; słupy tarasu na stopach 50×50 z trzonami 30×30, pomost na stopach 40×40 z trzonami 25×25 (spód −1,40) |
+| posadowienie | **płyta fundamentowa ocieplona** ŻB 20 cm na XPS 2×10 i pospółce 30 cm, krawędź XPS 10, opaska przeciwmrozowa XPS 10 × 0,70 m; słupy tarasu na stopach ŻB 100×100×30 z trzonami 30×30 (ciężar na ssanie wiatru), pomost na stopach 40×40 z trzonami 25×25 (spód −1,40) |
 | ±0,00 | **81,80 m n.p.m.**; teren istniejący przy budynku 81,20–81,30, projektowany 81,35 (−0,45) |
 | pomieszczenia | pokój dzienny z holem 21,73 · kuchnia 4,98 · łazienka 3,80 · pokój 1 8,32 · pokój 2 8,35 m² (PU 47,18 m²) |
 | zabudowa / kubatura | budynek 60,72 m² / 202,4 m³ (taras poza Pz i kubaturą budynku); intensywność 0,051; wysokość wg § 6 WT 4,25 m; PBC 1052,59 m² (87,7 %) |
@@ -69,6 +69,8 @@ zabudowy budynku (60,72 m² bez zmian).
 7. **Energia:** EP 58,7 (było 60,5), EU 62,0, EK 38,9, Φ_HL 1,62 kW — zniknęły kosze i szczyt pod werandą, zadaszenie
    tarasu liczone tylko jako element zacieniający okna S.
 8. **Rzut dachu (silnik):** strzałki spadku z kątem, rzędne okapów i kalenicy/krawędzi górnej, etykieta dachu.
+9. **Konstrukcja tarasu po weryfikacji:** stopy słupów ŻB 100×100×30 (ssanie wiatru na zadaszenie), belki poprzeczne
+   14×20 w każdej ramie, stopnie z bloków kamiennych; wszystkie pozycje spełnione (szczegóły niżej).
 
 Gdyby taras miał być większy niż 35 m² (przy dachu ≤ 50 m²), wymaga zgłoszenia (art. 29 ust. 1 pkt 22 PB).
 
@@ -161,27 +163,37 @@ Skrypt `tools/krzemowa_dolina/weryfikacja_konstrukcji.py` sprawdza model i konce
    - łańcuch reakcji: krokwie → płatwie → słupki → nadproża i fundamenty;
    - warianty płatwi pośrednich.
 
-Wynik dla wersji 0.3:
-* **Kontrole geometrii:** 105 OK, 4 uwagi, 0 błędów. **Pozycje statyczne:** 48, wszystkie spełnione.
-* **Ustalenia:** 0 krytycznych (A), 6 istotnych (B), 5 drobnych (C).
-* **Wykorzystanie:**
-  * płatwie pośrednie GL28h 20×24: η = 32 % i 38 %;
-  * płatew kalenicowa: 65 %;
-  * krokwie: 9–10 %;
-  * tarcze OSB/3: 37 % i 19 %;
-  * docisk płyty do XPS: 71 %;
-  * stopy werandy: docisk 42 %, odrywanie przy wyporze wody 83 %;
-  * zastrzały werandy 10×10: 53 %.
-* **Stopy werandy** mają spód na −1,40, czyli 0,91–0,95 m pod terenem projektowanym (h_z = 0,80 m).
+Wynik dla wersji 0.4 (taras zadaszony):
+* **Kontrole modelu:** 113 OK, 7 uwag, 0 błędów. **Pozycje statyczne:** 42, wszystkie spełnione.
+* **Ustalenia:** 0 krytycznych (A), 7 istotnych (B), 6 drobnych (C).
+* **Wykorzystanie — dom:**
+  * płatwie pośrednie GL28h 20×24: η = 38 %;
+  * płatew kalenicowa: 57 %;
+  * krokwie: 9 %;
+  * tarcze OSB/3: 31 % i 19 %;
+  * docisk płyty do XPS: 71 %.
+* **Wykorzystanie — taras** (wiatr: wiata jednospadowa 5° przy ścianie, φ = 1, c_f = +0,4 / −1,4; śnieg: zaspa
+  z dachu domu μ₂ = 1,08 przy krawędzi tylnej):
+  * krokwie 8×16: 26 %; belki B1 / B7: 18 % / 17 %;
+  * słupy 14×14: 77–79 %; zastrzały ram podłużnych 13 %, ram poprzecznych z belkami 46 %;
+  * podstawy stalowe 21 %, kotwy w trzonie 79 % (ssanie: słup–podstawa T_d do 8,4 kN);
+  * stopy 100×100×30: docisk 28 %, odrywanie 55 % (94 % przy wyporze wody z ZWG w poziomie terenu);
+  * stopy pomostu 40×40: 58 %; legary i kontrlegary: 32–57 %.
+* **Zmiany po weryfikacji** (pierwsza wersja zadaszenia miała stopy 50×50 — odrywanie 147 %, 205 % z wyporem):
+  stopy słupów powiększone do 100×100×30, belki poprzeczne w każdej ramie (zamiast krokwi podwójnych w ramach
+  pośrednich — ramy z 95 % na 46 %, słupy z 90 % na 79 %), belki poprzeczne kończą się przy licu B1 (bez przenikania),
+  stopnie kamienne zamiast drewnianych tuż nad terenem.
 
 Do rozstrzygnięcia w projekcie konstrukcji (ustalenia B i C raportu):
-* łańcuch kotwień na ssanie dachu werandy (siła słup–podstawa do 2,0 kN);
-* stolce na nadprożach i wieszaki płatwi werandy;
-* krokwie koszowe;
-* zastrzały werandy — są tylko w wizualizacji i obliczeniach, bo schemat modelu nie obsługuje elementów pochyłych;
-* kotwy tarcz i rozstaw gwoździ OSB;
+* łańcuch kotwień na ssanie zadaszenia: łączniki krokwiowe, B1/B7 ↔ słup, słup ↔ podstawa, kotwy wklejane wg ETA;
+* zastrzały i belki poprzeczne — zastrzały są tylko w wizualizacji i obliczeniach, bo schemat modelu nie obsługuje
+  elementów pochyłych;
+* węzły: belki poprzeczne przy słupach tylnych (kleszcze albo wrąb — w modelu przekroje nachodzą), wieszaki na B1;
+* stopy tylne FS5–FS8 w strefie 1:1 krawędzi płyty domu — wykonać przed nasypem i płytą;
+* płotki przeciwśniegowe na połaci płd. domu (śnieg zsuwa się na zadaszenie i do szczeliny);
+* stolce na nadprożach, kotwy tarcz i rozstaw gwoździ OSB;
 * ścianki S0-07 i S0-08 pod płatwią: szczelina i mocowanie przesuwne;
-* opinia geotechniczna z poziomem wody gruntowej.
+* opinia geotechniczna z poziomem wody gruntowej (od niej zależy też wielkość stóp tarasu).
 
 Ogólny silnik `lamela.obliczenia.konstrukcja` dotyczy budynków murowano-żelbetowych i do tego domu się nie stosuje
 (uzasadnienie w §6 raportu). Raport nie zastępuje projektu konstrukcji.

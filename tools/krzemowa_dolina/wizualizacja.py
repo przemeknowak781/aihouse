@@ -708,8 +708,8 @@ def krokwie_tarasu(lib, m, coll, posts, rozstaw=0.64):
 
 def zastrzaly(lib, bud, coll, z_kr=None):
     """Zastrzały 10×10 cm (wizualizacja inwestora): w płaszczyznach belek B1 (przód) i B7 (tył) przy każdym słupie
-    w stronę sąsiednich przęseł, w ramach skrajnych do belek poprzecznych B2/B3, w ramach pośrednich — do krokwi
-    podwójnych nad słupami."""
+    w stronę sąsiednich przęseł oraz poprzecznie — do belki poprzecznej ramy (B2/B3, B8/B9), a gdy jej nie ma — do
+    krokwi podwójnej nad słupem."""
     sl = slupy_tarasu(bud)
     if not sl:
         return None
@@ -718,8 +718,9 @@ def zastrzaly(lib, bud, coll, z_kr=None):
     rzedy = {}
     for s_ in sl:
         rzedy.setdefault(round(s_["xy"][1], 2), []).append(s_)
-    belki = {str(b["id"]): b for b in bud.get("belki", [])}
-    z_pop = float(belki["B2"]["spod"]) if "B2" in belki else None
+    xs_sl = {round(q["xy"][0], 2) for q in sl}
+    z_pop = {round(b["os"][0][0], 2): float(b["spod"]) for b in bud.get("belki", [])     # belki poprzeczne ram tarasu
+             if abs(b["os"][0][0] - b["os"][1][0]) < 1e-3 and round(b["os"][0][0], 2) in xs_sl}
     parts = []
     for y, rz in rzedy.items():
         rz = sorted(rz, key=lambda q: q["xy"][0])
@@ -734,10 +735,10 @@ def zastrzaly(lib, bud, coll, z_kr=None):
                 b = (px + sgn * (0.07 + leg + 0.03), py, zb + 0.03)
                 parts.append(beam_between(a, b, sec, sec, up=(0, 1, 0)))
             sy = 1 if przod else -1                             # poprzecznie — w stronę drugiego rzędu
-            skrajny = i in (0, len(rz) - 1)
-            if skrajny and z_pop is not None:
-                a = (px, py + sy * 0.04, z_pop - leg - 0.03)
-                b = (px, py + sy * (0.07 + leg + 0.03), z_pop + 0.03)
+            zp = z_pop.get(round(px, 2))
+            if zp is not None:
+                a = (px, py + sy * 0.04, zp - leg - 0.03)
+                b = (px, py + sy * (0.07 + leg + 0.03), zp + 0.03)
             elif z_kr is not None:
                 yb = py + sy * (0.07 + leg)
                 zt = z_kr(px, yb)

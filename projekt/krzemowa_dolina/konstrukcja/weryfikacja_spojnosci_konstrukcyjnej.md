@@ -1,147 +1,150 @@
 # Weryfikacja spójności konstrukcyjnej — Dom w Krzemowej Dolinie
 
-Model `budynek.yaml` w. 0.3 (2026-12-08) · koncepcja Inwestora (skany 11.11.2026: rzut, fundamenty, więźba, przekrój) · wygenerowano 2026-12-08 skryptem `tools/krzemowa_dolina/weryfikacja_konstrukcji.py`
+Model `budynek.yaml` w. 0.4 (2026-12-12) · koncepcja Inwestora (skany 11.11.2026: rzut, fundamenty, więźba, przekrój) · wygenerowano 2026-12-12 skryptem `tools/krzemowa_dolina/weryfikacja_konstrukcji.py`
 
 > **Charakter dokumentu:** weryfikacja spójności koncepcji i modelu (drogi obciążeń, podparcia, zgodność rysunków) z orientacyjnym sprawdzeniem nośności. To nie jest projekt konstrukcji — wymaga weryfikacji i podpisu konstruktora z uprawnieniami. [ZAŁ] — założenie, [UPR] — uproszczenie.
 
 ## 1. Wynik
 
-**Ustalenia:** 0 krytyczne (A), 6 istotne (B), 5 drobne (C). **Kontrole modelu:** 105 OK, 4 uwag, 0 błędów.
+**Ustalenia:** 0 krytyczne (A), 7 istotne (B), 6 drobne (C). **Kontrole modelu:** 113 OK, 7 uwag, 0 błędów.
 
 Najważniejsze:
 
-1. **Model odwzorowuje ustrój nośny z koncepcji.** Dach jest płatwiowo-kleszczowy: płatew kalenicowa B5, płatwie pośrednie B4/B6 i 9 słupków lub stolców w szczytach i w ścianie C. Na werandzie płatwie B7/B8/B9 stoją na stolcach, a murłaty i belka czołowa na słupach. Każda belka ma w modelu jawnie zapisane podpory. Rysunki, model 3D i IFC wygenerowano ponownie.
-2. **Płatwie pośrednie z drewna klejonego GL28h 20×24 zamiast 12×20 z koncepcji** przenoszą przęsło 5,59 m bez słupa w pokoju dziennym (η = 32% / 38%). Spód płatwi +2,675 = sufit +2,66. Płatew kalenicowa 12×20 C24: η = 65%. Krokwie: η = 9% (dach główny) / 10% (weranda). Wszystkie sprawdzone pozycje spełniają warunki.
-3. **Posadowienie v0.3:** płyta PF1 ocieplona (XPS pod płytą, opaska przeciwmrozowa) — docisk do XPS η = 71%. Weranda na stopach 50×50×25 z trzonami 30×30 (spód −1,40): D = 0,91…0,95 m ≥ h_z = 0,80 m (teren projektowany, zapas 11–15 cm), docisk η = 42% (q_Rd [ZAŁ]), odrywanie od ssania η = 61% (przy wyporze wody 83%), stopy pomostu η = 64%. Tarcze ścian z OSB/3: η = 37% / 19%.
-4. **Zastrzały werandy nie są elementem modelu** (tylko wizualizacja). Przy przyjętych 10×10 w przęsłach skrajnych η = 53% — trzeba je wprowadzić do modelu i rysunków. W projekcie konstrukcji zostaje też: węzły (wieszaki płatwi werandy, stolce na nadprożach, łańcuch kotwień na ssanie), krokwie koszowe, kotwy tarcz i opinia geotechniczna z ZWG (ustalenia B i C).
+1. **Model odwzorowuje ustrój nośny z koncepcji.** Dach domu jest płatwiowo-kleszczowy: płatew kalenicowa B5, płatwie pośrednie B4/B6 i 9 słupków lub stolców w szczytach i w ścianie C; połać płd. jest ciągła. Każda belka ma w modelu jawnie zapisane podpory.
+2. **Płatwie pośrednie z drewna klejonego GL28h 20×24 zamiast 12×20 z koncepcji** przenoszą przęsło 5,59 m bez słupa w pokoju dziennym (η = 38% / 38%). Spód płatwi +2,675 = sufit +2,66. Płatew kalenicowa 12×20 C24: η = 57%. Krokwie: η = 9% (dach domu) / 26% (zadaszenie tarasu). Wszystkie sprawdzone pozycje spełniają warunki.
+3. **Taras zadaszony na całą szerokość (v0.4) — obiekt odrębny od budynku.** Dach DS2 5° 33,82 m² wzdłuż połaci i pomost ze stopniami 33,97 m² (≤ 35 m²); rzut dachu 16 cm od połaci domu, szczelina pomostu 2,0 cm. Ustrój: krokwie 8×16 (η = 26%), belki B1/B7 (η = 18% / 17%), 8 słupów 14×14 (η ≤ 79%), zastrzały (η = 13% / 46%), podstawy (η = 21%), kotwy (η = 79%), pomost (η ≤ 57%). Wiata przy ścianie domu: ssanie c_f = −1,4 (φ = 1) — odrywanie stóp η = 55% (przy wyporze wody 94%).
+4. **Posadowienie:** płyta PF1 ocieplona (XPS pod płytą, opaska przeciwmrozowa) — docisk do XPS η = 71%. Taras na stopach 100×100×30 z trzonami 30×30 (spód −1,40): D = 0,90…0,95 m ≥ h_z = 0,80 m (teren projektowany, zapas 10–15 cm), docisk η = 28% (q_Rd [ZAŁ]), stopy pomostu η = 58%. Tarcze ścian z OSB/3: η = 31% / 19%.
+5. **Zastrzały i krokwie podwójne zadaszenia nie są elementami modelu** (tylko wizualizacja i niniejsze obliczenia [ZAŁ]) — trzeba je wprowadzić do modelu i rysunków. W projekcie konstrukcji zostaje też: węzły ram (przenikanie belek poprzecznych, §2), łańcuch kotwień na ssanie, stolce na nadprożach, kotwy tarcz i opinia geotechniczna z ZWG (ustalenia B i C).
 
-### 1.1 Korekty w modelu w. 0.3 (audyt przed zgłoszeniem) — wpływ na konstrukcję
+### 1.1 Zmiany w modelu w. 0.4 i 0.3 — wpływ na konstrukcję
 
-- Ściana SZ1: płyta WF 160 od zewnątrz zamiast DWD 16, OSB/3 15 mm od wewnątrz jako tarcza, słupki 6×14 co ≤ 0,625 m; ciężar z warstw modelu 0,75 kN/m². Ściana C (SW1) też z OSB/3.
-- Dach DSP1: WF 80 nad krokwiami + membrana, kontrłaty 40×60; pokrycie: dachówka ceramiczna płaska zakładkowa 0,50 kN/m² (zamiast karpiówki 0,95 kN/m² — wymaga ≈ 30°). Spód krokwi bez zmian; okap +2,58, kalenica +3,65, połacie werandy 18,2°. Ciężar dachu: 0,948 kN/m² połaci (dom), 0,746 kN/m² (weranda, okapy).
-- Posadowienie: płyta PF1 ŻB 20 cm ocieplona (wierzch −0,095, XPS 2×10, pospółka 30 cm, opaska XPS) zamiast płyty z żebrami — słupki i ściany stoją bezpośrednio na płycie (§4.3). ±0,00 = 81,80 m n.p.m. (v0.2: 81,55); teren projektowany −0,45.
-- Weranda: słupy 14×14 od +0,13 na podstawach stalowych RK 100×100×5 (SL22–SL26) z trzonów stóp 50×50 (spód −1,40) zamiast bloków; pomost 24,5 cm na legarach (przedni na wspornikach podstaw, tylny na stopach FP).
-- Stolce nad oknami i drzwiami stoją na nadprożach 14×20 (spód stolca = nadproże + 0,20). Bez zmian w v0.3: więźba (krokwie 8×20, płatwie, słupki), podpory belek i schemat werandy z wersji 0.2.
+- **v0.4 — taras zadaszony** na całą szerokość elewacji płd. (wizualizacja Inwestora) zamiast dachu poprzecznego: połać płd. domu ciągła; zadaszenie DS2 — dach jednospadowy 5° z blachy na rąbek, deskowanie i krokwie 8×16 co 0,64 m (0,323 kN/m² połaci) na belkach B1 (spód +2,25) i B7 (spód +2,48), belki ram skrajnych B2/B8/B9/B3; słupy SL11…SL18 14×14 od +0,13 na podstawach RK 100×100×5 z trzonów stóp 100×100 (spód −1,40); pomost 24,5 cm na legarach w 3 rzędach (stopy FP i wsporniki podstaw). Obiekt bez połączeń z budynkiem — usztywnienie wyłącznie zastrzałami.
+- v0.3 — ściana SZ1: płyta WF 160 od zewnątrz zamiast DWD 16, OSB/3 15 mm od wewnątrz jako tarcza, słupki 6×14 co ≤ 0,625 m; ciężar z warstw modelu 0,75 kN/m². Ściana C (SW1) też z OSB/3.
+- v0.3 — dach DSP1: WF 80 nad krokwiami + membrana, kontrłaty 40×60; pokrycie: dachówka ceramiczna płaska zakładkowa 0,50 kN/m² (zamiast karpiówki 0,95 kN/m² — wymaga ≈ 30°). Spód krokwi bez zmian; okap +2,58, kalenica +3,65. Ciężar dachu: 0,948 kN/m² połaci.
+- v0.3 — posadowienie: płyta PF1 ŻB 20 cm ocieplona (wierzch −0,095, XPS 2×10, pospółka 30 cm, opaska XPS) zamiast płyty z żebrami — słupki i ściany stoją bezpośrednio na płycie (§4.3). ±0,00 = 81,80 m n.p.m. (v0.2: 81,55); teren projektowany −0,45.
+- Stolce nad oknami i drzwiami stoją na nadprożach 14×20 (spód stolca = nadproże + 0,20). Bez zmian: więźba domu (krokwie 8×20, płatwie, słupki) i podpory jej belek.
 
 | # | Waga | Temat | Ustalenie | Zalecenie | Odn. |
 |---|---|---|---|---|---|
-| 1 | **B** | Ssanie wiatru na dach werandy — łańcuch kotwień (K-B5) | c_p,net −1,55 (krawędź czołowa −2,06): W↑ do 3,1 kN na słup (SL4, A = 3,62 m²). Ciężar dachu nie równoważy ssania — siła w połączeniu słup ↔ podstawa T_d = 2,0 kN. Stopa z trzonem i gruntem: 0,9·G − 1,5·W↑ ≥ 3,0 kN; przy wyporze wody (ZWG w poziomie terenu) 1,0 kN. | Ciągły łańcuch kotwień: krokiew ↔ murłata/B1 (łączniki krokwiowe), B1 ↔ słup, słup ↔ podstawa (trzpień lub blachy z łącznikami na rozciąganie), podstawa ↔ trzon (kotwy wklejane). | §4.2 |
-| 2 | **B** | Siły skupione na nadprożach | Słupki pod płatwiami wypadają nad otworami O0-02, O0-03, O0-04, O0-07 (jak w koncepcji); w modelu stoją na nadprożach 14×20 (stolce). Nad otworem O0-01 opiera się krokiew koszowa. Nadproża w koncepcji niezwymiarowane. | Nadproża 14×20 C24 wystarczają (η ≤ 27%) — podwójne słupki przy ościeżach, połączenie stolca / kosza z nadprożem (kotwy, płytki, wieszak); wrysować w projekcie konstrukcji. | §5 poz. N-… |
-| 3 | **B** | Węzły płatwi werandy z płatwiami głównymi | Końce płatwi werandy dochodzą do lica płatwi głównych: B7 → B4, B8 → B4, B9 → B5 (różne poziomy spodów, §2). Siły w węzłach — §5 (reakcje). | Zaprojektować wieszaki stalowe (np. belkowe z blachą ≥ 2 mm, łączniki wg ETA) lub wymiany; sprawdzić docisk i rozwarstwienie płatwi głównej od siły z wieszaka. | §2, §5 |
-| 4 | **B** | Krokwie koszowe — wymiar przyjęty, poza modelem | Kosz (rzut 4,95 m) opiera się na murłacie S0-01, na płatwi B4 i w styku kalenic. Przy 2×8×20: η = 6%. Schemat modelu nie opisuje belek pochyłych — kosze są w warstwie zastępczej połaci. | Zwymiarować krokwie koszowe w projekcie konstrukcji (min. 2×8×20 łączone gwoździami/śrubami). | §5 poz. KR-K |
-| 5 | **B** | Zastrzały werandy — brak w modelu | Słupy werandy stoją przegubowo na podstawach stalowych; wzdłuż B1 bez zastrzałów weranda jest mechanizmem (K-B4). Zastrzały 10×10 w przęsłach skrajnych (geometria z wizualizacji) z siłą H_k = 3,6 kN: η = 53%; podstawa RK 100×100×5 [model]: η = 13%. | Dodać zastrzały do modelu (rysunki KD-AR, IFC) i do PT; połączenia zastrzał–słup i zastrzał–belka (wręby + śruby/łączniki na rozciąganie przy zmianie kierunku wiatru). | §5 poz. ZS-1, ST-1 |
-| 6 | **B** | Brak danych geotechnicznych, płytka woda gruntowa | Opór podłoża pod stopami werandy q_Rd = 150 kPa i XPS na pospółce zagęszczonej przyjęte [ZAŁ]; teren: pierwszy poziom wodonośny ≤ 1 m p.p.t. (ONGEO) — spód stóp −1,40 może być pod ZWG. | Opinia geotechniczna (kat. I) z ZWG przed projektem budowlanym; przy ZWG nad spodem stóp — wypór (§4.2), drenaż opaskowy i warstwa odcinająca pod płytą. | §4 |
-| 7 | **C** | Usztywnienie (tarcze) ścian szkieletowych — OSB/3 15 mm | Metoda A (PN-EN 1995-1-1 9.2.4.2), gwoździe 2,8×60 co 75 mm [ZAŁ]: η = 37% (szczyty + ściana C) i 19% (ściany podłużne). Siła w kotwie narożnej do 6,7 kN. | W PT: rozstaw gwoździ na obwodzie arkuszy, kotwy narożne (hold-down) na końcach pasm, kotwy podwalin na ścinanie, tarcza dachu (WF 80 nie jest tarczą — wiatrownice / stężenia połaci). | §5.6 |
-| 8 | **C** | Docisk płyty do XPS pod słupkami i ścianami | Rozkład 45° przez płytę 20 cm: σ_d do 93 kPa (SL18) wobec f_cd = 130 kPa [ZAŁ] (η = 71%). | Potwierdzić w PT (płyta sprężysta na podłożu, przebicie pod słupkami, zbrojenie pasm pod ścianami). | §4.3 |
-| 9 | **C** | Ścianka S0-07 pod płatwią B6 | Ścianka działowa stoi pod płatwią B6 bez słupka (podpory płatwi: A–C–D); ugięcie końcowe płatwi nad ścianką do 10,0 mm. | Szczelina pod sufitem ≥ 10 mm i mocowanie przesuwne ścianki (kątowniki z otworem fasolowym) — ścianka nie może podpierać płatwi. | §2, §5 |
-| 10 | **C** | Ścianka S0-08 pod płatwią B6 | Ścianka działowa stoi pod płatwią B6 bez słupka (podpory płatwi: A–C–D); ugięcie końcowe płatwi nad ścianką do 10,0 mm. | Szczelina pod sufitem ≥ 10 mm i mocowanie przesuwne ścianki (kątowniki z otworem fasolowym) — ścianka nie może podpierać płatwi. | §2, §5 |
-| 11 | **C** | Wieszaki B2/B3 przy ścianie S0-01 | Murłaty werandy dochodzą do lica ściany poniżej jej korony — oparcie wyłącznie na łączniku. | Wieszak stalowy do słupka ściany lub słupek pod belką w ścianie; reakcja G 0,7 kN + S 0,4 kN. | §5 poz. B2 |
+| 1 | **B** | Ssanie wiatru na zadaszenie tarasu — łańcuch kotwień i stopy (K-B5) | Wiata jednospadowa 5° przy ścianie domu (φ = 1): c_f = −1,4, wypadkowa w d/4 od krawędzi nawietrznej — W↑_k do 7,1 kN na słup (SL12) wobec G_k dachu i słupa 2,5 kN. Krokiew ↔ belka: T_d do 1,95 kN; słup ↔ podstawa: T_d do 8,4 kN; kotwy podstawy η = 79%. Stopy z trzonem i gruntem równoważą ssanie. | Ciągły łańcuch kotwień: łączniki krokwiowe na każdej krokwi, B1/B7 ↔ słup (blachy/śruby), słup ↔ podstawa (trzpień lub blachy na rozciąganie), podstawa ↔ trzon (kotwy wklejane wg ETA). | §4.2, §5 poz. KT-1, FS |
+| 2 | **B** | Zastrzały i krokwie podwójne zadaszenia — brak w modelu | Słupy tarasu stoją przegubowo na podstawach stalowych — bez zastrzałów zadaszenie jest mechanizmem w obu kierunkach (K-B4). Zastrzały 10×10 przy każdym słupie (geometria z wizualizacji): rama podłużna η = 13%, ramy poprzeczne η = 46%; słupy do η = 79%, podstawy RK 100×100×5 [model]: η = 21%. | Dodać zastrzały i krokwie podwójne nad słupami do modelu (rysunki, IFC) i do PT; połączenia zastrzał–słup i zastrzał–belka/krokiew z łącznikami na rozciąganie (zmiana kierunku wiatru); tarcza z deskowania dachu (gwoździe do krokwi) rozdziela siły na ramy. | §5 poz. ZS-1, ZS-2, ST-1 |
+| 3 | **B** | Węzły ram zadaszenia — przenikanie belek i słupów w modelu | Belki ram skrajnych przy słupach tylnych przechodzących do belki tylnej: B2 ↔ SL15, B3 ↔ SL18, B8 ↔ SL16, B9 ↔ SL17. | W modelu i PT rozwiązać węzły: belki poprzeczne jako kleszcze 2× poniżej belki czołowej i obejmujące słupy tylne (śruby) albo wręby z osłabieniem przekroju — sprawdzić w PT. | §2 |
+| 4 | **B** | Stopy tylne tarasu FS5–FS8 przy fundamencie domu | krawędź stopy 34 cm od krawędzi płyty/XPS, spód 60 cm poniżej spodu pospółki (−0,795); opaska XPS nad stopą: 25,6 cm. | Wykop stopy wchodzi w strefę podłoża płyty (nachylenie 1:1) i dochodzi do opaski — stopy tylne wykonać przed zasypaniem/w jednym wykopie z płytą (zagęszczenie warstwami) albo odsunąć rząd tylny; opaska XPS ciągła nad stopą. | §2 |
+| 5 | **B** | Siły skupione na nadprożach | Słupki pod płatwiami wypadają nad otworami O0-03, O0-04, O0-07 (jak w koncepcji); w modelu stoją na nadprożach 14×20 (stolce). Nadproża w koncepcji niezwymiarowane. | Nadproża 14×20 C24 wystarczają (η ≤ 28%) — podwójne słupki przy ościeżach, połączenie stolca z nadprożem (kotwy, płytki); wrysować w projekcie konstrukcji. | §5 poz. N-… |
+| 6 | **B** | Węzły belek na wieszakach | Końce belek dochodzą do lica innych belek: B2 → B1, B3 → B1, B8 → B1, B9 → B1. | Zaprojektować wieszaki stalowe (łączniki wg ETA), sprawdzić docisk i rozwarstwienie belki podpierającej. | §2, §5 |
+| 7 | **B** | Brak danych geotechnicznych, płytka woda gruntowa | Opór podłoża pod stopami tarasu q_Rd = 150 kPa i XPS na pospółce zagęszczonej przyjęte [ZAŁ]; teren: pierwszy poziom wodonośny ≤ 1 m p.p.t. (ONGEO) — spód stóp −1,40 może być pod ZWG. | Opinia geotechniczna (kat. I) z ZWG przed projektem budowlanym; przy ZWG nad spodem stóp — wypór (§4.2), drenaż opaskowy i warstwa odcinająca pod płytą. | §4 |
+| 8 | **C** | Taras zadaszony jako obiekt odrębny (art. 29 ust. 2 pkt 31 lit. b PB) | Dach 33,82 m² wzdłuż połaci (rzut 33,69 m²), pomost ze stopniami 33,97 m² — oba ≤ 35 m² (zapas 1,03 m²); rzut dachu 16 cm od połaci domu, szczelina pomostu 2,0 cm; żaden element w obrysie budynku. | Nie powiększać pomostu ani okapów (zapas < 1,5 m²); bez połączeń z budynkiem (rynna, obróbki, pomost) — także w wykonawstwie. | §2 |
+| 9 | **C** | Śnieg z dachu domu nad zadaszeniem tarasu | Połać płd. domu 16° (> 15°) kończy się 2 cm przed krawędzią zadaszenia, którego krawędź tylna leży wyżej niż okap domu — śnieg zsuwa się do rynny domu i szczeliny, zaspa przy krawędzi tylnej przyjęta μ₂ = 1,08 [UPR]. | Płotki śniegowe na połaci płd. domu (pas przy okapie), osłona rynny; w PT zaspa wg PN-EN 1991-1-3. | §5.1, poz. KR-T |
+| 10 | **C** | Usztywnienie (tarcze) ścian szkieletowych — OSB/3 15 mm | Metoda A (PN-EN 1995-1-1 9.2.4.2), gwoździe 2,8×60 co 75 mm [ZAŁ]: η = 31% (szczyty + ściana C) i 19% (ściany podłużne). Siła w kotwie narożnej do 5,6 kN. | W PT: rozstaw gwoździ na obwodzie arkuszy, kotwy narożne (hold-down) na końcach pasm, kotwy podwalin na ścinanie, tarcza dachu (WF 80 nie jest tarczą — wiatrownice / stężenia połaci). | §5.6 |
+| 11 | **C** | Docisk płyty do XPS pod słupkami i ścianami | Rozkład 45° przez płytę 20 cm: σ_d do 93 kPa (SL4) wobec f_cd = 130 kPa [ZAŁ] (η = 71%). | Potwierdzić w PT (płyta sprężysta na podłożu, przebicie pod słupkami, zbrojenie pasm pod ścianami). | §4.3 |
+| 12 | **C** | Ścianka S0-07 pod płatwią B6 | Ścianka działowa stoi pod płatwią B6 bez słupka (podpory płatwi: A–C–D); ugięcie końcowe płatwi nad ścianką do 10,0 mm. | Szczelina pod sufitem ≥ 10 mm i mocowanie przesuwne ścianki (kątowniki z otworem fasolowym) — ścianka nie może podpierać płatwi. | §2, §5 |
+| 13 | **C** | Ścianka S0-08 pod płatwią B6 | Ścianka działowa stoi pod płatwią B6 bez słupka (podpory płatwi: A–C–D); ugięcie końcowe płatwi nad ścianką do 10,0 mm. | Szczelina pod sufitem ≥ 10 mm i mocowanie przesuwne ścianki (kątowniki z otworem fasolowym) — ścianka nie może podpierać płatwi. | §2, §5 |
 
 ## 2. Spójność geometryczna modelu (kontrole automatyczne)
 
 | Grupa | Element | Kontrola | Wartość w modelu | Wymaganie | Stan | Uwagi |
 |---|---|---|---|---|---|---|
-| Słupy | `SL1` | Słup werandy na podstawie stalowej SL22 | spód słupa 0,13 = wierzch SL22; nad pomostem 15 cm | oś i rzędna zgodne; drewno ≥ 15 cm nad pomostem | OK |  |
-| Słupy | `SL2` | Słup werandy na podstawie stalowej SL23 | spód słupa 0,13 = wierzch SL23; nad pomostem 15 cm | oś i rzędna zgodne; drewno ≥ 15 cm nad pomostem | OK |  |
-| Słupy | `SL3` | Słup werandy na podstawie stalowej SL24 | spód słupa 0,13 = wierzch SL24; nad pomostem 15 cm | oś i rzędna zgodne; drewno ≥ 15 cm nad pomostem | OK |  |
-| Słupy | `SL4` | Słup werandy na podstawie stalowej SL25 | spód słupa 0,13 = wierzch SL25; nad pomostem 15 cm | oś i rzędna zgodne; drewno ≥ 15 cm nad pomostem | OK |  |
-| Słupy | `SL5` | Słup werandy na podstawie stalowej SL26 | spód słupa 0,13 = wierzch SL26; nad pomostem 15 cm | oś i rzędna zgodne; drewno ≥ 15 cm nad pomostem | OK |  |
-| Słupy | `SL6` | Element ustroju? | STAL_KOMIN, z 2,45…4,05 | — | INFO | Komin systemowy zapisany jako „słup” — nie jest elementem ustroju nośnego; przejście przez połać N wymaga wymianu i odstępu od drewna wg DTR komina. |
-| Słupy | `SL7` | Stolec na belce B1 | spód stolca 2,25 = wierzch B1 | równe | OK |  |
-| Słupy | `SL8` | Stolec na belce B1 | spód stolca 2,25 = wierzch B1 | równe | OK |  |
-| Słupy | `SL9` | Stolec na belce B1 | spód stolca 2,25 = wierzch B1 | równe | OK |  |
-| Słupy | `SL10` | Słupek w ścianie S0-01 — oparcie | wierzch płyty −0,095, w obrysie PF1 | płyta ocieplona pod słupkiem | OK | Siła skupiona na płycie — docisk do XPS (§4.3); przebicie płyty — w PT. |
-| Słupy | `SL11` | Stolec w ścianie S0-01 — oparcie | nadproże otworu O0-02 (1,02 m), wierzch 2,30 | nadproże 14×20 pod stolcem | OK | Nadproże obciążone siłą skupioną — §5 poz. N-… |
-| Słupy | `SL12` | Słupek w ścianie S0-01 — oparcie | wierzch płyty −0,095, w obrysie PF1 | płyta ocieplona pod słupkiem | OK | Siła skupiona na płycie — docisk do XPS (§4.3); przebicie płyty — w PT. |
-| Słupy | `SL13` | Stolec w ścianie S0-04 — oparcie | nadproże otworu O0-07 (1,30 m), wierzch 2,30 | nadproże 14×20 pod stolcem | OK | Nadproże obciążone siłą skupioną — §5 poz. N-… |
-| Słupy | `SL14` | Słupek w ścianie S0-04 — oparcie | wierzch płyty −0,095, w obrysie PF1 | płyta ocieplona pod słupkiem | OK | Siła skupiona na płycie — docisk do XPS (§4.3); przebicie płyty — w PT. |
-| Słupy | `SL15` | Słupek w ścianie S0-04 — oparcie | wierzch płyty −0,095, w obrysie PF1 | płyta ocieplona pod słupkiem | OK | Siła skupiona na płycie — docisk do XPS (§4.3); przebicie płyty — w PT. |
-| Słupy | `SL16` | Słupek w ścianie S0-05 — oparcie | wierzch płyty −0,095, w obrysie PF1 | płyta ocieplona pod słupkiem | OK | Siła skupiona na płycie — docisk do XPS (§4.3); przebicie płyty — w PT. |
-| Słupy | `SL17` | Słupek w ścianie S0-05 — oparcie | wierzch płyty −0,095, w obrysie PF1 | płyta ocieplona pod słupkiem | OK | Siła skupiona na płycie — docisk do XPS (§4.3); przebicie płyty — w PT. |
-| Słupy | `SL18` | Słupek w ścianie S0-05 — oparcie | wierzch płyty −0,095, w obrysie PF1 | płyta ocieplona pod słupkiem | OK | Siła skupiona na płycie — docisk do XPS (§4.3); przebicie płyty — w PT. |
-| Słupy | `SL19` | Stolec w ścianie S0-02 — oparcie | nadproże otworu O0-03 (1,30 m), wierzch 2,30 | nadproże 14×20 pod stolcem | OK | Nadproże obciążone siłą skupioną — §5 poz. N-… |
-| Słupy | `SL20` | Słupek w ścianie S0-02 — oparcie | wierzch płyty −0,095, w obrysie PF1 | płyta ocieplona pod słupkiem | OK | Siła skupiona na płycie — docisk do XPS (§4.3); przebicie płyty — w PT. |
-| Słupy | `SL21` | Stolec w ścianie S0-02 — oparcie | nadproże otworu O0-04 (1,30 m), wierzch 2,30 | nadproże 14×20 pod stolcem | OK | Nadproże obciążone siłą skupioną — §5 poz. N-… |
-| Słupy | `SL22` | Podstawa stalowa RK 100x100x5 — oparcie | spód −0,30 = wierzch trzonu FS1T (30×30); trzon na stopie FS1 50×50, spód −1,40 | trzon → stopa w osi słupa | OK |  |
-| Słupy | `SL23` | Podstawa stalowa RK 100x100x5 — oparcie | spód −0,30 = wierzch trzonu FS2T (30×30); trzon na stopie FS2 50×50, spód −1,40 | trzon → stopa w osi słupa | OK |  |
-| Słupy | `SL24` | Podstawa stalowa RK 100x100x5 — oparcie | spód −0,30 = wierzch trzonu FS3T (30×30); trzon na stopie FS3 50×50, spód −1,40 | trzon → stopa w osi słupa | OK |  |
-| Słupy | `SL25` | Podstawa stalowa RK 100x100x5 — oparcie | spód −0,30 = wierzch trzonu FS4T (30×30); trzon na stopie FS4 50×50, spód −1,40 | trzon → stopa w osi słupa | OK |  |
-| Słupy | `SL26` | Podstawa stalowa RK 100x100x5 — oparcie | spód −0,30 = wierzch trzonu FS5T (30×30); trzon na stopie FS5 50×50, spód −1,40 | trzon → stopa w osi słupa | OK |  |
-| Słupy | `SL1` | Element podpierany | B1, B2 | belka/płatew nad słupem | OK |  |
-| Słupy | `SL2` | Element podpierany | B1 | belka/płatew nad słupem | OK |  |
-| Słupy | `SL3` | Element podpierany | B1 | belka/płatew nad słupem | OK |  |
-| Słupy | `SL4` | Element podpierany | B1 | belka/płatew nad słupem | OK |  |
-| Słupy | `SL5` | Element podpierany | B1, B3 | belka/płatew nad słupem | OK |  |
-| Słupy | `SL7` | Element podpierany | B7 | belka/płatew nad słupem | OK |  |
-| Słupy | `SL8` | Element podpierany | B9 | belka/płatew nad słupem | OK |  |
-| Słupy | `SL9` | Element podpierany | B8 | belka/płatew nad słupem | OK |  |
-| Słupy | `SL10` | Element podpierany | B7 | belka/płatew nad słupem | OK |  |
-| Słupy | `SL11` | Element podpierany | B9 | belka/płatew nad słupem | OK |  |
-| Słupy | `SL12` | Element podpierany | B8 | belka/płatew nad słupem | OK |  |
-| Słupy | `SL13` | Element podpierany | B4 | belka/płatew nad słupem | OK |  |
-| Słupy | `SL14` | Element podpierany | B5 | belka/płatew nad słupem | OK |  |
-| Słupy | `SL15` | Element podpierany | B6 | belka/płatew nad słupem | OK |  |
-| Słupy | `SL16` | Element podpierany | B4 | belka/płatew nad słupem | OK |  |
-| Słupy | `SL17` | Element podpierany | B5 | belka/płatew nad słupem | OK |  |
-| Słupy | `SL18` | Element podpierany | B6 | belka/płatew nad słupem | OK |  |
-| Słupy | `SL19` | Element podpierany | B4 | belka/płatew nad słupem | OK |  |
-| Słupy | `SL20` | Element podpierany | B5 | belka/płatew nad słupem | OK |  |
-| Słupy | `SL21` | Element podpierany | B6 | belka/płatew nad słupem | OK |  |
-| Belki | `B1` | Podparcie wg modelu (`podpory`) | słup SL1; słup SL2; słup SL3; słup SL4; słup SL5; wsporniki 0,07 / 0,07 m | pod osią belki, rzędne zgodne | OK |  |
-| Belki | `B2` | Podparcie wg modelu (`podpory`) | słup SL1; wieszak przy S0-01; wsporniki 0,43 / 0,00 m | pod osią belki, rzędne zgodne | uwaga | Koniec belki przy licu ściany S0-01, wierzch 2,250 — 10 cm poniżej korony: oparcie tylko przez wieszak stalowy do słupka ściany (lub słupek pod belką). |
-| Belki | `B3` | Podparcie wg modelu (`podpory`) | słup SL5; wieszak przy S0-01; wsporniki 0,43 / 0,00 m | pod osią belki, rzędne zgodne | uwaga | Koniec belki przy licu ściany S0-01, wierzch 2,250 — 10 cm poniżej korony: oparcie tylko przez wieszak stalowy do słupka ściany (lub słupek pod belką). |
-| Belki | `B4` | Podparcie wg modelu (`podpory`) | słup SL13; słup SL16; słup SL19; wsporniki 0,63 / 0,63 m | pod osią belki, rzędne zgodne | OK |  |
-| Belki | `B5` | Podparcie wg modelu (`podpory`) | słup SL14; słup SL17; słup SL20; wsporniki 0,63 / 0,63 m | pod osią belki, rzędne zgodne | OK |  |
-| Belki | `B6` | Podparcie wg modelu (`podpory`) | słup SL15; słup SL18; słup SL21; wsporniki 0,63 / 0,63 m | pod osią belki, rzędne zgodne | OK |  |
-| Belki | `B7` | Podparcie wg modelu (`podpory`) | słup SL7; słup SL10; wieszak na B4; wsporniki 0,43 / 0,00 m | pod osią belki, rzędne zgodne | OK | Koniec przy licu B4: wieszak stalowy na boku B4 (spód 2,650 / 2,675, wierzch 2,850 / 2,915). |
-| Belki | `B8` | Podparcie wg modelu (`podpory`) | słup SL9; słup SL12; korona S0-05; wieszak na B4; wsporniki 0,43 / 0,00 m | pod osią belki, rzędne zgodne | OK | Koniec przy licu B4: wieszak stalowy na boku B4 (spód 2,650 / 2,675, wierzch 2,850 / 2,915). |
-| Belki | `B9` | Podparcie wg modelu (`podpory`) | słup SL8; słup SL11; wieszak na B5; wsporniki 0,43 / 0,00 m | pod osią belki, rzędne zgodne | OK | Koniec przy licu B5: wieszak stalowy na boku B5 (spód 3,051 / 3,056, wierzch 3,251 / 3,256). |
-| Belki | `B2` | Zasięg pod okap szczytu werandy | koniec y = −2,73; okap y = −2,83 | do krawędzi okapu (więźba) | OK |  |
-| Belki | `B3` | Zasięg pod okap szczytu werandy | koniec y = −2,73; okap y = −2,83 | do krawędzi okapu (więźba) | OK |  |
-| Belki | `B7` | Zasięg pod okap szczytu werandy | koniec y = −2,73; okap y = −2,83 | do krawędzi okapu (więźba) | OK |  |
-| Belki | `B8` | Zasięg pod okap szczytu werandy | koniec y = −2,73; okap y = −2,83 | do krawędzi okapu (więźba) | OK |  |
-| Belki | `B9` | Zasięg pod okap szczytu werandy | koniec y = −2,73; okap y = −2,83 | do krawędzi okapu (więźba) | OK |  |
+| Słupy | `SL1` | Stolec w ścianie S0-04 — oparcie | nadproże otworu O0-07 (1,30 m), wierzch 2,30 | nadproże 14×20 pod stolcem | OK | Nadproże obciążone siłą skupioną — §5 poz. N-… |
+| Słupy | `SL2` | Słupek w ścianie S0-04 — oparcie | wierzch płyty −0,095, w obrysie PF1 | płyta ocieplona pod słupkiem | OK | Siła skupiona na płycie — docisk do XPS (§4.3); przebicie płyty — w PT. |
+| Słupy | `SL3` | Słupek w ścianie S0-04 — oparcie | wierzch płyty −0,095, w obrysie PF1 | płyta ocieplona pod słupkiem | OK | Siła skupiona na płycie — docisk do XPS (§4.3); przebicie płyty — w PT. |
+| Słupy | `SL4` | Słupek w ścianie S0-05 — oparcie | wierzch płyty −0,095, w obrysie PF1 | płyta ocieplona pod słupkiem | OK | Siła skupiona na płycie — docisk do XPS (§4.3); przebicie płyty — w PT. |
+| Słupy | `SL5` | Słupek w ścianie S0-05 — oparcie | wierzch płyty −0,095, w obrysie PF1 | płyta ocieplona pod słupkiem | OK | Siła skupiona na płycie — docisk do XPS (§4.3); przebicie płyty — w PT. |
+| Słupy | `SL6` | Słupek w ścianie S0-05 — oparcie | wierzch płyty −0,095, w obrysie PF1 | płyta ocieplona pod słupkiem | OK | Siła skupiona na płycie — docisk do XPS (§4.3); przebicie płyty — w PT. |
+| Słupy | `SL7` | Stolec w ścianie S0-02 — oparcie | nadproże otworu O0-03 (1,30 m), wierzch 2,30 | nadproże 14×20 pod stolcem | OK | Nadproże obciążone siłą skupioną — §5 poz. N-… |
+| Słupy | `SL8` | Słupek w ścianie S0-02 — oparcie | wierzch płyty −0,095, w obrysie PF1 | płyta ocieplona pod słupkiem | OK | Siła skupiona na płycie — docisk do XPS (§4.3); przebicie płyty — w PT. |
+| Słupy | `SL9` | Stolec w ścianie S0-02 — oparcie | nadproże otworu O0-04 (1,30 m), wierzch 2,30 | nadproże 14×20 pod stolcem | OK | Nadproże obciążone siłą skupioną — §5 poz. N-… |
+| Słupy | `SL10` | Element ustroju? | STAL_KOMIN, z 2,45…4,05 | — | INFO | Komin systemowy zapisany jako „słup” — nie jest elementem ustroju nośnego; przejście przez połać N wymaga wymianu i odstępu od drewna wg DTR komina. |
+| Słupy | `SL11` | Słup tarasu na podstawie stalowej SL19 | spód słupa 0,13 = wierzch SL19; nad pomostem 15 cm | oś i rzędna zgodne; drewno ≥ 15 cm nad pomostem (K-B8) | OK |  |
+| Słupy | `SL12` | Słup tarasu na podstawie stalowej SL20 | spód słupa 0,13 = wierzch SL20; nad pomostem 15 cm | oś i rzędna zgodne; drewno ≥ 15 cm nad pomostem (K-B8) | OK |  |
+| Słupy | `SL13` | Słup tarasu na podstawie stalowej SL21 | spód słupa 0,13 = wierzch SL21; nad pomostem 15 cm | oś i rzędna zgodne; drewno ≥ 15 cm nad pomostem (K-B8) | OK |  |
+| Słupy | `SL14` | Słup tarasu na podstawie stalowej SL22 | spód słupa 0,13 = wierzch SL22; nad pomostem 15 cm | oś i rzędna zgodne; drewno ≥ 15 cm nad pomostem (K-B8) | OK |  |
+| Słupy | `SL15` | Słup tarasu na podstawie stalowej SL23 | spód słupa 0,13 = wierzch SL23; nad pomostem 15 cm | oś i rzędna zgodne; drewno ≥ 15 cm nad pomostem (K-B8) | OK |  |
+| Słupy | `SL16` | Słup tarasu na podstawie stalowej SL24 | spód słupa 0,13 = wierzch SL24; nad pomostem 15 cm | oś i rzędna zgodne; drewno ≥ 15 cm nad pomostem (K-B8) | OK |  |
+| Słupy | `SL17` | Słup tarasu na podstawie stalowej SL25 | spód słupa 0,13 = wierzch SL25; nad pomostem 15 cm | oś i rzędna zgodne; drewno ≥ 15 cm nad pomostem (K-B8) | OK |  |
+| Słupy | `SL18` | Słup tarasu na podstawie stalowej SL26 | spód słupa 0,13 = wierzch SL26; nad pomostem 15 cm | oś i rzędna zgodne; drewno ≥ 15 cm nad pomostem (K-B8) | OK |  |
+| Słupy | `SL19` | Podstawa stalowa RK 100x100x5 — oparcie | spód −0,30 = wierzch trzonu FS1T (30×30); trzon na stopie FS1 100×100, spód −1,40 | trzon → stopa w osi słupa | OK |  |
+| Słupy | `SL20` | Podstawa stalowa RK 100x100x5 — oparcie | spód −0,30 = wierzch trzonu FS2T (30×30); trzon na stopie FS2 100×100, spód −1,40 | trzon → stopa w osi słupa | OK |  |
+| Słupy | `SL21` | Podstawa stalowa RK 100x100x5 — oparcie | spód −0,30 = wierzch trzonu FS3T (30×30); trzon na stopie FS3 100×100, spód −1,40 | trzon → stopa w osi słupa | OK |  |
+| Słupy | `SL22` | Podstawa stalowa RK 100x100x5 — oparcie | spód −0,30 = wierzch trzonu FS4T (30×30); trzon na stopie FS4 100×100, spód −1,40 | trzon → stopa w osi słupa | OK |  |
+| Słupy | `SL23` | Podstawa stalowa RK 100x100x5 — oparcie | spód −0,30 = wierzch trzonu FS5T (30×30); trzon na stopie FS5 100×100, spód −1,40 | trzon → stopa w osi słupa | OK |  |
+| Słupy | `SL24` | Podstawa stalowa RK 100x100x5 — oparcie | spód −0,30 = wierzch trzonu FS6T (30×30); trzon na stopie FS6 100×100, spód −1,40 | trzon → stopa w osi słupa | OK |  |
+| Słupy | `SL25` | Podstawa stalowa RK 100x100x5 — oparcie | spód −0,30 = wierzch trzonu FS7T (30×30); trzon na stopie FS7 100×100, spód −1,40 | trzon → stopa w osi słupa | OK |  |
+| Słupy | `SL26` | Podstawa stalowa RK 100x100x5 — oparcie | spód −0,30 = wierzch trzonu FS8T (30×30); trzon na stopie FS8 100×100, spód −1,40 | trzon → stopa w osi słupa | OK |  |
+| Słupy | `SL1` | Element podpierany | B4 | belka/płatew nad słupem | OK |  |
+| Słupy | `SL2` | Element podpierany | B5 | belka/płatew nad słupem | OK |  |
+| Słupy | `SL3` | Element podpierany | B6 | belka/płatew nad słupem | OK |  |
+| Słupy | `SL4` | Element podpierany | B4 | belka/płatew nad słupem | OK |  |
+| Słupy | `SL5` | Element podpierany | B5 | belka/płatew nad słupem | OK |  |
+| Słupy | `SL6` | Element podpierany | B6 | belka/płatew nad słupem | OK |  |
+| Słupy | `SL7` | Element podpierany | B4 | belka/płatew nad słupem | OK |  |
+| Słupy | `SL8` | Element podpierany | B5 | belka/płatew nad słupem | OK |  |
+| Słupy | `SL9` | Element podpierany | B6 | belka/płatew nad słupem | OK |  |
+| Słupy | `SL11` | Element podpierany | B1, B2 | belka/płatew nad słupem | OK |  |
+| Słupy | `SL12` | Element podpierany | B1, B8 | belka/płatew nad słupem | OK |  |
+| Słupy | `SL13` | Element podpierany | B1, B9 | belka/płatew nad słupem | OK |  |
+| Słupy | `SL14` | Element podpierany | B1, B3 | belka/płatew nad słupem | OK |  |
+| Słupy | `SL15` | Element podpierany | B7 | belka/płatew nad słupem | OK |  |
+| Słupy | `SL16` | Element podpierany | B7 | belka/płatew nad słupem | OK |  |
+| Słupy | `SL17` | Element podpierany | B7 | belka/płatew nad słupem | OK |  |
+| Słupy | `SL18` | Element podpierany | B7 | belka/płatew nad słupem | OK |  |
+| Belki | `B1` | Podparcie wg modelu (`podpory`) | słup SL11; słup SL12; słup SL13; słup SL14; wsporniki 0,43 / 0,43 m | pod osią belki, rzędne zgodne | OK |  |
+| Belki | `B2` | Podparcie wg modelu (`podpory`) | bok słupa SL15; wieszak na B1; wsporniki 0,07 / 0,00 m | pod osią belki, rzędne zgodne | uwaga | SL15 przechodzi obok belki do +2,48 (B7) — połączenie boczne (śruby, wieszak); w modelu przekroje słupa i belki nachodzą na siebie: w PT kleszcze 2× obejmujące słup albo wrąb w słupie. Koniec przy licu B1: wieszak stalowy na boku B1 (spód 2,250 / 2,250, wierzch 2,450 / 2,450). |
+| Belki | `B3` | Podparcie wg modelu (`podpory`) | bok słupa SL18; wieszak na B1; wsporniki 0,07 / 0,00 m | pod osią belki, rzędne zgodne | uwaga | SL18 przechodzi obok belki do +2,48 (B7) — połączenie boczne (śruby, wieszak); w modelu przekroje słupa i belki nachodzą na siebie: w PT kleszcze 2× obejmujące słup albo wrąb w słupie. Koniec przy licu B1: wieszak stalowy na boku B1 (spód 2,250 / 2,250, wierzch 2,450 / 2,450). |
+| Belki | `B4` | Podparcie wg modelu (`podpory`) | słup SL1; słup SL4; słup SL7; wsporniki 0,63 / 0,63 m | pod osią belki, rzędne zgodne | OK |  |
+| Belki | `B5` | Podparcie wg modelu (`podpory`) | słup SL2; słup SL5; słup SL8; wsporniki 0,63 / 0,63 m | pod osią belki, rzędne zgodne | OK |  |
+| Belki | `B6` | Podparcie wg modelu (`podpory`) | słup SL3; słup SL6; słup SL9; wsporniki 0,63 / 0,63 m | pod osią belki, rzędne zgodne | OK |  |
+| Belki | `B7` | Podparcie wg modelu (`podpory`) | słup SL15; słup SL16; słup SL17; słup SL18; wsporniki 0,43 / 0,43 m | pod osią belki, rzędne zgodne | OK |  |
+| Belki | `B8` | Podparcie wg modelu (`podpory`) | bok słupa SL16; wieszak na B1; wsporniki 0,07 / 0,00 m | pod osią belki, rzędne zgodne | uwaga | SL16 przechodzi obok belki do +2,48 (B7) — połączenie boczne (śruby, wieszak); w modelu przekroje słupa i belki nachodzą na siebie: w PT kleszcze 2× obejmujące słup albo wrąb w słupie. Koniec przy licu B1: wieszak stalowy na boku B1 (spód 2,250 / 2,250, wierzch 2,450 / 2,450). |
+| Belki | `B9` | Podparcie wg modelu (`podpory`) | bok słupa SL17; wieszak na B1; wsporniki 0,07 / 0,00 m | pod osią belki, rzędne zgodne | uwaga | SL17 przechodzi obok belki do +2,48 (B7) — połączenie boczne (śruby, wieszak); w modelu przekroje słupa i belki nachodzą na siebie: w PT kleszcze 2× obejmujące słup albo wrąb w słupie. Koniec przy licu B1: wieszak stalowy na boku B1 (spód 2,250 / 2,250, wierzch 2,450 / 2,450). |
+| Belki | `B1` | Zasięg pod krawędzie boczne zadaszenia (krokwie skrajne) | końce x = −0,633 / 9,375; krawędzie połaci −0,733 / 9,475 → 10 / 10 cm | czoło belki ≤ 15 cm za krawędzią (C-08) | OK | Krokiew skrajna w osi ≥ 14 cm od krawędzi połaci (na belce), deskowanie wysunięte wspornikowo, wiatrownica. |
+| Belki | `B7` | Zasięg pod krawędzie boczne zadaszenia (krokwie skrajne) | końce x = −0,633 / 9,375; krawędzie połaci −0,733 / 9,475 → 10 / 10 cm | czoło belki ≤ 15 cm za krawędzią (C-08) | OK | Krokiew skrajna w osi ≥ 14 cm od krawędzi połaci (na belce), deskowanie wysunięte wspornikowo, wiatrownica. |
 | Fundamenty | `S0-01` | Ściana nośna na płycie PF1 (w obrysie, odległość od krawędzi) | szkielet 14 cm w obrysie; lico szkieletu od krawędzi płyty 5,9 cm | w obrysie; ≥ 5 cm (kotwy podwaliny) | OK | Płyta ocieplona bez żeber — obciążenie liniowe przez płytę na XPS (§4.3); kotwy podwaliny z odległością od krawędzi wg ETA kotwy. |
 | Fundamenty | `S0-02` | Ściana nośna na płycie PF1 (w obrysie, odległość od krawędzi) | szkielet 14 cm w obrysie; lico szkieletu od krawędzi płyty 5,9 cm | w obrysie; ≥ 5 cm (kotwy podwaliny) | OK | Płyta ocieplona bez żeber — obciążenie liniowe przez płytę na XPS (§4.3); kotwy podwaliny z odległością od krawędzi wg ETA kotwy. |
 | Fundamenty | `S0-03` | Ściana nośna na płycie PF1 (w obrysie, odległość od krawędzi) | szkielet 14 cm w obrysie; lico szkieletu od krawędzi płyty 5,9 cm | w obrysie; ≥ 5 cm (kotwy podwaliny) | OK | Płyta ocieplona bez żeber — obciążenie liniowe przez płytę na XPS (§4.3); kotwy podwaliny z odległością od krawędzi wg ETA kotwy. |
 | Fundamenty | `S0-04` | Ściana nośna na płycie PF1 (w obrysie, odległość od krawędzi) | szkielet 14 cm w obrysie; lico szkieletu od krawędzi płyty 5,9 cm | w obrysie; ≥ 5 cm (kotwy podwaliny) | OK | Płyta ocieplona bez żeber — obciążenie liniowe przez płytę na XPS (§4.3); kotwy podwaliny z odległością od krawędzi wg ETA kotwy. |
 | Fundamenty | `S0-05` | Ściana nośna na płycie PF1 (w obrysie, odległość od krawędzi) | szkielet 14 cm w obrysie; lico szkieletu od krawędzi płyty 12,9 cm | w obrysie; ≥ 5 cm (kotwy podwaliny) | OK | Ściana wewnętrzna na płycie bez żebra — docisk do XPS (§4.3), zginanie płyty w PT. |
-| Ściany | `S0-01` | Słupki pod płatwiami w ścianie | SL10, SL11, SL12; SZ1 40,3 cm, warstwa konstr. 14 cm | słupek 14×14 w warstwie | OK |  |
-| Ściany | `S0-04` | Słupki pod płatwiami w ścianie | SL13, SL14, SL15; SZ1 40,3 cm, warstwa konstr. 14 cm | słupek 14×14 w warstwie | OK |  |
-| Ściany | `S0-05` | Słupki pod płatwiami w ścianie | SL16, SL17, SL18; SW1 17,9 cm, warstwa konstr. 14 cm | słupek 14×14 w warstwie | OK |  |
-| Ściany | `S0-02` | Słupki pod płatwiami w ścianie | SL19, SL20, SL21; SZ1 40,3 cm, warstwa konstr. 14 cm | słupek 14×14 w warstwie | OK |  |
+| Ściany | `S0-04` | Słupki pod płatwiami w ścianie | SL1, SL2, SL3; SZ1 40,3 cm, warstwa konstr. 14 cm | słupek 14×14 w warstwie | OK |  |
+| Ściany | `S0-05` | Słupki pod płatwiami w ścianie | SL4, SL5, SL6; SW1 17,9 cm, warstwa konstr. 14 cm | słupek 14×14 w warstwie | OK |  |
+| Ściany | `S0-02` | Słupki pod płatwiami w ścianie | SL7, SL8, SL9; SZ1 40,3 cm, warstwa konstr. 14 cm | słupek 14×14 w warstwie | OK |  |
 | Ściany | `S0-07` | Ścianka działowa pod płatwią B6 (bez słupka) | korona 2,660, spód płatwi 2,675 (między nimi sufit 15 mm) | szczelina ≥ ugięcie płatwi | uwaga | Ścianka nie może podpierać płatwi: mocowanie przesuwne do sufitu, szczelina ≥ w_fin płatwi (§1, §5). |
 | Ściany | `S0-08` | Ścianka działowa pod płatwią B6 (bez słupka) | korona 2,660, spód płatwi 2,675 (między nimi sufit 15 mm) | szczelina ≥ ugięcie płatwi | uwaga | Ścianka nie może podpierać płatwi: mocowanie przesuwne do sufitu, szczelina ≥ w_fin płatwi (§1, §5). |
 | Dach/ściany | `S0-01` | Korona ściany okapowej (szkielet, oczep) pod krokwiami | korona 2,354; spód krokwi 8×20 nad szkieletem: 2,377 | korona ≤ spód krokwi (murłata) | OK |  |
 | Dach/ściany | `S0-03` | Korona ściany okapowej (szkielet, oczep) pod krokwiami | korona 2,354; spód krokwi 8×20 nad szkieletem: 2,377 | korona ≤ spód krokwi (murłata) | OK |  |
-| Dach/ściany | `S0-01` | Profil korony ↔ spód połaci (z wykończeniem) | maks. przekroczenie 0 mm | ≤ 0 | OK |  |
 | Dach/ściany | `S0-02` | Profil korony ↔ spód połaci (z wykończeniem) | maks. przekroczenie 0 mm | ≤ 0 | OK |  |
 | Dach/ściany | `S0-04` | Profil korony ↔ spód połaci (z wykończeniem) | maks. przekroczenie 0 mm | ≤ 0 | OK |  |
 | Dach/ściany | `S0-05` | Profil korony ↔ spód połaci (z wykończeniem) | maks. przekroczenie 0 mm | ≤ 0 | OK |  |
 | Dach/ściany | `S0-08` | Profil korony ↔ spód połaci (z wykończeniem) | maks. przekroczenie 0 mm | ≤ 0 | OK |  |
-| Dach/więźba | `B1` | Wierzch belki ↔ spód krokwi (szczyt werandy) | wierzch 2,250; spód krokwi 2,261…3,239; kolizja 0 mm | wierzch ≤ spód krokwi | OK |  |
-| Dach/więźba | `B2` | Wierzch belki ↔ spód krokwi (oparcie krokwi) | wierzch 2,250; spód krokwi 2,251…2,251; kolizja 0 mm, szczelina min. 1 mm | wierzch = spód krokwi | OK |  |
-| Dach/więźba | `B3` | Wierzch belki ↔ spód krokwi (oparcie krokwi) | wierzch 2,250; spód krokwi 2,251…2,251; kolizja 0 mm, szczelina min. 1 mm | wierzch = spód krokwi | OK |  |
+| Dach/więźba | `B1` | Wierzch belki ↔ spód krokwi (oparcie krokwi) | wierzch 2,450; spód krokwi 2,450…2,450 (zadaszenie DS2); kolizja 0 mm, szczelina min. 0 mm | wierzch = spód krokwi | OK |  |
+| Dach/więźba | `B2` | Wierzch belki ↔ spód krokwi (rama poprzeczna) | wierzch 2,450; spód krokwi 2,461…2,691 (zadaszenie DS2); kolizja 0 mm | wierzch ≤ spód krokwi | OK | Belka ramy poprzecznej (zastrzały) pod krokwiami podwójnymi; krokwie opierają się na B1 i B7. |
+| Dach/więźba | `B3` | Wierzch belki ↔ spód krokwi (rama poprzeczna) | wierzch 2,450; spód krokwi 2,461…2,691 (zadaszenie DS2); kolizja 0 mm | wierzch ≤ spód krokwi | OK | Belka ramy poprzecznej (zastrzały) pod krokwiami podwójnymi; krokwie opierają się na B1 i B7. |
 | Dach/więźba | `B4` | Wierzch belki ↔ spód krokwi (oparcie krokwi) | wierzch 2,915; spód krokwi 2,915…2,915; kolizja 0 mm, szczelina min. 0 mm | wierzch = spód krokwi | OK |  |
 | Dach/więźba | `B5` | Wierzch belki ↔ spód krokwi (oparcie krokwi) | wierzch 3,256; spód krokwi 3,256…3,256; kolizja 0 mm, szczelina min. 0 mm | wierzch = spód krokwi | OK |  |
 | Dach/więźba | `B6` | Wierzch belki ↔ spód krokwi (oparcie krokwi) | wierzch 2,915; spód krokwi 2,915…2,915; kolizja 0 mm, szczelina min. 0 mm | wierzch = spód krokwi | OK |  |
-| Dach/więźba | `B7` | Wierzch belki ↔ spód krokwi (oparcie krokwi) | wierzch 2,850; spód krokwi 2,850…2,850; kolizja 0 mm, szczelina min. 0 mm | wierzch = spód krokwi | OK |  |
-| Dach/więźba | `B8` | Wierzch belki ↔ spód krokwi (oparcie krokwi) | wierzch 2,850; spód krokwi 2,850…2,850; kolizja 0 mm, szczelina min. 0 mm | wierzch = spód krokwi | OK |  |
-| Dach/więźba | `B9` | Wierzch belki ↔ spód krokwi (oparcie krokwi) | wierzch 3,251; spód krokwi 3,251…3,251; kolizja 0 mm, szczelina min. 0 mm | wierzch = spód krokwi | OK |  |
+| Dach/więźba | `B7` | Wierzch belki ↔ spód krokwi (oparcie krokwi) | wierzch 2,680; spód krokwi 2,689…2,689 (zadaszenie DS2); kolizja 0 mm, szczelina min. 9 mm | wierzch = spód krokwi | OK | Szczelina 9 mm (rzędna belki zaokrąglona w dół do 1 cm) — podkładka lub zacios krokwi na belce. |
+| Dach/więźba | `B8` | Wierzch belki ↔ spód krokwi (rama poprzeczna) | wierzch 2,450; spód krokwi 2,461…2,691 (zadaszenie DS2); kolizja 0 mm | wierzch ≤ spód krokwi | OK | Belka ramy poprzecznej (zastrzały) pod krokwiami podwójnymi; krokwie opierają się na B1 i B7. |
+| Dach/więźba | `B9` | Wierzch belki ↔ spód krokwi (rama poprzeczna) | wierzch 2,450; spód krokwi 2,461…2,691 (zadaszenie DS2); kolizja 0 mm | wierzch ≤ spód krokwi | OK | Belka ramy poprzecznej (zastrzały) pod krokwiami podwójnymi; krokwie opierają się na B1 i B7. |
 | Dach/sufit | `ST1` | Zasięg sufitu płaskiego ↔ płatwie pośrednie | y 1,706…4,286 | lica zewn. płatwi 1,706…4,286 (koncepcja: sufit na dolnej krawędzi płatwi) | OK |  |
 | Dach/sufit | `ST1` | Sufit pod płatwiami | spód sufitu 2,660, wierzch 2,675; spód płatwi 2,675 | wierzch sufitu ≤ spód płatwi | OK |  |
 | Dach/sufit | `ST1` | Skos przy licu płatwi | skos 2,843; sufit 2,660 | — | INFO | Lico płatwi widoczne na 18 cm między skosem a sufitem (jak w przekroju koncepcji). |
-| Dach | `DS1` | Kalenica główna = kalenica werandy (kosze schodzą do punktu) | 3,652 / 3,652 | równe | OK |  |
-| Dach | `B5/B9` | Płatew kalenicowa werandy w osi kalenicy werandy | x = 4,371; kalenica werandy x = 4,371 | równe | OK |  |
 | Dach | `B5` | Płatew kalenicowa w osi kalenicy | y = 2,996; kalenica y = 2,996 | równe | OK |  |
-| Komin | `SL6` | Wylot komina względem kalenicy (dach > 12°) | wylot 4,05, odl. od kalenicy 1,57 m | ≥ 3,32 | OK | Odległość od kalenicy tylko o 7,5 cm większa niż 1,5 m — przy przesunięciu komina bliżej kalenicy wymóg rośnie do +3,95. |
-| Komin | `SL6` | Odstęp komina od płatwi (rzut) | 18 cm | wg DTR komina (zwykle 5–10 cm) | OK |  |
-| Weranda | `T1` | Spód pomostu ↔ wierzch trzonów stóp FP (legar tylny) | pomost −0,020…−0,265; trzony FP1T…FP5T: −0,265…−0,265 | legar na trzonach (przekładka z papy, kotwa kątowa) | OK |  |
-| Weranda | `T1` | Legar przedni pomostu | na wspornikach podstaw stalowych SL22, SL23, SL24, SL25, SL26 | wsporniki — element podstawy (PT) | INFO | Wsporniki legara nie są elementem modelu — reakcja legara przedniego obciąża podstawę mimośrodowo (§5, ST-1). |
+| Komin | `SL10` | Wylot komina względem kalenicy (dach > 12°) | wylot 4,05, odl. od kalenicy 1,57 m | ≥ 3,32 | OK | Odległość od kalenicy tylko o 7,5 cm większa niż 1,5 m — przy przesunięciu komina bliżej kalenicy wymóg rośnie do +3,95. |
+| Komin | `SL10` | Odstęp komina od płatwi (rzut) | 18 cm | wg DTR komina (zwykle 5–10 cm) | OK |  |
+| Taras | `T1` | Spód pomostu ↔ wierzch trzonów stóp FP (legary) | pomost −0,020…−0,265; trzony FP1T…FP13T (3 rzędy legarów): −0,265…−0,265 | legar na trzonach (przekładka z papy, kotwa kątowa) | OK |  |
+| Taras | `T1` | Legary przedni i tylny pomostu przy słupach | na wspornikach podstaw stalowych SL19, SL20, SL21, SL22, SL23, SL24, SL25, SL26 | wsporniki — element podstawy (PT) | INFO | Wsporniki legarów nie są elementem modelu — reakcja legara obciąża podstawę mimośrodowo (§5, ST-1). |
 | Trwałość | `PF1` | Podwalina nad terenem projektowanym (K-B8) | spód podwaliny −0,095; teren przy budynku min. −0,45 → 36 cm | ≥ 35 cm (strefa rozbryzgu) | OK |  |
-| Trwałość | `SL1–SL5` | Słupy werandy nad terenem (K-B8) | spód słupów 0,13; teren −0,48 → 61 cm | ≥ 35 cm | OK |  |
 | Dach | `DACHOWKA` | Ciężar pokrycia w modelu | 16,7 kN/m³ × 3 cm = 0,50 kN/m² | dachówka płaska zakładkowa ≈ 0,45–0,55 kN/m² | OK |  |
-| Dach | `DSP1/DSP2` | Wysokość krokwi w warstwach dachu | 20 / 20 cm | 20 cm (więźba koncepcji) | OK |  |
+| Dach | `DSP1/DSP2/DSP3` | Wysokość krokwi w warstwach dachu (dom / okapy domu / zadaszenie tarasu) | 20 / 20 / 16 cm | 20 / 20 cm (więźba koncepcji) / 16 cm (krokwie 8×16) | OK |  |
+| Kolizje | `belki/słupy` | Przenikanie elementów (rzut i rzędne) | brak | brak przenikania | OK |  |
+| Taras — zgłoszenie | `DS1/DS2` | Dach zadaszenia rozłączny z dachem domu (rzut) | odstęp połaci 16,0 cm; po odjęciu rynny Ø125 (≈ 14 cm [ZAŁ]) 2,0 cm | rozłączne, ≥ 2 cm | OK | Krawędź tylna zadaszenia +2,90, okap domu +2,58 — rynna domu pod krawędzią zadaszenia: czyszczenie od dołu, osłona rynny (siatka) zalecana. |
+| Taras — zgłoszenie | `T1` | Szczelina pomostu przy elewacji (brak połączenia z budynkiem) | 2,0 cm | ≥ 2 cm | OK |  |
+| Taras — zgłoszenie | `taras` | Elementy tarasu poza obrysem budynku (rzut) | 68 elementów (pomost, stopnie, dach, słupy, podstawy, belki, stopy); w obrysie: brak; najbliżej elewacji 2,0 cm | żaden element w obrysie budynku | OK |  |
+| Taras — zgłoszenie | `DS2` | Powierzchnia zadaszenia (wzdłuż połaci) — art. 29 ust. 2 pkt 31 lit. b PB | 33,82 m² (zapas 1,18 m²) | ≤ 35 m² | OK | rzut 33,69 m²; 10,21 × 3,30 m, α = 5° |
+| Taras — zgłoszenie | `T1–T3` | Powierzchnia pomostu ze stopniami — art. 29 ust. 2 pkt 31 lit. b PB | 33,97 m² (zapas 1,03 m²) | ≤ 35 m² | OK | T1 33,25 + T2 0,36 + T3 0,36 m² |
+| Taras — geometria | `B1/B2/B3/B7/B8/B9` | Prześwit pod belkami nad pomostem | B1 2,27; B2 2,27; B3 2,27; B7 2,50; B8 2,27; B9 2,27 m | ≥ 2,20 m | OK | Zastrzały (brak w modelu) — dolne węzły na słupach +1,67…+1,90, w pasie ≤ 0,62 m od osi słupów (przejście między słupami w świetle zastrzałów). |
+| Trwałość | `T1` | Konstrukcja pomostu (legary) nad terenem (K-B8) | spód legarów −0,265; teren pod pomostem min. −0,48 → 21 cm | ≥ 15 cm, przestrzeń przewietrzana | OK |  |
+| Trwałość | `T2` | Stopień kamienny/betonowy na podbudowie | wierzch −0,18; teren −0,49 | materiał odporny na wilgoć gruntu | OK |  |
+| Trwałość | `T3` | Stopień kamienny/betonowy na podbudowie | wierzch −0,34; teren −0,50 | materiał odporny na wilgoć gruntu | OK |  |
+| Taras — geometria | `FS5–FS8` | Stopy tylne przy fundamencie domu (płyta, krawędź XPS, opaska) | krawędź stopy 34 cm od krawędzi płyty/XPS, spód 60 cm poniżej spodu pospółki (−0,795); opaska XPS nad stopą: 25,6 cm | poza strefą 1:1 pod krawędzią płyty, opaska nienaruszona | uwaga | Wykop stopy wchodzi w strefę podłoża płyty (nachylenie 1:1) i dochodzi do opaski — stopy tylne wykonać przed zasypaniem/w jednym wykopie z płytą (zagęszczenie warstwami) albo odsunąć rząd tylny; opaska XPS ciągła nad stopą. |
 
 Walidacja schematu modelu (`lamela.model`): Walidacja: 0 błędów, 0 ostrzeżeń, 2 informacji
   [INFO] budynek.yaml: stolarka: sekcja spoza schematu — ignorowana przez rdzeń modelu
@@ -151,27 +154,23 @@ Walidacja schematu modelu (`lamela.model`): Walidacja: 0 błędów, 0 ostrzeże�
 
 | # | Element | Koncepcja (skany) | Model | Stan |
 |---|---|---|---|---|
-| K1 | Ustrój dachu głównego | płatwiowo-kleszczowy: płatew kalenicowa + 2 płatwie pośrednie (osie 4, 6 — ±1,19 m od kalenicy), kleszcze, murłaty; słupki w szczytach i na ścianie C | płatew kalenicowa B5, pośrednie B4/B6 (±1,19 m), słupki/stolce SL13–SL21 (9 szt.); kleszcze — warstwa zastępcza | OK |
+| K1 | Ustrój dachu głównego | płatwiowo-kleszczowy: płatew kalenicowa + 2 płatwie pośrednie (osie 4, 6 — ±1,19 m od kalenicy), kleszcze, murłaty; słupki w szczytach i na ścianie C | płatew kalenicowa B5, pośrednie B4/B6 (±1,19 m), słupki/stolce SL1–SL9 (9 szt.); kleszcze — warstwa zastępcza | OK |
 | K2 | Płatew kalenicowa | 12×20 C24 | 12×20 C24 | OK |
 | K3 | Płatwie pośrednie | 12×20 C24 (przęsło A–C 5,59 m — niewystarczające, §5.4) | 20×24 GL28h, spód +2,675 (sufit +2,66 na dolnej krawędzi) | zmiana |
 | K4 | Krokwie | 8×20 cm co 0,89 m (81 + 8) | warstwa KROKWIE 20 cm (8×20 co 0,89) | OK |
-| K5 | Krokwie werandy | 8×20 co 0,95 m (87 + 8), na murłatach i płatwiach werandy | warstwa KROKWIE_ODK 20 cm; murłaty B2/B3, płatwie B7/B8/B9 | OK |
-| K6 | Krokwie koszowe | kosze W i E (więźba) — przekrój niepodany | warstwa zastępcza połaci (schemat modelu: belki poziome); w §5 przyjęto 2×8×20 | uwaga |
-| K7 | Weranda — płatwie | płatwie na słupach osi B i C, płatew kalenicowa na słupie środkowym (więźba) | B7/B8 i B9 12×20 na stolcach SL7, SL8, SL9, SL10, SL11, SL12; końce na wieszakach przy B4 i B5 | OK |
-| K8 | Weranda — murłaty | do krawędzi okapu szczytu (więźba) | B2/B3 od y = −2,73 (okap y = −2,83) | OK |
-| K9 | Ściana C | rzut: 6 cm; fundamenty: żebro 24 cm + słupki | SW1 17,9 cm (nośna, słupki 14×14, OSB/3 — tarcza) na płycie PF1 bez żebra | zmiana |
-| K10 | Słupek pod płatwią N w osi B | w przekroju — słupek od płatwi do podłogi (oś 6, ściana S0-07) | brak — B6 GL28h na podporach A–C–D | zmiana |
-| K11 | Płyta fundamentowa | ŻB 20 cm C25/30, Ø10 co 15 górą i dołem; żebra 25 cm (obwód), 24 cm (oś C), spód −1,16 | PF1 ŻB 20 cm ocieplona: XPS 2×10 pod płytą, krawędź XPS, opaska 0,70×0,10 m; spód −0,295; żebra usunięte (audyt v0.3: mostek liniowy, ISO 13793) | zmiana |
-| K12 | Fundamenty werandy | bloki 24×24×80 C25/30, spód −1,10 (przekrój) | stopy FS 50×50×25 + trzony 30×30, spód −1,40; podstawy stalowe RK 100×100×5; stopy FP 40×40 pod legarem pomostu | zmiana |
-| K13 | Okap / kalenica / kąt | +2,51 / +3,53 / 16° | +2,58 / +3,65 / 16° (WF 80 nad krokwiami, spód krokwi bez zmian) | zmiana |
-| K14 | Dach werandy | 16° (szkic), kosze do kalenicy głównej (więźba) | 18,21° — kalenice równe (uwaga w meta modelu) | uwaga |
-| K15 | Słupy werandy | 14×14, rozstaw 162 / 109 / 109 / 162 (w świetle), zastrzały | 14×14 od +0,13 na podstawach stalowych, osie 1,82 / 1,22 / 1,22 / 1,82; zastrzały — brak w modelu (wizualizacja; w §5 poz. ZS-1 przyjęte 10×10 [ZAŁ]) | uwaga |
-| K16 | Sufit | płaski +2,70 na dolnej krawędzi płatwi pośrednich | ST1 +2,66 między licami płatwi (y 1,71…4,29) | zmiana |
-| K17 | Komin | wylot +3,95 | SL6 do +4,05 | OK |
+| K5 | Dach od południa | dach poprzeczny 16° nad częścią elewacji płd. (więźba, szkic) | połać płd. domu ciągła; taras zadaszony na całą szerokość (wizualizacja Inwestora) — obiekt odrębny: dach DS2 5° z blachy na rąbek, 10,21 × 3,30 m, rzut 16 cm od połaci domu | zmiana |
+| K6 | Ściana C | rzut: 6 cm; fundamenty: żebro 24 cm + słupki | SW1 17,9 cm (nośna, słupki 14×14, OSB/3 — tarcza) na płycie PF1 bez żebra | zmiana |
+| K7 | Słupek pod płatwią N w osi B | w przekroju — słupek od płatwi do podłogi (oś 6, ściana S0-07) | brak — B6 GL28h na podporach A–C–D | zmiana |
+| K8 | Płyta fundamentowa | ŻB 20 cm C25/30, Ø10 co 15 górą i dołem; żebra 25 cm (obwód), 24 cm (oś C), spód −1,16 | PF1 ŻB 20 cm ocieplona: XPS 2×10 pod płytą, krawędź XPS, opaska 0,70×0,10 m; spód −0,295; żebra usunięte (audyt v0.3: mostek liniowy, ISO 13793) | zmiana |
+| K9 | Fundamenty słupów od południa | bloki 24×24×80 C25/30, spód −1,10 (przekrój) | stopy FS 100×100×30 + trzony 30×30, spód −1,40; podstawy stalowe RK 100×100×5; stopy FP 40×40 pod legarami pomostu (13 szt.) | zmiana |
+| K10 | Okap / kalenica / kąt | +2,51 / +3,53 / 16° | +2,58 / +3,65 / 16° (WF 80 nad krokwiami, spód krokwi bez zmian) | zmiana |
+| K11 | Słupy od południa | 14×14, rozstaw 162 / 109 / 109 / 162 (w świetle), zastrzały | 14×14, 4 + 4 (rzędy y = −3,80 / −1,07), od +0,13 na podstawach stalowych, osie 3,07 / 3,00 / 3,07 m; zastrzały — brak w modelu (wizualizacja; §5 poz. ZS-1, ZS-2 przyjęte 10×10 [ZAŁ]) | uwaga |
+| K12 | Sufit | płaski +2,70 na dolnej krawędzi płatwi pośrednich | ST1 +2,66 między licami płatwi (y 1,71…4,29) | zmiana |
+| K13 | Komin | wylot +3,95 | SL10 do +4,05 | OK |
 
 Stan „zmiana” oznacza świadomą korektę koncepcji wynikającą z weryfikacji (§1.1, §5.4).
 
-## 4. Posadowienie — przemarzanie, stopy werandy, docisk płyty do XPS
+## 4. Posadowienie — przemarzanie, stopy tarasu, docisk płyty do XPS
 
 ### 4.1 Głębokość posadowienia
 
@@ -179,40 +178,62 @@ Strefa przemarzania I (Lubrza, pow. świebodziński): h_z = 0,80 m (PN-81/B-0302
 
 | Element | Teren | Spód | D | Wymaganie | Stan | Uwagi |
 |---|---|---|---|---|---|---|
-| `FP1` | −0,45 | −1,40 | 0,95 | ≥ 0,80 m | OK |  |
-| `FP2` | −0,45 | −1,40 | 0,95 | ≥ 0,80 m | OK |  |
-| `FP3` | −0,45 | −1,40 | 0,95 | ≥ 0,80 m | OK |  |
+| `FP1` | −0,49 | −1,40 | 0,91 | ≥ 0,80 m | OK |  |
+| `FP2` | −0,49 | −1,40 | 0,91 | ≥ 0,80 m | OK |  |
+| `FP3` | −0,49 | −1,40 | 0,91 | ≥ 0,80 m | OK |  |
 | `FP4` | −0,45 | −1,40 | 0,95 | ≥ 0,80 m | OK |  |
 | `FP5` | −0,45 | −1,40 | 0,95 | ≥ 0,80 m | OK |  |
-| `FS1` | −0,49 | −1,40 | 0,91 | ≥ 0,80 m | OK |  |
-| `FS2` | −0,49 | −1,40 | 0,91 | ≥ 0,80 m | OK |  |
-| `FS3` | −0,49 | −1,40 | 0,91 | ≥ 0,80 m | OK |  |
-| `FS4` | −0,49 | −1,40 | 0,91 | ≥ 0,80 m | OK |  |
-| `FS5` | −0,49 | −1,40 | 0,91 | ≥ 0,80 m | OK |  |
+| `FP6` | −0,45 | −1,40 | 0,95 | ≥ 0,80 m | OK |  |
+| `FP7` | −0,45 | −1,40 | 0,95 | ≥ 0,80 m | OK |  |
+| `FP8` | −0,45 | −1,40 | 0,95 | ≥ 0,80 m | OK |  |
+| `FP9` | −0,45 | −1,40 | 0,95 | ≥ 0,80 m | OK |  |
+| `FP10` | −0,45 | −1,40 | 0,95 | ≥ 0,80 m | OK |  |
+| `FP11` | −0,45 | −1,40 | 0,95 | ≥ 0,80 m | OK |  |
+| `FP12` | −0,45 | −1,40 | 0,95 | ≥ 0,80 m | OK |  |
+| `FP13` | −0,45 | −1,40 | 0,95 | ≥ 0,80 m | OK |  |
+| `FS1` | −0,50 | −1,40 | 0,90 | ≥ 0,80 m | OK |  |
+| `FS2` | −0,50 | −1,40 | 0,90 | ≥ 0,80 m | OK |  |
+| `FS3` | −0,50 | −1,40 | 0,90 | ≥ 0,80 m | OK |  |
+| `FS4` | −0,50 | −1,40 | 0,90 | ≥ 0,80 m | OK |  |
+| `FS5` | −0,46 | −1,40 | 0,94 | ≥ 0,80 m | OK |  |
+| `FS6` | −0,45 | −1,40 | 0,95 | ≥ 0,80 m | OK |  |
+| `FS7` | −0,45 | −1,40 | 0,95 | ≥ 0,80 m | OK |  |
+| `FS8` | −0,46 | −1,40 | 0,94 | ≥ 0,80 m | OK |  |
 | `PF1` | −0,45 | −0,29 | — | PN-EN ISO 13793 (ochrona przed przemarzaniem izolacją) | INFO | Wymiar opaski (szerokość, grubość) wg ISO 13793 dla wskaźnika mrozowego F_d Lubrzy — w PT; podsypka niewysadzinowa (pospółka) i odwodnienie wokół płyty. Wymóg D ≥ h_z nie dotyczy płyty ocieplonej z opaską. |
 | `FO1` | −0,45 | −0,90 | 0,34 | ≥ 30 cm [ZAŁ] | OK |  |
 
-### 4.2 Stopy werandy — docisk i odrywanie
+### 4.2 Stopy tarasu — docisk i odrywanie
 
-Docisk: σ_d = V_d / B² ≤ q_Rd = 150 kPa [ZAŁ — brak badań; do potwierdzenia opinią]; V_d — dach (łańcuch §5), pomost (g + q = 2,0 kN/m²), podstawa, trzon, stopa i grunt nad odsadzkami (18 kN/m³). Odrywanie: ssanie dachu werandy c_p,net = −1,55, w pasie krawędzi czołowej (d/10) −2,06 (audyt, część A), q_p = 0,544 kN/m², A — powierzchnia zbierania słupa; T_d = 1,5·W↑ − 0,9·G_dachu (połączenie słup ↔ podstawa), stopa: 0,9·G − 1,5·W↑ (bez i z wyporem wody przy ZWG w poziomie terenu [ZAŁ]).
+Docisk: σ_d = V_d / B² ≤ q_Rd = 150 kPa [ZAŁ — brak badań; do potwierdzenia opinią]; V_d — zadaszenie (łańcuch §5: krokwie → B1/B7 → słupy), pomost (g + q = 2,0 kN/m²), podstawa, trzon, stopa i grunt nad odsadzkami (18 kN/m³), wiatr ψ₀ = 0,6. Odrywanie: zadaszenie jest wiatą wolnostojącą (PN-EN 1991-1-4 §7.3, dach jednospadowy α = 5°) — c_f = +0,4 / −1,4 przy φ = 1 (ściana domu za zadaszeniem blokuje przepływ pod dachem), wypadkowa w d/4 od krawędzi nawietrznej; krokwie — strefy krawędziowe c_p,net B/C; q_p = 0,544 kN/m². T_d = 1,5·W↑ − 0,9·G (połączenie słup ↔ podstawa i kotwy w trzonie), stopa: 0,9·G − 1,5·W↑ (bez i z wyporem wody przy ZWG w poziomie terenu [ZAŁ]); B_min — najmniejsza stopa kwadratowa (ta sama głębokość i grubość), przy której 0,9·G ≥ 1,5·W↑.
 
-| Słup | Stopa | D [m] | G_k [kN] | S_k; Q_k [kN] | V_d [kN] | σ_d [kPa] | η | A [m²] | W↑_k [kN] | T_d kotwy [kN] | 0,9G − 1,5W↑ [kN] | z wyporem [kN] |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| SL1 | FS1 | 0,91 | 7,0 | 0,8; 0,7 | 11,4 | 46 | 31% | 1,86 | 1,64 | 1,0 | 3,9 | 1,8 |
-| SL2 | FS2 | 0,91 | 8,6 | 1,5; 1,7 | 15,6 | 62 | 42% | 3,62 | 3,14 | 2,0 | 3,0 | 1,0 |
-| SL3 | FS3 | 0,91 | 6,8 | 0,5; 0,6 | 10,6 | 42 | 28% | 1,60 | 1,42 | 0,9 | 4,0 | 2,0 |
-| SL4 | FS4 | 0,91 | 8,6 | 1,5; 1,7 | 15,6 | 62 | 42% | 3,62 | 3,14 | 2,0 | 3,0 | 1,0 |
-| SL5 | FS5 | 0,91 | 7,0 | 0,8; 0,7 | 11,4 | 46 | 31% | 1,86 | 1,64 | 1,0 | 3,9 | 1,8 |
+| Słup | Stopa | D [m] | G_k [kN] | S_k; Q_k [kN] | V_d [kN] | σ_d [kPa] | η | W↑_k [kN] | T_d słup [kN] | T_d kotwy [kN] | 0,9G − 1,5W↑ [kN] | z wyporem [kN] | B_min [m] (z wyporem) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SL11 | FS1 | 0,90 | 20,3 | 1,9; 0,9 | 32,1 | 32 | 21% | 3,67 | 4,3 | 4,1 | 12,8 | 4,7 | 1,00 (1,00) |
+| SL12 | FS2 | 0,90 | 21,6 | 3,7; 1,9 | 38,5 | 39 | 26% | 7,12 | 8,4 | 8,1 | 8,7 | 0,6 | 1,00 (1,00) |
+| SL13 | FS3 | 0,90 | 21,6 | 3,7; 1,9 | 38,5 | 39 | 26% | 7,12 | 8,4 | 8,1 | 8,7 | 0,6 | 1,00 (1,00) |
+| SL14 | FS4 | 0,90 | 20,3 | 1,9; 0,9 | 32,1 | 32 | 21% | 3,67 | 4,3 | 4,1 | 12,8 | 4,7 | 1,00 (1,00) |
+| SL15 | FS5 | 0,94 | 21,2 | 1,9; 2,1 | 34,5 | 34 | 23% | 3,34 | 3,7 | 3,4 | 14,1 | 5,6 | 1,00 (1,00) |
+| SL16 | FS6 | 0,95 | 22,6 | 3,6; 4,6 | 42,4 | 42 | 28% | 6,47 | 7,5 | 7,0 | 10,6 | 2,1 | 1,00 (1,00) |
+| SL17 | FS7 | 0,95 | 22,6 | 3,6; 4,6 | 42,4 | 42 | 28% | 6,47 | 7,5 | 7,0 | 10,6 | 2,1 | 1,00 (1,00) |
+| SL18 | FS8 | 0,94 | 21,2 | 1,9; 2,1 | 34,5 | 34 | 23% | 3,34 | 3,7 | 3,4 | 14,1 | 5,6 | 1,00 (1,00) |
 
 | Stopa pod legarem | D [m] | G_k [kN] | Q_k [kN] | V_d [kN] | σ_d [kPa] | η |
 |---|---|---|---|---|---|---|
-| FP1 | 0,95 | 3,8 | 2,7 | 9,1 | 57 | 38% |
-| FP2 | 0,95 | 4,2 | 6,4 | 15,3 | 95 | 64% |
-| FP3 | 0,95 | 3,8 | 2,5 | 8,8 | 55 | 37% |
-| FP4 | 0,95 | 4,2 | 6,4 | 15,3 | 95 | 64% |
-| FP5 | 0,95 | 3,8 | 2,7 | 9,1 | 57 | 38% |
+| FP1 | 0,91 | 3,7 | 2,2 | 8,4 | 52 | 35% |
+| FP2 | 0,91 | 3,7 | 1,9 | 7,9 | 49 | 33% |
+| FP3 | 0,91 | 3,7 | 2,2 | 8,4 | 52 | 35% |
+| FP4 | 0,95 | 3,7 | 1,9 | 7,8 | 49 | 32% |
+| FP5 | 0,95 | 4,1 | 4,8 | 12,7 | 79 | 53% |
+| FP6 | 0,95 | 4,0 | 4,0 | 11,4 | 71 | 47% |
+| FP7 | 0,95 | 4,0 | 4,2 | 11,6 | 73 | 48% |
+| FP8 | 0,95 | 4,0 | 4,0 | 11,4 | 71 | 47% |
+| FP9 | 0,95 | 4,1 | 4,8 | 12,7 | 79 | 53% |
+| FP10 | 0,95 | 3,7 | 1,9 | 7,8 | 49 | 32% |
+| FP11 | 0,95 | 4,1 | 5,5 | 13,8 | 86 | 58% |
+| FP12 | 0,95 | 4,1 | 4,8 | 12,6 | 79 | 53% |
+| FP13 | 0,95 | 4,1 | 5,5 | 13,8 | 86 | 58% |
 
-Słupy werandy kotwić do podstaw na rozciąganie (łańcuch K-B5); podstawy — blacha z kotwami wklejanymi w trzonie. Przekładka z papy pod legarem nie przenosi sił poziomych — kątowniki do trzonów FP.
+Słupy tarasu kotwić do podstaw na rozciąganie (łańcuch K-B5: krokwie ↔ belki ↔ słupy ↔ podstawy ↔ trzony); podstawy — blacha z kotwami wklejanymi w trzonie (poz. ST-1, KT-1). Taras nie ma połączeń z budynkiem — siły poziome przenoszą wyłącznie zastrzały (poz. ZS-1, ZS-2) i zginanie słupów. Przekładka z papy pod legarem nie przenosi sił poziomych — kątowniki do trzonów FP.
 
 ### 4.3 Płyta ocieplona — docisk do XPS 300
 
@@ -222,22 +243,20 @@ Rozkład 45° przez płytę 20 cm (szerokość b + 2h; przy krawędzi płyty ogr
 |---|---|---|---|---|---|
 | `S0-01` | ściana okapowa S0-01: krokwie + ściana (q_G 3,48 / q_S 0,93 kN/m), szer. rozkładu 0,40 m | 0,399 | 18 | 26 | 20% |
 | `S0-03` | ściana okapowa S0-03: krokwie + ściana (q_G 3,48 / q_S 0,93 kN/m), szer. rozkładu 0,40 m | 0,399 | 18 | 26 | 20% |
-| `SL10` | słupek SL10 w S0-01: N_k = 3,7 + 2,3 kN, pole 0,40×0,54 m | 0,215 | 39 | 56 | 43% |
-| `SL12` | słupek SL12 w S0-01: N_k = 3,7 + 2,3 kN, pole 0,40×0,54 m | 0,215 | 39 | 56 | 43% |
-| `SL14` | słupek SL14 w S0-04: N_k = 3,0 + 1,4 kN, pole 0,40×0,54 m | 0,215 | 31 | 45 | 34% |
-| `SL15` | słupek SL15 w S0-04: N_k = 5,9 + 2,8 kN, pole 0,40×0,54 m | 0,215 | 52 | 73 | 56% |
-| `SL16` | słupek SL16 w S0-05: N_k = 9,4 + 4,7 kN, pole 0,54×0,54 m | 0,292 | 57 | 80 | 62% |
-| `SL17` | słupek SL17 w S0-05: N_k = 6,1 + 3,0 kN, pole 0,54×0,54 m | 0,292 | 39 | 56 | 43% |
-| `SL18` | słupek SL18 w S0-05: N_k = 11,3 + 5,3 kN, pole 0,54×0,54 m | 0,292 | 66 | 93 | 71% |
-| `SL20` | słupek SL20 w S0-02: N_k = 1,3 + 0,5 kN, pole 0,40×0,54 m | 0,215 | 20 | 29 | 22% |
+| `SL2` | słupek SL2 w S0-04: N_k = 2,9 + 1,3 kN, pole 0,40×0,54 m | 0,215 | 31 | 44 | 34% |
+| `SL3` | słupek SL3 w S0-04: N_k = 5,9 + 2,8 kN, pole 0,40×0,54 m | 0,215 | 52 | 73 | 56% |
+| `SL4` | słupek SL4 w S0-05: N_k = 11,3 + 5,3 kN, pole 0,54×0,54 m | 0,292 | 66 | 93 | 71% |
+| `SL5` | słupek SL5 w S0-05: N_k = 5,3 + 2,5 kN, pole 0,54×0,54 m | 0,292 | 35 | 50 | 39% |
+| `SL6` | słupek SL6 w S0-05: N_k = 11,3 + 5,3 kN, pole 0,54×0,54 m | 0,292 | 66 | 93 | 71% |
+| `SL8` | słupek SL8 w S0-02: N_k = 1,5 + 0,6 kN, pole 0,40×0,54 m | 0,215 | 21 | 30 | 23% |
 
-## 5. Orientacyjne sprawdzenie nośności ustroju (model w. 0.3)
+## 5. Orientacyjne sprawdzenie nośności ustroju (model w. 0.4)
 
 ### 5.1 Obciążenia
 
 | Pozycja | Wartość |
 |---|---|
-| Śnieg: strefa 1, A ≈ 82 m n.p.m. | s_k = 0,70 kN/m²; μ₁ = 0,8 → s = 0,560 kN/m²; kosz μ₂ = 1,256 → 0,879 kN/m² (PN-EN 1991-1-3 + NA) |
+| Śnieg: strefa 1, A ≈ 82 m n.p.m. | s_k = 0,70 kN/m²; μ₁ = 0,8 → s = 0,560 kN/m²; zadaszenie tarasu 5°: μ₁ = 0,8, przy ścianie domu μ₂ = 1,08 → 0,756 kN/m² (zsuw i nawiewanie z dachu domu, liniowo do okapu [UPR]) (PN-EN 1991-1-3 + NA) |
 | Wiatr: strefa 1, v_b,0 = 22 m/s, kat. terenu II [ZAŁ] | q_b = 0,3025, q_p(3,6 m) = 0,544 kN/m² |
 | Dach główny: Dachówka ceramiczna płaska zakładkowa (model: 16,7 kN/m³ × 3 cm) | 0,501 kN/m² |
 | Dach główny: Łaty 30×50 co ok. 0,33 + kontrłaty 40×60 co 0,89 | 0,030 kN/m² |
@@ -249,23 +268,23 @@ Rozkład 45° przez płytę 20 cm (szerokość b + 2h; przy krawędzi płyty ogr
 | Dach główny: Ruszt 25×50 co 0,40 | 0,013 kN/m² |
 | Dach główny: Boazeria 15 mm | 0,068 kN/m² |
 | **Dach główny razem** | **0,948 kN/m² połaci = 0,986 kN/m² rzutu** |
-| Weranda/okapy: Dachówka ceramiczna płaska zakładkowa | 0,501 kN/m² |
-| Weranda/okapy: Łaty 30×50 + kontrłaty 40×60 co 0,95 | 0,030 kN/m² |
-| Weranda/okapy: Membrana | 0,005 kN/m² |
-| Weranda/okapy: Kontrłata podwyższająca 55 mm (szer. 60 mm [ZAŁ]) co 0,95 | 0,015 kN/m² |
-| Weranda/okapy: Deskowanie pełne 25 mm (widoczne od spodu) | 0,125 kN/m² |
-| Weranda/okapy: Krokwie 8×20 C24 co 0,95 m (odkryte) | 0,071 kN/m² |
-| **Weranda razem** | **0,746 kN/m² połaci = 0,785 kN/m² rzutu** |
+| Zadaszenie tarasu: Blacha stalowa na rąbek stojący (model: 78,5 kN/m³ × 1 mm) | 0,079 kN/m² |
+| Zadaszenie tarasu: Mata strukturalna 8 mm z membraną (model: ρ = 100 kg/m³) | 0,008 kN/m² |
+| Zadaszenie tarasu: Deskowanie pełne 25 mm (model: ρ = 500 kg/m³) | 0,123 kN/m² |
+| Zadaszenie tarasu: Krokwie 8×16 C24 co 0,64 m (odkryte; nad słupami podwójne) | 0,084 kN/m² |
+| Zadaszenie tarasu: Obróbki blacharskie, rynna, łączniki [ZAŁ] | 0,030 kN/m² |
+| **Zadaszenie tarasu razem** | **0,323 kN/m² połaci = 0,324 kN/m² rzutu** |
+| Wiatr na zadaszenie — wiata jednospadowa 5°, φ = 1 (PN-EN 1991-1-4 tabl. 7.6) | c_f = +0,4 / −1,4; c_p,net A 0,8 / −1,6, B 2,1 / −2,2, C 1,3 / −2,5; tarcie c_fr = 0,04 / 0,02 |
 | Sufit płaski między płatwiami (boazeria, ruszt, kleszcze) [ZAŁ] | 0,12 kN/m² |
 | Krokwie dachu głównego → murłata / płatew pośrednia / płatew kalenicowa (jedna strona) | G: 1,63 / 1,65 / 0,39; S: 0,93 / 0,94 / 0,22 kN/m |
-| Krokwie werandy → murłata B2 / płatew B7 / płatew kalenicowa B9 (jedna strona) | G: 0,75 / 1,52 / 0,28; S: 0,54 / 1,09 / 0,20 kN/m |
+| Krokwie zadaszenia → B1 / B7 (pas 1 m) | G: 0,58 / 0,49; S: 1,10 / 1,07; W↓: 0,60 / 0,55; W↑: −2,11 / −1,92 kN/m (wiatr: obwiednia dwóch położeń wypadkowej) |
 
-Kombinacje PN-EN 1990 + NA: 6.10a (1,35G + 1,5·0,5S), 6.10b (0,85·1,35G + 1,5S); k_mod = 0,6 (G) / 0,8 (G+S, śnieg zachowawczo średniotrwały) [ZAŁ], γ_M = 1,3 (C24) / 1,25 (GL); k_def = 0,8 (kl. użytk. 2), ψ₂,S = 0. Ugięcia graniczne w_net,fin: krokwie i płatwie l/200, nadproża i belki pod szczytem l/300, wsporniki l/150 [ZAŁ wg NA]. Analiza: belki ciągłe MES; krokwie w układzie połaci (q⊥ = q·cos²α); reakcje przekazywane łańcuchem krokwie → płatwie → słupki → fundamenty.
+Kombinacje PN-EN 1990 + NA: 6.10a (1,35G + 1,5·0,5S), 6.10b (0,85·1,35G + 1,5S); na zadaszeniu tarasu także z wiatrem (ψ₀,W = 0,6): 6.10b z wiodącym śniegiem lub wiatrem oraz ssanie 1,0G + 1,5W↑ (UPL: 0,9G − 1,5W↑); k_mod = 0,6 (G) / 0,8 (G+S, śnieg zachowawczo średniotrwały) / 0,9 (z wiatrem) [ZAŁ], γ_M = 1,3 (C24) / 1,25 (GL); k_def = 0,8 (kl. użytk. 2), ψ₂,S = 0. Ugięcia graniczne w_net,fin: krokwie i płatwie l/200, nadproża i belki pod szczytem l/300, wsporniki l/150 [ZAŁ wg NA]. Analiza: belki ciągłe MES; krokwie w układzie połaci (q⊥ = q·cos²α); reakcje przekazywane łańcuchem krokwie → płatwie → słupki → fundamenty.
 
 ### 5.2 Ustrój przyjęty do sprawdzenia (z modelu)
 
-- Dach główny: krokwie 8×20 C24 co 0,89 m na murłatach (ściany S0-01, S0-03), płatwiach pośrednich B4/B6 20×24 GL28h (y = 1,81 i 4,19) i płatwi kalenicowej B5 12×20 C24 (y = 3,00). Podpory płatwi według modelu: B4 na SL13, SL16, SL19, B5 na SL14, SL17, SL20, B6 na SL15, SL18, SL21. Słupki stoją w szczytach A i D oraz w ścianie C.
-- Weranda: krokwie 8×20 co 0,95 m na murłatach B2/B3, płatwiach B7/B8 i płatwi kalenicowej B9. Płatwie werandy oparto na stolcach na belce czołowej B1 i w ścianie S0-01, a ich końce na wieszakach przy płatwiach B4/B5. Kosze przyjęto z krokwi 2×8×20 [ZAŁ]. Słupy werandy stoją na podstawach stalowych (poz. ST-1), usztywnienie wzdłuż B1 — zastrzały (poz. ZS-1, przyjęte [ZAŁ]); pomost — poz. PM-1…PM-3.
+- Dach główny: krokwie 8×20 C24 co 0,89 m na murłatach (ściany S0-01, S0-03), płatwiach pośrednich B4/B6 20×24 GL28h (y = 1,81 i 4,19) i płatwi kalenicowej B5 12×20 C24 (y = 3,00). Podpory płatwi według modelu: B4 na SL1, SL4, SL7, B5 na SL2, SL5, SL8, B6 na SL3, SL6, SL9. Słupki stoją w szczytach A i D oraz w ścianie C.
+- Zadaszenie tarasu DS2: krokwie 8×16 C24 co 0,64 m (poz. KR-T) na belce przedniej B1 (14×20, oś słupów y = −3,80) i tylnej B7 (14×20, y = −1,07); obie ciągłe na 4 słupach ze wspornikami na boki. Słupy SL11…SL18 14×14 na podstawach stalowych (poz. ST-1, KT-1) i stopach FS (§4.2). Usztywnienie: zastrzały w płaszczyznach B1 i B7 (poz. ZS-1) i ramy poprzeczne w osiach skrajnych z belkami B2/B8/B9/B3 (poz. ZS-2) — przyjęte [ZAŁ], w modelu ich brak. Pomost — poz. PM-1…PM-3.
 - Ściany: słupki 6×14 co 0,625 m na podwalinie na płycie (poz. SC-OK), tarcze z OSB/3 (poz. TS-y, TS-x); posadowienie — poz. XPS, FS, FP (§4).
 - Elementy z dopiskiem [ZAŁ] nie są zwymiarowane w koncepcji. Przyjęte wartości to minimum, przy którym układ się zamyka.
 
@@ -274,53 +293,47 @@ Kombinacje PN-EN 1990 + NA: 6.10a (1,35G + 1,5·0,5S), 6.10b (0,85·1,35G + 1,5S
 | Poz. | Element | Przekrój | Klasa | η_max | Stan |
 |---|---|---|---|---|---|
 | `KR-1` | Krokiew dachu głównego 8×20 | 8×20 cm co 0,89 m | C24 | 9% | spełnione |
-| `KR-2` | Krokiew werandy 8×20 | 8×20 cm co 0,95 m | C24 | 10% | spełnione |
-| `KR-K` | Krokiew koszowa (kosz W; E symetrycznie) | 16×20 cm [ZAŁ: 2×8×20] | C24 | 6% | spełnione |
-| `B2` | Murłata werandy (B3 symetrycznie) | 14×20 cm (model) | C24 | 7% | spełnione |
-| `B7` | Płatew werandy w osi B (B8 w osi C symetrycznie) | 12×20 cm (model) | C24 | 17% | spełnione |
-| `B9` | Płatew kalenicowa werandy | 12×20 cm (model) | C24 | 10% | spełnione |
-| `B1` | Belka czołowa werandy (pod szczytem SZ-WER) | 14×20 cm (model) | C24 | 1% | spełnione |
-| `B4` | Płatew pośrednia S (oś 4) | 20×24 cm (model) | GL28h | 32% | spełnione |
-| `B5` | Płatew kalenicowa (oś 5) | 12×20 cm (model) | C24 | 65% | spełnione |
+| `B4` | Płatew pośrednia S (oś 4) | 20×24 cm (model) | GL28h | 38% | spełnione |
+| `B5` | Płatew kalenicowa (oś 5) | 12×20 cm (model) | C24 | 57% | spełnione |
 | `B6` | Płatew pośrednia N (oś 6) | 20×24 cm (model) | GL28h | 38% | spełnione |
-| `SL1` | Słup werandy pod B1, B2 | 14×14 cm (model) | C24 | 5% | spełnione |
-| `SL2` | Słup werandy pod B1 | 14×14 cm (model) | C24 | 9% | spełnione |
-| `SL3` | Słup werandy pod B1 | 14×14 cm (model) | C24 | 4% | spełnione |
-| `SL4` | Słup werandy pod B1 | 14×14 cm (model) | C24 | 9% | spełnione |
-| `SL5` | Słup werandy pod B1, B3 | 14×14 cm (model) | C24 | 5% | spełnione |
-| `SL7` | Stolec na belce B1 pod B7 | 14×14 cm (model) | C24 | 9% | spełnione |
-| `SL8` | Stolec na belce B1 pod B9 | 14×14 cm (model) | C24 | 3% | spełnione |
-| `SL9` | Stolec na belce B1 pod B8 | 14×14 cm (model) | C24 | 9% | spełnione |
-| `SL10` | Słupek w ścianie S0-01 pod B7 | 14×14 cm (model) | C24 | 14% | spełnione |
-| `SL11` | Stolec w ścianie S0-01 pod B9 | 14×14 cm (model) | C24 | 8% | spełnione |
-| `SL12` | Słupek w ścianie S0-01 pod B8 | 14×14 cm (model) | C24 | 14% | spełnione |
-| `SL13` | Stolec w szczycie A pod B4 | 14×14 cm (model) | C24 | 16% | spełnione |
-| `SL14` | Słupek w szczycie A pod B5 | 14×14 cm (model) | C24 | 10% | spełnione |
-| `SL15` | Słupek w szczycie A pod B6 | 14×14 cm (model) | C24 | 17% | spełnione |
-| `SL16` | Słupek w ścianie C pod B4 | 14×14 cm (model) | C24 | 27% | spełnione |
-| `SL17` | Słupek w ścianie C pod B5 | 14×14 cm (model) | C24 | 21% | spełnione |
-| `SL18` | Słupek w ścianie C pod B6 | 14×14 cm (model) | C24 | 32% | spełnione |
-| `SL19` | Stolec w szczycie D pod B4 | 14×14 cm (model) | C24 | 8% | spełnione |
-| `SL20` | Słupek w szczycie D pod B5 | 14×14 cm (model) | C24 | 4% | spełnione |
-| `SL21` | Stolec w szczycie D pod B6 | 14×14 cm (model) | C24 | 8% | spełnione |
-| `N-O0-02` | Nadproże O0-02 w ścianie S0-01 — siła skupiona: stolec SL11 pod B9 | 14×20 cm [ZAŁ] | C24 | 10% | spełnione |
-| `N-O0-07` | Nadproże O0-07 w ścianie S0-04 — siła skupiona: stolec SL13 pod B4 | 14×20 cm [ZAŁ] | C24 | 27% | spełnione |
-| `N-O0-03` | Nadproże O0-03 w ścianie S0-02 — siła skupiona: stolec SL19 pod B4 | 14×20 cm [ZAŁ] | C24 | 12% | spełnione |
-| `N-O0-04` | Nadproże O0-04 w ścianie S0-02 — siła skupiona: stolec SL21 pod B6 | 14×20 cm [ZAŁ] | C24 | 11% | spełnione |
-| `N-O0-01` | Nadproże O0-01 w ścianie S0-01 — siła skupiona: krokiew koszowa W | 14×20 cm [ZAŁ] | C24 | 9% | spełnione |
+| `SL1` | Stolec w szczycie A pod B4 | 14×14 cm (model) | C24 | 17% | spełnione |
+| `SL2` | Słupek w szczycie A pod B5 | 14×14 cm (model) | C24 | 10% | spełnione |
+| `SL3` | Słupek w szczycie A pod B6 | 14×14 cm (model) | C24 | 17% | spełnione |
+| `SL4` | Słupek w ścianie C pod B4 | 14×14 cm (model) | C24 | 32% | spełnione |
+| `SL5` | Słupek w ścianie C pod B5 | 14×14 cm (model) | C24 | 18% | spełnione |
+| `SL6` | Słupek w ścianie C pod B6 | 14×14 cm (model) | C24 | 32% | spełnione |
+| `SL7` | Stolec w szczycie D pod B4 | 14×14 cm (model) | C24 | 8% | spełnione |
+| `SL8` | Słupek w szczycie D pod B5 | 14×14 cm (model) | C24 | 5% | spełnione |
+| `SL9` | Stolec w szczycie D pod B6 | 14×14 cm (model) | C24 | 8% | spełnione |
+| `N-O0-07` | Nadproże O0-07 w ścianie S0-04 — siła skupiona: stolec SL1 pod B4 | 14×20 cm [ZAŁ] | C24 | 28% | spełnione |
+| `N-O0-03` | Nadproże O0-03 w ścianie S0-02 — siła skupiona: stolec SL7 pod B4 | 14×20 cm [ZAŁ] | C24 | 11% | spełnione |
+| `N-O0-04` | Nadproże O0-04 w ścianie S0-02 — siła skupiona: stolec SL9 pod B6 | 14×20 cm [ZAŁ] | C24 | 11% | spełnione |
 | `N-O0-06` | Nadproże O0-06 w ścianie okapowej S0-03 — krokwie przez murłatę | 14×20 cm [ZAŁ] | C24 | 8% | spełnione |
 | `N-O0-05` | Nadproże O0-05 w ścianie okapowej S0-03 — krokwie przez murłatę | 14×20 cm [ZAŁ] | C24 | 4% | spełnione |
 | `SC-OK` | Słupek ściany okapowej (S0-03) — krokwie + wiatr | 6×14 co 0,625 m (model: SZKIELET14) | C24 | 16% | spełnione |
-| `TS-y` | Tarcze ścian — wiatr na ścianę podłużną (N/S, z werandą) → szczyty S0-02, S0-04 + ściana C | OSB/3 15 mm jednostronnie, gwoździe 2,8×60 co 75 mm [ZAŁ] | OSB/3 + C24 | 37% | spełnione |
+| `TS-y` | Tarcze ścian — wiatr na ścianę podłużną (N/S) → szczyty S0-02, S0-04 + ściana C | OSB/3 15 mm jednostronnie, gwoździe 2,8×60 co 75 mm [ZAŁ] | OSB/3 + C24 | 31% | spełnione |
 | `TS-x` | Tarcze ścian — wiatr na szczyt (E/W) → ściany S0-01, S0-03 | OSB/3 15 mm jednostronnie, gwoździe 2,8×60 co 75 mm [ZAŁ] | OSB/3 + C24 | 19% | spełnione |
-| `PM-1` | Kontrlegar pomostu werandy 5×10 na sztorc co 0,48 m | 5×10 cm | C24 | 50% | spełnione |
-| `PM-2` | Legar tylny pomostu 2×5×12 na trzonach stóp FP | 2×5×12 = 10×12 cm [model: opis T1] | C24 | 48% | spełnione |
-| `PM-3` | Legar przedni pomostu 2×5×12 na wspornikach podstaw słupów | 2×5×12 = 10×12 cm [model: opis T1] | C24 | 13% | spełnione |
-| `ZS-1` | Zastrzały werandy w płaszczyźnie B1 + słup pod zastrzałem | 10×10 cm [ZAŁ — brak w modelu] | C24 | 53% | spełnione |
-| `ST-1` | Podstawa stalowa słupa werandy (SL23 pod SL2) | RK 100×100×5 [model] | S235 | 13% | spełnione |
-| `FS` | Stopy pod słupami werandy 50×50 (miarodajna FS2 pod SL2) | 50×50×25 + trzon 30×30 [model] | C25/30 | 83% | spełnione |
-| `FP` | Stopy pod legarem pomostu 40×40 (miarodajna FP4) | 40×40×20 + trzon 25×25 [model] | C25/30 | 64% | spełnione |
-| `XPS` | Płyta PF1 na XPS 300 — docisk (miarodajne: SL18) | płyta 20 cm na XPS 2×10 cm [model] | XPS 300 | 71% | spełnione |
+| `XPS` | Płyta PF1 na XPS 300 — docisk (miarodajne: SL4) | płyta 20 cm na XPS 2×10 cm [model] | XPS 300 | 71% | spełnione |
+| `KR-T` | Krokiew zadaszenia tarasu 8×16 (pas krawędziowy) | 8×16 cm co 0,64 m [model: DSP3] | C24 | 26% | spełnione |
+| `B1` | Belka czołowa zadaszenia (przód) | 14×20 cm (model) | C24 | 18% | spełnione |
+| `B7` | Belka tylna zadaszenia | 14×20 cm (model) | C24 | 17% | spełnione |
+| `PM-1` | Kontrlegar pomostu 5×10 na sztorc co 0,48 m | 5×10 cm | C24 | 57% | spełnione |
+| `PM-2` | Legar pośredni pomostu 2×5×12 na stopach FP (y = −2,44) | 2×5×12 = 10×12 cm [model: opis T1] | C24 | 32% | spełnione |
+| `PM-3` | Legar pomostu 2×5×12 w rzędzie słupów (stopy FP i wsporniki podstaw) (y = −1,07) | 2×5×12 = 10×12 cm [model: opis T1] | C24 | 36% | spełnione |
+| `ZS-1` | Zastrzały ram podłużnych (płaszczyzny B1, B7) | 10×10 cm [ZAŁ — brak w modelu] | C24 | 13% | spełnione |
+| `ZS-2` | Zastrzały ram poprzecznych + belki B2/B8/B9/B3 | 10×10 cm [ZAŁ — brak w modelu] | C24 | 46% | spełnione |
+| `SL11` | Słup tarasu (przedni) pod B1, B2 | 14×14 cm (model) | C24 | 77% | spełnione |
+| `SL12` | Słup tarasu (przedni) pod B1, B8 | 14×14 cm (model) | C24 | 79% | spełnione |
+| `SL13` | Słup tarasu (przedni) pod B1, B9 | 14×14 cm (model) | C24 | 79% | spełnione |
+| `SL14` | Słup tarasu (przedni) pod B1, B3 | 14×14 cm (model) | C24 | 77% | spełnione |
+| `SL15` | Słup tarasu (tylny) pod B7 | 14×14 cm (model) | C24 | 77% | spełnione |
+| `SL16` | Słup tarasu (tylny) pod B7 | 14×14 cm (model) | C24 | 79% | spełnione |
+| `SL17` | Słup tarasu (tylny) pod B7 | 14×14 cm (model) | C24 | 79% | spełnione |
+| `SL18` | Słup tarasu (tylny) pod B7 | 14×14 cm (model) | C24 | 77% | spełnione |
+| `ST-1` | Podstawa stalowa słupa tarasu (SL24 pod SL16) | RK 100×100×5 [model] | S235 | 21% | spełnione |
+| `KT-1` | Kotwy podstawy w trzonie (miarodajne SL12) | 4 × M12 kl. 5.8 wklejane, h_ef = 120 mm, rozstaw 140 mm [ZAŁ] | 5.8 / C25/30 | 79% | spełnione |
+| `FS` | Stopy pod słupami tarasu 100×100 (docisk: FS6 pod SL16) | 100×100×30 + trzon 30×30 [model] | C25/30 | 94% | blisko granicy |
+| `FP` | Stopy pod legarami pomostu 40×40 (miarodajna FP11) | 40×40×20 + trzon 25×25 [model] | C25/30 | 58% | spełnione |
 
 ### 5.4 Płatwie pośrednie — warianty i decyzja
 
@@ -328,9 +341,9 @@ Przekrój 12×20 C24 z koncepcji nie przenosi przęsła A–C. Słupek w osi B r
 
 | Płatew | Wariant | Klasa | Przekrój | η_max | Miarodajne |
 |---|---|---|---|---|---|
-| B4 | koncepcja: podpory jak w modelu (A–C–D) | C24 | 12×20 | 99% | Ugięcie w_fin |
+| B4 | koncepcja: podpory jak w modelu (A–C–D) | C24 | 12×20 | 118% | Ugięcie w_fin |
 | B4 | koncepcja + słupek w osi B (x = 3,15) — odrzucony: słup w pokoju dziennym / holu | C24 | 12×20 | 24% | Zginanie σ_m,d |
-| B4 | model: bez słupka w osi B — **przyjęty** | GL28h | 20×24 | 32% | Ugięcie w_fin |
+| B4 | model: bez słupka w osi B — **przyjęty** | GL28h | 20×24 | 38% | Ugięcie w_fin |
 | B6 | koncepcja: podpory jak w modelu (A–C–D) | C24 | 12×20 | 118% | Ugięcie w_fin |
 | B6 | koncepcja + słupek w osi B (x = 3,15) — odrzucony: słup w pokoju dziennym / holu | C24 | 12×20 | 24% | Zginanie σ_m,d |
 | B6 | model: bez słupka w osi B — **przyjęty** | GL28h | 20×24 | 38% | Ugięcie w_fin |
@@ -348,96 +361,7 @@ Przekrój 12×20 C24 z koncepcji nie przenosi przęsła A–C. Słupek w osi B r
 
 Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: x/y = 0,00: 1,45; 0,82; x/y = 1,81: 1,47; 0,84; x/y = 3,00: 0,35; 0,20
 
-**`KR-2` — Krokiew werandy 8×20** · 8×20 cm co 0,95 m, C24 · belka ciągła: 0,21 | 2,03 | 3,25 (rzut od okapu), α = 18,2°
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| Zginanie σ_m,d ≤ f_m,d | 0,98 MPa | 14,77 MPa | 7% | PN-EN 1995-1-1 (6.11) |
-| Ścinanie τ_d ≤ f_v,d | 0,23 MPa | 2,46 MPa | 10% | (6.13), k_cr = 0,67 |
-| Ugięcie wspornika w_fin ≤ l/150 | 0,0 mm | 1,5 mm | 0% | (7.2), NA [ZAŁ] |
-| Ugięcie w_fin ≤ l/200 | 0,3 mm | 9,1 mm | 3% | (7.2), NA [ZAŁ] |
-
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: x/y = 1,33: 0,72; 0,51; x/y = 3,15: 1,45; 1,03; x/y = 4,37: 0,26; 0,19
-
-**`KR-K` — Krokiew koszowa (kosz W; E symetrycznie)** · 16×20 cm [ZAŁ: 2×8×20], C24 · rzut 4,95 m, α = 12,2°; podpory: murłata ściany S0-01 (s = 0,97), płatew B4 (s = 3,37), styk kalenic (s = 4,95); obciążenie od krokwi kulawek obu połaci, śnieg μ₂ = 1,26
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| Zginanie σ_m,d ≤ f_m,d | 0,55 MPa | 14,77 MPa | 4% | PN-EN 1995-1-1 (6.11) |
-| Ścinanie τ_d ≤ f_v,d | 0,15 MPa | 2,46 MPa | 6% | (6.13), k_cr = 0,67 |
-| Ugięcie wspornika w_fin ≤ l/150 | 0,0 mm | 6,6 mm | 0% | (7.2), NA [ZAŁ] |
-| Ugięcie w_fin ≤ l/200 | 0,2 mm | 12,0 mm | 2% | (7.2), NA [ZAŁ] |
-
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: murłata S0-01 (x = 1,76): 1,52; 1,23; płatew B4 (x = 3,33): 1,23; 0,92; styk kalenic (x = 4,37): 0,14; 0,07
-
-*Krokwie koszowe nie są elementami modelu (schemat: belki poziome) — przekrój 2×8×20 [ZAŁ]. Obciążenie od krokwi kulawek jako połowa ich rozpiętości do najbliższej podpory [UPR].*
-
-**`B2` — Murłata werandy (B3 symetrycznie)** · 14×20 cm (model), C24 · wspornik 0,43 m | przęsła 2,17 m — słup SL1 → wieszak przy ścianie S0-01
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| Zginanie σ_m,d ≤ f_m,d | 0,99 MPa | 14,77 MPa | 7% | PN-EN 1995-1-1 (6.11) |
-| Ścinanie τ_d ≤ f_v,d | 0,16 MPa | 2,46 MPa | 6% | (6.13), k_cr = 0,67 |
-| Ugięcie wspornika w_fin ≤ l/150 | 0,0 mm | 2,9 mm | 0% | (7.2), NA [ZAŁ] |
-| Ugięcie w_fin ≤ l/200 | 0,5 mm | 10,8 mm | 5% | (7.2), NA [ZAŁ] |
-
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: y = −2,30: 1,33; 0,82; y = −0,13: 0,66; 0,38
-
-**`B7` — Płatew werandy w osi B (B8 w osi C symetrycznie)** · 12×20 cm (model), C24 · wspornik 0,43 m | przęsła 2,30 / 1,71 m — stolec SL7 na B1 → słupek SL10 w S0-01 → wieszak na B4
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| Zginanie σ_m,d ≤ f_m,d | 1,96 MPa | 14,77 MPa | 13% | PN-EN 1995-1-1 (6.11) |
-| Ścinanie τ_d ≤ f_v,d | 0,41 MPa | 2,46 MPa | 17% | (6.13), k_cr = 0,67 |
-| Ugięcie wspornika w_fin ≤ l/150 | 0,0 mm | 2,9 mm | 0% | (7.2), NA [ZAŁ] |
-| Ugięcie w_fin ≤ l/200 | 0,8 mm | 11,5 mm | 7% | (7.2), NA [ZAŁ] |
-
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: y = −2,30: 2,31; 1,55; y = 0,00: 3,49; 2,31; y = 1,71: 0,29; 0,16
-
-*Koniec płatwi werandy na wieszaku stalowym na boku płatwi B4: wierzch 2,850, spód 2,650 (płatew B4: 2,675…2,915). B8 leży dodatkowo na koronie ściany C — przyjęto jak B7 (zachowawczo).*
-
-**`B9` — Płatew kalenicowa werandy** · 12×20 cm (model), C24 · wspornik 0,43 m | przęsła 2,30 / 2,94 m — stolec SL8 na B1 → stolec SL11 nad drzwiami → wieszak na B5
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| Zginanie σ_m,d ≤ f_m,d | 1,52 MPa | 14,77 MPa | 10% | PN-EN 1995-1-1 (6.11) |
-| Ścinanie τ_d ≤ f_v,d | 0,23 MPa | 2,46 MPa | 9% | (6.13), k_cr = 0,67 |
-| Ugięcie wspornika w_fin ≤ l/150 | 0,0 mm | 2,9 mm | 0% | (7.2), NA [ZAŁ] |
-| Ugięcie w_fin ≤ l/200 | 1,0 mm | 14,7 mm | 7% | (7.2), NA [ZAŁ] |
-
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: y = −2,30: 0,80; 0,48; y = 0,00: 2,17; 1,31; y = 2,94: 0,66; 0,38
-
-**`B1` — Belka czołowa werandy (pod szczytem SZ-WER)** · 14×20 cm (model), C24 · belka ciągła na słupach (przęsła 1,82 | 1,22 | 1,22 | 1,82 m); ciężar szczytu 0,30 kN/m² [ZAŁ]; stolce płatwi werandy nad słupami
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| Zginanie σ_m,d ≤ f_m,d | 0,11 MPa | 11,08 MPa | 1% | PN-EN 1995-1-1 (6.11) |
-| Ścinanie τ_d ≤ f_v,d | 0,03 MPa | 1,85 MPa | 1% | (6.13), k_cr = 0,67 |
-| Ugięcie w_fin ≤ l/300 | 0,0 mm | 6,1 mm | 0% | (7.2), NA [ZAŁ] |
-
-**`B4` — Płatew pośrednia S (oś 4)** · 20×24 cm (model), GL28h · podpory: SL13 (x = 0,00) | SL16 (x = 5,59) | SL19 (x = 8,74); przęsła 5,59 / 3,15 m; wsporniki 0,63 / 0,63 m; siły skupione: kosze (x = 3,33, 5,41), płatwie werandy B7/B8 (x = 3,15, 5,59)
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| Zginanie σ_m,d ≤ f_m,d | 4,38 MPa | 17,92 MPa | 24% | PN-EN 1995-1-1 (6.11) |
-| Ścinanie τ_d ≤ f_v,d | 0,45 MPa | 2,24 MPa | 20% | (6.13), k_cr = 0,67 |
-| Ugięcie wspornika w_fin ≤ l/150 | 0,0 mm | 4,2 mm | 0% | (7.2), NA [ZAŁ] |
-| Ugięcie w_fin ≤ l/200 | 8,9 mm | 28,0 mm | 32% | (7.2), NA [ZAŁ] |
-
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: x = 0,00: 5,42; 2,68; x = 5,59: 9,13; 4,66; x = 8,74: 2,88; 1,38
-
-**`B5` — Płatew kalenicowa (oś 5)** · 12×20 cm (model), C24 · podpory: SL14 (x = 0,00) | SL17 (x = 5,59) | SL20 (x = 8,74); przęsła 5,59 / 3,15 m; wsporniki 0,63 / 0,63 m; siła skupiona w styku kalenic x = 4,37: płatew B9 + 2 kosze (G 0,9 kN, S 0,5 kN)
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| Zginanie σ_m,d ≤ f_m,d | 6,95 MPa | 14,77 MPa | 47% | PN-EN 1995-1-1 (6.11) |
-| Ścinanie τ_d ≤ f_v,d | 0,63 MPa | 2,46 MPa | 26% | (6.13), k_cr = 0,67 |
-| Ugięcie wspornika w_fin ≤ l/150 | 0,0 mm | 4,2 mm | 0% | (7.2), NA [ZAŁ] |
-| Ugięcie w_fin ≤ l/200 | 18,1 mm | 28,0 mm | 65% | (7.2), NA [ZAŁ] |
-
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: x = 0,00: 2,70; 1,36; x = 5,59: 5,79; 2,95; x = 8,74: 1,09; 0,54
-
-**`B6` — Płatew pośrednia N (oś 6)** · 20×24 cm (model), GL28h · podpory: SL15 (x = 0,00) | SL18 (x = 5,59) | SL21 (x = 8,74); przęsła 5,59 / 3,15 m; wsporniki 0,63 / 0,63 m
+**`B4` — Płatew pośrednia S (oś 4)** · 20×24 cm (model), GL28h · podpory: SL1 (x = 0,00) | SL4 (x = 5,59) | SL7 (x = 8,74); przęsła 5,59 / 3,15 m; wsporniki 0,63 / 0,63 m
 
 | Warunek | Efekt | Nośność / limit | η | Podstawa |
 |---|---|---|---|---|
@@ -448,160 +372,53 @@ Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: x = 0,00: 2,70; 1,36
 
 Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: x = 0,00: 5,70; 2,78; x = 5,59: 11,07; 5,34; x = 8,74: 2,61; 1,29
 
-**`SL1` — Słup werandy pod B1, B2** · 14×14 cm (model), C24 · przegubowy, L = 1,92 m (na podstawie stalowej SL22); usztywnienie: zastrzały (poz. ZS-1, brak w modelu) + połączenie z budynkiem [ZAŁ]
+**`B5` — Płatew kalenicowa (oś 5)** · 12×20 cm (model), C24 · podpory: SL2 (x = 0,00) | SL5 (x = 5,59) | SL8 (x = 8,74); przęsła 5,59 / 3,15 m; wsporniki 0,63 / 0,63 m
 
 | Warunek | Efekt | Nośność / limit | η | Podstawa |
 |---|---|---|---|---|
-| Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,02  | 1,00  | 2% | (6.23)/(6.24) |
-| Docisk B1 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,11 MPa | 2,31 MPa | 5% | (6.3), l_ef = l + 2·30 mm |
-| Docisk B2 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,11 MPa | 2,31 MPa | 5% | (6.3), l_ef = l + 2·30 mm |
+| Zginanie σ_m,d ≤ f_m,d | 5,99 MPa | 14,77 MPa | 41% | PN-EN 1995-1-1 (6.11) |
+| Ścinanie τ_d ≤ f_v,d | 0,51 MPa | 2,46 MPa | 21% | (6.13), k_cr = 0,67 |
+| Ugięcie wspornika w_fin ≤ l/150 | 0,0 mm | 4,2 mm | 0% | (7.2), NA [ZAŁ] |
+| Ugięcie w_fin ≤ l/200 | 15,9 mm | 28,0 mm | 57% | (7.2), NA [ZAŁ] |
 
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 1,62; 0,82
+Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: x = 0,00: 2,61; 1,32; x = 5,59: 5,03; 2,53; x = 8,74: 1,21; 0,61
 
-*L_cr = 1,92 m, λ = 48, λ_rel = 0,81, k_c = 0,822; N_Ed = 2,5 kN, M_Ed = 0,11 kNm (wiatr)*
-
-**`SL2` — Słup werandy pod B1** · 14×14 cm (model), C24 · przegubowy, L = 1,92 m (na podstawie stalowej SL23); usztywnienie: zastrzały (poz. ZS-1, brak w modelu) + połączenie z budynkiem [ZAŁ]
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,04  | 1,00  | 4% | (6.23)/(6.24) |
-| Docisk B1 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,21 MPa | 2,31 MPa | 9% | (6.3), l_ef = l + 2·30 mm |
-
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 3,00; 1,55
-
-*L_cr = 1,92 m, λ = 48, λ_rel = 0,81, k_c = 0,822; N_Ed = 5,8 kN, M_Ed = 0,06 kNm (wiatr)*
-
-**`SL3` — Słup werandy pod B1** · 14×14 cm (model), C24 · przegubowy, L = 1,92 m (na podstawie stalowej SL24); usztywnienie: zastrzały (poz. ZS-1, brak w modelu) + połączenie z budynkiem [ZAŁ]
+**`B6` — Płatew pośrednia N (oś 6)** · 20×24 cm (model), GL28h · podpory: SL3 (x = 0,00) | SL6 (x = 5,59) | SL9 (x = 8,74); przęsła 5,59 / 3,15 m; wsporniki 0,63 / 0,63 m
 
 | Warunek | Efekt | Nośność / limit | η | Podstawa |
 |---|---|---|---|---|
-| Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,02  | 1,00  | 2% | (6.23)/(6.24) |
-| Docisk B1 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,07 MPa | 1,73 MPa | 4% | (6.3), l_ef = l + 2·30 mm |
+| Zginanie σ_m,d ≤ f_m,d | 5,40 MPa | 17,92 MPa | 30% | PN-EN 1995-1-1 (6.11) |
+| Ścinanie τ_d ≤ f_v,d | 0,55 MPa | 2,24 MPa | 25% | (6.13), k_cr = 0,67 |
+| Ugięcie wspornika w_fin ≤ l/150 | 0,0 mm | 4,2 mm | 0% | (7.2), NA [ZAŁ] |
+| Ugięcie w_fin ≤ l/200 | 10,5 mm | 28,0 mm | 38% | (7.2), NA [ZAŁ] |
 
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 1,42; 0,48
+Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: x = 0,00: 5,70; 2,78; x = 5,59: 11,07; 5,34; x = 8,74: 2,61; 1,29
 
-*L_cr = 1,92 m, λ = 48, λ_rel = 0,81, k_c = 0,822; N_Ed = 2,0 kN, M_Ed = 0,11 kNm (wiatr)*
-
-**`SL4` — Słup werandy pod B1** · 14×14 cm (model), C24 · przegubowy, L = 1,92 m (na podstawie stalowej SL25); usztywnienie: zastrzały (poz. ZS-1, brak w modelu) + połączenie z budynkiem [ZAŁ]
+**`SL1` — Stolec w szczycie A pod B4** · 14×14 cm (model), C24 · przegubowy, L = 0,38 m (na nadprożu otworu O0-07)
 
 | Warunek | Efekt | Nośność / limit | η | Podstawa |
 |---|---|---|---|---|
 | Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,04  | 1,00  | 4% | (6.23)/(6.24) |
-| Docisk B1 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,21 MPa | 2,31 MPa | 9% | (6.3), l_ef = l + 2·30 mm |
+| Docisk B4 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,38 MPa | 2,80 MPa | 14% | (6.3), l_ef = l + 2·30 mm |
+| Docisk stolca do nadproża O0-07 σ_c,90,d ≤ k_c,90·f_c,90,d | 0,38 MPa | 2,31 MPa | 17% | (6.3), l_ef = l + 2·30 mm |
 
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 3,00; 1,55
+Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 5,73; 2,78
 
-*L_cr = 1,92 m, λ = 48, λ_rel = 0,81, k_c = 0,822; N_Ed = 5,8 kN, M_Ed = 0,06 kNm (wiatr)*
+*L_cr = 0,38 m, λ = 9, λ_rel = 0,16, k_c = 1,000; N_Ed = 10,7 kN*
 
-**`SL5` — Słup werandy pod B1, B3** · 14×14 cm (model), C24 · przegubowy, L = 1,92 m (na podstawie stalowej SL26); usztywnienie: zastrzały (poz. ZS-1, brak w modelu) + połączenie z budynkiem [ZAŁ]
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,02  | 1,00  | 2% | (6.23)/(6.24) |
-| Docisk B1 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,11 MPa | 2,31 MPa | 5% | (6.3), l_ef = l + 2·30 mm |
-| Docisk B3 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,11 MPa | 2,31 MPa | 5% | (6.3), l_ef = l + 2·30 mm |
-
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 1,62; 0,82
-
-*L_cr = 1,92 m, λ = 48, λ_rel = 0,81, k_c = 0,822; N_Ed = 2,5 kN, M_Ed = 0,11 kNm (wiatr)*
-
-**`SL7` — Stolec na belce B1 pod B7** · 14×14 cm (model), C24 · przegubowy, L = 0,40 m (na belce B1)
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,02  | 1,00  | 2% | (6.23)/(6.24) |
-| Docisk B7 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,21 MPa | 2,31 MPa | 9% | (6.3), l_ef = l + 2·30 mm |
-| Docisk stolca do B1 σ_c,90,d ≤ k_c,90·f_c,90,d | 0,18 MPa | 2,31 MPa | 8% | (6.3), l_ef = l + 2·30 mm |
-
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 2,34; 1,55
-
-*L_cr = 0,40 m, λ = 10, λ_rel = 0,17, k_c = 1,000; N_Ed = 5,0 kN*
-
-**`SL8` — Stolec na belce B1 pod B9** · 14×14 cm (model), C24 · przegubowy, L = 0,80 m (na belce B1)
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,01  | 1,00  | 1% | (6.23)/(6.24) |
-| Docisk B9 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,07 MPa | 2,31 MPa | 3% | (6.3), l_ef = l + 2·30 mm |
-| Docisk stolca do B1 σ_c,90,d ≤ k_c,90·f_c,90,d | 0,06 MPa | 2,31 MPa | 3% | (6.3), l_ef = l + 2·30 mm |
-
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 0,87; 0,48
-
-*L_cr = 0,80 m, λ = 20, λ_rel = 0,34, k_c = 0,992; N_Ed = 1,7 kN*
-
-**`SL9` — Stolec na belce B1 pod B8** · 14×14 cm (model), C24 · przegubowy, L = 0,40 m (na belce B1)
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,02  | 1,00  | 2% | (6.23)/(6.24) |
-| Docisk B8 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,21 MPa | 2,31 MPa | 9% | (6.3), l_ef = l + 2·30 mm |
-| Docisk stolca do B1 σ_c,90,d ≤ k_c,90·f_c,90,d | 0,18 MPa | 2,31 MPa | 8% | (6.3), l_ef = l + 2·30 mm |
-
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 2,34; 1,55
-
-*L_cr = 0,40 m, λ = 10, λ_rel = 0,17, k_c = 1,000; N_Ed = 5,0 kN*
-
-**`SL10` — Słupek w ścianie S0-01 pod B7** · 14×14 cm (model), C24 · przegubowy, L = 2,75 m (od płyty PF1 (podwalina))
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,05  | 1,00  | 5% | (6.23)/(6.24) |
-| Docisk B7 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,32 MPa | 2,31 MPa | 14% | (6.3), l_ef = l + 2·30 mm |
-| Docisk słupka do podwaliny σ_c,90,d ≤ k_c,90·f_c,90,d | 0,28 MPa | 2,31 MPa | 12% | (6.3), l_ef = l + 2·30 mm |
-
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 3,72; 2,31
-
-*L_cr = 2,75 m, λ = 68, λ_rel = 1,15, k_c = 0,578; N_Ed = 7,7 kN*
-
-**`SL11` — Stolec w ścianie S0-01 pod B9** · 14×14 cm (model), C24 · przegubowy, L = 0,75 m (na nadprożu otworu O0-02)
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,02  | 1,00  | 2% | (6.23)/(6.24) |
-| Docisk B9 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,19 MPa | 2,31 MPa | 8% | (6.3), l_ef = l + 2·30 mm |
-| Docisk stolca do nadproża O0-02 σ_c,90,d ≤ k_c,90·f_c,90,d | 0,16 MPa | 2,31 MPa | 7% | (6.3), l_ef = l + 2·30 mm |
-
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 2,23; 1,31
-
-*L_cr = 0,75 m, λ = 19, λ_rel = 0,32, k_c = 0,997; N_Ed = 4,5 kN*
-
-**`SL12` — Słupek w ścianie S0-01 pod B8** · 14×14 cm (model), C24 · przegubowy, L = 2,75 m (od płyty PF1 (podwalina))
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,05  | 1,00  | 5% | (6.23)/(6.24) |
-| Docisk B8 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,32 MPa | 2,31 MPa | 14% | (6.3), l_ef = l + 2·30 mm |
-| Docisk słupka do podwaliny σ_c,90,d ≤ k_c,90·f_c,90,d | 0,28 MPa | 2,31 MPa | 12% | (6.3), l_ef = l + 2·30 mm |
-
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 3,72; 2,31
-
-*L_cr = 2,75 m, λ = 68, λ_rel = 1,15, k_c = 0,578; N_Ed = 7,7 kN*
-
-**`SL13` — Stolec w szczycie A pod B4** · 14×14 cm (model), C24 · przegubowy, L = 0,38 m (na nadprożu otworu O0-07)
+**`SL2` — Słupek w szczycie A pod B5** · 14×14 cm (model), C24 · przegubowy, L = 3,15 m (od płyty PF1 (podwalina))
 
 | Warunek | Efekt | Nośność / limit | η | Podstawa |
 |---|---|---|---|---|
 | Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,04  | 1,00  | 4% | (6.23)/(6.24) |
-| Docisk B4 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,37 MPa | 2,80 MPa | 13% | (6.3), l_ef = l + 2·30 mm |
-| Docisk stolca do nadproża O0-07 σ_c,90,d ≤ k_c,90·f_c,90,d | 0,37 MPa | 2,31 MPa | 16% | (6.3), l_ef = l + 2·30 mm |
-
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 5,45; 2,68
-
-*L_cr = 0,38 m, λ = 9, λ_rel = 0,16, k_c = 1,000; N_Ed = 10,3 kN*
-
-**`SL14` — Słupek w szczycie A pod B5** · 14×14 cm (model), C24 · przegubowy, L = 3,15 m (od płyty PF1 (podwalina))
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,05  | 1,00  | 5% | (6.23)/(6.24) |
-| Docisk B5 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,23 MPa | 2,31 MPa | 10% | (6.3), l_ef = l + 2·30 mm |
+| Docisk B5 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,22 MPa | 2,31 MPa | 10% | (6.3), l_ef = l + 2·30 mm |
 | Docisk słupka do podwaliny σ_c,90,d ≤ k_c,90·f_c,90,d | 0,19 MPa | 2,31 MPa | 8% | (6.3), l_ef = l + 2·30 mm |
 
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 2,96; 1,36
+Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 2,87; 1,32
 
-*L_cr = 3,15 m, λ = 78, λ_rel = 1,32, k_c = 0,469; N_Ed = 5,4 kN*
+*L_cr = 3,15 m, λ = 78, λ_rel = 1,32, k_c = 0,469; N_Ed = 5,3 kN*
 
-**`SL15` — Słupek w szczycie A pod B6** · 14×14 cm (model), C24 · przegubowy, L = 2,77 m (od płyty PF1 (podwalina))
+**`SL3` — Słupek w szczycie A pod B6** · 14×14 cm (model), C24 · przegubowy, L = 2,77 m (od płyty PF1 (podwalina))
 
 | Warunek | Efekt | Nośność / limit | η | Podstawa |
 |---|---|---|---|---|
@@ -613,31 +430,31 @@ Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 5,9
 
 *L_cr = 2,77 m, λ = 69, λ_rel = 1,16, k_c = 0,571; N_Ed = 11,0 kN*
 
-**`SL16` — Słupek w ścianie C pod B4** · 14×14 cm (model), C24 · przegubowy, L = 2,77 m (od płyty PF1 (podwalina))
+**`SL4` — Słupek w ścianie C pod B4** · 14×14 cm (model), C24 · przegubowy, L = 2,77 m (od płyty PF1 (podwalina))
 
 | Warunek | Efekt | Nośność / limit | η | Podstawa |
 |---|---|---|---|---|
-| Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,12  | 1,00  | 12% | (6.23)/(6.24) |
-| Docisk B4 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,63 MPa | 2,80 MPa | 23% | (6.3), l_ef = l + 2·30 mm |
-| Docisk słupka do podwaliny σ_c,90,d ≤ k_c,90·f_c,90,d | 0,63 MPa | 2,31 MPa | 27% | (6.3), l_ef = l + 2·30 mm |
+| Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,15  | 1,00  | 15% | (6.23)/(6.24) |
+| Docisk B4 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,75 MPa | 2,80 MPa | 27% | (6.3), l_ef = l + 2·30 mm |
+| Docisk słupka do podwaliny σ_c,90,d ≤ k_c,90·f_c,90,d | 0,75 MPa | 2,31 MPa | 32% | (6.3), l_ef = l + 2·30 mm |
 
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 9,36; 4,66
+Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 11,30; 5,34
 
-*L_cr = 2,77 m, λ = 69, λ_rel = 1,16, k_c = 0,571; N_Ed = 17,7 kN*
+*L_cr = 2,77 m, λ = 69, λ_rel = 1,16, k_c = 0,571; N_Ed = 21,0 kN*
 
-**`SL17` — Słupek w ścianie C pod B5** · 14×14 cm (model), C24 · przegubowy, L = 3,15 m (od płyty PF1 (podwalina))
+**`SL5` — Słupek w ścianie C pod B5** · 14×14 cm (model), C24 · przegubowy, L = 3,15 m (od płyty PF1 (podwalina))
 
 | Warunek | Efekt | Nośność / limit | η | Podstawa |
 |---|---|---|---|---|
-| Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,10  | 1,00  | 10% | (6.23)/(6.24) |
-| Docisk B5 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,47 MPa | 2,31 MPa | 21% | (6.3), l_ef = l + 2·30 mm |
-| Docisk słupka do podwaliny σ_c,90,d ≤ k_c,90·f_c,90,d | 0,41 MPa | 2,31 MPa | 18% | (6.3), l_ef = l + 2·30 mm |
+| Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,08  | 1,00  | 8% | (6.23)/(6.24) |
+| Docisk B5 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,41 MPa | 2,31 MPa | 18% | (6.3), l_ef = l + 2·30 mm |
+| Docisk słupka do podwaliny σ_c,90,d ≤ k_c,90·f_c,90,d | 0,35 MPa | 2,31 MPa | 15% | (6.3), l_ef = l + 2·30 mm |
 
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 6,05; 2,95
+Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 5,29; 2,53
 
-*L_cr = 3,15 m, λ = 78, λ_rel = 1,32, k_c = 0,469; N_Ed = 11,4 kN*
+*L_cr = 3,15 m, λ = 78, λ_rel = 1,32, k_c = 0,469; N_Ed = 9,9 kN*
 
-**`SL18` — Słupek w ścianie C pod B6** · 14×14 cm (model), C24 · przegubowy, L = 2,77 m (od płyty PF1 (podwalina))
+**`SL6` — Słupek w ścianie C pod B6** · 14×14 cm (model), C24 · przegubowy, L = 2,77 m (od płyty PF1 (podwalina))
 
 | Warunek | Efekt | Nośność / limit | η | Podstawa |
 |---|---|---|---|---|
@@ -649,31 +466,31 @@ Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 11,
 
 *L_cr = 2,77 m, λ = 69, λ_rel = 1,16, k_c = 0,571; N_Ed = 21,0 kN*
 
-**`SL19` — Stolec w szczycie D pod B4** · 14×14 cm (model), C24 · przegubowy, L = 0,38 m (na nadprożu otworu O0-03)
+**`SL7` — Stolec w szczycie D pod B4** · 14×14 cm (model), C24 · przegubowy, L = 0,38 m (na nadprożu otworu O0-03)
 
 | Warunek | Efekt | Nośność / limit | η | Podstawa |
 |---|---|---|---|---|
 | Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,02  | 1,00  | 2% | (6.23)/(6.24) |
-| Docisk B4 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,19 MPa | 2,80 MPa | 7% | (6.3), l_ef = l + 2·30 mm |
-| Docisk stolca do nadproża O0-03 σ_c,90,d ≤ k_c,90·f_c,90,d | 0,19 MPa | 2,31 MPa | 8% | (6.3), l_ef = l + 2·30 mm |
+| Docisk B4 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,18 MPa | 2,80 MPa | 6% | (6.3), l_ef = l + 2·30 mm |
+| Docisk stolca do nadproża O0-03 σ_c,90,d ≤ k_c,90·f_c,90,d | 0,18 MPa | 2,31 MPa | 8% | (6.3), l_ef = l + 2·30 mm |
 
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 2,91; 1,38
+Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 2,64; 1,29
 
-*L_cr = 0,38 m, λ = 9, λ_rel = 0,16, k_c = 1,000; N_Ed = 5,4 kN*
+*L_cr = 0,38 m, λ = 9, λ_rel = 0,16, k_c = 1,000; N_Ed = 5,0 kN*
 
-**`SL20` — Słupek w szczycie D pod B5** · 14×14 cm (model), C24 · przegubowy, L = 3,15 m (od płyty PF1 (podwalina))
+**`SL8` — Słupek w szczycie D pod B5** · 14×14 cm (model), C24 · przegubowy, L = 3,15 m (od płyty PF1 (podwalina))
 
 | Warunek | Efekt | Nośność / limit | η | Podstawa |
 |---|---|---|---|---|
 | Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,02  | 1,00  | 2% | (6.23)/(6.24) |
-| Docisk B5 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,08 MPa | 1,73 MPa | 4% | (6.3), l_ef = l + 2·30 mm |
-| Docisk słupka do podwaliny σ_c,90,d ≤ k_c,90·f_c,90,d | 0,06 MPa | 1,73 MPa | 4% | (6.3), l_ef = l + 2·30 mm |
+| Docisk B5 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,08 MPa | 1,73 MPa | 5% | (6.3), l_ef = l + 2·30 mm |
+| Docisk słupka do podwaliny σ_c,90,d ≤ k_c,90·f_c,90,d | 0,07 MPa | 1,73 MPa | 4% | (6.3), l_ef = l + 2·30 mm |
 
-Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 1,35; 0,54
+Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 1,47; 0,61
 
-*L_cr = 3,15 m, λ = 78, λ_rel = 1,32, k_c = 0,469; N_Ed = 1,8 kN*
+*L_cr = 3,15 m, λ = 78, λ_rel = 1,32, k_c = 0,469; N_Ed = 2,0 kN*
 
-**`SL21` — Stolec w szczycie D pod B6** · 14×14 cm (model), C24 · przegubowy, L = 0,38 m (na nadprożu otworu O0-04)
+**`SL9` — Stolec w szczycie D pod B6** · 14×14 cm (model), C24 · przegubowy, L = 0,38 m (na nadprożu otworu O0-04)
 
 | Warunek | Efekt | Nośność / limit | η | Podstawa |
 |---|---|---|---|---|
@@ -685,31 +502,15 @@ Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 2,6
 
 *L_cr = 0,38 m, λ = 9, λ_rel = 0,16, k_c = 1,000; N_Ed = 5,0 kN*
 
-**`N-O0-02` — Nadproże O0-02 w ścianie S0-01 — siła skupiona: stolec SL11 pod B9** · 14×20 cm [ZAŁ], C24 · belka swobodnie podparta L = 1,16 m, siła w odległości 0,57 m od podpory (G 2,2 kN, S 1,3 kN)
+**`N-O0-07` — Nadproże O0-07 w ścianie S0-04 — siła skupiona: stolec SL1 pod B4** · 14×20 cm [ZAŁ], C24 · belka swobodnie podparta L = 1,44 m, siła w odległości 0,61 m od podpory (G 5,7 kN, S 2,8 kN)
 
 | Warunek | Efekt | Nośność / limit | η | Podstawa |
 |---|---|---|---|---|
-| Zginanie σ_m,d ≤ f_m,d | 1,43 MPa | 14,77 MPa | 10% | PN-EN 1995-1-1 (6.11) |
-| Ścinanie τ_d ≤ f_v,d | 0,19 MPa | 2,46 MPa | 8% | (6.13), k_cr = 0,67 |
-| Ugięcie w_fin ≤ l/300 | 0,2 mm | 3,9 mm | 4% | (7.2), NA [ZAŁ] |
+| Zginanie σ_m,d ≤ f_m,d | 4,09 MPa | 14,77 MPa | 28% | PN-EN 1995-1-1 (6.11) |
+| Ścinanie τ_d ≤ f_v,d | 0,50 MPa | 2,46 MPa | 20% | (6.13), k_cr = 0,67 |
+| Ugięcie w_fin ≤ l/300 | 0,8 mm | 4,8 mm | 16% | (7.2), NA [ZAŁ] |
 
-**`N-O0-07` — Nadproże O0-07 w ścianie S0-04 — siła skupiona: stolec SL13 pod B4** · 14×20 cm [ZAŁ], C24 · belka swobodnie podparta L = 1,44 m, siła w odległości 0,61 m od podpory (G 5,5 kN, S 2,7 kN)
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| Zginanie σ_m,d ≤ f_m,d | 3,92 MPa | 14,77 MPa | 27% | PN-EN 1995-1-1 (6.11) |
-| Ścinanie τ_d ≤ f_v,d | 0,48 MPa | 2,46 MPa | 19% | (6.13), k_cr = 0,67 |
-| Ugięcie w_fin ≤ l/300 | 0,7 mm | 4,8 mm | 16% | (7.2), NA [ZAŁ] |
-
-**`N-O0-03` — Nadproże O0-03 w ścianie S0-02 — siła skupiona: stolec SL19 pod B4** · 14×20 cm [ZAŁ], C24 · belka swobodnie podparta L = 1,44 m, siła w odległości 0,99 m od podpory (G 2,9 kN, S 1,4 kN)
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| Zginanie σ_m,d ≤ f_m,d | 1,83 MPa | 14,77 MPa | 12% | PN-EN 1995-1-1 (6.11) |
-| Ścinanie τ_d ≤ f_v,d | 0,30 MPa | 2,46 MPa | 12% | (6.13), k_cr = 0,67 |
-| Ugięcie w_fin ≤ l/300 | 0,3 mm | 4,8 mm | 7% | (7.2), NA [ZAŁ] |
-
-**`N-O0-04` — Nadproże O0-04 w ścianie S0-02 — siła skupiona: stolec SL21 pod B6** · 14×20 cm [ZAŁ], C24 · belka swobodnie podparta L = 1,44 m, siła w odległości 0,45 m od podpory (G 2,6 kN, S 1,3 kN)
+**`N-O0-03` — Nadproże O0-03 w ścianie S0-02 — siła skupiona: stolec SL7 pod B4** · 14×20 cm [ZAŁ], C24 · belka swobodnie podparta L = 1,44 m, siła w odległości 0,99 m od podpory (G 2,6 kN, S 1,3 kN)
 
 | Warunek | Efekt | Nośność / limit | η | Podstawa |
 |---|---|---|---|---|
@@ -717,13 +518,13 @@ Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 2,6
 | Ścinanie τ_d ≤ f_v,d | 0,28 MPa | 2,46 MPa | 11% | (6.13), k_cr = 0,67 |
 | Ugięcie w_fin ≤ l/300 | 0,3 mm | 4,8 mm | 7% | (7.2), NA [ZAŁ] |
 
-**`N-O0-01` — Nadproże O0-01 w ścianie S0-01 — siła skupiona: krokiew koszowa W** · 14×20 cm [ZAŁ], C24 · belka swobodnie podparta L = 1,44 m, siła w odległości 0,36 m od podpory (G 1,5 kN, S 1,2 kN)
+**`N-O0-04` — Nadproże O0-04 w ścianie S0-02 — siła skupiona: stolec SL9 pod B6** · 14×20 cm [ZAŁ], C24 · belka swobodnie podparta L = 1,44 m, siła w odległości 0,45 m od podpory (G 2,6 kN, S 1,3 kN)
 
 | Warunek | Efekt | Nośność / limit | η | Podstawa |
 |---|---|---|---|---|
-| Zginanie σ_m,d ≤ f_m,d | 1,06 MPa | 14,77 MPa | 7% | PN-EN 1995-1-1 (6.11) |
-| Ścinanie τ_d ≤ f_v,d | 0,22 MPa | 2,46 MPa | 9% | (6.13), k_cr = 0,67 |
-| Ugięcie w_fin ≤ l/300 | 0,2 mm | 4,8 mm | 4% | (7.2), NA [ZAŁ] |
+| Zginanie σ_m,d ≤ f_m,d | 1,69 MPa | 14,77 MPa | 11% | PN-EN 1995-1-1 (6.11) |
+| Ścinanie τ_d ≤ f_v,d | 0,28 MPa | 2,46 MPa | 11% | (6.13), k_cr = 0,67 |
+| Ugięcie w_fin ≤ l/300 | 0,3 mm | 4,8 mm | 7% | (7.2), NA [ZAŁ] |
 
 **`N-O0-06` — Nadproże O0-06 w ścianie okapowej S0-03 — krokwie przez murłatę** · 14×20 cm [ZAŁ], C24 · L = 1,44 m, q z reakcji krokwi
 
@@ -750,13 +551,13 @@ Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 2,6
 
 *L_cr = 2,45 m, λ = 61, λ_rel = 1,03, k_c = 0,669; N_Ed = 2,9 kN, M_Ed = 0,39 kNm (wiatr)*
 
-**`TS-y` — Tarcze ścian — wiatr na ścianę podłużną (N/S, z werandą) → szczyty S0-02, S0-04 + ściana C** · OSB/3 15 mm jednostronnie, gwoździe 2,8×60 co 75 mm [ZAŁ], OSB/3 + C24 · 9.2.4.2 metoda A: F_f,Rd = 0,465 kN (tryb (d), k_mod = 0,90), ×1,2 na obwodzie → 7,44 kN/m; Σ b_i·c_i = 11,42 m; S0-02: h 2,37, pasma 0,89 / 1,61 / 0,89; S0-04: h 2,37, pasma 3,64 / 1,05; S0-05: h 2,45, pasma 1,95 / 0,29 / 1,95 (pominięte < h/4: 0,29)
+**`TS-y` — Tarcze ścian — wiatr na ścianę podłużną (N/S) → szczyty S0-02, S0-04 + ściana C** · OSB/3 15 mm jednostronnie, gwoździe 2,8×60 co 75 mm [ZAŁ], OSB/3 + C24 · 9.2.4.2 metoda A: F_f,Rd = 0,465 kN (tryb (d), k_mod = 0,90), ×1,2 na obwodzie → 7,44 kN/m; Σ b_i·c_i = 11,42 m; S0-02: h 2,37, pasma 0,89 / 1,61 / 0,89; S0-04: h 2,37, pasma 3,64 / 1,05; S0-05: h 2,45, pasma 1,95 / 0,29 / 1,95 (pominięte < h/4: 0,29)
 
 | Warunek | Efekt | Nośność / limit | η | Podstawa |
 |---|---|---|---|---|
-| Nośność tarczowa F_v,Ed ≤ F_v,Rd | 31,5 kN | 85,0 kN | 37% | PN-EN 1995-1-1 9.2.4.2 (9.21)–(9.23) |
+| Nośność tarczowa F_v,Ed ≤ F_v,Rd | 26,0 kN | 85,0 kN | 31% | PN-EN 1995-1-1 9.2.4.2 (9.21)–(9.23) |
 
-*Wiatr: A = 35,0 m², q_p = 0,544 kN/m², c_pe,D − c_pe,E = 1,1 [UPR], γ_Q = 1,5. Siła w kotwie narożnej (hold-down) pasma o pełnej szerokości: T_d ≈ F_v,Ed·h/Σb_i·c_i = 6,7 kN; kotwy podwaliny na ścinanie i kotwy narożne — w PT.*
+*Wiatr: A = 29,0 m², q_p = 0,544 kN/m², c_pe,D − c_pe,E = 1,1 [UPR], γ_Q = 1,5. Siła w kotwie narożnej (hold-down) pasma o pełnej szerokości: T_d ≈ F_v,Ed·h/Σb_i·c_i = 5,6 kN; kotwy podwaliny na ścinanie i kotwy narożne — w PT.*
 
 **`TS-x` — Tarcze ścian — wiatr na szczyt (E/W) → ściany S0-01, S0-03** · OSB/3 15 mm jednostronnie, gwoździe 2,8×60 co 75 mm [ZAŁ], OSB/3 + C24 · 9.2.4.2 metoda A: F_f,Rd = 0,465 kN (tryb (d), k_mod = 0,90), ×1,2 na obwodzie → 7,44 kN/m; Σ b_i·c_i = 12,90 m; S0-01: h 2,45, pasma 1,47 / 1,10 / 3,85; S0-03: h 2,45, pasma 3,84 / 1,98 / 0,97
 
@@ -766,78 +567,233 @@ Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podporę: 2,6
 
 *Wiatr: A = 20,4 m², q_p = 0,544 kN/m², c_pe,D − c_pe,E = 1,1 [UPR], γ_Q = 1,5. Siła w kotwie narożnej (hold-down) pasma o pełnej szerokości: T_d ≈ F_v,Ed·h/Σb_i·c_i = 3,5 kN; kotwy podwaliny na ścinanie i kotwy narożne — w PT.*
 
-**`PM-1` — Kontrlegar pomostu werandy 5×10 na sztorc co 0,48 m** · 5×10 cm, C24 · wspornik 0,07 | przęsło 1,22 (legar przedni → tylny) | wspornik 0,79 m do szczeliny przy ścianie; g = 0,21 kN/m² [ZAŁ], q = 2,0 kN/m² [ZAŁ — kat. A]; kl. użytk. 2 (pod dachem)
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| Zginanie σ_m,d ≤ f_m,d | 5,76 MPa | 14,77 MPa | 39% | PN-EN 1995-1-1 (6.11) |
-| Ścinanie τ_d ≤ f_v,d | 0,60 MPa | 2,46 MPa | 24% | (6.13), k_cr = 0,67 |
-| Ugięcie wspornika w_fin ≤ l/150 | 2,6 mm | 5,2 mm | 50% | (7.2), NA [ZAŁ] |
-| Ugięcie w_fin ≤ l/300 | 0,2 mm | 4,1 mm | 4% | (7.2), NA [ZAŁ] |
-
-Reakcje / siły przekazywane (charakterystyczne G; Q) [kN]: legar przedni [kN/m]: 0,09; 0,86; legar tylny [kN/m]: 0,34; 3,29
-
-*Wspornik od strony ściany: kontrlegar bez podpory przy budynku (szczelina 2 cm) — przy większym wysięgu dodać legar przyścienny na trzecim rzędzie stóp lub wspornikach z płyty [UPR].*
-
-**`PM-2` — Legar tylny pomostu 2×5×12 na trzonach stóp FP** · 2×5×12 = 10×12 cm [model: opis T1], C24 · belka ciągła, przęsła 1,82 / 1,22 / 1,22 / 1,82 m; q_G = 0,34 kN/m, q_Q = 3,29 kN/m (reakcje PM-1)
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| Zginanie σ_m,d ≤ f_m,d | 7,10 MPa | 14,77 MPa | 48% | PN-EN 1995-1-1 (6.11) |
-| Ścinanie τ_d ≤ f_v,d | 1,09 MPa | 2,46 MPa | 44% | (6.13), k_cr = 0,67 |
-| Ugięcie w_fin ≤ l/300 | 2,4 mm | 6,1 mm | 39% | (7.2), NA [ZAŁ] |
-
-Reakcje / siły przekazywane (charakterystyczne G; Q) [kN]: x = 1,33: 0,32; 2,66; x = 3,15: 0,76; 6,35; x = 4,37: 0,29; 2,46; x = 5,59: 0,76; 6,35; x = 7,41: 0,32; 2,66
-
-**`PM-3` — Legar przedni pomostu 2×5×12 na wspornikach podstaw słupów** · 2×5×12 = 10×12 cm [model: opis T1], C24 · belka ciągła, przęsła 1,82 / 1,22 / 1,22 / 1,82 m; q_G = 0,09 kN/m, q_Q = 0,86 kN/m (reakcje PM-1)
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| Zginanie σ_m,d ≤ f_m,d | 1,91 MPa | 14,77 MPa | 13% | PN-EN 1995-1-1 (6.11) |
-| Ścinanie τ_d ≤ f_v,d | 0,29 MPa | 2,46 MPa | 12% | (6.13), k_cr = 0,67 |
-| Ugięcie w_fin ≤ l/300 | 0,6 mm | 6,1 mm | 11% | (7.2), NA [ZAŁ] |
-
-Reakcje / siły przekazywane (charakterystyczne G; Q) [kN]: x = 1,33: 0,11; 0,69; x = 3,15: 0,27; 1,65; x = 4,37: 0,10; 0,64; x = 5,59: 0,27; 1,65; x = 7,41: 0,11; 0,69
-
-**`ZS-1` — Zastrzały werandy w płaszczyźnie B1 + słup pod zastrzałem** · 10×10 cm [ZAŁ — brak w modelu], C24 · zastrzały w przęsłach skrajnych (1,33–3,15 i 5,59–7,41), ramiona 0,53 / 0,60 m (wizualizacja), L = 0,80 m; słup przegubowy na podstawie, h = 1,92 m; H_k = 3,64 kN (wiatr wzdłuż x: A_dach = 3,08 m², c_f 1,3; słupy 1,34 m², c_f 2,0 [UPR]) + imperfekcja φ = 0,005 → 0,11 kN; 2 zastrzały czynne (tylko ściskanie)
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| Zastrzał: ściskanie z wyboczeniem N_d/(k_c·A) ≤ f_c,0,d | 1,41 MPa | 14,54 MPa | 10% | (6.23), λ = 28, k_c = 0,959 |
-| Wrąb zastrzału w słupie σ_c,α,d ≤ f_c,α,d (α = 49°) | 1,01 MPa | 4,06 MPa | 25% | (6.16) [UPR: powierzchnia czoła zastrzału] |
-| Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,53  | 1,00  | 53% | (6.23)/(6.24) |
-
-*L_cr = 1,92 m, λ = 48, λ_rel = 0,81, k_c = 0,822; N_Ed = 4,6 kN, M_Ed = 3,88 kNm (wiatr)*
-
-*Słup SL4: moment w węźle zastrzału M_k = V_k·(h − a_v) = 2,53 kNm (V_k = 1,82 kN); siła w zastrzale N_k = 8,81 kN. Kierunek y: weranda połączona z budynkiem murłatami B2/B3 i płatwiami — zastrzały boczne przy SL1/SL5 konstrukcyjnie.*
-
-**`ST-1` — Podstawa stalowa słupa werandy (SL23 pod SL2)** · RK 100×100×5 [model], S235 · wspornik utwierdzony w trzonie, h = 0,43 m; N_Ed = 8,5 kN, M_Ed = 1,46 kNm (siła z zastrzałów V_k·h + reakcja legara przedniego na mimośrodzie 10 cm [ZAŁ])
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| σ = N/A + M/W_el ≤ f_y/γ_M0 | 30 MPa | 235 MPa | 13% | PN-EN 1993-1-1 (6.1) [UPR: przekrój ostrokątny] |
-
-**`FS` — Stopy pod słupami werandy 50×50 (miarodajna FS2 pod SL2)** · 50×50×25 + trzon 30×30 [model], C25/30 · V_d = 15,6 kN (dach + pomost + ciężar własny stopy, trzonu i gruntu); q_Rd = 150 kPa [ZAŁ — brak badań]
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| Docisk do podłoża σ_d ≤ q_Rd | 62 kPa | 150 kPa | 42% | PN-EN 1997-1 [ZAŁ q_Rd] |
-| Odrywanie stopy FS4 (z trzonem i gruntem): 1,5·W↑ ≤ 0,9·G | 4,7 kN | 7,7 kN | 61% | PN-EN 1990 (UPL), c_p,net −1,55 / −2,06 |
-| Odrywanie FS4 przy wyporze (ZWG w poziomie terenu [ZAŁ]) | 4,7 kN | 5,7 kN | 83% | PN-EN 1990 (UPL) |
-
-*Połączenie słup ↔ podstawa (łańcuch K-B5): T_d = 1,5·W↑ − 0,9·G_dachu do 2,0 kN (§4.2).*
-
-**`FP` — Stopy pod legarem pomostu 40×40 (miarodajna FP4)** · 40×40×20 + trzon 25×25 [model], C25/30 · V_d = 15,3 kN (pomost g + q = 2,0 kN/m², ciężar własny); q_Rd = 150 kPa [ZAŁ]
-
-| Warunek | Efekt | Nośność / limit | η | Podstawa |
-|---|---|---|---|---|
-| Docisk do podłoża σ_d ≤ q_Rd | 95 kPa | 150 kPa | 64% | PN-EN 1997-1 [ZAŁ q_Rd] |
-
-**`XPS` — Płyta PF1 na XPS 300 — docisk (miarodajne: SL18)** · płyta 20 cm na XPS 2×10 cm [model], XPS 300 · rozkład 45° przez płytę [UPR], przy krawędzi ograniczony; płyta + podłoga 6,18 kN/m², q = 2,0 kN/m² [ZAŁ]; słupek SL18 w S0-05: N_k = 11,3 + 5,3 kN, pole 0,54×0,54 m
+**`XPS` — Płyta PF1 na XPS 300 — docisk (miarodajne: SL4)** · płyta 20 cm na XPS 2×10 cm [model], XPS 300 · rozkład 45° przez płytę [UPR], przy krawędzi ograniczony; płyta + podłoga 6,18 kN/m², q = 2,0 kN/m² [ZAŁ]; słupek SL4 w S0-05: N_k = 11,3 + 5,3 kN, pole 0,54×0,54 m
 
 | Warunek | Efekt | Nośność / limit | η | Podstawa |
 |---|---|---|---|---|
 | Docisk do XPS σ_d ≤ f_cd | 93 kPa | 130 kPa | 71% | f_cd = 130 kPa [ZAŁ: XPS 300, pełzanie 2 % / 50 lat] |
+
+**`KR-T` — Krokiew zadaszenia tarasu 8×16 (pas krawędziowy)** · 8×16 cm co 0,64 m [model: DSP3], C24 · na B7 i B1: przęsło 2,73 m, wsporniki 0,39 (okap) / 0,18 m (rzut, α = 5°); g = 0,324 kN/m², s = 0,56…0,76 kN/m² (μ₁ przy okapie → μ₂ = 1,08 przy krawędzi tylnej [UPR]); wiatr c_p,net = +2,1 / −2,5 (strefy B/C, φ = 1) na całej długości [ZAŁ — zachowawczo]
+
+| Warunek | Efekt | Nośność / limit | η | Podstawa |
+|---|---|---|---|---|
+| Zginanie σ_m,d ≤ f_m,d | 4,30 MPa | 16,62 MPa | 26% | PN-EN 1995-1-1 (6.11) |
+| Ścinanie τ_d ≤ f_v,d | 0,40 MPa | 2,77 MPa | 14% | (6.13), k_cr = 0,67 |
+| Ugięcie wspornika w_fin ≤ l/150 | 0,0 mm | 2,6 mm | 0% | (7.2), NA [ZAŁ] |
+| Ugięcie w_fin ≤ l/200 | 3,0 mm | 13,7 mm | 22% | (7.2), NA [ZAŁ] |
+| Zwichrowanie przy ssaniu σ_m,d ≤ k_crit·f_m,d | 2,85 MPa | 16,62 MPa | 17% | (6.33), λ_rel,m = 0,54, k_crit = 1,00 |
+
+Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: B1: 0,37; 0,71; B7: 0,32; 0,68
+
+*Łącznik krokiew ↔ belka na ssanie: T_d = 1,5·W↑ − 1,0·G = 1,95 kN (B1) / 1,67 kN (B7) na krokiew w pasie krawędziowym — łączniki krokwiowe na każdej krokwi (K-B5). Krokwie podwójne nad słupami — poz. ZS-2.*
+
+**`B1` — Belka czołowa zadaszenia (przód)** · 14×20 cm (model), C24 · belka ciągła na słupach SL11, SL12, SL13, SL14; przęsła 3,07 / 3,00 / 3,07 m; wsporniki 0,43 / 0,43 m; q z krokwi: G 0,59, S 1,13, W↓ 0,62, W↑ −2,16 kN/m (c_f = +0,4 / −1,4)
+
+| Warunek | Efekt | Nośność / limit | η | Podstawa |
+|---|---|---|---|---|
+| Zginanie σ_m,d ≤ f_m,d | 2,96 MPa | 16,62 MPa | 18% | PN-EN 1995-1-1 (6.11) |
+| Ścinanie τ_d ≤ f_v,d | 0,44 MPa | 2,77 MPa | 16% | (6.13), k_cr = 0,67 |
+| Ugięcie wspornika w_fin ≤ l/150 | 0,0 mm | 2,9 mm | 0% | (7.2), NA [ZAŁ] |
+| Ugięcie w_fin ≤ l/200 | 1,6 mm | 15,4 mm | 10% | (7.2), NA [ZAŁ] |
+
+Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: SL11 (x = −0,20): 1,20; 1,92; SL12 (x = 2,87): 2,33; 3,72; SL13 (x = 5,87): 2,33; 3,72; SL14 (x = 8,95): 1,20; 1,92
+
+*Ssanie na słupy W↑_k: SL11 3,67 kN, SL12 7,12 kN, SL13 7,12 kN, SL14 3,67 kN. Krawędź górna stężona krokwiami co 0,64 m (zwichrowanie przy ssaniu — dolna krawędź nad podporami, h/b = 1,43 — pomijalne).*
+
+**`B7` — Belka tylna zadaszenia** · 14×20 cm (model), C24 · belka ciągła na słupach SL15, SL16, SL17, SL18; przęsła 3,07 / 3,00 / 3,07 m; wsporniki 0,43 / 0,43 m; q z krokwi: G 0,50, S 1,09, W↓ 0,56, W↑ −1,96 kN/m (c_f = +0,4 / −1,4)
+
+| Warunek | Efekt | Nośność / limit | η | Podstawa |
+|---|---|---|---|---|
+| Zginanie σ_m,d ≤ f_m,d | 2,77 MPa | 16,62 MPa | 17% | PN-EN 1995-1-1 (6.11) |
+| Ścinanie τ_d ≤ f_v,d | 0,41 MPa | 2,77 MPa | 15% | (6.13), k_cr = 0,67 |
+| Ugięcie wspornika w_fin ≤ l/150 | 0,0 mm | 2,9 mm | 0% | (7.2), NA [ZAŁ] |
+| Ugięcie w_fin ≤ l/200 | 1,4 mm | 15,4 mm | 9% | (7.2), NA [ZAŁ] |
+
+Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: SL15 (x = −0,20): 1,06; 1,85; SL16 (x = 2,87): 2,05; 3,59; SL17 (x = 5,87): 2,05; 3,59; SL18 (x = 8,95): 1,06; 1,85
+
+*Ssanie na słupy W↑_k: SL15 3,34 kN, SL16 6,47 kN, SL17 6,47 kN, SL18 3,34 kN. Krawędź górna stężona krokwiami co 0,64 m (zwichrowanie przy ssaniu — dolna krawędź nad podporami, h/b = 1,43 — pomijalne).*
+
+**`PM-1` — Kontrlegar pomostu 5×10 na sztorc co 0,48 m** · 5×10 cm, C24 · na 3 legarach: wspornik 0,07 (przód) | przęsła 1,36 / 1,37 | wspornik 0,78 m do szczeliny przy elewacji; g = 0,21 kN/m² [ZAŁ], q = 2,0 kN/m² [ZAŁ — kat. A]; kl. użytk. 2 (pod dachem)
+
+| Warunek | Efekt | Nośność / limit | η | Podstawa |
+|---|---|---|---|---|
+| Zginanie σ_m,d ≤ f_m,d | 5,67 MPa | 14,77 MPa | 38% | PN-EN 1995-1-1 (6.11) |
+| Ścinanie τ_d ≤ f_v,d | 0,55 MPa | 2,46 MPa | 22% | (6.13), k_cr = 0,67 |
+| Ugięcie wspornika w_fin ≤ l/150 | 3,0 mm | 5,2 mm | 57% | (7.2), NA [ZAŁ] |
+| Ugięcie w_fin ≤ l/300 | 0,8 mm | 4,6 mm | 18% | (7.2), NA [ZAŁ] |
+
+Reakcje / siły przekazywane (charakterystyczne G; Q) [kN]: legar y = −3,80 [kN/m]: 0,13; 1,28; legar y = −2,44 [kN/m]: 0,28; 2,74; legar y = −1,07 [kN/m]: 0,33; 3,14
+
+*Wspornik 0,78 m od strony elewacji bez podpory przy budynku (szczelina, obiekt odrębny) — przy odczuwalnych drganiach legar dodatkowy na stopach przy elewacji, poza fundamentem domu.*
+
+**`PM-2` — Legar pośredni pomostu 2×5×12 na stopach FP (y = −2,44)** · 2×5×12 = 10×12 cm [model: opis T1], C24 · belka ciągła, przęsła 1,54 / 1,54 / 1,50 / 1,50 / 1,54 / 1,54 m, wsporniki 0,07 / 0,07 m; q_G = 0,28 kN/m, q_Q = 2,74 kN/m (reakcje PM-1)
+
+| Warunek | Efekt | Nośność / limit | η | Podstawa |
+|---|---|---|---|---|
+| Zginanie σ_m,d ≤ f_m,d | 4,68 MPa | 14,77 MPa | 32% | PN-EN 1995-1-1 (6.11) |
+| Ścinanie τ_d ≤ f_v,d | 0,78 MPa | 2,46 MPa | 32% | (6.13), k_cr = 0,67 |
+| Ugięcie w_fin ≤ l/300 | 0,9 mm | 5,1 mm | 18% | (7.2), NA [ZAŁ] |
+
+Reakcje / siły przekazywane (charakterystyczne G; Q) [kN]: x = −0,20: 0,23; 1,85; x = 1,33: 0,58; 4,78; x = 2,87: 0,49; 4,00; x = 4,37: 0,51; 4,16; x = 5,87: 0,49; 4,00; x = 7,41: 0,58; 4,78; x = 8,95: 0,23; 1,85
+
+**`PM-3` — Legar pomostu 2×5×12 w rzędzie słupów (stopy FP i wsporniki podstaw) (y = −1,07)** · 2×5×12 = 10×12 cm [model: opis T1], C24 · belka ciągła, przęsła 1,54 / 1,54 / 1,50 / 1,50 / 1,54 / 1,54 m, wsporniki 0,07 / 0,07 m; q_G = 0,33 kN/m, q_Q = 3,14 kN/m (reakcje PM-1)
+
+| Warunek | Efekt | Nośność / limit | η | Podstawa |
+|---|---|---|---|---|
+| Zginanie σ_m,d ≤ f_m,d | 5,37 MPa | 14,77 MPa | 36% | PN-EN 1995-1-1 (6.11) |
+| Ścinanie τ_d ≤ f_v,d | 0,89 MPa | 2,46 MPa | 36% | (6.13), k_cr = 0,67 |
+| Ugięcie w_fin ≤ l/300 | 1,0 mm | 5,1 mm | 20% | (7.2), NA [ZAŁ] |
+
+Reakcje / siły przekazywane (charakterystyczne G; Q) [kN]: x = −0,20: 0,25; 2,13; x = 1,33: 0,66; 5,48; x = 2,87: 0,55; 4,59; x = 4,37: 0,57; 4,78; x = 5,87: 0,55; 4,59; x = 7,41: 0,66; 5,48; x = 8,95: 0,25; 2,13
+
+**`ZS-1` — Zastrzały ram podłużnych (płaszczyzny B1, B7)** · 10×10 cm [ZAŁ — brak w modelu], C24 · przy każdym słupie w stronę sąsiednich przęseł (wizualizacja), ramiona 0,58 / 0,62 m, L = 0,85 m; słupy przegubowe na podstawach; H_k = 5,37 kN (wiatr wzdłuż okapu: czoło boczne dachu 0,82 m² × 1,30, belka B2 0,55 m² × 2,00, słupy 2,50 m² × 2,00, tarcie: pokrycie i spód z krokwiami 67,37 m² × 0,04) + imperfekcja φ = 0,005 → 0,27 kN; H/2 na rząd (tarcza deskowania [ZAŁ]), 3 zastrzały ściskane w rzędzie → V_k = 0,90 kN na słup
+
+| Warunek | Efekt | Nośność / limit | η | Podstawa |
+|---|---|---|---|---|
+| Zastrzał: ściskanie z wyboczeniem N_d/(k_c·A) ≤ f_c,0,d | 0,81 MPa | 14,54 MPa | 6% | (6.23), λ = 29, k_c = 0,951 |
+| Wrąb zastrzału w słupie σ_c,α,d ≤ f_c,α,d (α = 47°) | 0,56 MPa | 4,21 MPa | 13% | (6.16) [UPR: powierzchnia czoła zastrzału] |
+
+*Miarodajny słup SL15: siła w zastrzale N_k = 4,97 kN, składowa pozioma w węźle F_h = 3,63 kN, moment w słupie w węźle zastrzału M_k = 1,58 kNm (słupy — poz. SL11…SL18).*
+
+**`ZS-2` — Zastrzały ram poprzecznych + belki B2/B8/B9/B3** · 10×10 cm [ZAŁ — brak w modelu], C24 · przy każdym słupie w stronę drugiego rzędu: do belek poprzecznych B2/B8/B9/B3 w każdej ramie; H_k = 9,68 kN (wiatr prostopadle do okapu: czoło dachu przy okapie z rynną 2,55 m² × 1,30, belka B1 2,00 m² × 2,00, słupy 2,50 m² × 2,00, tarcie: pokrycie i spód 67,37 m² × 0,02, składowa pozioma ssania c_f = −1,4 (α = 5°) 2,94 m² × 1,40) + imperfekcja 0,27 kN; 4 ram, w każdej 1 zastrzał ściskany → V_k = 2,42 kN
+
+| Warunek | Efekt | Nośność / limit | η | Podstawa |
+|---|---|---|---|---|
+| Zastrzał: ściskanie z wyboczeniem N_d/(k_c·A) ≤ f_c,0,d | 1,95 MPa | 14,54 MPa | 13% | (6.23), λ = 29, k_c = 0,951 |
+| Wrąb zastrzału w słupie σ_c,α,d ≤ f_c,α,d (α = 47°) | 1,35 MPa | 4,21 MPa | 32% | (6.16) [UPR: powierzchnia czoła zastrzału] |
+| Belka B2: siły z zastrzału N/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,46  | 1,00  | 46% | (6.23), k_c = 0,582 |
+
+*Miarodajny słup SL11 (belka B2): ramiona zastrzału 0,58 / 0,62 m, N_k = 12,12 kN, F_h = 8,85 kN, M_k w słupie = 3,73 kNm. Wiatr od południa: czynne zastrzały słupów tylnych, od północy — przednich. Węzły zastrzałów z łącznikami na rozciąganie (zmiana kierunku wiatru).*
+
+**`SL11` — Słup tarasu (przedni) pod B1, B2** · 14×14 cm (model), C24 · przegubowy, L = 2,12 m (na podstawie stalowej SL19); zastrzały (poz. ZS-1, ZS-2 — brak w modelu [ZAŁ]); M_k w węźle zastrzału 1,38 (rama podłużna) / 3,73 kNm (poprzeczna) + imperfekcja
+
+| Warunek | Efekt | Nośność / limit | η | Podstawa |
+|---|---|---|---|---|
+| Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,76  | 1,00  | 76% | (6.23)/(6.24) |
+| Ssanie: rozciąganie + zginanie σ_t,d/f_t,0,d + σ_m,d/f_m,d ≤ 1 | 0,77  | 1,00  | 77% | (6.17) [UPR: ssanie i moment jednocześnie] |
+| Docisk B1 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,16 MPa | 2,31 MPa | 7% | (6.3), l_ef = l + 2·30 mm |
+| Docisk B2 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,16 MPa | 2,31 MPa | 7% | (6.3), l_ef = l + 2·30 mm |
+
+Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podstawę: 1,37; 1,92; W↓; W↑: 1,05; −3,67
+
+*L_cr = 2,12 m, λ = 52, λ_rel = 0,89, k_c = 0,769; N_Ed = 3,0 kN, M_Ed = 5,70 kNm (wiatr)*
+
+**`SL12` — Słup tarasu (przedni) pod B1, B8** · 14×14 cm (model), C24 · przegubowy, L = 2,12 m (na podstawie stalowej SL20); zastrzały (poz. ZS-1, ZS-2 — brak w modelu [ZAŁ]); M_k w węźle zastrzału 1,38 (rama podłużna) / 3,73 kNm (poprzeczna) + imperfekcja
+
+| Warunek | Efekt | Nośność / limit | η | Podstawa |
+|---|---|---|---|---|
+| Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,78  | 1,00  | 78% | (6.23)/(6.24) |
+| Ssanie: rozciąganie + zginanie σ_t,d/f_t,0,d + σ_m,d/f_m,d ≤ 1 | 0,79  | 1,00  | 79% | (6.17) [UPR: ssanie i moment jednocześnie] |
+| Docisk B1 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,30 MPa | 2,31 MPa | 13% | (6.3), l_ef = l + 2·30 mm |
+| Docisk B8 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,30 MPa | 2,31 MPa | 13% | (6.3), l_ef = l + 2·30 mm |
+
+Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podstawę: 2,50; 3,72; W↓; W↑: 2,03; −7,12
+
+*L_cr = 2,12 m, λ = 52, λ_rel = 0,89, k_c = 0,769; N_Ed = 5,7 kN, M_Ed = 5,70 kNm (wiatr)*
+
+**`SL13` — Słup tarasu (przedni) pod B1, B9** · 14×14 cm (model), C24 · przegubowy, L = 2,12 m (na podstawie stalowej SL21); zastrzały (poz. ZS-1, ZS-2 — brak w modelu [ZAŁ]); M_k w węźle zastrzału 1,38 (rama podłużna) / 3,73 kNm (poprzeczna) + imperfekcja
+
+| Warunek | Efekt | Nośność / limit | η | Podstawa |
+|---|---|---|---|---|
+| Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,78  | 1,00  | 78% | (6.23)/(6.24) |
+| Ssanie: rozciąganie + zginanie σ_t,d/f_t,0,d + σ_m,d/f_m,d ≤ 1 | 0,79  | 1,00  | 79% | (6.17) [UPR: ssanie i moment jednocześnie] |
+| Docisk B1 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,30 MPa | 2,31 MPa | 13% | (6.3), l_ef = l + 2·30 mm |
+| Docisk B9 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,30 MPa | 2,31 MPa | 13% | (6.3), l_ef = l + 2·30 mm |
+
+Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podstawę: 2,50; 3,72; W↓; W↑: 2,03; −7,12
+
+*L_cr = 2,12 m, λ = 52, λ_rel = 0,89, k_c = 0,769; N_Ed = 5,7 kN, M_Ed = 5,70 kNm (wiatr)*
+
+**`SL14` — Słup tarasu (przedni) pod B1, B3** · 14×14 cm (model), C24 · przegubowy, L = 2,12 m (na podstawie stalowej SL22); zastrzały (poz. ZS-1, ZS-2 — brak w modelu [ZAŁ]); M_k w węźle zastrzału 1,38 (rama podłużna) / 3,73 kNm (poprzeczna) + imperfekcja
+
+| Warunek | Efekt | Nośność / limit | η | Podstawa |
+|---|---|---|---|---|
+| Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,76  | 1,00  | 76% | (6.23)/(6.24) |
+| Ssanie: rozciąganie + zginanie σ_t,d/f_t,0,d + σ_m,d/f_m,d ≤ 1 | 0,77  | 1,00  | 77% | (6.17) [UPR: ssanie i moment jednocześnie] |
+| Docisk B1 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,16 MPa | 2,31 MPa | 7% | (6.3), l_ef = l + 2·30 mm |
+| Docisk B3 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,16 MPa | 2,31 MPa | 7% | (6.3), l_ef = l + 2·30 mm |
+
+Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podstawę: 1,37; 1,92; W↓; W↑: 1,05; −3,67
+
+*L_cr = 2,12 m, λ = 52, λ_rel = 0,89, k_c = 0,769; N_Ed = 3,0 kN, M_Ed = 5,70 kNm (wiatr)*
+
+**`SL15` — Słup tarasu (tylny) pod B7** · 14×14 cm (model), C24 · przegubowy, L = 2,35 m (na podstawie stalowej SL23); zastrzały (poz. ZS-1, ZS-2 — brak w modelu [ZAŁ]); M_k w węźle zastrzału 1,58 (rama podłużna) / 3,73 kNm (poprzeczna) + imperfekcja
+
+| Warunek | Efekt | Nośność / limit | η | Podstawa |
+|---|---|---|---|---|
+| Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,76  | 1,00  | 76% | (6.23)/(6.24) |
+| Ssanie: rozciąganie + zginanie σ_t,d/f_t,0,d + σ_m,d/f_m,d ≤ 1 | 0,77  | 1,00  | 77% | (6.17) [UPR: ssanie i moment jednocześnie] |
+| Docisk B7 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,16 MPa | 2,31 MPa | 7% | (6.3), l_ef = l + 2·30 mm |
+
+Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podstawę: 1,42; 1,85; W↓; W↑: 0,95; −3,34
+
+*L_cr = 2,35 m, λ = 58, λ_rel = 0,99, k_c = 0,700; N_Ed = 3,0 kN, M_Ed = 5,70 kNm (wiatr)*
+
+**`SL16` — Słup tarasu (tylny) pod B7** · 14×14 cm (model), C24 · przegubowy, L = 2,35 m (na podstawie stalowej SL24); zastrzały (poz. ZS-1, ZS-2 — brak w modelu [ZAŁ]); M_k w węźle zastrzału 1,58 (rama podłużna) / 3,73 kNm (poprzeczna) + imperfekcja
+
+| Warunek | Efekt | Nośność / limit | η | Podstawa |
+|---|---|---|---|---|
+| Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,78  | 1,00  | 78% | (6.23)/(6.24) |
+| Ssanie: rozciąganie + zginanie σ_t,d/f_t,0,d + σ_m,d/f_m,d ≤ 1 | 0,79  | 1,00  | 79% | (6.17) [UPR: ssanie i moment jednocześnie] |
+| Docisk B7 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,29 MPa | 2,31 MPa | 13% | (6.3), l_ef = l + 2·30 mm |
+
+Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podstawę: 2,41; 3,59; W↓; W↑: 1,85; −6,47
+
+*L_cr = 2,35 m, λ = 58, λ_rel = 0,99, k_c = 0,700; N_Ed = 5,5 kN, M_Ed = 5,70 kNm (wiatr)*
+
+**`SL17` — Słup tarasu (tylny) pod B7** · 14×14 cm (model), C24 · przegubowy, L = 2,35 m (na podstawie stalowej SL25); zastrzały (poz. ZS-1, ZS-2 — brak w modelu [ZAŁ]); M_k w węźle zastrzału 1,58 (rama podłużna) / 3,73 kNm (poprzeczna) + imperfekcja
+
+| Warunek | Efekt | Nośność / limit | η | Podstawa |
+|---|---|---|---|---|
+| Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,78  | 1,00  | 78% | (6.23)/(6.24) |
+| Ssanie: rozciąganie + zginanie σ_t,d/f_t,0,d + σ_m,d/f_m,d ≤ 1 | 0,79  | 1,00  | 79% | (6.17) [UPR: ssanie i moment jednocześnie] |
+| Docisk B7 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,29 MPa | 2,31 MPa | 13% | (6.3), l_ef = l + 2·30 mm |
+
+Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podstawę: 2,41; 3,59; W↓; W↑: 1,85; −6,47
+
+*L_cr = 2,35 m, λ = 58, λ_rel = 0,99, k_c = 0,700; N_Ed = 5,5 kN, M_Ed = 5,70 kNm (wiatr)*
+
+**`SL18` — Słup tarasu (tylny) pod B7** · 14×14 cm (model), C24 · przegubowy, L = 2,35 m (na podstawie stalowej SL26); zastrzały (poz. ZS-1, ZS-2 — brak w modelu [ZAŁ]); M_k w węźle zastrzału 1,58 (rama podłużna) / 3,73 kNm (poprzeczna) + imperfekcja
+
+| Warunek | Efekt | Nośność / limit | η | Podstawa |
+|---|---|---|---|---|
+| Ściskanie z wyboczeniem σ_c/(k_c·f_c,0,d) + σ_m/f_m,d ≤ 1 | 0,76  | 1,00  | 76% | (6.23)/(6.24) |
+| Ssanie: rozciąganie + zginanie σ_t,d/f_t,0,d + σ_m,d/f_m,d ≤ 1 | 0,77  | 1,00  | 77% | (6.17) [UPR: ssanie i moment jednocześnie] |
+| Docisk B7 do słupa σ_c,90,d ≤ k_c,90·f_c,90,d | 0,16 MPa | 2,31 MPa | 7% | (6.3), l_ef = l + 2·30 mm |
+
+Reakcje / siły przekazywane (charakterystyczne G; S) [kN]: N_k na podstawę: 1,42; 1,85; W↓; W↑: 0,95; −3,34
+
+*L_cr = 2,35 m, λ = 58, λ_rel = 0,99, k_c = 0,700; N_Ed = 3,0 kN, M_Ed = 5,70 kNm (wiatr)*
+
+**`ST-1` — Podstawa stalowa słupa tarasu (SL24 pod SL16)** · RK 100×100×5 [model], S235 · wspornik utwierdzony w trzonie, h = 0,43 m; N_Ed = 16,0 kN, M_Ed = 2,35 kNm (V_d = 3,70 kN z ram × h + legar na mimośrodzie 10 cm [ZAŁ]); ssanie: N_t,Ed = 7,0 kN
+
+| Warunek | Efekt | Nośność / limit | η | Podstawa |
+|---|---|---|---|---|
+| Ściskanie: σ = N/A + M/W_el ≤ f_y/γ_M0 | 49 MPa | 235 MPa | 21% | PN-EN 1993-1-1 (6.1) [UPR] |
+| Ssanie: σ = N_t/A + M/W_el ≤ f_y/γ_M0 | 32 MPa | 235 MPa | 14% | PN-EN 1993-1-1 (6.1) [UPR] |
+
+**`KT-1` — Kotwy podstawy w trzonie (miarodajne SL12)** · 4 × M12 kl. 5.8 wklejane, h_ef = 120 mm, rozstaw 140 mm [ZAŁ], 5.8 / C25/30 · rozciąganie od ssania T_d = 1,5·W↑ − 0,9·G (dach, słup, podstawa, legar) + moment M = V_d·h; trzon 30×30, odległość od krawędzi c = 80 mm
+
+| Warunek | Efekt | Nośność / limit | η | Podstawa |
+|---|---|---|---|---|
+| Kotwa skrajna: F_t,Ed ≤ F_t,Rd (stal) | 7,7 kN | 30,3 kN | 25% | PN-EN 1993-1-8 tabl. 3.4 |
+| Grupa: N_Ed ≤ N_Rd,c (stożek betonu) | 15,4 kN | 19,5 kN | 79% | PN-EN 1992-4 (7.1), k₁ = 7,7, ψ_s,N = 0,83, A_c,N/A⁰_c,N = 0,69 |
+
+*Połączenie słup ↔ podstawa na ssanie: T_d = 1,5·W↑ − 0,9·G do 8,4 kN (blachy/trzpień z łącznikami na rozciąganie). Nośność na wyrywanie (przyczepność) i rozłupanie trzonu — wg ETA kotwy w PT.*
+
+**`FS` — Stopy pod słupami tarasu 100×100 (docisk: FS6 pod SL16)** · 100×100×30 + trzon 30×30 [model], C25/30 · V_d = 42,4 kN (dach, pomost, podstawa, trzon, stopa i grunt); q_Rd = 150 kPa [ZAŁ — brak badań]; ssanie wiaty c_f = −1,4 (φ = 1)
+
+| Warunek | Efekt | Nośność / limit | η | Podstawa |
+|---|---|---|---|---|
+| Docisk do podłoża σ_d ≤ q_Rd | 42 kPa | 150 kPa | 28% | PN-EN 1997-1 [ZAŁ q_Rd] |
+| Odrywanie stopy FS2 (ciężar własny z gruntem): 1,5·W↑ ≤ 0,9·G | 10,7 kN | 19,4 kN | 55% | PN-EN 1990 (UPL), bez oporu bocznego gruntu |
+| Odrywanie FS2 przy wyporze (ZWG w poziomie terenu [ZAŁ]) | 10,7 kN | 11,3 kN | 94% | PN-EN 1990 (UPL) |
+
+**`FP` — Stopy pod legarami pomostu 40×40 (miarodajna FP11)** · 40×40×20 + trzon 25×25 [model], C25/30 · V_d = 13,8 kN (pomost g + q = 2,0 kN/m², ciężar własny); q_Rd = 150 kPa [ZAŁ]
+
+| Warunek | Efekt | Nośność / limit | η | Podstawa |
+|---|---|---|---|---|
+| Docisk do podłoża σ_d ≤ q_Rd | 86 kPa | 150 kPa | 58% | PN-EN 1997-1 [ZAŁ q_Rd] |
 
 ### 5.6 Usztywnienie budynku (tarcze ścian z OSB/3)
 
@@ -845,29 +801,24 @@ PN-EN 1995-1-1 9.2.4.2, metoda A: OSB/3 15 mm od wewnątrz, gwoździe gładkie 2
 
 | Kierunek wiatru | A [m²] | F_v,Ed [kN] | Σ b_i·c_i [m] | F_v,Ed/Σ [kN/m] | F_v,Rd [kN] | η | Kotwa narożna T_d [kN] |
 |---|---|---|---|---|---|---|---|
-| wiatr na ścianę podłużną (N/S, z werandą) → szczyty S0-02, S0-04 + ściana C | 35,0 | 31,5 | 11,42 | 2,75 | 85,0 | 37% | 6,7 |
+| wiatr na ścianę podłużną (N/S) → szczyty S0-02, S0-04 + ściana C | 29,0 | 26,0 | 11,42 | 2,28 | 85,0 | 31% | 5,6 |
 | wiatr na szczyt (E/W) → ściany S0-01, S0-03 | 20,4 | 18,3 | 12,90 | 1,42 | 96,0 | 19% | 3,5 |
 
 c_pe,D − c_pe,E = 1,1 [UPR]; siła z wysokości ściany i połowy wysokości dachu przypisana w całości tarczom (zachowawczo). Tarcza dachu: WF 80 i dachówka nie tworzą tarczy — wiatrownice / stężenia połaci w PT.
 
-### 5.7 Punkty podparcia na ścianach (stolce, końce płatwi, kosze)
+### 5.7 Punkty podparcia na ścianach (stolce, końce płatwi)
 
 | Ściana | Element podpierany | x; y [m] | G_k [kN] | S_k [kN] | Pod spodem |
 |---|---|---|---|---|---|
-| S0-01 | słupek SL10 pod B7 | 3,15; 0,00 | 3,7 | 2,3 | słupek ściany (pełny odcinek) |
-| S0-01 | stolec SL11 pod B9 | 4,37; 0,00 | 2,2 | 1,3 | **otwór O0-02** (drzwi zewn, 1,02 m) → nadproże |
-| S0-01 | słupek SL12 pod B8 | 5,59; 0,00 | 3,7 | 2,3 | słupek ściany (pełny odcinek) |
-| S0-04 | stolec SL13 pod B4 | 0,00; 1,81 | 5,5 | 2,7 | **otwór O0-07** (okno, 1,30 m) → nadproże |
-| S0-04 | słupek SL14 pod B5 | 0,00; 3,00 | 3,0 | 1,4 | słupek ściany (pełny odcinek) |
-| S0-04 | słupek SL15 pod B6 | 0,00; 4,19 | 5,9 | 2,8 | słupek ściany (pełny odcinek) |
-| S0-05 | słupek SL16 pod B4 | 5,59; 1,81 | 9,4 | 4,7 | słupek ściany (pełny odcinek) |
-| S0-05 | słupek SL17 pod B5 | 5,59; 3,00 | 6,1 | 3,0 | słupek ściany (pełny odcinek) |
-| S0-05 | słupek SL18 pod B6 | 5,59; 4,19 | 11,3 | 5,3 | słupek ściany (pełny odcinek) |
-| S0-02 | stolec SL19 pod B4 | 8,74; 1,81 | 2,9 | 1,4 | **otwór O0-03** (okno, 1,30 m) → nadproże |
-| S0-02 | słupek SL20 pod B5 | 8,74; 3,00 | 1,3 | 0,5 | słupek ściany (pełny odcinek) |
-| S0-02 | stolec SL21 pod B6 | 8,74; 4,19 | 2,6 | 1,3 | **otwór O0-04** (okno, 1,30 m) → nadproże |
-| S0-01 | krokiew koszowa W | 1,76; 0,00 | 1,5 | 1,2 | **otwór O0-01** (okno, 1,30 m) → nadproże |
-| S0-01 | krokiew koszowa E | 6,98; 0,00 | 1,5 | 1,2 | słupek ściany (pełny odcinek) |
+| S0-04 | stolec SL1 pod B4 | 0,00; 1,81 | 5,7 | 2,8 | **otwór O0-07** (okno, 1,30 m) → nadproże |
+| S0-04 | słupek SL2 pod B5 | 0,00; 3,00 | 2,9 | 1,3 | słupek ściany (pełny odcinek) |
+| S0-04 | słupek SL3 pod B6 | 0,00; 4,19 | 5,9 | 2,8 | słupek ściany (pełny odcinek) |
+| S0-05 | słupek SL4 pod B4 | 5,59; 1,81 | 11,3 | 5,3 | słupek ściany (pełny odcinek) |
+| S0-05 | słupek SL5 pod B5 | 5,59; 3,00 | 5,3 | 2,5 | słupek ściany (pełny odcinek) |
+| S0-05 | słupek SL6 pod B6 | 5,59; 4,19 | 11,3 | 5,3 | słupek ściany (pełny odcinek) |
+| S0-02 | stolec SL7 pod B4 | 8,74; 1,81 | 2,6 | 1,3 | **otwór O0-03** (okno, 1,30 m) → nadproże |
+| S0-02 | słupek SL8 pod B5 | 8,74; 3,00 | 1,5 | 0,6 | słupek ściany (pełny odcinek) |
+| S0-02 | stolec SL9 pod B6 | 8,74; 4,19 | 2,6 | 1,3 | **otwór O0-04** (okno, 1,30 m) → nadproże |
 
 ## 6. Ogólny silnik obliczeń `lamela.obliczenia.konstrukcja` — nie stosować
 
@@ -877,17 +828,17 @@ Silnik obliczeń repozytorium zakłada budynek murowano-żelbetowy. Jego wyniki 
 - nie prowadzi obciążeń dachu spadzistego przez krokwie i płatwie do słupków;
 - przyjmuje strefę śniegową 2 i D_min = 1,0 m z innego projektu (dla Lubrzy: strefa I, h_z = 0,8 m — §4).
 
-W pierwszej wersji modelu trafny był tylko jego wniosek o zbyt płytkich blokach werandy. Skorygowano je w wersji 0.2, a w wersji 0.3 bloki zastąpiono stopami z trzonami i podstawami stalowymi (§4.2).
+W pierwszej wersji modelu trafny był tylko jego wniosek o zbyt płytkich blokach fundamentowych słupów od południa. Skorygowano je w wersji 0.2, w wersji 0.3 zastąpiono stopami z trzonami i podstawami stalowymi, a w wersji 0.4 — stopami słupów tarasu zadaszonego (§4.2).
 
 ## 7. Dalsze kroki
 
-1. Model: dodać zastrzały werandy (płaszczyzna B1 i boczne) — dziś są tylko w wizualizacji; poz. ZS-1 liczona dla przekroju przyjętego.
+1. Model: dodać zastrzały tarasu (płaszczyzny B1 i B7, ramy poprzeczne) i krokwie podwójne nad B2/B3 — dziś są tylko w wizualizacji; poz. ZS-1 i ZS-2 liczone dla przekrojów przyjętych. Rozwiązać węzły przenikania belek (§2, „Kolizje”).
 2. Projekt konstrukcji z obliczeniami połączeń:
-   - wieszaki płatwi werandy przy płatwiach głównych;
+   - węzły ram tarasu: B2/B3 ↔ słupy (kleszcze lub wrąb), B1/B7 ↔ słupy, zastrzały (wręby, śruby);
    - stolce na nadprożach;
-   - łańcuch kotwień na ssanie: krokwie ↔ B1/murłaty ↔ słupy ↔ podstawy ↔ trzony (§4.2);
+   - łańcuch kotwień na ssanie: krokwie ↔ B1/B7 ↔ słupy ↔ podstawy ↔ trzony ↔ stopy (§4.2);
    - kotwy podwalin i kotwy narożne tarcz (§5.6), wsporniki legara przedniego na podstawach;
-   - zastrzały werandy, krokwie koszowe, kleszcze, stężenia połaci.
+   - kleszcze, stężenia połaci domu, rynna między dachem domu a zadaszeniem tarasu.
 3. Płyta ocieplona: płyta sprężysta na XPS (docisk pod słupkami, przebicie, zbrojenie pasm pod ścianami), opaska przeciwmrozowa wg PN-EN ISO 13793 (§4.1, §4.3).
 4. Opinia geotechniczna z ZWG, a po niej sprawdzenie stóp (docisk, wypór) i podłoża płyty na rzeczywistym gruncie.
 5. Ścianki S0-07 i S0-08 pod płatwią: szczelina ugięciowa i mocowanie przesuwne.
