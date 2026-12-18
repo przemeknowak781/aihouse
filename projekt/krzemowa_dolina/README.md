@@ -130,7 +130,7 @@ Wersja 0.2 (2026-12-07, po weryfikacji konstrukcyjnej) wprowadziła:
 - poprawki werandy.
 
 ## Wyniki
-* **`opracowanie/Dom_w_Krzemowej_Dolinie_koncepcja.pdf`** — opracowanie do przekazania (28 stron, zakładki, klikalny
+* **`opracowanie/Dom_w_Krzemowej_Dolinie_koncepcja.pdf`** — opracowanie do przekazania (29 stron, zakładki, klikalny
   spis zawartości) w układzie dokumentacji projektowej:
   1. strona tytułowa z metryką (zamierzenie, lokalizacja, kategoria, stadium) i pustą tabelą podpisów; spis zawartości;
   2. I. część opisowa (`opracowanie/opis_opracowania.md`) — rozdziały 1–8, tabele numerowane, wyliczenia „1)”;

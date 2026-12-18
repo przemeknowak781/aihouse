@@ -26,9 +26,9 @@
     "rozmiar": 0.8,
     "prog": 0.9,
     "look": "AgX - High Contrast",
-    "ekspozycja_EV": -2.7
+    "ekspozycja_EV": -2.04
    },
-   "czas_s": 1127.0
+   "czas_s": 1405.2
   },
   {
    "plik": "wiz_02_taras.png",
@@ -56,9 +56,9 @@
     "rozmiar": 0.8,
     "prog": 0.9,
     "look": "AgX - High Contrast",
-    "ekspozycja_EV": -2.68
+    "ekspozycja_EV": -2.66
    },
-   "czas_s": 1332.4
+   "czas_s": 1426.6
   },
   {
    "plik": "wiz_03_dron_SE.png",
@@ -86,9 +86,9 @@
     "rozmiar": 0.8,
     "prog": 0.9,
     "look": "AgX - High Contrast",
-    "ekspozycja_EV": -3.71
+    "ekspozycja_EV": -3.55
    },
-   "czas_s": 1091.9
+   "czas_s": 1126.7
   }
  ],
  "rozdzielczosc": [
@@ -96,6 +96,6 @@
   1500
  ],
  "probki": 128,
- "czas_s": 3554.7,
+ "czas_s": 3961.9,
  "silnik": "Blender 5.3.0 / Cycles CPU"
 }

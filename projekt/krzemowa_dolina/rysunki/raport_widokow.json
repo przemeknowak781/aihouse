@@ -492,7 +492,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 1.0,
+      "czas_s": 0.9,
       "png_kontrola": {
         "px": [
           2481,
@@ -751,7 +751,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 2.9,
+      "czas_s": 2.8,
       "png_kontrola": {
         "px": [
           4075,
@@ -1002,7 +1002,7 @@
           "sprawdzone_lancuchy": 2
         }
       },
-      "czas_s": 3.2,
+      "czas_s": 3.0,
       "png_kontrola": {
         "px": [
           2894,
@@ -1253,7 +1253,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 1.7,
+      "czas_s": 1.6,
       "png_kontrola": {
         "px": [
           2835,
@@ -1500,7 +1500,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 1.6,
+      "czas_s": 1.8,
       "png_kontrola": {
         "px": [
           2363,
@@ -2002,7 +2002,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 1.7,
+      "czas_s": 1.4,
       "png_kontrola": {
         "px": [
           2953,
@@ -2286,5 +2286,5 @@
     },
     "wypelnienie_wazone": 0.757
   },
-  "czas_s": 23.3
+  "czas_s": 22.5
 }
