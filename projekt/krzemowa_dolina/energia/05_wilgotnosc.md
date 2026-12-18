@@ -27,7 +27,7 @@ Miesiąc krytyczny: **II**, f_Rsi,max = **0,661**; wartość dopuszczona przez W
 |:---|:---|---:|:---|:---|
 | POD-0 | przegroda (podloga_grunt), U = 0,12 | 0,970 | 1 − U·0,25 (PN-EN ISO 13788 p. 4.3) | ✔ spełnia |
 | SZ1 | przegroda (sciana_zewn), U = 0,16 | 0,961 | 1 − U·0,25 (PN-EN ISO 13788 p. 4.3) | ✔ spełnia |
-| DSP1 | przegroda (dach), U = 0,15 | 0,963 | 1 − U·0,25 (PN-EN ISO 13788 p. 4.3) | ✔ spełnia |
+| DSP1 | przegroda (dach), U = 0,14 | 0,965 | 1 − U·0,25 (PN-EN ISO 13788 p. 4.3) | ✔ spełnia |
 | AUTO-01 | ościeża, nadproża i progi/parapety otworów (obwód otworu) (oscieze) | — | do wyznaczenia — symulacja PN-EN ISO 10211 (mostki2d) | — |
 | AUTO-02 | narożnik zewnętrzny (wypukły) ścian zewnętrznych (naroznik_wypukly) | — | do wyznaczenia — symulacja PN-EN ISO 10211 (mostki2d) | — |
 | AUTO-03 | połączenie ściana zewnętrzna – podłoga na gruncie / płyta fundamentowa (cokół) (sciana_grunt) | — | do wyznaczenia — symulacja PN-EN ISO 10211 (mostki2d) | — |
@@ -71,7 +71,7 @@ Wymagane s_d paroizolacji (po ciepłej stronie izolacji): brak kondensacji — 0
 | 1 | Boazeria świerkowa 20 mm, lakierowana (o | konstrukcja | 1,5 | 0,115 | 50 | 0,75 |
 | 2 | Ruszt 25×50 (pustka instalacyjna) | pustka | 2,5 | 0,160 | 1 | 0,03 |
 | 3 | Folia paroizolacyjna PE 0,2 mm (sd ≥ 50  | paroizolacja | 0,1 | 0,003 | 250 000 | 50,00 |
-| 4 | Krokwie 8×20 cm C24 co 0,89 m + wełna mi | izolacja | 20,0 | 4,592 | 2 | 0,40 |
+| 4 | Krokwie 8×20 cm C24 co 0,89 m + wełna mi | izolacja | 20,0 | 4,793 | 2 | 0,40 |
 | 5 | Płyta drzewnowłóknista nadkrokwiowa WF 8 | izolacja | 8,0 | 1,778 | 5 | 0,40 |
 | 6 | Membrana dachowa wysokoparoprzepuszczaln | hydroizolacja | 0,1 | 0,006 | 40 | 0,02 |
 
@@ -88,4 +88,4 @@ Wymagane s_d paroizolacji (po ciepłej stronie izolacji): brak kondensacji — 0
 * Dane klimatyczne: typowy rok meteorologiczny ISO (PN-EN ISO 15927-4:2007), stacja Poznań (Ławica) (WMO 12330), okres 1971–2000; Ministerstwo Inwestycji i Rozwoju (archiwum) — „Dane do obliczeń energetycznych budynków”, pliki wmo123300iso.zip (godzinowy) i wmo123300iso_stat.txt (statystyki miesięczne); https://www.gov.pl/web/archiwum-inwestycje-rozwoj/dane-do-obliczen-energetycznych-budynkow (pobrano 2026-09-25)
 
 ---
-*Wygenerowano: 2026-12-12 — biblioteka `lamela.obliczenia` (PRZYKŁAD – NIE DO ZŁOŻENIA; dane wyrobów: [DANE PRZYKŁADOWE – FIKCYJNE]).*
+*Wygenerowano: 2026-12-18 — biblioteka `lamela.obliczenia` (PRZYKŁAD – NIE DO ZŁOŻENIA; dane wyrobów: [DANE PRZYKŁADOWE – FIKCYJNE]).*

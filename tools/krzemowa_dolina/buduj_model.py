@@ -93,6 +93,8 @@ MAT = {
                    "ciezar": 1.5, "frakcje": {"drewno_C24": 0.22, "welna_035": 0.78}},
     "WELNA_035": {"nazwa": "Wełna mineralna λ 0,035 (frakcja warstw niejednorodnych)", "lambda": 0.035, "rho": 35,
                   "cp": 1030, "mu": 1, "kreskowanie": "IZOL_MIEKKA", "kolor": "#e8d08a"},
+    "WELNA_033": {"nazwa": "Wełna mineralna λ ≤ 0,033 między krokwiami (v0.5 — zapas U dachu na łączniki WF 80, ΔU_f)",
+                  "lambda": 0.033, "rho": 35, "cp": 1030, "mu": 1, "kreskowanie": "IZOL_MIEKKA", "kolor": "#e8d08a"},
     "SZKIELET5": {"nazwa": "Ścianka działowa: stelaż drewniany 36 mm + wełna akustyczna", "lambda": 0.05, "rho": 100,
                   "cp": 1100, "mu": 2, "kreskowanie": "IZOL_MIEKKA", "kolor": "#e3c99a"},
     "WF160": {"nazwa": "Płyta drzewnowłóknista elewacyjna WF 160 mm (λ 0,045, hydrofobizowana) — izolacja i wiatroizolacja, "
@@ -184,8 +186,8 @@ MAT = {
 }
 
 
-def frakcje(f_drewna):
-    return [{"mat": "WELNA_035", "udzial": round(1 - f_drewna, 3)}, {"mat": "DREWNO_C24", "udzial": f_drewna}]
+def frakcje(f_drewna, welna="WELNA_035"):
+    return [{"mat": welna, "udzial": round(1 - f_drewna, 3)}, {"mat": "DREWNO_C24", "udzial": f_drewna}]
 
 
 PRZ = {
@@ -210,7 +212,8 @@ PRZ = {
                       "+ wełna 20, folia PE, ruszt, boazeria", "typ": "dach_spadzisty", "warstwy": [
                 {"mat": "DACHOWKA", "d": 0.030}, {"mat": "LATY", "d": 0.070, "pustka": "dw"},
                 {"mat": "MEMBRANA", "d": 0.001}, {"mat": "WF80", "d": 0.080},
-                {"mat": "KROKWIE", "d": H_KR, "konstrukcyjna": True, "frakcje": frakcje(0.09), "grupa": "krokwie"},
+                {"mat": "KROKWIE", "d": H_KR, "konstrukcyjna": True, "frakcje": frakcje(0.09, "WELNA_033"),
+                 "grupa": "krokwie"},
                 {"mat": "PAROIZ", "d": 0.001}, {"mat": "RUSZT", "d": 0.025, "pustka": "nw"},
                 {"mat": "DESKA_WEW", "d": 0.015}]},
     "DSP2": {"nazwa": "Okapy dachu: dachówka, łaty i kontrłaty 40, membrana, kontrłata podwyższająca 55, "
@@ -281,6 +284,7 @@ H_POMOST = 0.245                       # deska 2,5 + kontrlegary 5×10 na sztorc
 Z_SL_TAR = 0.13                        # dół drewna słupów tarasu — 15 cm nad pomostem (K-B8, B-08)
 Z_TRZON = -0.30                        # wierzch trzonów stóp tarasu (≥ 15 cm nad terenem pod pomostem −0,45)
 Z_STOPA = -1.40                        # spód stóp tarasu (h_z = 0,8 m od terenu −0,50 przed tarasem + zapas 10 cm)
+KOZA_UV = (1.68, 3.70)                 # koza i komin (u, v): pas B5–B6, ≥ 1,1 m od ścian, sofa naprzeciw
 ST_N, ST_H, ST_GL = 3, 0.12, 0.35      # stopnie przy wejściu: 3 stopnie + pomost = 4 × 0,12 m (−0,50 → −0,02), głęb. 0,35
 
 
@@ -379,7 +383,8 @@ def budynek() -> dict:
         otw(6, "S0-03", "OK1", "okno", (LX - OS) - 2.40, 1.30, 1.18, 0.92, RU),
         # W — pokój dzienny: okno-drzwi dwuskrzydłowe 180/210 (oś ściany od płn.; v0.5 — poszerzone ku płd. o 0,50: okno S
         # leży pod zadaszeniem tarasu i nie spełnia § 12 WT 2026, więc 1:8 (§ 53) zapewniają okna W i kuchni)
-        otw(7, "S0-04", "OD2", "okno", (LY - OS) - 2.48, 1.80, 2.10, 0.00, RU),
+        otw(7, "S0-04", "OD2", "drzwi_przesuwne_HS", (LY - OS) - 2.48, 1.80, 2.10, 0.00,
+            {"strona": "lewa", "kierunek": "do_wewn", "rodzaj": "HS"}),
         # drzwi wewnętrzne 90/205
         otw(8, "S0-05", "DW1", "drzwi", 2.08 - OS, 0.90, 2.05, 0.00, {"strona": "prawa", "kierunek": "do_wewn", "rodzaj": "R"}),
         otw(9, "S0-05", "DW1", "drzwi", 3.27 - OS, 0.90, 2.05, 0.00, {"strona": "lewa", "kierunek": "do_wewn", "rodzaj": "R"}),
@@ -465,8 +470,10 @@ def budynek() -> dict:
     for x, sid in ((x_A, "S0-04"), (x_pE, "S0-05"), (x_D, "S0-02")):
         for y, zp in ((y_pS, z_pS), (Y_K, z_pK), (y_pN, z_pS)):
             pod_pl[(x, y)] = slup((x, y), z_stopy(sid, (x, y)), zp)
-    # SL10: komin kozy — środek pola między krokwiami (K-B7: x ≈ 0,79), wylot ≈ 0,85 m nad połacią płn.
-    slup(M(0.92, 4.70), 2.45, round(top_main(4.70) + 0.85, 2), "fi 200", "STAL_KOMIN")
+    # SL10: komin kozy (v0.5) — w pasie między płatwią kalenicową B5 a płatwią B6: lico komina (Ø zewn. ≤ 0,30) ≥ 0,30 m
+    # od płatwi (WT 2026 § 277 ust. 4), przejście przez krokwie w obramowaniu z wymianów; ≥ 8 m od czerpni (§ 151);
+    # izolowany od wylotu kozy (+1,20), wylot 0,45 m nad kalenicą
+    slup(M(KOZA_UV[0], KOZA_UV[1]), 1.20, round(Z_KAL + 0.45, 2), "fi 200", "STAL_KOMIN")
     # SL11–SL18: słupy tarasu 14×14 (przednie W→E, tylne W→E) od +0,13 na podstawach stalowych SL19–SL26
     y_f, y_t = r3(TAR_SL_V - OS), r3(TAR_SLT_V - OS)
     xs_t = [M(u, 0)[0] for u in TAR_SL_U]
@@ -575,7 +582,7 @@ def budynek() -> dict:
         # wyrzutnia (powietrze z łazienki i kuchni) — ściana N przy łazience, ≥ 3 m od okna kuchni, poza strefą R290
         "wentylacja": {"centrala": {"V_nom_m3h": 200, "V_max_m3h": 250, "eta_t": 0.85, "SFP_Wh_m3": 0.30,
                                     "SEC_kWh_m2a": -38},
-                       "czerpnia": [r3(LX + DW - OS - 0.57), r3(-DW - OS), 2.10],
+                       "czerpnia": [r3(LX + DW - OS - 0.115), r3(-DW - OS), 2.10],
                        "wyrzutnia": [r3(5.58 - OS), r3(LY + DW - OS), 2.10], "wyrzut": "poziomy",
                        "wywiewki_kanalizacyjne": [[r3(2.03 - OS), r3(5.53 - OS), r3(top_main(5.53) + 0.50)]],
                        "uwagi": "rekuperator podsufitowy ok. 200 m³/h z dostępem rewizyjnym (C-21); czerpnia na ścianie S "
@@ -634,8 +641,11 @@ def budynek() -> dict:
                            "wykonać je przed nasypem i płytą. Pomost 24,5 cm na legarach w trzech rzędach (stopy FP "
                            "40×40), stopnie T2–T4 (3 × 0,12 m, głęb. 0,35, szer. 1,20 — WT 2026 § 63–64) z bloków kamiennych na podbudowie betonowej do terenu −0,50. Na połaci "
                            "płd. domu płotki przeciwśniegowe (śnieg zsuwający się na zadaszenie).",
-                           "Komin kozy przesunięty do środka pola między krokwiami (K-B7), przejście przez dach "
-                           "systemowe izolowane; ogrzewanie podstawowe: pompa ciepła + rekuperacja + PV (C-11).",
+                           "Koza i komin (v0.5) w pokoju dziennym, w pasie między płatwiami B5 i B6 — lico komina "
+                           "≥ 0,30 m od drewna (WT 2026 § 277 ust. 4), przejście przez krokwie w obramowaniu z wymianów, "
+                           "przejście przez sufit i dach systemowe izolowane; koza z zamkniętą komorą spalania i "
+                           "powietrzem z zewnątrz, na cokole niepalnym, pas A1fl 0,5 m przed drzwiczkami (§ 277 ust. 1); "
+                           "ogrzewanie podstawowe: pompa ciepła + rekuperacja + PV (C-11).",
                            "Sufit: skosy od ścian do płatwi pośrednich, między płatwiami płaski (boazeria na dolnej "
                            "krawędzi płatwi); ścianki S0-07 i S0-08 pod płatwią B6 — szczelina ≥ 25 mm i mocowanie przesuwne."]},
         "uklad": {"zero_abs": ZERO_ABS, "azymut_osi_y": round(-A_DZ, 2)},
@@ -998,7 +1008,9 @@ def wyposazenie() -> dict:
         {"kond": "P0", "typ": "lodowka", "xy": M(2.92, vi1), "obrot": -90, "wym": [0.6, 0.65]},
         {"kond": "P0", "typ": "plyta", "xy": M(ui0, 5.10), "obrot": 0, "wym": [0.6, 0.52]},
         {"kond": "P0", "typ": "stol", "xy": M(3.95, 2.40), "obrot": 90, "wym": [1.6, 0.9], "krzesla": 6},
-        {"kond": "P0", "typ": "sofa", "xy": M(ui0, 3.30), "obrot": 0, "wym": [2.0, 0.9]},
+        {"kond": "P0", "typ": "sofa", "xy": M(KOZA_UV[0], 1.85), "obrot": 90, "wym": [2.0, 0.9]},
+        {"kond": "P0", "typ": "urzadzenie", "xy": M(*KOZA_UV), "obrot": 0, "wym": [0.5, 0.5],
+         "opis": "koza na cokole niepalnym"},
         {"kond": "P0", "typ": "prysznic", "xy": M(3.85, vi1), "obrot": -90, "wym": [0.9, 0.9]},
         {"kond": "P0", "typ": "umywalka", "xy": M(5.10, vi1), "obrot": -90, "wym": [0.6, 0.45]},
         {"kond": "P0", "typ": "wc", "xy": M(U_B + T_SD / 2, 4.85), "obrot": 0, "wym": [0.38, 0.6]},

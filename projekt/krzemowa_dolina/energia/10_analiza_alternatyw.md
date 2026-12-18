@@ -9,14 +9,14 @@
 
 | System | EU | EK | EP | EP ≤ 70 | E_CO2 [t/rok] | U_oze [%] | Koszt [zł/rok] [ZAŁ] | Nakłady [zł] [ZAŁ] |
 |:---|---:|---:|---:|:---|---:|---:|---:|---:|
-| A: PC R290 + PV + rekuperacja | 62,0 | 38,9 | 58,7 | ✔ spełnia | 0,61 | 73 | 1 703 | 70 000 |
-| A0: PC R290 + rekuperacja, bez PV | 62,0 | 38,9 | 97,3 | ✘ NIE spełnia | 1,01 | 53 | 2 467 | 45 000 |
-| B: kocioł gazowy kondensacyjny + rekuperacja | 62,0 | 98,7 | 122,3 | ✘ NIE spełnia | 1,10 | 0 | 3 195 | 30 000 |
-| C: PC — wartości domyślne metodologii, bez PV | 62,0 | 40,8 | 101,9 | ✘ NIE spełnia | 1,06 | 52 | 2 559 | — |
+| A: PC R290 + PV + rekuperacja | 64,5 | 39,9 | 61,0 | ✔ spełnia | 0,64 | 72 | 1 750 | 70 000 |
+| A0: PC R290 + rekuperacja, bez PV | 64,5 | 39,9 | 99,8 | ✘ NIE spełnia | 1,04 | 53 | 2 518 | 45 000 |
+| B: kocioł gazowy kondensacyjny + rekuperacja | 64,5 | 101,8 | 125,7 | ✘ NIE spełnia | 1,13 | 0 | 3 248 | 30 000 |
+| C: PC — wartości domyślne metodologii, bez PV | 64,5 | 41,7 | 104,3 | ✘ NIE spełnia | 1,09 | 52 | 2 607 | — |
 
 Jednostki: EU, EK, EP — kWh/(m²·rok). Koszt — energia systemów technicznych (ogrzewanie, c.w.u., urządzenia pomocnicze) z sieci wg cen założonych + opłaty stałe; bez urządzeń gospodarstwa domowego i bez wartości energii PV oddanej do sieci lub zużytej przez urządzenia domowe (zachowawczo dla wariantów z PV). Nakłady — tylko elementy różniące warianty.
 
-**Wybór:** A: PC R290 + PV + rekuperacja — najniższe EP (58,7 kWh/(m²·rok)) spośród wariantów spełniających EP_max; roczny koszt energii niższy o 1 493 zł względem systemu konwencjonalnego (B), prosty okres zwrotu nakładów dodatkowych ≈ 26,8 lat.
+**Wybór:** A: PC R290 + PV + rekuperacja — najniższe EP (61,0 kWh/(m²·rok)) spośród wariantów spełniających EP_max; roczny koszt energii niższy o 1 498 zł względem systemu konwencjonalnego (B), prosty okres zwrotu nakładów dodatkowych ≈ 26,7 lat.
 
 ---
-*Wygenerowano: 2026-12-12 — biblioteka `lamela.obliczenia` (PRZYKŁAD – NIE DO ZŁOŻENIA; dane wyrobów: [DANE PRZYKŁADOWE – FIKCYJNE]).*
+*Wygenerowano: 2026-12-18 — biblioteka `lamela.obliczenia` (PRZYKŁAD – NIE DO ZŁOŻENIA; dane wyrobów: [DANE PRZYKŁADOWE – FIKCYJNE]).*

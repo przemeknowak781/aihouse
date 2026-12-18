@@ -40,9 +40,15 @@ wyposazenie:
   krzesla: 6
 - kond: P0
   typ: sofa
-  xy: [0.13, 3.171]
-  obrot: 0
+  xy: [1.551, 1.721]
+  obrot: 90
   wym: [2.0, 0.9]
+- kond: P0
+  typ: urzadzenie
+  xy: [1.551, 3.571]
+  obrot: 0
+  wym: [0.5, 0.5]
+  opis: koza na cokole niepalnym
 - kond: P0
   typ: prysznic
   xy: [3.721, 5.862]

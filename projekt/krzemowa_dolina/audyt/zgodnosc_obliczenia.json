@@ -1,0 +1,373 @@
+{
+ "wysokosci": [
+  {
+   "id": "0.01",
+   "nazwa": "Pokój dzienny z holem",
+   "pow": 21.729959999999995,
+   "pobyt": true,
+   "h_min": 2.3973496857563816,
+   "h_max": 2.66,
+   "h_sr": 2.528674842878191,
+   "h_sr_pow": 2.6295896988524206,
+   "udzial_ponizej_2_2": 0.0
+  },
+  {
+   "id": "0.02",
+   "nazwa": "Kuchnia",
+   "pow": 4.980015,
+   "pobyt": false,
+   "h_min": 2.3930485049700096,
+   "h_max": 2.66,
+   "h_sr": 2.5265242524850047,
+   "h_sr_pow": 2.5835266864300688,
+   "udzial_ponizej_2_2": 0.0
+  },
+  {
+   "id": "0.03",
+   "nazwa": "Łazienka",
+   "pow": 3.7956329999999996,
+   "pobyt": false,
+   "h_min": 2.3919015234269745,
+   "h_max": 2.66,
+   "h_sr": 2.5259507617134873,
+   "h_sr_pow": 2.5819366687947936,
+   "udzial_ponizej_2_2": 0.0
+  },
+  {
+   "id": "0.04",
+   "nazwa": "Pokój 1",
+   "pow": 8.320309,
+   "pobyt": true,
+   "h_min": 2.394768977284552,
+   "h_max": 2.66,
+   "h_sr": 2.527384488642276,
+   "h_sr_pow": 2.615557284911201,
+   "udzial_ponizej_2_2": 0.0
+  },
+  {
+   "id": "0.05",
+   "nazwa": "Pokój 2",
+   "pow": 8.349699000000001,
+   "pobyt": true,
+   "h_min": 2.3973496857563816,
+   "h_max": 2.66,
+   "h_sr": 2.528674842878191,
+   "h_sr_pow": 2.6167163030281753,
+   "udzial_ponizej_2_2": 0.0
+  }
+ ],
+ "okna": [
+  {
+   "id": "O0-01",
+   "symbol": "OD1",
+   "typ": "okno",
+   "sciana": "S0-01",
+   "szer": 1.3,
+   "wys": 2.1,
+   "parapet": 0.0,
+   "pomieszczenie": "0.01",
+   "A_osc": 2.2116000000000002,
+   "p12": {
+    "z_ref": 0.85,
+    "spelnione": false,
+    "sektory_wolne": null,
+    "przeszkoda": [
+     "DS2 (zadaszenie tarasu)",
+     0.6200129030915518,
+     2.0497125896355484
+    ]
+   }
+  },
+  {
+   "id": "O0-02",
+   "symbol": "DZ1",
+   "typ": "drzwi_zewn",
+   "sciana": "S0-01",
+   "szer": 1.1,
+   "wys": 2.1,
+   "parapet": 0.0,
+   "pomieszczenie": "0.01",
+   "A_osc": 0.0,
+   "p12": {
+    "z_ref": 0.85,
+    "spelnione": false,
+    "sektory_wolne": null,
+    "przeszkoda": [
+     "DS2 (zadaszenie tarasu)",
+     0.6200129030915518,
+     2.0497125896355484
+    ]
+   }
+  },
+  {
+   "id": "O0-03",
+   "symbol": "OK1",
+   "typ": "okno",
+   "sciana": "S0-02",
+   "szer": 1.3,
+   "wys": 1.18,
+   "parapet": 0.92,
+   "pomieszczenie": "0.05",
+   "A_osc": 1.1628,
+   "p12": {
+    "z_ref": 0.92,
+    "spelnione": true,
+    "sektory_wolne": [
+     30,
+     150
+    ],
+    "przeszkoda": null
+   }
+  },
+  {
+   "id": "O0-04",
+   "symbol": "OK1",
+   "typ": "okno",
+   "sciana": "S0-02",
+   "szer": 1.3,
+   "wys": 1.18,
+   "parapet": 0.92,
+   "pomieszczenie": "0.04",
+   "A_osc": 1.1628,
+   "p12": {
+    "z_ref": 0.92,
+    "spelnione": true,
+    "sektory_wolne": [
+     30,
+     150
+    ],
+    "przeszkoda": null
+   }
+  },
+  {
+   "id": "O0-05",
+   "symbol": "OK2",
+   "typ": "okno",
+   "sciana": "S0-03",
+   "szer": 0.65,
+   "wys": 1.18,
+   "parapet": 0.92,
+   "pomieszczenie": "0.03",
+   "A_osc": 0.4998,
+   "p12": {
+    "z_ref": 0.92,
+    "spelnione": true,
+    "sektory_wolne": [
+     30,
+     150
+    ],
+    "przeszkoda": null
+   }
+  },
+  {
+   "id": "O0-06",
+   "symbol": "OK1",
+   "typ": "okno",
+   "sciana": "S0-03",
+   "szer": 1.3,
+   "wys": 1.18,
+   "parapet": 0.92,
+   "pomieszczenie": "0.02",
+   "A_osc": 1.1628,
+   "p12": {
+    "z_ref": 0.92,
+    "spelnione": true,
+    "sektory_wolne": [
+     30,
+     150
+    ],
+    "przeszkoda": null
+   }
+  },
+  {
+   "id": "O0-07",
+   "symbol": "OD2",
+   "typ": "drzwi_przesuwne_HS",
+   "sciana": "S0-04",
+   "szer": 1.8,
+   "wys": 2.1,
+   "parapet": 0.0,
+   "pomieszczenie": "0.01",
+   "A_osc": 3.1816000000000004,
+   "p12": {
+    "z_ref": 0.85,
+    "spelnione": true,
+    "sektory_wolne": [
+     30,
+     150
+    ],
+    "przeszkoda": null
+   }
+  }
+ ],
+ "gorowanie": "12:51",
+ "pomieszczenia": [
+  {
+   "id": "0.01",
+   "nazwa": "Pokój dzienny z holem",
+   "pow": 21.729959999999995,
+   "pobyt": true,
+   "okna": [
+    "O0-01",
+    "O0-07"
+   ],
+   "A_all": 5.3932,
+   "A_12": 3.1816000000000004,
+   "k_all": 0.24819189726994442,
+   "k_12": 0.14641536385708953,
+   "nasl_h": 5.85
+  },
+  {
+   "id": "0.02",
+   "nazwa": "Kuchnia",
+   "pow": 4.980015,
+   "pobyt": false,
+   "okna": [
+    "O0-06"
+   ],
+   "A_all": 1.1628,
+   "A_12": 1.1628,
+   "k_all": 0.2334932726106247,
+   "k_12": 0.2334932726106247,
+   "nasl_h": 0.0
+  },
+  {
+   "id": "0.03",
+   "nazwa": "Łazienka",
+   "pow": 3.7956329999999996,
+   "pobyt": false,
+   "okna": [
+    "O0-05"
+   ],
+   "A_all": 0.4998,
+   "A_12": 0.4998,
+   "k_all": 0.13167764112073008,
+   "k_12": 0.13167764112073008,
+   "nasl_h": 0.0
+  },
+  {
+   "id": "0.04",
+   "nazwa": "Pokój 1",
+   "pow": 8.320309,
+   "pobyt": true,
+   "okna": [
+    "O0-04"
+   ],
+   "A_all": 1.1628,
+   "A_12": 1.1628,
+   "k_all": 0.13975442498589896,
+   "k_12": 0.13975442498589896,
+   "nasl_h": 3.95
+  },
+  {
+   "id": "0.05",
+   "nazwa": "Pokój 2",
+   "pow": 8.349699000000001,
+   "pobyt": true,
+   "okna": [
+    "O0-03"
+   ],
+   "A_all": 1.1628,
+   "A_12": 1.1628,
+   "k_all": 0.1392625051513833,
+   "k_12": 0.1392625051513833,
+   "nasl_h": 3.85
+  }
+ ],
+ "dzienny_z_kuchnia": {
+  "pow": 26.709974999999993,
+  "A_12": 4.3444,
+  "k_12": 0.16265084486226594
+ },
+ "drzwi": [
+  {
+   "id": "O0-02",
+   "symbol": "DZ1",
+   "typ": "drzwi_zewn",
+   "szer_osc": 0.9400000000000001,
+   "wys_osc": 2.02,
+   "otwieranie": {
+    "strona": "prawa",
+    "kierunek": "do_wewn",
+    "rodzaj": "R"
+   },
+   "pomieszczenia": [
+    "Pokój dzienny z holem"
+   ]
+  },
+  {
+   "id": "O0-08",
+   "symbol": "DW1",
+   "typ": "drzwi",
+   "szer_osc": 0.8,
+   "wys_osc": 1.9999999999999998,
+   "otwieranie": {
+    "strona": "prawa",
+    "kierunek": "do_wewn",
+    "rodzaj": "R"
+   },
+   "pomieszczenia": [
+    "Pokój dzienny z holem",
+    "Pokój 2"
+   ]
+  },
+  {
+   "id": "O0-09",
+   "symbol": "DW1",
+   "typ": "drzwi",
+   "szer_osc": 0.8,
+   "wys_osc": 1.9999999999999998,
+   "otwieranie": {
+    "strona": "lewa",
+    "kierunek": "do_wewn",
+    "rodzaj": "R"
+   },
+   "pomieszczenia": [
+    "Pokój dzienny z holem",
+    "Pokój 1"
+   ]
+  },
+  {
+   "id": "O0-10",
+   "symbol": "DW2",
+   "typ": "drzwi",
+   "szer_osc": 0.8,
+   "wys_osc": 1.9999999999999998,
+   "otwieranie": {
+    "strona": "lewa",
+    "kierunek": "na_zewn",
+    "rodzaj": "R"
+   },
+   "pomieszczenia": [
+    "Łazienka",
+    "Pokój dzienny z holem"
+   ]
+  }
+ ],
+ "stopnie": [
+  {
+   "id": "T2",
+   "h": 0.12000000000000001,
+   "szer": 1.2000000000000002,
+   "gl": 0.34999999999999964
+  },
+  {
+   "id": "T3",
+   "h": 0.12,
+   "szer": 1.2000000000000002,
+   "gl": 0.35000000000000053
+  },
+  {
+   "id": "T4",
+   "h": 0.12,
+   "szer": 1.2000000000000002,
+   "gl": 0.34999999999999964
+  },
+  {
+   "id": "teren",
+   "h": 0.13005487836370777,
+   "szer": null,
+   "gl": null
+  }
+ ]
+}

@@ -28,7 +28,10 @@ Strumień projektowy q = max(Σ nawiewu; Σ wywiewu) = **80 m³/h**; okresowo (k
 | SFP nawiewu z odzyskiem (WT § 154 ust. 10–11) | 0,54 ≤ 1,90 kW/(m³/s) | ✔ spełnia |
 | SFP wywiewu z odzyskiem (WT § 154 ust. 10–11) | 0,54 ≤ 1,30 kW/(m³/s) | ✔ spełnia |
 | Ekoprojekt (UE) 1253/2014: SEC ≤ −20 kWh/(m²·a), by-pass, napęd wielobiegowy | SEC = −38 kWh/(m²·a) (klasa ?) | ✔ spełnia |
-| Czerpnia/wyrzutnia — położenie (WT § 152) | [DO UZUPEŁNIENIA] energia.wentylacja.czerpnia/wyrzutnia | — |
+| Czerpnia ścienna: dolna krawędź ≥ 2,0 m nad terenem (WT § 152 ust. 3) | 2,40 m | ✔ spełnia |
+| Czerpnia ścienna ≥ 8 m od: miejsce gromadzenia odpadów (WT § 152 ust. 3) | 15,45 m | ✔ spełnia |
+| Czerpnia ścienna ≥ 8 m od: wywiewka kanalizacyjna (WT § 152 ust. 3) | 9,01 m | ✔ spełnia |
+| Czerpnia–wyrzutnia ≥ 10 m (wyrzut poziomy, WT § 152 ust. 10) | 7,39 m | ✘ NIE spełnia |
 
 * Strumienie w modelu (`went`) nie spełniają minimów lub bilansu — przyjęto bilans projektowy (poniżej); do przeniesienia do modelu.
 
@@ -39,4 +42,4 @@ Strumień projektowy q = max(Σ nawiewu; Σ wywiewu) = **80 m³/h**; okresowo (k
 * Podział mocy wentylatorów nawiew/wywiew 50/50 do sprawdzenia SFP [ZAŁ]
 
 ---
-*Wygenerowano: 2026-12-12 — biblioteka `lamela.obliczenia` (PRZYKŁAD – NIE DO ZŁOŻENIA; dane wyrobów: [DANE PRZYKŁADOWE – FIKCYJNE]).*
+*Wygenerowano: 2026-12-18 — biblioteka `lamela.obliczenia` (PRZYKŁAD – NIE DO ZŁOŻENIA; dane wyrobów: [DANE PRZYKŁADOWE – FIKCYJNE]).*

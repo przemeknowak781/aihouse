@@ -11,7 +11,7 @@
 |:---|:---|:---|---:|---:|---:|---:|:---|---:|:---|
 | POD-0 | Podłoga na płycie fundamentowej ocieplonej: deska 1,5, jastrych z ogrzewaniem 5, EPS 3, płyta ŻB 20, folia PE, XPS 2×10, pospółka 30 na geowłókninie | podłoga na gruncie | R_f = 6,95 | 0,000 | 0,12 | 0,30 | ✔ spełnia | 0,20 | ✔ spełnia |
 | SZ1 | Ściana zewnętrzna szkieletowa 40,3 cm: boazeria, ruszt instalacyjny 25, OSB/3 15, słupki 6×14 + wełna 14, WF 160, pustka wentylowana 25, deska elewacyjna | ściana zewnętrzna | 7,07 | 0,015 | 0,16 | 0,20 | ✔ spełnia | 0,15 | ✘ NIE spełnia |
-| DSP1 | Dach nad częścią mieszkalną 16°: dachówka, łaty i kontrłaty 40, membrana, WF 80, krokwie 8×20 + wełna 20, folia PE, ruszt, boazeria | stropodach/dach | 7,05 | 0,004 | 0,15 | 0,15 | ✔ spełnia | 0,12 | ✘ NIE spełnia |
+| DSP1 | Dach nad częścią mieszkalną 16°: dachówka, łaty i kontrłaty 40, membrana, WF 80, krokwie 8×20 + wełna 20, folia PE, ruszt, boazeria | stropodach/dach | 7,28 | 0,004 | 0,14 | 0,15 | ✔ spełnia | 0,12 | ✘ NIE spełnia |
 
 ### POD-0 — Podłoga na płycie fundamentowej ocieplonej: deska 1,5, jastrych z ogrzewaniem 5, EPS 3, płyta ŻB 20, folia PE, XPS 2×10, pospółka 30 na geowłókninie (podłoga na gruncie)
 
@@ -61,18 +61,17 @@ Kierunek strumienia: gora; R_si = 0,10 m²K/W, R_se = 0,10 m²K/W.
 | 8 | Boazeria świerkowa 20 mm, lakierowana (okładzina ścian i sufitów) | konstrukcja | 1,5 | 0,130 | 0,115 | jednorodna |
 | 7 | Ruszt 25×50 (pustka instalacyjna) | pustka | 2,5 | — | 0,160 | pustka_nw — tab. 8 [NZW] |
 | 6 | Folia paroizolacyjna PE 0,2 mm (sd ≥ 50 m), sklejana na zakładach i z OSB ścian | paroizolacja | 0,1 | 0,330 | 0,003 | jednorodna |
-| 5 | Krokwie 8×20 cm C24 co 0,89 m + wełna mineralna 20 cm λ 0,035 między krokwiami | izolacja | 20,0 | WELNA_035: 0,035×91 % / DREWNO_C24: 0,130×9 % | 4,592 | niejednorodna — λ'' = Σ f_q·λ_q (kres dolny) |
+| 5 | Krokwie 8×20 cm C24 co 0,89 m + wełna mineralna 20 cm λ 0,035 między krokwiami | izolacja | 20,0 | WELNA_033: 0,033×91 % / DREWNO_C24: 0,130×9 % | 4,793 | niejednorodna — λ'' = Σ f_q·λ_q (kres dolny) |
 | 4 | Płyta drzewnowłóknista nadkrokwiowa WF 80 mm (pióro-wpust, hydrofobizowana, λ 0,045) | izolacja | 8,0 | 0,045 | 1,778 | jednorodna |
 | 3 | Membrana dachowa wysokoparoprzepuszczalna (sd ≈ 0,02 m), klejona — szczelne pokrycie wstępne | hydroizolacja | 0,1 | 0,170 | — | pominieta — membrana — opór cieplny pominięty (grubość rysunkowa) |
 | 2 | Łaty 30×50 i kontrłaty 40×60 (pustka wentylowana 40 mm pod pokryciem) | pustka | 7,0 | — | 0,000 | pustka_dw — dobrze wentylowana — R_se := R_si, warstwy zewnętrzne pominięte (p. 6.9.4) |
 | 1 | Dachówka ceramiczna płaska zakładkowa, czerwona (MPZP § 6), o spadku minimalnym wg producenta ≤ 16° na szczelnym pokryciu wstępnym (WF 80 + membrana), ok. 0,50 kN/m² połaci | pokrycie | 3,0 | 1,000 | — | pominieta — poza dobrze wentylowaną warstwą powietrza — pominięta (p. 6.9.4) |
 
-Metoda kresów (p. 6.7.2): R'_T = 7,252, R''_T = 6,849, R_T = (R'_T + R''_T)/2 = 7,050 m²K/W, e = 2,9 %.
+Metoda kresów (p. 6.7.2): R'_T = 7,511, R''_T = 7,049, R_T = (R'_T + R''_T)/2 = 7,280 m²K/W, e = 3,2 %.
 
-Poprawki (zał. F): ΔU_g = 0,0042, ΔU_f = 0,0000, ΔU_r = 0,0000 W/(m²K); U_c = 0,1461 W/(m²K).
+Poprawki (zał. F): ΔU_g = 0,0043, ΔU_f = 0,0000, ΔU_r = 0,0000 W/(m²K); U_c = 0,1417 W/(m²K).
 
-**U = 0,15 W/(m²K)**; wymaganie WT: U ≤ 0,15 (✔ spełnia); cel: 0,12 (✘ NIE spełnia). Źródło wymagania: WT zał. 2 pkt 1.1 lp. 5 (W-243); cel: R6 3.2; R3 3.6 [ZAŁ].
-* ΣΔU < 3 % U — poprawki mogłyby zostać pominięte (zał. F); przyjęto je zachowawczo
+**U = 0,14 W/(m²K)**; wymaganie WT: U ≤ 0,15 (✔ spełnia); cel: 0,12 (✘ NIE spełnia). Źródło wymagania: WT zał. 2 pkt 1.1 lp. 5 (W-243); cel: R6 3.2; R3 3.6 [ZAŁ].
 
 **Założenia i dane wejściowe:**
 
@@ -86,4 +85,4 @@ Poprawki (zał. F): ΔU_g = 0,0042, ΔU_f = 0,0000, ΔU_r = 0,0000 W/(m²K); U_c
 * Zacienienie stałe (okapy — płyty wysunięte, lamele) — F_sh z danych godzinowych TMY Poznań i położenia Słońca; model izotropowy nieba, ρ_g = 0,2 [ZAŁ] — źródło: PN-EN ISO 52016-1 p. 6.5.13 (idea); lamela.sun
 
 ---
-*Wygenerowano: 2026-12-12 — biblioteka `lamela.obliczenia` (PRZYKŁAD – NIE DO ZŁOŻENIA; dane wyrobów: [DANE PRZYKŁADOWE – FIKCYJNE]).*
+*Wygenerowano: 2026-12-18 — biblioteka `lamela.obliczenia` (PRZYKŁAD – NIE DO ZŁOŻENIA; dane wyrobów: [DANE PRZYKŁADOWE – FIKCYJNE]).*

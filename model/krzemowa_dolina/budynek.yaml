@@ -27,9 +27,11 @@ meta:
       — tylko w wizualizacji i obliczeniach; tarcza deskowania dachu; łańcuch kotwień na ssanie (K-B5). Stopy tylne FS5–FS8 leżą w strefie 1:1
       krawędzi płyty domu — wykonać je przed nasypem i płytą. Pomost 24,5 cm na legarach w trzech rzędach (stopy FP 40×40), stopnie T2–T4 (3 ×
       0,12 m, głęb. 0,35, szer. 1,20 — WT 2026 § 63–64) z bloków kamiennych na podbudowie betonowej do terenu −0,50. Na połaci płd. domu płotki
-      przeciwśniegowe (śnieg zsuwający się na zadaszenie).', 'Komin kozy przesunięty do środka pola między krokwiami (K-B7), przejście przez dach
-      systemowe izolowane; ogrzewanie podstawowe: pompa ciepła + rekuperacja + PV (C-11).', 'Sufit: skosy od ścian do płatwi pośrednich, między
-      płatwiami płaski (boazeria na dolnej krawędzi płatwi); ścianki S0-07 i S0-08 pod płatwią B6 — szczelina ≥ 25 mm i mocowanie przesuwne.']
+      przeciwśniegowe (śnieg zsuwający się na zadaszenie).', 'Koza i komin (v0.5) w pokoju dziennym, w pasie między płatwiami B5 i B6 — lico komina
+      ≥ 0,30 m od drewna (WT 2026 § 277 ust. 4), przejście przez krokwie w obramowaniu z wymianów, przejście przez sufit i dach systemowe izolowane;
+      koza z zamkniętą komorą spalania i powietrzem z zewnątrz, na cokole niepalnym, pas A1fl 0,5 m przed drzwiczkami (§ 277 ust. 1); ogrzewanie
+      podstawowe: pompa ciepła + rekuperacja + PV (C-11).', 'Sufit: skosy od ścian do płatwi pośrednich, między płatwiami płaski (boazeria na
+      dolnej krawędzi płatwi); ścianki S0-07 i S0-08 pod płatwią B6 — szczelina ≥ 25 mm i mocowanie przesuwne.']
 uklad: {zero_abs: 81.8, azymut_osi_y: -8.27}
 osie:
   x: {A: 0.0, B: 3.151, C: 5.591, D: 8.742}
@@ -57,6 +59,8 @@ materialy:
     frakcje: {drewno_C24: 0.22, welna_035: 0.78}
   WELNA_035: {nazwa: 'Wełna mineralna λ 0,035 (frakcja warstw niejednorodnych)', lambda: 0.035, rho: 35, cp: 1030, mu: 1, kreskowanie: IZOL_MIEKKA,
     kolor: '#e8d08a'}
+  WELNA_033: {nazwa: 'Wełna mineralna λ ≤ 0,033 między krokwiami (v0.5 — zapas U dachu na łączniki WF 80, ΔU_f)', lambda: 0.033, rho: 35, cp: 1030,
+    mu: 1, kreskowanie: IZOL_MIEKKA, kolor: '#e8d08a'}
   SZKIELET5: {nazwa: 'Ścianka działowa: stelaż drewniany 36 mm + wełna akustyczna', lambda: 0.05, rho: 100, cp: 1100, mu: 2, kreskowanie: IZOL_MIEKKA,
     kolor: '#e3c99a'}
   WF160: {nazwa: 'Płyta drzewnowłóknista elewacyjna WF 160 mm (λ 0,045, hydrofobizowana) — izolacja i wiatroizolacja, mocowana do słupków', lambda: 0.045,
@@ -206,7 +210,7 @@ przegrody:
       d: 0.2
       konstrukcyjna: true
       frakcje:
-      - {mat: WELNA_035, udzial: 0.91}
+      - {mat: WELNA_033, udzial: 0.91}
       - {mat: DREWNO_C24, udzial: 0.09}
       grupa: krokwie
     - {mat: PAROIZ, d: 0.001}
@@ -409,12 +413,12 @@ otwory:
 - id: O0-07
   sciana: S0-04
   symbol: OD2
-  typ: okno
+  typ: drzwi_przesuwne_HS
   odl: 3.641
   szer: 1.8
   wys: 2.1
   parapet: 0.0
-  otwieranie: *id001
+  otwieranie: {strona: lewa, kierunek: do_wewn, rodzaj: HS}
   oslona: okiennice_zewn
 - id: O0-08
   sciana: S0-05
@@ -633,11 +637,11 @@ slupy:
   z_od: 2.3
   z_do: 2.675
 - id: SL10
-  xy: [0.791, 4.571]
+  xy: [1.551, 3.571]
   przekroj: fi 200
   mat: STAL_KOMIN
-  z_od: 2.45
-  z_do: 4.05
+  z_od: 1.2
+  z_do: 4.1
 - id: SL11
   xy: [-0.203, -3.803]
   przekroj: 140x140
@@ -1324,7 +1328,7 @@ energia:
     izolacja_obwodowa: {typ: pozioma, D: 0.7, d_n: 0.1, lam_n: 0.034}
   wentylacja:
     centrala: {V_nom_m3h: 200, V_max_m3h: 250, eta_t: 0.85, SFP_Wh_m3: 0.3, SEC_kWh_m2a: -38}
-    czerpnia: [8.445, -0.273, 2.1]
+    czerpnia: [8.9, -0.273, 2.1]
     wyrzutnia: [5.451, 6.265, 2.1]
     wyrzut: poziomy
     wywiewki_kanalizacyjne:

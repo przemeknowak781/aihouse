@@ -40,4 +40,4 @@ Miesięczny strumień ciepła przez grunt (PN-EN ISO 13370 zał. C, θ_i = const
 Porównanie rocznych strat przez grunt: PN-EN ISO 13370 (miesięcznie, z bezwładnością gruntu) ≈ 590 kWh/rok; metoda metodologii EP (H_T,ig wg PN-EN 12831 × (θ_int − θ_e,n)) ≈ 277 kWh/rok. Do EP stosuje się wartość wymaganą metodologią (pkt 5.2.3.1.1); różnica — informacyjnie (metodologia nie przewiduje miesięcznej metody ISO 13370).
 
 ---
-*Wygenerowano: 2026-12-12 — biblioteka `lamela.obliczenia` (PRZYKŁAD – NIE DO ZŁOŻENIA; dane wyrobów: [DANE PRZYKŁADOWE – FIKCYJNE]).*
+*Wygenerowano: 2026-12-18 — biblioteka `lamela.obliczenia` (PRZYKŁAD – NIE DO ZŁOŻENIA; dane wyrobów: [DANE PRZYKŁADOWE – FIKCYJNE]).*

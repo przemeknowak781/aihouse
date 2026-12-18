@@ -18,4 +18,4 @@
 * **DSP1** (dach): warstwy — DACHOWKA [pokrycie] 3.0 cm, LATY [pustka] 7.0 cm, MEMBRANA [hydroizolacja] 0.1 cm, WF80 [izolacja] 8.0 cm, KROKWIE [izolacja] 20.0 cm, PAROIZ [paroizolacja] 0.1 cm, RUSZT [pustka] 2.5 cm, DESKA_WEW [konstrukcja] 1.5 cm
 
 ---
-*Wygenerowano: 2026-12-12 — biblioteka `lamela.obliczenia` (PRZYKŁAD – NIE DO ZŁOŻENIA; dane wyrobów: [DANE PRZYKŁADOWE – FIKCYJNE]).*
+*Wygenerowano: 2026-12-18 — biblioteka `lamela.obliczenia` (PRZYKŁAD – NIE DO ZŁOŻENIA; dane wyrobów: [DANE PRZYKŁADOWE – FIKCYJNE]).*

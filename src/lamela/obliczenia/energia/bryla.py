@@ -30,6 +30,7 @@ from ..fizyka.u_przegrody import warstwy_stropu
 
 TOL_LICO = 0.02
 KROK = 0.02
+PRZERWA_OKAPU = 1.0    # [m] maks. szczelina między licem ściany a zadaszeniem odsuniętym, liczonym jak okap (np. taras)
 
 
 @dataclass
@@ -671,13 +672,22 @@ def _zacienienie_okna(m, w, o, plyty) -> dict | None:
         spod_f = sl.get("spod_f")
         if spod_f is None and (sl["spod"] < o.z1 - 0.05 or sl["spod"] > o.z1 + 3.5):
             continue
-        # promień od lica na zewnątrz
+        # promień od lica na zewnątrz; zadaszenie odsunięte od ściany (np. taras — obiekt odrębny) przyjmuje się jako
+        # okap o wysięgu do dalszej krawędzi, jeżeli szczelina przy licu ≤ PRZERWA_OKAPU (światło przez szczelinę
+        # pomija się — przy wysokim Słońcu zasłania je okap budynku)
         p_face = w.pt(sm, t_face + es * 0.02)
-        if not sl["poly_full"].contains(Point(p_face)):
-            continue
         ray = LineString([tuple(p_face), tuple(p_face + nvec * 20.0)])
         seg = sl["poly_full"].intersection(ray)
-        dl = seg.length if not seg.is_empty else 0.0
+        if seg.is_empty:
+            continue
+        if sl["poly_full"].contains(Point(p_face)):
+            dl = seg.length
+        else:
+            pts_ = [c for g in (getattr(seg, "geoms", None) or [seg]) for c in g.coords]
+            d_ = [float(np.hypot(c[0] - p_face[0], c[1] - p_face[1])) for c in pts_]
+            if min(d_) > PRZERWA_OKAPU:
+                continue
+            dl = max(d_)
         if dl < 0.05:
             continue
         spod = sl["spod"]
@@ -703,8 +713,9 @@ def _zacienienie_okna(m, w, o, plyty) -> dict | None:
         ext_s1 = max(0.0, sb - o.s1)
         ok_ = Okap(wysieg=P, odstep=max(G, 0.0), ext_lewa=ext_s0 if zgodny else ext_s1,
                    ext_prawa=ext_s1 if zgodny else ext_s0)
-        if best is None or G < best[0]:
-            best = (G, ok_, sl.get("id"))
+        kat_ = math.atan2(P, max(G, 0.0) + 0.5 * (o.z1 - o.z0))      # kąt zasłonięcia z połowy wysokości okna
+        if best is None or kat_ > best[0]:
+            best = (kat_, ok_, sl.get("id"))
     if best:
         wynik["okap"] = best[1]
         wynik["okap_zrodlo"] = best[2]
