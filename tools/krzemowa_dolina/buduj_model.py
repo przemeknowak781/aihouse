@@ -12,7 +12,9 @@ Wersja 0.3 — korekty po audycie przed zgłoszeniem (projekt/krzemowa_dolina/au
 drzewnowłóknistą WF 160 (wariant G1: obrys 9,29 × 6,54 m po licach elewacji → intensywność ≥ 0,05 wg MPZP), poszycie OSB/3
 od wewnątrz (tarcze, szczelność), dach z WF 80 nadkrokwiowo, płyta fundamentowa ocieplona od spodu (XPS) z opaską
 przeciwmrozową na nasypie, ±0,00 podniesione do 81,80. Wersja 0.4 — weranda z dachem poprzecznym (kosze) zastąpiona
-tarasem zadaszonym na całą szerokość (wizualizacja inwestora); połać płd. domu ciągła.
+tarasem zadaszonym na całą szerokość (wizualizacja inwestora); połać płd. domu ciągła. Wersja 0.5 — korekty po audycie
+zgodności z WT 2026 (projekt/krzemowa_dolina/audyt/audyt_zgodnosci_v05.md): drzwi łazienki otwierane na zewnątrz, okno W
+pokoju dziennego 180/210, drzwi wejściowe 110/210, stopnie przy wejściu 3 × 12/35 cm.
 
 Układ pomocniczy (u, v) = linia odniesienia: zewnętrzne lico konstrukcji v0.2 (0,129 m przed osią ściany); szkielet,
 więźba i osie bez zmian względem v0.2. Lico elewacji v0.3 leży DW = 0,144 m przed linią odniesienia: u ∈ [−0,144; 9,144].
@@ -172,6 +174,9 @@ MAT = {
                   "cp": 1600, "mu": 50, "kreskowanie": "DREWNO_WZDL", "kolor": "#c49a64"},
     "GRES": {"nazwa": "Płytki gresowe (łazienka)", "lambda": 1.3, "rho": 2300, "cp": 840, "mu": 200,
              "kreskowanie": "PLYTKI", "kolor": "#cfc9bf"},
+    "PLYTKI_SC": {"nazwa": "Płytki ceramiczne na ścianach łazienki do wys. ≥ 2,0 m (w strefie natrysku do sufitu) na "
+                           "hydroizolacji podpłytkowej i płycie cementowej; powyżej boazeria lakierowana (WT 2026 § 72)",
+                  "lambda": 1.0, "rho": 2000, "cp": 840, "mu": 200, "kreskowanie": "PLYTKI", "kolor": "#e3e0da"},
     "RAMA_ALU": {"nazwa": "Stolarka okienna i drzwiowa drewniana (sosna klejona), lakierowana — antracyt", "lambda": 0.13,
                  "rho": 500, "cp": 1600, "mu": 50, "kreskowanie": "DREWNO_POPRZ", "kolor": "#2b2f33"},
     "SZKLO": {"nazwa": "Szyba zespolona 4/16/4/16/4 (stolarka drewniana)", "lambda": 1.0, "rho": 2500, "cp": 750,
@@ -276,6 +281,7 @@ H_POMOST = 0.245                       # deska 2,5 + kontrlegary 5×10 na sztorc
 Z_SL_TAR = 0.13                        # dół drewna słupów tarasu — 15 cm nad pomostem (K-B8, B-08)
 Z_TRZON = -0.30                        # wierzch trzonów stóp tarasu (≥ 15 cm nad terenem pod pomostem −0,45)
 Z_STOPA = -1.40                        # spód stóp tarasu (h_z = 0,8 m od terenu −0,50 przed tarasem + zapas 10 cm)
+ST_N, ST_H, ST_GL = 3, 0.12, 0.35      # stopnie przy wejściu: 3 stopnie + pomost = 4 × 0,12 m (−0,50 → −0,02), głęb. 0,35
 
 
 def spod_kr_main(y):
@@ -359,9 +365,10 @@ def budynek() -> dict:
         return d
     RU = {"strona": "lewa", "kierunek": "do_wewn", "rodzaj": "RU"}
     otwory = [
-        # S — pokój dzienny: okno-drzwi balkonowe 130/210 i drzwi wejściowe 102/210 (skrzydło 90)
+        # S — pokój dzienny: okno-drzwi balkonowe 130/210 i drzwi wejściowe 110/210 (v0.5: światło ościeżnicy ≥ 0,90 m —
+        # WT 2026 § 58 ust. 1; przy otworze 102 ok. 0,86 m)
         otw(1, "S0-01", "OD1", "okno", 1.60 - OS, 1.30, 2.10, 0.00, RU),
-        otw(2, "S0-01", "DZ1", "drzwi_zewn", 4.00 - OS, 1.02, 2.10, 0.00,
+        otw(2, "S0-01", "DZ1", "drzwi_zewn", 4.00 - OS, 1.10, 2.10, 0.00,
             {"strona": "prawa", "kierunek": "do_wewn", "rodzaj": "R"}),
         # E — pokój 2, pokój 1: okna 130/118
         otw(3, "S0-02", "OK1", "okno", 1.02 - OS, 1.30, 1.18, 0.92, RU),
@@ -370,12 +377,15 @@ def budynek() -> dict:
         otw(5, "S0-03", "OK2", "okno", (LX - OS) - 5.03, 0.65, 1.18, 0.92,
             {"strona": "prawa", "kierunek": "do_wewn", "rodzaj": "RU"}),
         otw(6, "S0-03", "OK1", "okno", (LX - OS) - 2.40, 1.30, 1.18, 0.92, RU),
-        # W — pokój dzienny: okno-drzwi 130/210 (oś ściany od płn.)
-        otw(7, "S0-04", "OD1", "okno", (LY - OS) - 2.48, 1.30, 2.10, 0.00, RU),
+        # W — pokój dzienny: okno-drzwi dwuskrzydłowe 180/210 (oś ściany od płn.; v0.5 — poszerzone ku płd. o 0,50: okno S
+        # leży pod zadaszeniem tarasu i nie spełnia § 12 WT 2026, więc 1:8 (§ 53) zapewniają okna W i kuchni)
+        otw(7, "S0-04", "OD2", "okno", (LY - OS) - 2.48, 1.80, 2.10, 0.00, RU),
         # drzwi wewnętrzne 90/205
         otw(8, "S0-05", "DW1", "drzwi", 2.08 - OS, 0.90, 2.05, 0.00, {"strona": "prawa", "kierunek": "do_wewn", "rodzaj": "R"}),
         otw(9, "S0-05", "DW1", "drzwi", 3.27 - OS, 0.90, 2.05, 0.00, {"strona": "lewa", "kierunek": "do_wewn", "rodzaj": "R"}),
-        otw(10, "S0-07", "DW1", "drzwi", 4.40 - U_B, 0.90, 2.05, 0.00, {"strona": "lewa", "kierunek": "do_wewn", "rodzaj": "R"}),
+        # łazienka: drzwi otwierane na zewnątrz pomieszczenia (WT 2026 § 74 ust. 1; dawne WT § 79 ust. 1), z otworami
+        # wentylacyjnymi w dolnej części skrzydła (dopływ powietrza do wywiewu)
+        otw(10, "S0-07", "DW2", "drzwi", 4.40 - U_B, 0.90, 2.05, 0.00, {"strona": "lewa", "kierunek": "na_zewn", "rodzaj": "R"}),
     ]
     otwory[0]["uwagi"] = "koncepcja: 127/210"
     for o in otwory:
@@ -394,7 +404,7 @@ def budynek() -> dict:
          "kategoria": "podstawowa", "pobyt_ludzi": False, "posadzka": "DESKA_POD", "sciany_wyk": "DESKA_WEW",
          "sufit": "DESKA_WEW", "temp": 20, "went": {"wyw": 50, "naw": 0}},
         {"id": "0.03", "kond": "P0", "nazwa": "Łazienka", "punkt": M(4.5, 5.2), "kategoria": "pomocnicza",
-         "pobyt_ludzi": False, "posadzka": "GRES", "sciany_wyk": "DESKA_WEW", "sufit": "DESKA_WEW", "temp": 24,
+         "pobyt_ludzi": False, "posadzka": "GRES", "sciany_wyk": "PLYTKI_SC", "sufit": "DESKA_WEW", "temp": 24,
          "went": {"wyw": 50, "naw": 0}},
         {"id": "0.04", "kond": "P0", "nazwa": "Pokój 1", "punkt": M(7.3, 4.6), "kategoria": "podstawowa",
          "pobyt_ludzi": True, "posadzka": "DESKA_POD", "sciany_wyk": "DESKA_WEW", "sufit": "DESKA_WEW", "temp": 20,
@@ -537,19 +547,19 @@ def budynek() -> dict:
                          "szczelina 2 cm przy ścianie (bez połączenia z budynkiem), prześwit wentylowany ≥ 18 cm nad "
                          "żwirem na geowłókninie",
          "deski": deski, "mat_podbudowy": "DESKA_CZOLOWA", "pomost": True},
-        {"id": "T2", "obrys": R([(3.90, TAR_V - 0.30), (5.10, TAR_V - 0.30), (5.10, TAR_V), (3.90, TAR_V)]),
-         "rzedna": -0.18, "grubosc": 0.16, "nawierzchnia": "stopień 1 — blok kamienny (piaskowiec) 120×30×16 na podbudowie "
-                                                          "z betonu (wys. 0,16)",
-         "mat_podbudowy": "KAMIEN_PLYTY"},
-        {"id": "T3", "obrys": R([(3.90, TAR_V - 0.60), (5.10, TAR_V - 0.60), (5.10, TAR_V - 0.30), (3.90, TAR_V - 0.30)]),
-         "rzedna": -0.34, "grubosc": 0.16, "nawierzchnia": "stopień 2 — blok kamienny (piaskowiec) 120×30×16 na podbudowie "
-                                                          "z betonu (wys. 0,16; teren −0,50)",
-         "mat_podbudowy": "KAMIEN_PLYTY"},
+        # stopnie przy wejściu (schody zewnętrzne do budynku): 4 × 0,12 m, głębokość 0,35, szer. 1,20 (WT 2026 § 63 ust. 3,
+        # § 64 ust. 3 — h ≤ 0,15, s ≥ 0,32; v0.4 miało 3 × 0,16 / 0,30)
+        *[{"id": f"T{k + 2}", "obrys": R([(3.90, TAR_V - ST_GL * (k + 1)), (5.10, TAR_V - ST_GL * (k + 1)),
+                                         (5.10, TAR_V - ST_GL * k), (3.90, TAR_V - ST_GL * k)]),
+           "rzedna": r3(Z_POMOST - ST_H * (k + 1)), "grubosc": ST_H,
+           "nawierzchnia": f"stopień {k + 1} — blok kamienny (piaskowiec) 120×35×12 na podbudowie z betonu "
+                           f"(wys. {ST_H:.2f})" + ("; teren −0,50" if k == ST_N - 1 else ""),
+           "mat_podbudowy": "KAMIEN_PLYTY"} for k in range(ST_N)],
     ]
     balustrady = []      # różnica poziomów pomost–teren 0,48 m < 0,50 m — balustrada niewymagana (teren ≥ −0,50 przy tarasie)
     stolarka = {s_: {"wyrob": "okno_PVC_3sz", "opis": "Okno drewniane 3-szybowe (sosna klejona ok. 92 mm, ciepła ramka), "
                                                       "klasa szczelności 4", "U_g": 0.5, "U_f": 0.90, "psi_g": 0.035,
-                     "b_f": 0.115, "b_s": 0.165, "g_n": 0.50} for s_ in ("OK1", "OK2", "OD1")}
+                     "b_f": 0.115, "b_s": 0.165, "g_n": 0.50} for s_ in ("OK1", "OK2", "OD1", "OD2")}
     stolarka["DZ1"] = {"wyrob": "drzwi_zewn", "opis": "Drzwi wejściowe drewniane ocieplone, próg ≤ 2 cm z uszczelką EPDM",
                        "U_D": 1.0}
     energia = {
@@ -560,10 +570,18 @@ def budynek() -> dict:
                      "montaż okien — Ψ wg „dobrej praktyki”; do potwierdzenia obliczeniem ISO 10211 detali (C-07)",
         "grunt": {"typ": "piasek", "lambda": 2.0,
                   "izolacja_obwodowa": {"typ": "pozioma", "D": 0.70, "d_n": 0.10, "lam_n": 0.034}},
+        # v0.5 (audyt WT 2026 § 151–152): czerpnia — ściana S przy narożniku SE pod zadaszeniem tarasu (≥ 8 m od komina,
+        # wywiewki kanalizacyjnej, odpowietrzenia zbiornika i odpadów, ≥ 4 m od MP1, dół ≥ 2 m nad terenem i pomostem);
+        # wyrzutnia (powietrze z łazienki i kuchni) — ściana N przy łazience, ≥ 3 m od okna kuchni, poza strefą R290
         "wentylacja": {"centrala": {"V_nom_m3h": 200, "V_max_m3h": 250, "eta_t": 0.85, "SFP_Wh_m3": 0.30,
                                     "SEC_kWh_m2a": -38},
-                       "uwagi": "rekuperator ścienny/podsufitowy ok. 200 m³/h (C-21), czerpnia na ścianie N, wyrzutnia "
-                                "na ścianie E — ≥ 3 m od siebie; kanały w ruszcie instalacyjnym i nad sufitem ST1"},
+                       "czerpnia": [r3(LX + DW - OS - 0.57), r3(-DW - OS), 2.10],
+                       "wyrzutnia": [r3(5.58 - OS), r3(LY + DW - OS), 2.10], "wyrzut": "poziomy",
+                       "wywiewki_kanalizacyjne": [[r3(2.03 - OS), r3(5.53 - OS), r3(top_main(5.53) + 0.50)]],
+                       "uwagi": "rekuperator podsufitowy ok. 200 m³/h z dostępem rewizyjnym (C-21); czerpnia na ścianie S "
+                                "przy narożniku SE pod zadaszeniem tarasu (dół +2,0), wyrzutnia na ścianie N przy "
+                                "łazience (≥ 3 m od okna kuchni), wywiewka kanalizacyjna przez połać N nad kuchnią; kanały "
+                                "nad sufitem płaskim ST1 i w ruszcie instalacyjnym (PT)"},
         "ogrzewanie": {"zrodlo": "PC_R290_monoblok", "temp_zasilania": 35,
                        "uwagi": "PC powietrze–woda monoblok (dobór ok. 3–4 kW wg Φ_HL; w bibliotece dane przykładowe 7 kW), "
                                 "jednostka zewn. przy ścianie N ≥ 3 m od granicy; koza — źródło uzupełniające (C-11)"},
@@ -577,7 +595,7 @@ def budynek() -> dict:
         if o["sciana"] in ("S0-02", "S0-04") and o["typ"] != "drzwi":
             o["oslona"] = "okiennice_zewn"
     return {
-        "meta": {"nazwa": "Dom w Krzemowej Dolinie", "wersja": "0.4", "data": "2026-12-12",
+        "meta": {"nazwa": "Dom w Krzemowej Dolinie", "wersja": "0.5", "data": "2026-12-18",
                  "stadium": "model koncepcyjny 3D po audycie przed zgłoszeniem (art. 29 ust. 1 pkt 1 PB) — do PAB",
                  "lokalizacja": "dz. nr 412/189, obręb Mostki, gm. Lubrza, pow. świebodziński, woj. lubuskie (MPZP: MN1)",
                  "zrodlo": "tools/krzemowa_dolina/buduj_model.py (model parametryczny — NIE EDYTOWAĆ RĘCZNIE)",
@@ -614,7 +632,7 @@ def budynek() -> dict:
                            "poprzecznych (K-B4) — tylko w wizualizacji i obliczeniach; tarcza deskowania dachu; łańcuch "
                            "kotwień na ssanie (K-B5). Stopy tylne FS5–FS8 leżą w strefie 1:1 krawędzi płyty domu — "
                            "wykonać je przed nasypem i płytą. Pomost 24,5 cm na legarach w trzech rzędach (stopy FP "
-                           "40×40), stopnie T2/T3 z bloków kamiennych na podbudowie betonowej do terenu −0,50. Na połaci "
+                           "40×40), stopnie T2–T4 (3 × 0,12 m, głęb. 0,35, szer. 1,20 — WT 2026 § 63–64) z bloków kamiennych na podbudowie betonowej do terenu −0,50. Na połaci "
                            "płd. domu płotki przeciwśniegowe (śnieg zsuwający się na zadaszenie).",
                            "Komin kozy przesunięty do środka pola między krokwiami (K-B7), przejście przez dach "
                            "systemowe izolowane; ogrzewanie podstawowe: pompa ciepła + rekuperacja + PV (C-11).",
@@ -763,17 +781,18 @@ def dzialka() -> dict:
     e0, e1, f0, f1 = -DW, LX + DW, -DW, LY + DW
     uE = u_gr_E
     utw = [
-        {"id": "U1", "obrys": PR([(9.6, 8.4), (uE(8.4), 8.4), (uE(10.9), 10.9), (9.6, 10.9)]), "spadek": 0.02,
-         "nawierzchnia": "zjazd z drogi wewnętrznej 412/7 i miejsce postojowe — kostka betonowa 8 cm na podbudowie, "
-                         "spadek w stronę drogi i trawnika"},
-        {"id": "U2", "obrys": prost(10.0, KD_V - 0.50, 11.2, 8.4), "spadek": 0.02,
+        # v0.5: podjazd 3,0 m (WT 2026 § 13 ust. 4 — dojazd do urządzeń wymagających dojazdu ≥ 3 m)
+        {"id": "U1", "obrys": PR([(9.5, 8.4), (uE(8.4), 8.4), (uE(11.4), 11.4), (9.5, 11.4)]), "spadek": 0.02,
+         "nawierzchnia": "zjazd z drogi wewnętrznej 412/7 (szer. 3,0 m) i miejsce postojowe — kostka betonowa 8 cm na "
+                         "podbudowie, spadek w stronę drogi i trawnika"},
+        {"id": "U2", "obrys": prost(10.0, TAR_V - ST_N * ST_GL - 1.30, 11.2, 8.4), "spadek": 0.02,
          "nawierzchnia": "dojście — płyty betonowe 50×50 na podsypce, szer. 1,2 m"},
-        {"id": "U3", "obrys": prost(3.9, KD_V - 0.50, 10.0, TAR_V - 0.60), "spadek": 0.02,
+        {"id": "U3", "obrys": prost(3.9, TAR_V - ST_N * ST_GL - 1.30, 10.0, TAR_V - ST_N * ST_GL), "spadek": 0.02,
          "nawierzchnia": "dojście do stopni tarasu — płyty betonowe"},
-        {"id": "U4", "obrys": prost(11.6, 10.9, 12.6, 15.1), "spadek": 0.02,
-         "nawierzchnia": "ścieżka do miejsca na odpady — płyty w trawie (ażur, poza PBC)"},
+        {"id": "U4", "obrys": prost(11.6, 11.4, 12.6, 15.1), "spadek": 0.02,
+         "nawierzchnia": "dojście do miejsca na odpady — płyty betonowe pełne, bez progów (WT 2026 § 19 ust. 4)"},
         {"id": "U5", "obrys": prost(11.5, 15.1, 13.0, 16.4), "spadek": 0.01,
-         "nawierzchnia": "stanowisko pojemników na odpady — płyty betonowe, osłona drewniana"},
+         "nawierzchnia": "stanowisko pojemników na odpady — płyty betonowe, osłona zadaszona"},
         {"id": "U6", "obrys": prost(7.4, f1 + 0.50, 8.4, f1 + 0.95), "spadek": 0.0,
          "nawierzchnia": "fundament jednostki zewn. pompy ciepła na wibroizolacji"},
         {"id": "U7", "obrys": prost(TAR_U0, TAR_V, TAR_U1, f0 - 0.02), "spadek": 0.02,
@@ -793,8 +812,8 @@ def dzialka() -> dict:
                     "obrys": [loc(p) for p in DZ_OBRYS], "mpzp": MPZP_MN1},
         "droga": {"symbol": "412/7", "nazwa": "droga wewnętrzna dz. 412/7 (KDW)", "nawierzchnia": "do ustalenia (mapa: brak)",
                   "linie_rozgraniczajace": [loc(p) for p in DR_412_7]},
-        "zjazd": {"obrys": PR([(uE(8.4), 8.4), (uE(8.4) + 3.0, 7.4), (uE(10.9) + 3.0, 11.9), (uE(10.9), 10.9)]),
-                  "szer": 2.5, "nawierzchnia": "kostka betonowa 8 cm, skosy 1,0 m — do krawędzi jezdni (orientacyjnie)",
+        "zjazd": {"obrys": PR([(uE(8.4), 8.4), (uE(8.4) + 3.0, 7.4), (uE(11.4) + 3.0, 12.4), (uE(11.4), 11.4)]),
+                  "szer": 3.0, "nawierzchnia": "kostka betonowa 8 cm, skosy 1,0 m — do krawędzi jezdni (orientacyjnie)",
                   "decyzja": "droga wewnętrzna — zgoda właściciela / współwłaścicieli dz. 412/7 (nie u.d.p. art. 29); D-06",
                   "opis": "zjazd indywidualny z drogi wewnętrznej 412/7"},
         "sasiedzi": [{"nr": "412/15", "obrys": [loc(p) for p in DR_412_15],
@@ -806,10 +825,11 @@ def dzialka() -> dict:
                            "budynku; pierwszy poziom wodonośny ≤ 1 m p.p.t. (ONGEO) — ZWG do ustalenia w opinii"},
         "utwardzenia": utw,
         "zielen": [{"id": "Z1", "obrys": [loc(p) for p in DZ_OBRYS], "typ": "trawnik"}],
-        "miejsca_postojowe": [{"id": "MP1", "obrys": prost(9.6, 8.4, 14.6, 10.9), "typ": "zewn"}],
+        "miejsca_postojowe": [{"id": "MP1", "obrys": prost(9.5, 8.4, 14.5, 10.9), "typ": "zewn"}],     # ≥ 3 m od 412/7 (§ 16)
         "odpady": {"obrys": prost(11.5, 15.1, 13.0, 16.4),
-                   "opis": "osłona drewniana na 3 pojemniki 120–240 l (segregacja); ≥ 10 m od okien i drzwi, ≥ 3 m od "
-                           "granicy (nowe WT — D-14); dojście z miejsca postojowego"},
+                   "opis": "osłona zadaszona na 3 pojemniki 120–240 l (segregacja), ściany ażurowe z drewna "
+                           "zabezpieczonego ogniochronnie do klasy B-s1,d0 (WT 2026 § 19 ust. 2 pkt 1); ≥ 10 m od okien "
+                           "i drzwi, ≥ 3 m od granicy; dojście z płyt pełnych z podjazdu"},
         "uzbrojenie": {
             "istniejace": [{"branza": "en", "linia": [loc(p) for p in LINIA_NN[0]],
                             "opis": "kabel elektroenergetyczny nN (GESUT „eN”), przebieg wzdłuż granicy N/E poza działką; "
@@ -832,7 +852,9 @@ def dzialka() -> dict:
             "obiekty": [
                 {"id": "SZ", "xy": P(15.75, 2.5), "wym": [2.5, 2.0],
                  "opis": "szczelny zbiornik bezodpływowy na ścieki 8–10 m³ (D-09): ≥ 5 m od okien i drzwi, ≥ 2 m od "
-                         "granicy, dojazd wozu asenizacyjnego z podjazdu"},
+                         "granicy; zabezpieczony przed wyporem (dociążenie/kotwienie wg opinii geotechnicznej), "
+                         "odpowietrzenie ≥ 0,5 m nad terenem przy wschodniej krawędzi zbiornika, ≥ 8 m od czerpni (WT 2026 § 28, § 151); opróżnianie z drogi 412/7 (≈ 2,6 m od "
+                         "granicy, wąż ≤ 10 m)"},
                 {"id": "SR1", "xy": P(13.6, 8.6), "opis": "studzienka rewizyjna kanalizacji sanitarnej Ø425"},
                 {"id": "SD1", "xy": P(e0 - 0.4, KD_V), "opis": "studzienka deszczowa Ø315 z osadnikiem (włączenie rur spustowych)"},
                 {"id": "SD2", "xy": P(e1 + 0.4, KD_V), "opis": "studzienka deszczowa Ø315 z osadnikiem (włączenie rur spustowych)"},
@@ -866,7 +888,8 @@ WIZ = "projekt/krzemowa_dolina/wizualizacja"     # wizualizacje fotorealistyczne
 # historia robocza (git): 0 model z koncepcji 06.12 · 1 więźba płatwiowa 07.12 · 2 deski, wizualizacje 07.12 ·
 # 3 korekty po audycie 08.12 — na arkuszach do przekazania jedno wydanie
 REWIZJE = [["0", "Koncepcja — wydanie", "2026-12-08"],
-           ["1", "Taras zadaszony na całą szerokość elewacji płd. (obiekt odrębny)", "2026-12-12"]]
+           ["1", "Taras zadaszony na całą szerokość elewacji płd. (obiekt odrębny)", "2026-12-12"],
+           ["2", "Korekty wg WT: drzwi łazienki na zewnątrz, okno W 180, drzwi wejściowe 110, stopnie 12/35", "2026-12-18"]]
 UWAGI_AR = ["±0,00 = 81,80 m n.p.m. (PL-EVRF2007-NH) = poziom posadzki parteru; teren projektowany przy budynku "
             "−0,45 (81,35).",
             "Siatka osi A–C / 1–2: osie ścian szkieletowych (osie słupków 6×14); lico elewacji 0,273 m na zewnątrz osi.",
@@ -906,9 +929,10 @@ def arkusze_pzt() -> dict:
         "wspolne": {"pracownia": "", "pracownia_adres": "", "inwestor": "", "wydanie": True,
                     "obiekt": "Dom w Krzemowej Dolinie — budynek mieszkalny jednorodzinny z zagospodarowaniem działki",
                     "lokalizacja": None, "kategoria": "I", "stadium": "KONCEPCJA",
-                    "branza": "ZAGOSPODAROWANIE TERENU", "prefiks_nr": "KD-PZT", "data": "2026-12-12", "rewizja": "1",
+                    "branza": "ZAGOSPODAROWANIE TERENU", "prefiks_nr": "KD-PZT", "data": "2026-12-18", "rewizja": "2",
                     "rewizje": [["0", "Koncepcja zagospodarowania — wydanie", "2026-12-08"],
-                                ["1", "Taras zadaszony przed elewacją płd.; kolektor deszczowy i dojście", "2026-12-12"]],
+                                ["1", "Taras zadaszony przed elewacją płd.; kolektor deszczowy i dojście", "2026-12-12"],
+                                ["2", "Stopnie tarasu 3 × 12/35 cm (WT 2026 § 64); dojście przesunięte", "2026-12-18"]],
                     "skala": 500, "format": "auto", "pismo_min": 2.5,
                     "plik_tomu": "tom_PZT.pdf", "tytul_tomu": "Dom w Krzemowej Dolinie — zagospodarowanie działki",
                     "uwagi": ["MPZP: uchwała XXXV/286/22 Rady Gminy Lubrza, teren MN1 — parametry wg wypisu i wyrysu.",
@@ -935,7 +959,7 @@ def arkusze() -> dict:
                     "adres": "dz. nr 412/189, obręb Mostki, gm. Lubrza", "pracownia": "", "pracownia_adres": "",
                     "inwestor": "", "wydanie": True,
                     "kategoria": "I", "stadium": "KONCEPCJA", "branza": "ARCHITEKTURA (AR)", "prefiks_nr": "KD-AR",
-                    "data": "2026-12-12", "rewizja": "1",
+                    "data": "2026-12-18", "rewizja": "2",
                     "rewizje": REWIZJE,
                     "skala": 50, "format": "auto", "numeracja_pomieszczen": "iso", "wysokosc_ciecia": 1.10,
                     "kara_skladania": {"słabe": 0.40},      # bez wąskich pasków przy składaniu (np. 420×300)

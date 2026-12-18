@@ -2,8 +2,8 @@
 # Schemat: docs/SCHEMAT_MODELU.md (dachy spadziste: §11). Układ: x→E, y→N, z↑; (0,0) = oś A × oś 2; m.
 meta:
   nazwa: Dom w Krzemowej Dolinie
-  wersja: '0.4'
-  data: '2026-12-12'
+  wersja: '0.5'
+  data: '2026-12-18'
   stadium: model koncepcyjny 3D po audycie przed zgłoszeniem (art. 29 ust. 1 pkt 1 PB) — do PAB
   lokalizacja: 'dz. nr 412/189, obręb Mostki, gm. Lubrza, pow. świebodziński, woj. lubuskie (MPZP: MN1)'
   zrodlo: tools/krzemowa_dolina/buduj_model.py (model parametryczny — NIE EDYTOWAĆ RĘCZNIE)
@@ -25,11 +25,11 @@ meta:
       belka czołowa B1 (spód +2.25), tylna B7 (spód +2.48); belki poprzeczne 14×20 w każdej ramie (B2, B3 skrajne, B8, B9 pośrednie) od słupa
       tylnego (połączenie boczne — kleszcze lub wrąb) do lica B1 (wieszak); zastrzały 10×10 w płaszczyznach B1, B7 i belek poprzecznych (K-B4)
       — tylko w wizualizacji i obliczeniach; tarcza deskowania dachu; łańcuch kotwień na ssanie (K-B5). Stopy tylne FS5–FS8 leżą w strefie 1:1
-      krawędzi płyty domu — wykonać je przed nasypem i płytą. Pomost 24,5 cm na legarach w trzech rzędach (stopy FP 40×40), stopnie T2/T3 z bloków
-      kamiennych na podbudowie betonowej do terenu −0,50. Na połaci płd. domu płotki przeciwśniegowe (śnieg zsuwający się na zadaszenie).', 'Komin
-      kozy przesunięty do środka pola między krokwiami (K-B7), przejście przez dach systemowe izolowane; ogrzewanie podstawowe: pompa ciepła +
-      rekuperacja + PV (C-11).', 'Sufit: skosy od ścian do płatwi pośrednich, między płatwiami płaski (boazeria na dolnej krawędzi płatwi); ścianki
-      S0-07 i S0-08 pod płatwią B6 — szczelina ≥ 25 mm i mocowanie przesuwne.']
+      krawędzi płyty domu — wykonać je przed nasypem i płytą. Pomost 24,5 cm na legarach w trzech rzędach (stopy FP 40×40), stopnie T2–T4 (3 ×
+      0,12 m, głęb. 0,35, szer. 1,20 — WT 2026 § 63–64) z bloków kamiennych na podbudowie betonowej do terenu −0,50. Na połaci płd. domu płotki
+      przeciwśniegowe (śnieg zsuwający się na zadaszenie).', 'Komin kozy przesunięty do środka pola między krokwiami (K-B7), przejście przez dach
+      systemowe izolowane; ogrzewanie podstawowe: pompa ciepła + rekuperacja + PV (C-11).', 'Sufit: skosy od ścian do płatwi pośrednich, między
+      płatwiami płaski (boazeria na dolnej krawędzi płatwi); ścianki S0-07 i S0-08 pod płatwią B6 — szczelina ≥ 25 mm i mocowanie przesuwne.']
 uklad: {zero_abs: 81.8, azymut_osi_y: -8.27}
 osie:
   x: {A: 0.0, B: 3.151, C: 5.591, D: 8.742}
@@ -151,6 +151,8 @@ materialy:
   DESKA_POD: {nazwa: 'Deska podłogowa sosnowa / dębowa 15 mm (łazienka: płytki gres)', lambda: 0.15, rho: 600, cp: 1600, mu: 50, kreskowanie: DREWNO_WZDL,
     kolor: '#c49a64'}
   GRES: {nazwa: Płytki gresowe (łazienka), lambda: 1.3, rho: 2300, cp: 840, mu: 200, kreskowanie: PLYTKI, kolor: '#cfc9bf'}
+  PLYTKI_SC: {nazwa: 'Płytki ceramiczne na ścianach łazienki do wys. ≥ 2,0 m (w strefie natrysku do sufitu) na hydroizolacji podpłytkowej i płycie
+      cementowej; powyżej boazeria lakierowana (WT 2026 § 72)', lambda: 1.0, rho: 2000, cp: 840, mu: 200, kreskowanie: PLYTKI, kolor: '#e3e0da'}
   RAMA_ALU: {nazwa: 'Stolarka okienna i drzwiowa drewniana (sosna klejona), lakierowana — antracyt', lambda: 0.13, rho: 500, cp: 1600, mu: 50,
     kreskowanie: DREWNO_POPRZ, kolor: '#2b2f33'}
   SZKLO: {nazwa: Szyba zespolona 4/16/4/16/4 (stolarka drewniana), lambda: 1.0, rho: 2500, cp: 750, mu: 1000000, kreskowanie: SZKLO, kolor: '#bcd9e6'}
@@ -359,7 +361,7 @@ otwory:
   symbol: DZ1
   typ: drzwi_zewn
   odl: 3.871
-  szer: 1.02
+  szer: 1.1
   wys: 2.1
   parapet: 0.0
   otwieranie: {strona: prawa, kierunek: do_wewn, rodzaj: R}
@@ -406,10 +408,10 @@ otwory:
   oslona: brak
 - id: O0-07
   sciana: S0-04
-  symbol: OD1
+  symbol: OD2
   typ: okno
   odl: 3.641
-  szer: 1.3
+  szer: 1.8
   wys: 2.1
   parapet: 0.0
   otwieranie: *id001
@@ -434,13 +436,13 @@ otwory:
   otwieranie: {strona: lewa, kierunek: do_wewn, rodzaj: R}
 - id: O0-10
   sciana: S0-07
-  symbol: DW1
+  symbol: DW2
   typ: drzwi
   odl: 1.12
   szer: 0.9
   wys: 2.05
   parapet: 0.0
-  otwieranie: {strona: lewa, kierunek: do_wewn, rodzaj: R}
+  otwieranie: {strona: lewa, kierunek: na_zewn, rodzaj: R}
 pomieszczenia:
 - id: '0.01'
   kond: P0
@@ -483,7 +485,7 @@ pomieszczenia:
   kategoria: pomocnicza
   pobyt_ludzi: false
   posadzka: GRES
-  sciany_wyk: DESKA_WEW
+  sciany_wyk: PLYTKI_SC
   sufit: DESKA_WEW
   temp: 24
   went: {wyw: 50, naw: 0}
@@ -1269,23 +1271,33 @@ tarasy:
   pomost: true
 - id: T2
   obrys:
-  - [3.771, -4.173]
-  - [4.971, -4.173]
+  - [3.771, -4.223]
+  - [4.971, -4.223]
   - [4.971, -3.873]
   - [3.771, -3.873]
-  rzedna: -0.18
-  grubosc: 0.16
-  nawierzchnia: stopień 1 — blok kamienny (piaskowiec) 120×30×16 na podbudowie z betonu (wys. 0,16)
+  rzedna: -0.14
+  grubosc: 0.12
+  nawierzchnia: stopień 1 — blok kamienny (piaskowiec) 120×35×12 na podbudowie z betonu (wys. 0.12)
   mat_podbudowy: KAMIEN_PLYTY
 - id: T3
   obrys:
-  - [3.771, -4.473]
-  - [4.971, -4.473]
-  - [4.971, -4.173]
-  - [3.771, -4.173]
-  rzedna: -0.34
-  grubosc: 0.16
-  nawierzchnia: stopień 2 — blok kamienny (piaskowiec) 120×30×16 na podbudowie z betonu (wys. 0,16; teren −0,50)
+  - [3.771, -4.573]
+  - [4.971, -4.573]
+  - [4.971, -4.223]
+  - [3.771, -4.223]
+  rzedna: -0.26
+  grubosc: 0.12
+  nawierzchnia: stopień 2 — blok kamienny (piaskowiec) 120×35×12 na podbudowie z betonu (wys. 0.12)
+  mat_podbudowy: KAMIEN_PLYTY
+- id: T4
+  obrys:
+  - [3.771, -4.923]
+  - [4.971, -4.923]
+  - [4.971, -4.573]
+  - [3.771, -4.573]
+  rzedna: -0.38
+  grubosc: 0.12
+  nawierzchnia: stopień 3 — blok kamienny (piaskowiec) 120×35×12 na podbudowie z betonu (wys. 0.12); teren −0,50
   mat_podbudowy: KAMIEN_PLYTY
 balustrady: []
 stolarka:
@@ -1294,6 +1306,8 @@ stolarka:
   OK2: {wyrob: okno_PVC_3sz, opis: 'Okno drewniane 3-szybowe (sosna klejona ok. 92 mm, ciepła ramka), klasa szczelności 4', U_g: 0.5, U_f: 0.9,
     psi_g: 0.035, b_f: 0.115, b_s: 0.165, g_n: 0.5}
   OD1: {wyrob: okno_PVC_3sz, opis: 'Okno drewniane 3-szybowe (sosna klejona ok. 92 mm, ciepła ramka), klasa szczelności 4', U_g: 0.5, U_f: 0.9,
+    psi_g: 0.035, b_f: 0.115, b_s: 0.165, g_n: 0.5}
+  OD2: {wyrob: okno_PVC_3sz, opis: 'Okno drewniane 3-szybowe (sosna klejona ok. 92 mm, ciepła ramka), klasa szczelności 4', U_g: 0.5, U_f: 0.9,
     psi_g: 0.035, b_f: 0.115, b_s: 0.165, g_n: 0.5}
   DZ1: {wyrob: drzwi_zewn, opis: 'Drzwi wejściowe drewniane ocieplone, próg ≤ 2 cm z uszczelką EPDM', U_D: 1.0}
 energia:
@@ -1310,8 +1324,14 @@ energia:
     izolacja_obwodowa: {typ: pozioma, D: 0.7, d_n: 0.1, lam_n: 0.034}
   wentylacja:
     centrala: {V_nom_m3h: 200, V_max_m3h: 250, eta_t: 0.85, SFP_Wh_m3: 0.3, SEC_kWh_m2a: -38}
-    uwagi: rekuperator ścienny/podsufitowy ok. 200 m³/h (C-21), czerpnia na ścianie N, wyrzutnia na ścianie E — ≥ 3 m od siebie; kanały w ruszcie
-      instalacyjnym i nad sufitem ST1
+    czerpnia: [8.445, -0.273, 2.1]
+    wyrzutnia: [5.451, 6.265, 2.1]
+    wyrzut: poziomy
+    wywiewki_kanalizacyjne:
+    - [1.901, 5.401, 3.463]
+    uwagi: rekuperator podsufitowy ok. 200 m³/h z dostępem rewizyjnym (C-21); czerpnia na ścianie S przy narożniku SE pod zadaszeniem tarasu (dół
+      +2,0), wyrzutnia na ścianie N przy łazience (≥ 3 m od okna kuchni), wywiewka kanalizacyjna przez połać N nad kuchnią; kanały nad sufitem
+      płaskim ST1 i w ruszcie instalacyjnym (PT)
   ogrzewanie: {zrodlo: PC_R290_monoblok, temp_zasilania: 35, uwagi: 'PC powietrze–woda monoblok (dobór ok. 3–4 kW wg Φ_HL; w bibliotece dane przykładowe
       7 kW), jednostka zewn. przy ścianie N ≥ 3 m od granicy; koza — źródło uzupełniające (C-11)'}
   cwu: {zasobnik: Z150A, cyrkulacja: false, uwagi: 'zasobnik 150 dm³ klasy ErP A z wężownicą PC (3 osoby), krótkie przewody bez cyrkulacji'}

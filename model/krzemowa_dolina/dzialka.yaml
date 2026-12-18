@@ -65,9 +65,9 @@ zjazd:
   obrys:
   - [38.75, 23.34]
   - [41.87, 22.78]
-  - [40.64, 27.15]
-  - [37.82, 25.73]
-  szer: 2.5
+  - [40.46, 27.63]
+  - [37.63, 26.2]
+  szer: 3.0
   nawierzchnia: kostka betonowa 8 cm, skosy 1,0 m — do krawędzi jezdni (orientacyjnie)
   decyzja: droga wewnętrzna — zgoda właściciela / współwłaścicieli dz. 412/7 (nie u.d.p. art. 29); D-06
   opis: zjazd indywidualny z drogi wewnętrznej 412/7
@@ -222,36 +222,37 @@ teren:
 utwardzenia:
 - id: U1
   obrys:
-  - [30.19, 22.09]
+  - [30.09, 22.08]
   - [38.75, 23.34]
-  - [37.82, 25.73]
-  - [29.83, 24.57]
+  - [37.63, 26.2]
+  - [29.66, 25.05]
   spadek: 0.02
-  nawierzchnia: zjazd z drogi wewnętrznej 412/7 i miejsce postojowe — kostka betonowa 8 cm na podbudowie, spadek w stronę drogi i trawnika
+  nawierzchnia: zjazd z drogi wewnętrznej 412/7 (szer. 3,0 m) i miejsce postojowe — kostka betonowa 8 cm na podbudowie, spadek w stronę drogi
+    i trawnika
 - id: U2
   obrys:
-  - [32.61, 8.25]
-  - [33.8, 8.42]
+  - [32.67, 7.81]
+  - [33.86, 7.98]
   - [31.78, 22.32]
   - [30.59, 22.15]
   spadek: 0.02
   nawierzchnia: dojście — płyty betonowe 50×50 na podsypce, szer. 1,2 m
 - id: U3
   obrys:
-  - [26.57, 7.38]
-  - [32.61, 8.25]
-  - [32.42, 9.54]
-  - [26.38, 8.66]
+  - [26.64, 6.93]
+  - [32.67, 7.81]
+  - [32.49, 9.09]
+  - [26.45, 8.22]
   spadek: 0.02
   nawierzchnia: dojście do stopni tarasu — płyty betonowe
 - id: U4
   obrys:
-  - [31.81, 24.85]
-  - [32.8, 25.0]
+  - [31.74, 25.35]
+  - [32.73, 25.49]
   - [32.2, 29.15]
   - [31.21, 29.01]
   spadek: 0.02
-  nawierzchnia: ścieżka do miejsca na odpady — płyty w trawie (ażur, poza PBC)
+  nawierzchnia: dojście do miejsca na odpady — płyty betonowe pełne, bez progów (WT 2026 § 19 ust. 4)
 - id: U5
   obrys:
   - [31.11, 29.0]
@@ -259,7 +260,7 @@ utwardzenia:
   - [32.41, 30.5]
   - [30.92, 30.28]
   spadek: 0.01
-  nawierzchnia: stanowisko pojemników na odpady — płyty betonowe, osłona drewniana
+  nawierzchnia: stanowisko pojemników na odpady — płyty betonowe, osłona zadaszona
 - id: U6
   obrys:
   - [28.23, 20.29]
@@ -289,10 +290,10 @@ zielen:
 miejsca_postojowe:
 - id: MP1
   obrys:
-  - [30.19, 22.09]
-  - [35.14, 22.81]
-  - [34.78, 25.29]
-  - [29.83, 24.57]
+  - [30.09, 22.08]
+  - [35.04, 22.8]
+  - [34.68, 25.27]
+  - [29.73, 24.55]
   typ: zewn
 odpady:
   obrys:
@@ -300,8 +301,8 @@ odpady:
   - [32.59, 29.21]
   - [32.41, 30.5]
   - [30.92, 30.28]
-  opis: osłona drewniana na 3 pojemniki 120–240 l (segregacja); ≥ 10 m od okien i drzwi, ≥ 3 m od granicy (nowe WT — D-14); dojście z miejsca
-    postojowego
+  opis: osłona zadaszona na 3 pojemniki 120–240 l (segregacja), ściany ażurowe z drewna zabezpieczonego ogniochronnie do klasy B-s1,d0 (WT 2026
+    § 19 ust. 2 pkt 1); ≥ 10 m od okien i drzwi, ≥ 3 m od granicy; dojście z płyt pełnych z podjazdu
 uzbrojenie:
   istniejace:
   - branza: en
@@ -370,7 +371,9 @@ uzbrojenie:
   - id: SZ
     xy: [37.13, 17.14]
     wym: [2.5, 2.0]
-    opis: 'szczelny zbiornik bezodpływowy na ścieki 8–10 m³ (D-09): ≥ 5 m od okien i drzwi, ≥ 2 m od granicy, dojazd wozu asenizacyjnego z podjazdu'
+    opis: 'szczelny zbiornik bezodpływowy na ścieki 8–10 m³ (D-09): ≥ 5 m od okien i drzwi, ≥ 2 m od granicy; zabezpieczony przed wyporem (dociążenie/kotwienie
+      wg opinii geotechnicznej), odpowietrzenie ≥ 0,5 m nad terenem przy wschodniej krawędzi zbiornika, ≥ 8 m od czerpni (WT 2026 § 28, § 151);
+      opróżnianie z drogi 412/7 (≈ 2,6 m od granicy, wąż ≤ 10 m)'
   - id: SR1
     xy: [34.12, 22.87]
     opis: studzienka rewizyjna kanalizacji sanitarnej Ø425
