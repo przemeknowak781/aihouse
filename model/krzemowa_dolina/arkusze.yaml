@@ -16,7 +16,7 @@ wspolne:
   rewizje:
   - ['0', Koncepcja — wydanie, '2026-12-08']
   - ['1', Taras zadaszony na całą szerokość elewacji płd. (obiekt odrębny), '2026-12-12']
-  - ['2', 'Korekty wg WT: drzwi łazienki na zewnątrz, okno W 180, drzwi wejściowe 110, stopnie 12/35', '2026-12-18']
+  - ['2', 'Korekty wg WT: drzwi łazienki, okno W, drzwi wejściowe, stopnie', '2026-12-18']
   skala: 50
   format: auto
   numeracja_pomieszczen: iso

@@ -899,7 +899,7 @@ WIZ = "projekt/krzemowa_dolina/wizualizacja"     # wizualizacje fotorealistyczne
 # 3 korekty po audycie 08.12 — na arkuszach do przekazania jedno wydanie
 REWIZJE = [["0", "Koncepcja — wydanie", "2026-12-08"],
            ["1", "Taras zadaszony na całą szerokość elewacji płd. (obiekt odrębny)", "2026-12-12"],
-           ["2", "Korekty wg WT: drzwi łazienki na zewnątrz, okno W 180, drzwi wejściowe 110, stopnie 12/35", "2026-12-18"]]
+           ["2", "Korekty wg WT: drzwi łazienki, okno W, drzwi wejściowe, stopnie", "2026-12-18"]]
 UWAGI_AR = ["±0,00 = 81,80 m n.p.m. (PL-EVRF2007-NH) = poziom posadzki parteru; teren projektowany przy budynku "
             "−0,45 (81,35).",
             "Siatka osi A–C / 1–2: osie ścian szkieletowych (osie słupków 6×14); lico elewacji 0,273 m na zewnątrz osi.",
@@ -942,7 +942,7 @@ def arkusze_pzt() -> dict:
                     "branza": "ZAGOSPODAROWANIE TERENU", "prefiks_nr": "KD-PZT", "data": "2026-12-18", "rewizja": "2",
                     "rewizje": [["0", "Koncepcja zagospodarowania — wydanie", "2026-12-08"],
                                 ["1", "Taras zadaszony przed elewacją płd.; kolektor deszczowy i dojście", "2026-12-12"],
-                                ["2", "Stopnie tarasu 3 × 12/35 cm (WT 2026 § 64); dojście przesunięte", "2026-12-18"]],
+                                ["2", "Korekty wg WT: stopnie, podjazd 3,0 m, czerpnia, miejsce postojowe", "2026-12-18"]],
                     "skala": 500, "format": "auto", "pismo_min": 2.5,
                     "plik_tomu": "tom_PZT.pdf", "tytul_tomu": "Dom w Krzemowej Dolinie — zagospodarowanie działki",
                     "uwagi": ["MPZP: uchwała XXXV/286/22 Rady Gminy Lubrza, teren MN1 — parametry wg wypisu i wyrysu.",
