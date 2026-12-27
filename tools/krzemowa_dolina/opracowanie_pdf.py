@@ -269,7 +269,9 @@ WARSTWY = {
     "KROKWIE": "Krokwie drewniane C24 ({drewno}) z wypełnieniem wełną mineralną ({welna})",
 }
 STOLARKA = {"OK": "Okno drewniane, oszklenie trzyszybowe", "OD": "Okno balkonowe drewniane, oszklenie trzyszybowe",
-            "DZ": "Drzwi zewnętrzne wejściowe drewniane, ocieplone"}
+            "OP": "Okno połaciowe drewniane, oszklenie trzyszybowe",
+            "DZ": "Drzwi zewnętrzne drewniane przeszklone, oszklenie trzyszybowe"}
+STOLARKA_UMAX = {"OP": 1.10}                         # pozostałe: okna i drzwi przeszklone — 0,90
 WARIANTY = {"A": ("1", "Pompa ciepła powietrze–woda, wentylacja mechaniczna z odzyskiem ciepła, instalacja "
                        "fotowoltaiczna 2,58 kWp"),
             "A0": ("2", "Pompa ciepła powietrze–woda, wentylacja mechaniczna z odzyskiem ciepła, bez instalacji "
@@ -296,8 +298,8 @@ def _warstwa(w: dict, mats: dict, poza: bool) -> tuple[str, str]:
     if w.get("frakcje"):
         udz = {f["mat"]: f"{round(f['udzial'] * 100)}%" for f in w["frakcje"]}
         nazwa = WARSTWY.get(kod, czysc(mats.get(kod, {}).get("nazwa", kod))).format(
-            drewno=udz.get("DREWNO_C24", ""), welna=udz.get("WELNA_035", ""))
-        lams = [mats[m]["lambda"] for m in ("DREWNO_C24", "WELNA_035") if m in udz]
+            drewno=udz.get("DREWNO_C24", ""), welna=next((v for k, v in udz.items() if k.startswith("WELNA_")), ""))
+        lams = [mats[m]["lambda"] for m in sorted(udz, key=lambda m: m.startswith("WELNA_"))]
         return nazwa, " / ".join(lam(x) for x in lams)
     nazwa = WARSTWY.get(kod) or czysc(str(mats.get(kod, {}).get("nazwa", kod))).split(",")[0]
     if poza or w.get("pustka"):
@@ -389,6 +391,10 @@ def zalacznik_1_md(tab: Tabele, wykres: Path) -> tuple[str, list[str]]:
     otw: dict[str, list] = {}
     for o in mdl["otwory"]:
         otw.setdefault(o.get("symbol"), []).append(o)
+    for d in mdl.get("dachy_spadziste") or []:           # okna połaciowe: szerokość × długość w płaszczyźnie połaci
+        for p in d["polacie"]:
+            for o in p.get("okna") or []:
+                otw.setdefault(o.get("symbol"), []).append({"szer": o["szer"], "wys": o["dl"]})
     gr: dict[str, list] = {}
     for o in wyn["okna"].values():
         gr.setdefault(o["symbol"], []).append(o)
@@ -399,13 +405,14 @@ def zalacznik_1_md(tab: Tabele, wykres: Path) -> tuple[str, list[str]]:
         o0 = otw.get(sym, [{}])[0]
         wym = f"{liczba(o0.get('szer', 0), 2)} × {liczba(o0.get('wys', 0), 2)}" if o0 else ""
         L.append(f"| {sym} | {STOLARKA.get(sym[:2], '')} | {wym} | {len(gr[sym])} | {liczba(gr[sym][0]['U_w'], 2)} | "
-                 f"{'1,30' if sym.startswith('DZ') else '0,90'} |")
+                 f"{liczba(STOLARKA_UMAX.get(sym[:2], 0.90), 2)} |")
     L += ["", tab("Stolarka okienna i drzwiowa – współczynniki przenikania ciepła"), "",
           "Współczynniki przenikania ciepła okien wyznaczono zgodnie z PN-EN ISO 10077-1 dla oszklenia "
-          "o współczynniku U~g~ = 0,5 W/(m²·K) i ramy o współczynniku U~f~ = 0,9 W/(m²·K). Wymaganie dotyczące "
-          "współczynnika przepuszczalności energii całkowitej g ≤ 0,35 dla okien w ścianach o orientacji wschodniej, "
-          "południowej i zachodniej spełnia się z uwzględnieniem urządzeń przeciwsłonecznych (okiennic) oraz "
-          "zadaszenia tarasu.", ""]
+          "o współczynniku U~g~ = 0,5 W/(m²·K) i ramy o współczynniku U~f~ = 0,9 W/(m²·K), a dla okien połaciowych "
+          "odpowiednio 0,6 i 1,3 W/(m²·K). Wymaganie dotyczące "
+          "współczynnika przepuszczalności energii całkowitej g ≤ 0,35 dla okien o orientacji wschodniej, "
+          "południowej i zachodniej spełnia się z uwzględnieniem urządzeń przeciwsłonecznych (okiennic i markiz okien "
+          "połaciowych) oraz zadaszenia tarasu.", ""]
 
     # obciążenie cieplne
     pom = {str(p["id"]): (p["nazwa"], p.get("temp", 20)) for p in mdl["pomieszczenia"]}
@@ -435,9 +442,9 @@ def zalacznik_1_md(tab: Tabele, wykres: Path) -> tuple[str, list[str]]:
           tab("Bilans powietrza wentylacyjnego"), "",
           f"Projektowy strumień powietrza wentylacyjnego wynosi {q:.0f} m³/h, a okresowo, w czasie intensywnego "
           "użytkowania kuchni, 170 m³/h. Przyjęto centralę wentylacyjną z odzyskiem ciepła o wydajności nominalnej "
-          "200 m³/h i sprawności odzysku ciepła 0,85. Czerpnię powietrza zewnętrznego projektuje się na ścianie "
-          "północnej, a wyrzutnię powietrza zużytego na ścianie wschodniej, w odległości nie mniejszej niż 3 m od "
-          "siebie. Przewody wentylacyjne prowadzi się w ruszcie instalacyjnym ścian oraz nad sufitem.", ""]
+          "200 m³/h i sprawności odzysku ciepła 0,85. Czerpnię powietrza zewnętrznego projektuje się na północnej "
+          "połaci dachu, przy szczycie wschodnim, a wyrzutnię powietrza zużytego na ścianie północnej, w odległości nie "
+          "mniejszej niż 4 m od siebie. Przewody wentylacyjne prowadzi się nad stropem łazienki i nad sufitem płaskim.", ""]
 
     # kondensacja
     L += [r("6. Ochrona przed kondensacją pary wodnej"), "",
