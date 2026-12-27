@@ -245,7 +245,7 @@
           "sprawdzone_lancuchy": 14
         }
       },
-      "czas_s": 8.7,
+      "czas_s": 4.8,
       "png_kontrola": {
         "px": [
           2481,
@@ -492,7 +492,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 1.6,
+      "czas_s": 1.2,
       "png_kontrola": {
         "px": [
           2481,
@@ -743,7 +743,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 3.7,
+      "czas_s": 3.8,
       "png_kontrola": {
         "px": [
           3130,
@@ -990,7 +990,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 5.3,
+      "czas_s": 5.4,
       "png_kontrola": {
         "px": [
           3367,
@@ -1241,7 +1241,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 2.6,
+      "czas_s": 2.8,
       "png_kontrola": {
         "px": [
           3189,
@@ -1492,7 +1492,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 2.2,
+      "czas_s": 2.1,
       "png_kontrola": {
         "px": [
           3189,
@@ -1994,7 +1994,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 1.9,
+      "czas_s": 1.6,
       "png_kontrola": {
         "px": [
           3189,
@@ -2225,7 +2225,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 1.1,
+      "czas_s": 0.9,
       "png_kontrola": {
         "px": [
           2402,
@@ -2274,5 +2274,5 @@
     },
     "wypelnienie_wazone": 0.789
   },
-  "czas_s": 35.5
+  "czas_s": 29.8
 }
