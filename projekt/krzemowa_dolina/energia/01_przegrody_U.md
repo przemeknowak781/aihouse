@@ -11,7 +11,7 @@
 |:---|:---|:---|---:|---:|---:|---:|:---|---:|:---|
 | POD-0 | Podłoga na płycie fundamentowej ocieplonej: deska 1,5, jastrych z ogrzewaniem 5, EPS 3, płyta ŻB 20, folia PE, XPS 2×10, pospółka 30 na geowłókninie | podłoga na gruncie | R_f = 6,95 | 0,000 | 0,12 | 0,30 | ✔ spełnia | 0,20 | ✔ spełnia |
 | SZ1 | Ściana zewnętrzna szkieletowa 40,3 cm: boazeria, ruszt instalacyjny 25, OSB/3 15, słupki 6×14 + wełna 14, WF 160, pustka wentylowana 25, deska elewacyjna | ściana zewnętrzna | 7,07 | 0,015 | 0,16 | 0,20 | ✔ spełnia | 0,15 | ✘ NIE spełnia |
-| DSP1 | Dach nad częścią mieszkalną 16°: dachówka, łaty i kontrłaty 40, membrana, WF 80, krokwie 8×20 + wełna 20, folia PE, ruszt, boazeria | stropodach/dach | 7,28 | 0,004 | 0,14 | 0,15 | ✔ spełnia | 0,12 | ✘ NIE spełnia |
+| DSP1 | Dach nad częścią mieszkalną 30°: dachówka, łaty i kontrłaty 40, membrana, WF 80, krokwie 8×20 + wełna 20, folia PE, ruszt, boazeria | stropodach/dach | 7,28 | 0,004 | 0,14 | 0,15 | ✔ spełnia | 0,12 | ✘ NIE spełnia |
 
 ### POD-0 — Podłoga na płycie fundamentowej ocieplonej: deska 1,5, jastrych z ogrzewaniem 5, EPS 3, płyta ŻB 20, folia PE, XPS 2×10, pospółka 30 na geowłókninie (podłoga na gruncie)
 
@@ -30,7 +30,7 @@ Kierunek strumienia: dol; R_si = 0,17 m²K/W, R_se = 0,00 m²K/W.
 Opór warstw podłogi R_f = Σ R_j = 6,947 m²K/W (bez R_si, R_se i gruntu) — U podłogi na gruncie (U_equiv) wg PN-EN ISO 13370 — patrz 02_grunt.md.
 
 **U_equiv = 0,12 W/(m²K)**; wymaganie WT: U ≤ 0,30 (✔ spełnia); cel: 0,20 (✔ spełnia).
-* U_equiv wg PN-EN ISO 13370: A = 47,18 m², P = 27,95 m, B' = 3,38 m, d_t = 14,72 m
+* U_equiv wg PN-EN ISO 13370: A = 52,85 m², P = 29,95 m, B' = 3,53 m, d_t = 14,72 m
 
 ### SZ1 — Ściana zewnętrzna szkieletowa 40,3 cm: boazeria, ruszt instalacyjny 25, OSB/3 15, słupki 6×14 + wełna 14, WF 160, pustka wentylowana 25, deska elewacyjna (ściana zewnętrzna)
 
@@ -52,7 +52,7 @@ Poprawki (zał. F): ΔU_g = 0,0025, ΔU_f = 0,0120, ΔU_r = 0,0000 W/(m²K); U_c
 
 **U = 0,16 W/(m²K)**; wymaganie WT: U ≤ 0,20 (✔ spełnia); cel: 0,15 (✘ NIE spełnia). Źródło wymagania: WT zał. 2 pkt 1.1 lp. 1 (t_i ≥ 16 °C) (W-243); cel: R6 3.2 (sprzeczność S-3: R3 0,17) [ZAŁ].
 
-### DSP1 — Dach nad częścią mieszkalną 16°: dachówka, łaty i kontrłaty 40, membrana, WF 80, krokwie 8×20 + wełna 20, folia PE, ruszt, boazeria (stropodach/dach)
+### DSP1 — Dach nad częścią mieszkalną 30°: dachówka, łaty i kontrłaty 40, membrana, WF 80, krokwie 8×20 + wełna 20, folia PE, ruszt, boazeria (stropodach/dach)
 
 Kierunek strumienia: gora; R_si = 0,10 m²K/W, R_se = 0,10 m²K/W.
 
@@ -65,7 +65,7 @@ Kierunek strumienia: gora; R_si = 0,10 m²K/W, R_se = 0,10 m²K/W.
 | 4 | Płyta drzewnowłóknista nadkrokwiowa WF 80 mm (pióro-wpust, hydrofobizowana, λ 0,045) | izolacja | 8,0 | 0,045 | 1,778 | jednorodna |
 | 3 | Membrana dachowa wysokoparoprzepuszczalna (sd ≈ 0,02 m), klejona — szczelne pokrycie wstępne | hydroizolacja | 0,1 | 0,170 | — | pominieta — membrana — opór cieplny pominięty (grubość rysunkowa) |
 | 2 | Łaty 30×50 i kontrłaty 40×60 (pustka wentylowana 40 mm pod pokryciem) | pustka | 7,0 | — | 0,000 | pustka_dw — dobrze wentylowana — R_se := R_si, warstwy zewnętrzne pominięte (p. 6.9.4) |
-| 1 | Dachówka ceramiczna płaska zakładkowa, czerwona (MPZP § 6), o spadku minimalnym wg producenta ≤ 16° na szczelnym pokryciu wstępnym (WF 80 + membrana), ok. 0,50 kN/m² połaci | pokrycie | 3,0 | 1,000 | — | pominieta — poza dobrze wentylowaną warstwą powietrza — pominięta (p. 6.9.4) |
+| 1 | Dachówka ceramiczna płaska zakładkowa, czerwona (MPZP § 6), na szczelnym pokryciu wstępnym (WF 80 + membrana), ok. 0,50 kN/m² połaci | pokrycie | 3,0 | 1,000 | — | pominieta — poza dobrze wentylowaną warstwą powietrza — pominięta (p. 6.9.4) |
 
 Metoda kresów (p. 6.7.2): R'_T = 7,511, R''_T = 7,049, R_T = (R'_T + R''_T)/2 = 7,280 m²K/W, e = 3,2 %.
 
@@ -85,4 +85,4 @@ Poprawki (zał. F): ΔU_g = 0,0043, ΔU_f = 0,0000, ΔU_r = 0,0000 W/(m²K); U_c
 * Zacienienie stałe (okapy — płyty wysunięte, lamele) — F_sh z danych godzinowych TMY Poznań i położenia Słońca; model izotropowy nieba, ρ_g = 0,2 [ZAŁ] — źródło: PN-EN ISO 52016-1 p. 6.5.13 (idea); lamela.sun
 
 ---
-*Wygenerowano: 2026-12-18 — biblioteka `lamela.obliczenia` (PRZYKŁAD – NIE DO ZŁOŻENIA; dane wyrobów: [DANE PRZYKŁADOWE – FIKCYJNE]).*
+*Wygenerowano: 2026-12-27 — biblioteka `lamela.obliczenia` (PRZYKŁAD – NIE DO ZŁOŻENIA; dane wyrobów: [DANE PRZYKŁADOWE – FIKCYJNE]).*

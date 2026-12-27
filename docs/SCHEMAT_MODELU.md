@@ -108,7 +108,7 @@ sasiedzi: [{nr, obrys, zabudowa: [[..]], opis}]
 droga: {symbol: 1KDD, linie_rozgraniczajace: [[..]], jezdnia: [[..]], nawierzchnia: "asfalt"}
 linia_zabudowy: [[..],[..]]
 teren: {punkty: [[x, y, H], ...], warstwice_co: 0.10}
-utwardzenia: [{id, obrys, nawierzchnia, spadek}]
+utwardzenia: [{id, obrys, nawierzchnia, spadek, etykieta}]   # etykieta: krótki opis na planie; "" = bez opisu; brak = nawierzchnia
 zielen: [{id, obrys, typ: trawnik|rabata|zywoplot}]
 drzewa: [{xy, gat, sr_korony, istn: true|false, do_wyciecia: false}]
 ogrodzenie: [{linia, wys, typ}]
@@ -312,6 +312,7 @@ dachy_spadziste:
     polacie:                      # płaskie połacie; wspólne krawędzie = kalenice / kosze / naroża (wyznaczane)
       - {id: N, obrys: [[x, y], ...], okap: [[x1, y1], [x2, y2]], z_okap: 2.51, kat: 16}
         # z_okap — wierzch POKRYCIA na linii okapu; wierzch połaci rośnie prostopadle od okapu w głąb obrysu
+        # okna: [...] — okna połaciowe w tej połaci (niżej)
     szczyty:                      # pionowe wypełnienia pod połaciami (np. deskowanie szczytu werandy)
       - {id: SZ-WER, linia: [[x1, y1], [x2, y2]], z_od: 2.28, grubosc: 0.025, mat: DESKA_ELEW}
 sciany:
@@ -322,6 +323,16 @@ Dach bez `obrys_cieply` (np. zadaszenie tarasu na własnych słupach) — cały 
 przegród (`bryla._dachy_spadziste`), uwzględniany jako element zacieniający okna (`bryla._polacie_jako_okapy`). Rzut dachu
 (`plan.draw_roof_plan`): strzałka spadku z kątem na każdej połaci, opis „DACH <id>” z nazwą, rzędne wierzchu pokrycia —
 okapy, kalenica (dach wielospadowy) lub krawędź górna (dach jednospadowy).
+Okna połaciowe (od 27.12.2026) — pole `okna` połaci:
+```yaml
+      - {id: S, obrys: [...], okap: [...], z_okap: 3.25, kat: 30, okna: [
+          {id: OP-1, symbol: OP1, srodek: [x, y], szer: 0.78, dl: 1.40,       # srodek — w rzucie; szer ‖ okapowi, dl po spadku
+           otwieranie: {rodzaj: "obrotowe"}, oslona: markiza_polaciowa}]}     # parametry cieplne: stolarka[<symbol>]
+```
+Okno jest otworem w połaci (IR: `IR._dachy_spadziste`), wchodzi do bilansu przegród, zysków słonecznych i kontroli g·F_sh
+(`energia.bryla`, `energia.obudowa`), jest rysowane na rzucie dachu, rzucie kondygnacji i elewacjach.
+Drzwi zewnętrzne z polem `otwory[].przeszklone: true` są rysowane i liczone jak okno balkonowe (szyba, U_w, g).
+
 Ograniczenia: otwory w trójkątnej części ściany szczytowej nie są obsługiwane; połacie muszą być płaskie i wypukłe lub
 wklęsłe bez samoprzecięć (triangulacja z ograniczeniami); kolejność zasłaniania na elewacjach — „od najbliższych” wg
 najbliższego punktu grupy (dla prostych brył wystarczające; złożone dachy wielospadowe sprawdzić wizualnie).

@@ -303,9 +303,29 @@ def mesh_side_groups(meshes, o, L, *, depth_min=None, depth_max=None, key_fn=Non
             gr.tie = min(gr.tie, -float(P[:, 2].mean()))
             gr.polys.append(pg)
     out = list(groups.values())
+    _okna_przed_polacia(out, L3)
     for g in out:
         g.finish()
     return out
+
+
+def _okna_przed_polacia(groups, L3):
+    """Okna połaciowe leżą na wierzchu połaci, a porządek zasłaniania jest wg najmniejszej głębokości całej płaszczyzny
+    (dla połaci — okap). Ramy, szyby i kołnierze okien w połaci zwróconej do obserwatora przesuwane są tuż przed tę połać."""
+    baza: dict = {}
+    for g in groups:
+        mt = g.meta or {}
+        if mt.get("polac") is None or mt.get("opening") is not None:
+            continue
+        n = np.array([float(v) for v in g.key[1:4]])
+        if n[2] > 0.1 and float(n @ L3) < -0.05:
+            k = (mt.get("dach"), mt["polac"])
+            baza[k] = min(baza.get(k, np.inf), g.depth)
+    for g in groups:
+        mt = g.meta or {}
+        k = (mt.get("dach"), mt.get("polac"))
+        if mt.get("part") in ("rama", "szyba", "kolnierz") and mt.get("opening") is not None and k in baza:
+            g.depth = baza[k] - 0.01 + 1e-5 * (g.depth - baza[k])
 
 
 def mesh_top_groups(meshes, *, key_fn=None) -> list[Group]:

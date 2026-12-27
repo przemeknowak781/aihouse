@@ -272,7 +272,8 @@ class ElevationBuilder:
         from ..draft.dims import arrowhead
         for o in m.otwory():
             w = o.sciana
-            if w is None or w.ext_side is None or o.typ not in ("okno", "drzwi_przesuwne_HS"):
+            szkl = o.typ == "drzwi_zewn" and bool(o.raw.get("przeszklone"))
+            if w is None or w.ext_side is None or not (o.typ in ("okno", "drzwi_przesuwne_HS") or szkl):
                 continue
             if float((w.n * w.ext_side) @ self.L) > -0.9:
                 continue
@@ -281,12 +282,14 @@ class ElevationBuilder:
             if not rodzaj or rodzaj == "F":
                 continue
             nk = o.raw.get("kwatery")
+            if szkl and not isinstance(nk, (int, float)):
+                nk = int(ow.get("skrzydla", 2 if o.szer >= 1.5 else 1))
             if not isinstance(nk, (int, float)):
                 pane = {"okno": 1.6, "drzwi_przesuwne_HS": 3.0}.get(o.typ, 1.6)
                 nk = max(2 if o.typ == "drzwi_przesuwne_HS" else 1, math.ceil((o.szer - 1e-6) / pane))
             nk = int(nk)
-            fw = {"okno": 0.075, "drzwi_przesuwne_HS": 0.085}.get(o.typ, 0.075)
-            fb = 0.03 if o.typ == "drzwi_przesuwne_HS" or o.parapet < 0.05 else fw
+            fw = {"okno": 0.075, "drzwi_przesuwne_HS": 0.085, "drzwi_zewn": 0.085}.get(o.typ, 0.075)
+            fb = 0.03 if szkl or o.typ == "drzwi_przesuwne_HS" or o.parapet < 0.05 else fw
             inner = o.szer - 2 * fw
             pw = (inner - (nk - 1) * fw) / nk
             z0, z1 = o.z0 + fb, o.z1 - fw
@@ -312,6 +315,9 @@ class ElevationBuilder:
                     continue
                 hs = sb if hinge_right else sa
                 os_ = sa if hinge_right else sb
+                if szkl and nk == 2:                     # drzwi dwuskrzydłowe — zawiasy przy ościeżnicy z obu stron
+                    lewe = abs(sa - min(self.s_of(w.pt(o.s0, 0.0)), self.s_of(w.pt(o.s1, 0.0)))) < 0.2
+                    hs, os_ = (sa, sb) if lewe else (sb, sa)
                 if "R" in rodzaj or "D" in rodzaj:
                     segs.append([(os_, z1), (hs, (z0 + z1) / 2), (os_, z0)])
                 if "U" in rodzaj or "K" in rodzaj:

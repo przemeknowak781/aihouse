@@ -53,6 +53,18 @@ stolarka:            # PN-EN ISO 10077-1:2017; U_g wg PN-EN 673, U_f wg PN-EN IS
     klasa_szczelnosci: 4
     status: "[DANE PRZYKŁADOWE – FIKCYJNE]"
     zrodlo: "dane przykładowe z karty katalogowej typowego systemu HS aluminiowego klasy U_w ≤ 0,9 (lub równoważne)"
+  okno_polaciowe_3sz:
+    opis: "Okno połaciowe drewniane, pakiet 3-szybowy 2× low-e, kołnierz termoizolacyjny"
+    U_g: 0.60        # szyba nachylona (wartość dla montażu pionowego ok. 0,5)
+    U_f: 1.30
+    psi_g: 0.040
+    b_f: 0.095
+    b_s: 0.120
+    g_n: 0.50
+    tau_v: 0.70
+    klasa_szczelnosci: 4
+    status: "[DANE PRZYKŁADOWE – FIKCYJNE]"
+    zrodlo: "dane przykładowe z karty katalogowej typowego okna połaciowego 3-szybowego klasy U_w ≈ 1,0 (lub równoważne)"
   drzwi_zewn:
     opis: "Drzwi wejściowe aluminiowe/stalowe ocieplone, próg ≤ 2 cm"
     U_D: 0.90
@@ -95,6 +107,14 @@ oslony:              # właściwości optyczne do PN-EN ISO 52022-1 (metoda upro
     f_C_WT: null     # brak w tabeli WT — f_C z PN-EN ISO 52022-1 (jak osłona zewn. nieprzezierna)
     status: "[DANE PRZYKŁADOWE]"
     zrodlo: "okiennice z desek modrzewiowych (Dom w Krzemowej Dolinie); g_tot wg PN-EN ISO 52022-1"
+  markiza_polaciowa:
+    opis: "Markiza zewnętrzna okna połaciowego, tkanina ciemnoszara"
+    polozenie: zewn
+    tau_e: 0.10
+    rho_e: 0.20
+    f_C_WT: null
+    status: "[DANE PRZYKŁADOWE – FIKCYJNE]"
+    zrodlo: "dane przykładowe typowej markizy zewnętrznej okna połaciowego (lub równoważna); g_tot wg PN-EN ISO 52022-1"
   screen_zip:
     opis: "Screen tekstylny ZIP, tkanina szara"
     polozenie: zewn

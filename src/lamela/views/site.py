@@ -388,6 +388,10 @@ def _labels_project(lab, s, W, used, detail=False, utilities=True):
         nm = _short(u["raw"].get("nawierzchnia"), _BEZ_SKROTU)
         if u["poly"].area < 3.0 or "fundament" in nm or "pojemnik" in nm:
             continue
+        if u["raw"].get("etykieta") is not None:               # krótki opis na planie (pełny — w tabeli); "" = bez opisu
+            nm = str(u["raw"]["etykieta"])
+            if not nm:
+                continue
         L(np.asarray(u["poly"].representative_point().coords[0]), _zawin_opis(nm, 24, 2), h,
           dists=(0.0, 1.5, 4.0, 8.0, 12.0))
     for q in s.miejsca:

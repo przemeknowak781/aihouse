@@ -11,23 +11,24 @@ wspolne:
   stadium: KONCEPCJA
   branza: ARCHITEKTURA (AR)
   prefiks_nr: KD-AR
-  data: '2026-12-18'
-  rewizja: '2'
+  data: '2026-12-27'
+  rewizja: '3'
   rewizje:
   - ['0', Koncepcja — wydanie, '2026-12-08']
   - ['1', Taras zadaszony na całą szerokość elewacji płd. (obiekt odrębny), '2026-12-12']
   - ['2', 'Korekty wg WT: drzwi łazienki, okno W, drzwi wejściowe, stopnie', '2026-12-18']
+  - ['3', 'Zmiana wymiarów budynku, dach 30°, taras 4,0 m, okna i drzwi', '2026-12-27']
   skala: 50
   format: auto
   numeracja_pomieszczen: iso
   wysokosc_ciecia: 1.1
   kara_skladania: {słabe: 0.4}
-  uwagi: ['±0,00 = 81,80 m n.p.m. (PL-EVRF2007-NH) = poziom posadzki parteru; teren projektowany przy budynku −0,45 (81,35).', 'Siatka osi A–C
-      / 1–2: osie ścian szkieletowych (osie słupków 6×14); lico elewacji 0,273 m na zewnątrz osi.', Izolacyjność cieplna przegród i charakterystyka
+  uwagi: ['±0,00 = 81,80 m n.p.m. (PL-EVRF2007-NH) = poziom posadzki parteru; teren projektowany przy budynku −0,45 (81,35).', 'Siatka osi A–D
+      / 1–7: osie ścian szkieletowych (osie słupków 6×14); lico elewacji 0,273 m na zewnątrz osi.', Izolacyjność cieplna przegród i charakterystyka
       energetyczna — wg części opisowej., Opracowanie koncepcyjne — nie stanowi projektu budowlanego ani wykonawczego.]
 przekroje:
 - {id: A, x: 1.621, patrz: W}
-- {id: B, y: 1.671, patrz: N}
+- {id: B, y: 1.271, patrz: N}
 arkusze:
 - {nr: KD-AR-01, tytul: RZUT PARTERU, typ: rzut, kond: P0}
 - {nr: KD-AR-02, tytul: RZUT DACHU, typ: dach}

@@ -561,7 +561,8 @@ F = {
                "profil_gorny": (0, "list?")},     # ściana szczytowa: korona wg łamanej [[s, z], ...] (s — od p1 wzdłuż osi)
     "otwory": {"id": (1, "str"), "sciana": (1, "str"), "symbol": (0, "str?"), "typ": (1, "enum:" + ",".join(TYPY_OTWOROW)),
                "odl": (1, "num"), "szer": (1, "num"), "wys": (1, "num"), "parapet": (1, "num"),
-               "otwieranie": (0, "dict?"), "oslona": (0, "str?"), "kwatery": (0, "num?")},
+               "otwieranie": (0, "dict?"), "oslona": (0, "str?"), "kwatery": (0, "num?"),
+               "przeszklone": (0, "bool")},      # drzwi_zewn przeszklone (balkonowe / wejściowe) — szyba w skrzydłach
     "pomieszczenia": {"id": (1, "str"), "kond": (1, "str"), "nazwa": (1, "str"), "punkt": (0, "pt?"),
                       "wielobok": (0, "ring?"), "kategoria": (1, "enum:" + ",".join(KATEGORIE_POM)),
                       "pobyt_ludzi": (0, "bool"), "posadzka": (0, "str?"), "sciany_wyk": (0, "str?"),
@@ -601,7 +602,11 @@ F = {
                         "przegroda_okapu": (0, "str?"), "obrys_cieply": (0, "ring?"), "szczyty": (0, "list?"),
                         "pokrycie": (0, "str?"), "rynny": (0, "list?"), "uwagi": (0, "str?")},
 }
-F_POLAC = {"id": (1, "str"), "obrys": (1, "ring"), "okap": (1, "seg"), "z_okap": (1, "num"), "kat": (1, "num")}
+F_POLAC = {"id": (1, "str"), "obrys": (1, "ring"), "okap": (1, "seg"), "z_okap": (1, "num"), "kat": (1, "num"),
+           "okna": (0, "list?")}
+# okno połaciowe: srodek — środek w rzucie, szer — wzdłuż okapu, dl — wymiar wzdłuż połaci (w górę)
+F_OKNO_POLAC = {"id": (1, "str"), "symbol": (0, "str?"), "srodek": (1, "pt"), "szer": (1, "num"), "dl": (1, "num"),
+                "otwieranie": (0, "dict?"), "oslona": (0, "str?")}
 F_SZCZYT = {"id": (0, "str"), "linia": (1, "seg"), "z_od": (1, "num"), "grubosc": (1, "num"), "mat": (1, "str")}
 SEKCJE_BUDYNEK = {"meta": "dict", "uklad": "dict", "osie": "dict", "kondygnacje": "list", "materialy": "dict",
                   "przegrody": "dict", "sciany": "list", "otwory": "list", "pomieszczenia": "list", "stropy": "list",
@@ -621,7 +626,7 @@ WYMAGANE_DZIALKA = ("uklad", "dzialka", "teren")
 F_DZ = {
     "sasiedzi": {"nr": (0, "str"), "obrys": (0, "ring?"), "zabudowa": (0, "any"), "opis": (0, "str?"),
                  "wys": (0, "num?"), "dach": (0, "str?")},
-    "utwardzenia": {"id": (0, "str"), "obrys": (1, "ring"), "nawierzchnia": (0, "str?"), "spadek": (0, "num?")},
+    "utwardzenia": {"id": (0, "str"), "obrys": (1, "ring"), "nawierzchnia": (0, "str?"), "spadek": (0, "num?"), "etykieta": (0, "str?")},
     "zielen": {"id": (0, "str"), "obrys": (1, "ring"), "typ": (1, "enum:trawnik,rabata,zywoplot"),
                "wys": (0, "num?")},
     "drzewa": {"xy": (1, "pt"), "gat": (0, "str?"), "sr_korony": (1, "num"), "istn": (0, "bool"),
@@ -1287,6 +1292,18 @@ class Model:
                 if math.hypot(x2 - x1, y2 - y1) < 0.01:
                     self._err(lj, "linia okapu ma zerową długość")
                 self._check_poly(lj, "obrys", pc["obrys"])
+                for n, ok in enumerate(pc.get("okna") or []):
+                    lo = f"{lj}.okna[{n}]"
+                    if not self._check_fields("dachy_spadziste.polacie.okna", n, ok, F_OKNO_POLAC, loc=lo):
+                        continue
+                    from .dach_spadzisty import rzut_okna
+                    pg = Polygon([tuple(q[:2]) for q in pc["obrys"]])
+                    rz = rzut_okna(pc["okap"], float(pc["kat"]), ok)
+                    if not pg.buffer(-0.10).contains(rz):
+                        self._err(lo, f"okno połaciowe {ok['id']} wychodzi poza połać {pc['id']} (margines 0,10 m)")
+                    oc = d.get("obrys_cieply")
+                    if oc and not Polygon([tuple(q[:2]) for q in oc]).contains(rz):
+                        self._err(lo, f"okno połaciowe {ok['id']} wychodzi poza obrys części ciepłej")
             for j, sz in enumerate(d.get("szczyty") or []):
                 lj = f"{loc}.szczyty[{j}]"
                 if self._check_fields("dachy_spadziste.szczyty", j, sz, F_SZCZYT, loc=lj) and str(sz["mat"]) not in self._mat:

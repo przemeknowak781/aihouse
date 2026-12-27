@@ -1,8 +1,8 @@
 # Dom w Krzemowej Dolinie — PLIK GENEROWANY: tools/krzemowa_dolina/buduj_model.py (NIE EDYTOWAĆ RĘCZNIE).
 # Schemat: docs/SCHEMAT_MODELU.md (dachy spadziste: §11). Układ: x→E, y→N, z↑; (0,0) = oś A × oś 2; m.
 uklad:
-  przesuniecie: [22.009, 12.546]
-  obrot: 8.266
+  przesuniecie: [12.194, 19.664]
+  obrot: 21.383
   uwagi: 'układ działki: PL-2000/5 minus (5526665.31, 5791308.94); rzędne PL-EVRF2007-NH — mapa do celów projektowych GK.V.6640.1655.2026 z 24.11.2026
     (DXF, ark. 5.174.24.17.4.1)'
 mapa: {tytul: MAPA DO CELÓW PROJEKTOWYCH GK.V.6640.1655.2026, opis: 'Podkład: mapa do celów projektowych z 24.11.2026, nr ewid. GK.V.6640.1655.2026
@@ -138,76 +138,102 @@ teren:
   - [16.54, 24.1, 81.2]
   warstwice_co: 0.5
   punkty_projektowane:
-  - [20.27, 19.13, 81.35]
-  - [21.36, 11.67, 81.35]
-  - [22.89, 19.51, 81.35]
-  - [23.97, 12.05, 81.35]
-  - [25.36, 19.87, 81.35]
-  - [26.45, 12.41, 81.35]
-  - [27.84, 20.23, 81.35]
-  - [28.92, 12.77, 81.35]
-  - [30.45, 20.61, 81.35]
-  - [31.54, 13.15, 81.35]
-  - [21.05, 13.79, 81.35]
-  - [31.23, 15.27, 81.35]
-  - [20.8, 15.47, 81.35]
-  - [30.98, 16.95, 81.35]
-  - [20.54, 17.26, 81.35]
-  - [30.73, 18.73, 81.35]
-  - [21.54, 10.73, 81.35]
-  - [21.72, 9.44, 81.35]
-  - [21.95, 7.92, 81.3]
-  - [23.61, 11.03, 81.35]
-  - [23.8, 9.75, 81.35]
-  - [24.02, 8.22, 81.3]
-  - [25.1, 11.25, 81.35]
-  - [25.29, 9.96, 81.35]
-  - [25.51, 8.43, 81.3]
-  - [26.58, 11.46, 81.35]
-  - [26.77, 10.18, 81.35]
-  - [26.99, 8.65, 81.3]
-  - [28.07, 11.68, 81.35]
-  - [28.25, 10.39, 81.35]
-  - [28.48, 8.86, 81.3]
-  - [29.55, 11.89, 81.35]
-  - [29.74, 10.61, 81.35]
-  - [29.96, 9.08, 81.3]
-  - [31.63, 12.2, 81.35]
-  - [31.82, 10.91, 81.35]
-  - [32.04, 9.38, 81.3]
-  - [17.6, 21.12, 81.28]
-  - [19.8, 5.99, 81.26]
-  - [21.56, 21.7, 81.28]
-  - [23.76, 6.56, 81.26]
-  - [25.02, 22.2, 81.28]
-  - [27.22, 7.07, 81.26]
-  - [28.49, 22.7, 81.28]
-  - [30.69, 7.57, 81.26]
-  - [32.45, 23.28, 81.28]
-  - [34.64, 8.14, 81.26]
-  - [19.36, 9.0, 81.28]
-  - [34.21, 11.16, 81.28]
-  - [18.93, 11.97, 81.28]
-  - [33.78, 14.13, 81.28]
-  - [18.47, 15.14, 81.28]
-  - [33.32, 17.29, 81.28]
-  - [18.07, 17.91, 81.28]
-  - [32.91, 20.06, 81.28]
-  - [18.52, 7.87, 81.0]
-  - [17.82, 7.77, 81.35]
-  - [17.94, 11.82, 81.0]
-  - [17.25, 11.72, 81.35]
-  - [17.51, 14.79, 81.0]
-  - [16.82, 14.69, 81.35]
-  - [17.08, 17.76, 81.0]
-  - [16.39, 17.66, 81.35]
-  - [16.58, 21.23, 81.0]
-  - [15.88, 21.13, 81.35]
-  - [34.29, 7.13, 81.25]
-  - [39.23, 7.84, 81.22]
-  - [38.8, 10.81, 81.25]
-  - [33.86, 10.09, 81.27]
-  - [36.55, 8.97, 80.95]
+  - [9.01, 25.68, 81.35]
+  - [11.76, 18.66, 81.35]
+  - [11.94, 26.83, 81.35]
+  - [14.68, 19.81, 81.35]
+  - [14.26, 27.74, 81.35]
+  - [17.01, 20.72, 81.35]
+  - [16.59, 28.65, 81.35]
+  - [19.34, 21.63, 81.35]
+  - [19.52, 29.8, 81.35]
+  - [22.27, 22.78, 81.35]
+  - [10.97, 20.66, 81.35]
+  - [21.49, 24.77, 81.35]
+  - [10.35, 22.24, 81.35]
+  - [20.87, 26.36, 81.35]
+  - [9.7, 23.92, 81.35]
+  - [20.21, 28.03, 81.35]
+  - [10.58, 19.06, 81.35]
+  - [10.29, 19.8, 81.35]
+  - [9.74, 21.2, 81.35]
+  - [12.15, 17.79, 81.35]
+  - [12.73, 16.3, 81.35]
+  - [13.33, 14.77, 81.3]
+  - [14.1, 18.55, 81.35]
+  - [14.68, 17.06, 81.35]
+  - [15.28, 15.53, 81.3]
+  - [15.5, 19.1, 81.35]
+  - [16.08, 17.61, 81.35]
+  - [16.68, 16.08, 81.3]
+  - [16.89, 19.65, 81.35]
+  - [17.48, 18.16, 81.35]
+  - [18.08, 16.63, 81.3]
+  - [18.29, 20.19, 81.35]
+  - [18.87, 18.7, 81.35]
+  - [19.47, 17.17, 81.3]
+  - [20.15, 20.92, 81.35]
+  - [20.74, 19.43, 81.35]
+  - [21.34, 17.9, 81.3]
+  - [22.57, 21.87, 81.35]
+  - [23.16, 20.38, 81.35]
+  - [23.76, 18.85, 81.3]
+  - [9.21, 28.29, 81.28]
+  - [12.01, 29.39, 81.28]
+  - [14.34, 30.3, 81.28]
+  - [16.66, 31.21, 81.28]
+  - [20.85, 32.85, 81.28]
+  - [16.73, 14.59, 81.26]
+  - [18.59, 15.32, 81.26]
+  - [20.92, 16.23, 81.26]
+  - [26.5, 18.42, 81.26]
+  - [25.32, 21.44, 81.28]
+  - [24.23, 24.24, 81.28]
+  - [23.06, 27.22, 81.28]
+  - [22.04, 29.82, 81.28]
+  - [6.59, 26.35, 81.02]
+  - [7.29, 26.63, 81.28]
+  - [7.44, 24.18, 81.01]
+  - [8.14, 24.45, 81.28]
+  - [6.04, 23.63, 82.18]
+  - [8.29, 22.01, 81.0]
+  - [8.99, 22.28, 81.28]
+  - [6.9, 21.46, 82.08]
+  - [9.14, 19.83, 80.98]
+  - [9.84, 20.11, 81.28]
+  - [7.75, 19.29, 82.06]
+  - [9.99, 17.66, 80.97]
+  - [10.69, 17.94, 81.28]
+  - [8.6, 17.11, 81.99]
+  - [10.84, 15.49, 80.96]
+  - [11.54, 15.76, 81.28]
+  - [9.45, 14.94, 82.22]
+  - [11.7, 13.32, 80.95]
+  - [11.93, 14.03, 81.28]
+  - [11.22, 11.89, 82.79]
+  - [13.7, 12.65, 80.94]
+  - [13.94, 13.36, 81.28]
+  - [13.23, 11.23, 82.12]
+  - [15.71, 11.99, 80.93]
+  - [15.64, 12.73, 81.28]
+  - [15.84, 10.49, 81.84]
+  - [18.01, 12.19, 80.92]
+  - [17.95, 12.94, 81.28]
+  - [18.15, 10.7, 81.67]
+  - [20.32, 12.4, 80.9]
+  - [20.26, 13.15, 81.28]
+  - [20.46, 10.9, 81.51]
+  - [22.63, 12.6, 80.89]
+  - [22.57, 13.35, 81.28]
+  - [22.77, 11.11, 81.35]
+  - [24.94, 12.81, 80.88]
+  - [24.87, 13.56, 81.28]
+  - [25.07, 11.32, 81.25]
+  - [31.15, 13.42, 81.2]
+  - [30.02, 16.3, 81.22]
+  - [25.83, 14.66, 81.24]
+  - [25.56, 11.23, 81.22]
+  - [27.79, 13.77, 80.88]
   - [30.59, 22.15, 81.28]
   - [30.23, 24.62, 81.28]
   - [33.06, 22.51, 81.28]
@@ -227,24 +253,20 @@ utwardzenia:
   - [37.63, 26.2]
   - [29.66, 25.05]
   spadek: 0.02
+  etykieta: ''
   nawierzchnia: zjazd z drogi wewnętrznej 412/7 (szer. 3,0 m) i miejsce postojowe — kostka betonowa 8 cm na podbudowie, spadek w stronę drogi
     i trawnika
 - id: U2
   obrys:
-  - [32.67, 7.81]
-  - [33.86, 7.98]
-  - [31.78, 22.32]
-  - [30.59, 22.15]
+  - [25.25, 19.0]
+  - [17.07, 15.8]
+  - [17.51, 14.68]
+  - [25.97, 18.0]
+  - [30.34, 23.17]
+  - [29.42, 23.95]
   spadek: 0.02
-  nawierzchnia: dojście — płyty betonowe 50×50 na podsypce, szer. 1,2 m
-- id: U3
-  obrys:
-  - [26.64, 6.93]
-  - [32.67, 7.81]
-  - [32.49, 9.09]
-  - [26.45, 8.22]
-  spadek: 0.02
-  nawierzchnia: dojście do stopni tarasu — płyty betonowe
+  etykieta: dojście
+  nawierzchnia: dojście z miejsca postojowego do stopni tarasu — płyty betonowe 50×50 na podsypce, szer. 1,2 m
 - id: U4
   obrys:
   - [31.74, 25.35]
@@ -252,6 +274,7 @@ utwardzenia:
   - [32.2, 29.15]
   - [31.21, 29.01]
   spadek: 0.02
+  etykieta: ''
   nawierzchnia: dojście do miejsca na odpady — płyty betonowe pełne, bez progów (WT 2026 § 19 ust. 4)
 - id: U5
   obrys:
@@ -263,19 +286,20 @@ utwardzenia:
   nawierzchnia: stanowisko pojemników na odpady — płyty betonowe, osłona zadaszona
 - id: U6
   obrys:
-  - [28.23, 20.29]
-  - [29.22, 20.43]
-  - [29.16, 20.88]
-  - [28.17, 20.73]
+  - [16.5, 28.61]
+  - [17.43, 28.98]
+  - [17.27, 29.4]
+  - [16.33, 29.03]
   spadek: 0.0
   nawierzchnia: fundament jednostki zewn. pompy ciepła na wibroizolacji
 - id: U7
   obrys:
-  - [22.3, 8.67]
-  - [31.49, 10.01]
-  - [30.97, 13.55]
-  - [21.78, 12.22]
+  - [13.5, 15.59]
+  - [23.08, 19.34]
+  - [21.63, 23.04]
+  - [12.05, 19.29]
   spadek: 0.02
+  etykieta: ''
   nawierzchnia: żwir pod pomostem tarasu
 zielen:
 - id: Z1
@@ -327,46 +351,41 @@ uzbrojenie:
   - branza: en
     linia:
     - [42.05, 6.54]
-    - [40.68, 12.5]
-    - [32.76, 11.35]
-    - [32.3, 14.52]
-    - [30.86, 14.31]
-    opis: kabel nN od złącza „e” (narożnik SE) do rozdzielnicy RB — wg warunków przyłączenia Enea (D-11)
+    - [40.48, 12.47]
+    - [31.19, 18.8]
+    - [25.69, 16.65]
+    - [22.63, 24.47]
+    - [21.28, 23.94]
+    opis: kabel nN od złącza „e” (narożnik SE) do rozdzielnicy RB — wg warunków przyłączenia Enea
   - branza: woda
     linia:
-    - [38.08, 25.06]
-    - [25.78, 23.27]
-    - [26.32, 19.5]
+    - [34.6, 33.67]
+    - [21.19, 33.36]
+    - [12.07, 29.79]
+    - [13.24, 26.8]
     opis: przyłącze wodociągowe PE 40 z sieci w dz. 412/7 (decyzja 220/2025 — sieć do naniesienia na mapę), wodomierz w budynku — wg warunków
-      gminy/ZGK (D-10)
+      gminy/ZGK
   - branza: kan_sanit
     linia:
-    - [24.74, 19.27]
-    - [24.42, 21.46]
-    - [34.12, 22.87]
+    - [14.72, 27.38]
+    - [14.18, 28.79]
+    - [20.69, 31.34]
+    - [29.56, 21.6]
     - [36.98, 18.13]
     dn: 160
     material: PVC-U
-    spadek: 0.02
-    opis: kanalizacja sanitarna PVC 160 do szczelnego zbiornika SZ (MPZP § 19 — wyłącznie zbiorniki bezodpływowe), studzienka SR1 na załamaniu
+    spadek: 0.015
+    opis: kanalizacja sanitarna PVC 160 do szczelnego zbiornika SZ (MPZP § 19 — wyłącznie zbiorniki bezodpływowe), studzienki SR1 i SR2 na załamaniach
   - branza: kan_deszcz
     linia:
-    - [20.38, 19.05]
-    - [22.1, 7.23]
-    - [34.51, 9.03]
-    - [35.01, 8.4]
+    - [19.61, 29.3]
+    - [23.67, 18.92]
+    - [26.01, 14.73]
     dn: 110
     material: PVC-U
     spadek: 0.01
-    opis: 'kanalizacja deszczowa: rury spustowe NW, SW i zadaszenia tarasu → niecka chłonna NC-SE'
-  - branza: kan_deszcz
-    linia:
-    - [30.43, 20.1]
-    - [32.08, 8.68]
-    dn: 110
-    material: PVC-U
-    spadek: 0.01
-    opis: 'kanalizacja deszczowa: rury spustowe NE i SE → kolektor przed tarasem'
+    opis: 'kanalizacja deszczowa: rury spustowe domu NE i SE oraz zadaszenia tarasu → studzienka SD1 → niecka chłonna NC-SE (rynny ze spadkiem
+      ku wsch.)'
   obiekty:
   - id: SZ
     xy: [37.13, 17.14]
@@ -375,16 +394,16 @@ uzbrojenie:
       wg opinii geotechnicznej), odpowietrzenie ≥ 0,5 m nad terenem przy wschodniej krawędzi zbiornika, ≥ 8 m od czerpni (WT 2026 § 28, § 151);
       opróżnianie z drogi 412/7 (≈ 2,6 m od granicy, wąż ≤ 10 m)'
   - id: SR1
-    xy: [34.12, 22.87]
+    xy: [20.69, 31.34]
+    opis: studzienka rewizyjna kanalizacji sanitarnej Ø425
+  - id: SR2
+    xy: [29.56, 21.6]
     opis: studzienka rewizyjna kanalizacji sanitarnej Ø425
   - id: SD1
-    xy: [22.1, 7.23]
-    opis: studzienka deszczowa Ø315 z osadnikiem (włączenie rur spustowych)
-  - id: SD2
-    xy: [32.08, 8.68]
+    xy: [23.67, 18.92]
     opis: studzienka deszczowa Ø315 z osadnikiem (włączenie rur spustowych)
   - id: PC-JZ
-    xy: [28.7, 20.58]
+    xy: [16.88, 29.0]
     wym: [1.0, 0.45]
     strefa_r: 1.0
     opis: jednostka zewn. pompy ciepła powietrze–woda (monoblok R290) przy ścianie N, ≥ 3 m od granicy; strefa R290 1,0 m bez otworów i studzienek
@@ -395,32 +414,36 @@ retencja:
   rozsaczanie:
     typ: niecka
     obrys:
-    - [34.29, 7.13]
-    - [39.23, 7.84]
-    - [38.8, 10.81]
-    - [33.86, 10.09]
+    - [25.56, 11.23]
+    - [31.15, 13.42]
+    - [30.02, 16.3]
+    - [24.43, 14.11]
     glebokosc: 0.3
-    V: 4.5
-    opis: niecka chłonna NC-SE (ogród deszczowy) 15 m², głęb. 0,30 m — wody z dachów ≈ 110 m²; ≥ 3 m od fundamentów, ≥ 2 m od granic; dno ≥ 1
-      m nad ZWG do potwierdzenia w opinii geotechnicznej (B-10), w razie wysokiej wody — zbiornik z przelewem
+    V: 5.6
+    opis: niecka chłonna NC-SE (ogród deszczowy) 18,6 m², głęb. 0,30 m — wody z dachów ≈ 134 m² (dom 86, taras 48); ≥ 3 m od fundamentów, ≥ 2
+      m od granic; dno ≥ 1 m nad ZWG do potwierdzenia w opinii geotechnicznej, w razie wysokiej wody — zbiornik z przelewem
 odwodnienia:
 - id: OP
   typ: opaska_zwirowa
   szer: 0.5
   linia:
-  - [21.78, 12.24]
-  - [20.84, 18.71]
-  - [30.03, 20.04]
-  - [30.97, 13.57]
+  - [12.04, 19.31]
+  - [9.66, 25.4]
+  - [19.24, 29.15]
+  - [21.62, 23.06]
   opis: opaska żwirowa 0,5 m na geowłókninie wokół budynku (od płd. — żwir pod pomostem tarasu), spadek terenu ≥ 2 % od budynku
 - id: NC-W
   typ: niecka
   linia:
-  - [16.58, 21.23]
-  - [18.52, 7.87]
+  - [6.59, 26.35]
+  - [11.7, 13.32]
+  - [15.71, 11.99]
+  - [24.94, 12.81]
   szer: 1.2
   spadek: 0.005
-  odbiornik: rozsączanie w dnie niecki
-  opis: niecka trawiasta przechwytująca spływ ze skarpy zachodniej (B-10), głęb. ≈ 0,3 m, ≈ 3,4 m od narożnika NW
-obszar_oddzialywania: {opis: 'Obszar oddziaływania obiektu mieści się w granicach działki 412/189 (art. 3 pkt 20 PB): ściany ≥ 8,8 m od granic
-    (WT: 4 m z oknami), okapy ≥ 8,5 m, budynek ZL IV ≥ 8 m od granic (ppoż.), szambo ≥ 2 m od granicy, wody opadowe zagospodarowane na działce.'}
+  odbiornik: niecka chłonna NC-SE
+  opis: niecka trawiasta przechwytująca spływ ze skarpy zachodniej i południowo-zachodniej, głęb. ≈ 0,3 m, ≈ 1,9 m od ściany W, dno ze spadkiem
+    0,5 % do niecki NC-SE; skarpa ponad niecką ≤ 1:1,5, obsiana
+obszar_oddzialywania: {opis: 'Obszar oddziaływania obiektu mieści się w granicach działki 412/189 (art. 3 pkt 20 PB): ściany 4,05 m od granicy
+    z drogą wewnętrzną 412/15 i ≥ 11,8 m od pozostałych granic (WT: 4 m z oknami; od działek budowlanych ≥ 12 m), zbiornik bezodpływowy ≥ 2 m
+    od granicy, wody opadowe zagospodarowane na działce.'}

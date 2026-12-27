@@ -53,11 +53,11 @@ GLB = ROOT / "projekt" / "krzemowa_dolina" / "model_3D" / "krzemowa_dolina.glb"
 # --- widoki --------------------------------------------------------------------------------------------------------
 # pos/target w układzie budynku [m] (z względem ±0,00; "zt+" = nad terenem w punkcie kamery); słońce: data i godzina
 WIDOKI = {
-    "1": dict(nazwa="wiz_01_ogrod_SW_wieczor", pos=(-6.6, -8.9, "zt+1.60"), target=(4.4, 1.4, 2.1), lens=28,
+    "1": dict(nazwa="wiz_01_ogrod_SW_wieczor", pos=(-8.6, -12.4, "zt+1.60"), target=(4.4, 1.0, 2.3), lens=29,
               data="2026-09-18 16:45", ekspozycja=0.0, swiatla_wew=True, dwupunktowa=True),
-    "2": dict(nazwa="wiz_02_taras", pos=(13.4, -11.0, "zt+3.40"), target=(4.7, -1.0, 1.30), lens=30,
+    "2": dict(nazwa="wiz_02_taras", pos=(15.6, -14.2, "zt+3.40"), target=(4.9, -1.0, 1.80), lens=30,
               data="2026-08-20 10:00", ekspozycja=0.0, swiatla_wew=False, dwupunktowa=True),
-    "3": dict(nazwa="wiz_03_dron_SE", pos=(18.5, -14.5, 9.0), target=(4.0, 2.0, 0.4), lens=35,
+    "3": dict(nazwa="wiz_03_dron_SE", pos=(20.5, -16.5, 11.0), target=(4.4, 1.6, 0.9), lens=35,
               data="2026-06-21 11:30", ekspozycja=0.0, swiatla_wew=False, dwupunktowa=False),
 }
 
@@ -670,7 +670,7 @@ class Teren:
 def slupy_tarasu(bud):
     """wolnostojące słupy tarasu (drewno na stalowych podstawach nad pomostem) — bez słupków w ścianach i stolców."""
     return [s for s in bud.get("slupy", [])
-            if s.get("mat") == "DREWNO_C24" and s["xy"][1] < -0.5 and float(s["z_od"]) < 0.5]
+            if s.get("mat") == "DREWNO_C24" and s["xy"][1] < -0.3 and float(s["z_od"]) < 0.5]
 
 
 def dach_tarasu(m):
@@ -787,8 +787,13 @@ def rynny(lib, m, ter: Teren, coll, footprint=None, posts=()):
                     v = v / (np.linalg.norm(v) or 1)
                     cand.append(np.asarray(sxy, float) + v * 0.13)
                 w = min(cand, key=lambda c: math.hypot(c[0] - gx, c[1] - gy)) if cand else np.array([gx, gy])
-                zt = ter.z(w[0], w[1])
                 zk = z - 0.45
+                if dom and posts and footprint is not None and gy < footprint.bounds[1]:
+                    # okap nad zadaszeniem tarasu: rura spustowa za narożnikiem, na ścianie szczytowej (nie przez dach tarasu)
+                    fx0, fy0, fx1, _ = footprint.bounds
+                    w = np.array([fx0 - 0.06 if gx < (fx0 + fx1) / 2 else fx1 + 0.06, fy0 + 0.22])
+                    zk = z - 0.30
+                zt = ter.z(w[0], w[1])
                 parts.append(cylinder((gx, gy, z), (gx, gy, z - 0.12), 0.04, 12))
                 parts.append(cylinder((gx, gy, z - 0.12), (w[0], w[1], zk), 0.045, 12))
                 parts.append(cylinder((w[0], w[1], zk), (w[0], w[1], zt + 0.12), 0.045, 12))
@@ -1037,7 +1042,7 @@ def teren_dalszy(lib, ter_objs, c0, coll):
         adj.setdefault(b.index, []).append(a.index)
     bm.verts.ensure_lookup_table()
     co = {v.index: v.co.copy() for v in bm.verts}
-    # najdłuższa pętla
+    # pętle krawędzi brzegowych
     seen, loops = set(), []
     for s in adj:
         if s in seen:
@@ -1052,7 +1057,10 @@ def teren_dalszy(lib, ter_objs, c0, coll):
             seen.add(cur)
             loop.append(cur)
         loops.append(loop)
-    loop = max(loops, key=len)
+    def pole(lp):
+        q = np.array([co[i][:2] for i in lp])
+        return abs(np.sum(q[:, 0] * np.roll(q[:, 1], -1) - q[:, 1] * np.roll(q[:, 0], -1))) / 2
+    loop = max(loops, key=pole)                  # obrys zewnętrzny (największe pole), nie krawędź działki ani budynku
     bm.free()
     P = np.array([co[i][:] for i in loop])
     c = np.asarray(c0, float)
@@ -1479,6 +1487,8 @@ def main(argv=None):
                     v.co.z = -0.015
         if code == "STAL_KOMIN":
             o.data.shade_smooth()
+        elif code.startswith("TEREN"):
+            o.data.shade_smooth()
         else:
             for p in o.data.polygons:
                 p.use_smooth = False
@@ -1551,7 +1561,8 @@ def main(argv=None):
             T.append((x, y, ter_all.z(x, y) - 0.1))
     # pojedyncze sosny bliżej
     for x, y in ((-10.8, -1.8), (-17.0, 3.0), (-21.0, 13.0), (-12.5, 24.0), (19.0, 17.0), (27.0, 6.0), (-26.0, -8.0), (31.0, -14.0)):
-        T.append((x, y, ter_all.z(x, y) - 0.1))
+        if not excl.buffer(1.5).contains(Point(x, y)):
+            T.append((x, y, ter_all.z(x, y) - 0.1))
     gn_scatter("LAS", np.array(T), wd, (0.8, 1.25), coll=dod, seed=7)
     for c in (wz, wd):
         c.hide_render = True

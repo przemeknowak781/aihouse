@@ -37,6 +37,35 @@ def _polys(g):
     return out
 
 
+def rzut_okna(okap, kat: float, okno: dict) -> Polygon:
+    """Rzut poziomy okna połaciowego: szerokość wzdłuż okapu, długość wzdłuż połaci × cos(kat)."""
+    a, b = np.asarray(okap[0][:2], float), np.asarray(okap[1][:2], float)
+    u = (b - a) / max(np.hypot(*(b - a)), TOL)
+    n = np.array([-u[1], u[0]])
+    c = np.asarray(okno["srodek"][:2], float)
+    ds, dn = float(okno["szer"]) / 2, float(okno["dl"]) * math.cos(math.radians(kat)) / 2
+    return orient(Polygon([tuple(c + u * s * ds + n * t * dn) for s, t in ((-1, -1), (1, -1), (1, 1), (-1, 1))]), 1.0)
+
+
+@dataclass
+class OknoPolaciowe:
+    """Okno w połaci dachu; ``rzut`` — rzut poziomy otworu, ``szer`` × ``wys`` — wymiary w płaszczyźnie połaci."""
+    raw: dict
+    id: str
+    symbol: str | None
+    polac: str
+    rzut: Polygon
+    szer: float
+    wys: float
+    kat: float
+    typ: str = "okno_polaciowe"
+    oslona: str | None = None
+
+    @property
+    def srodek(self) -> np.ndarray:
+        return np.asarray(self.rzut.centroid.coords[0])
+
+
 @dataclass
 class Polac:
     id: str
@@ -48,6 +77,7 @@ class Polac:
     n_in: np.ndarray = None     # wersor poziomy prostopadły do okapu, w stronę wnętrza (w górę połaci)
     p0: np.ndarray = None
     strefy: list = field(default_factory=list)   # [(Polygon, Przegroda|None, 'ciepla'|'okap')]
+    okna: list = field(default_factory=list)     # [OknoPolaciowe]
 
     def __post_init__(self):
         a = np.asarray(self.okap[0], float)
@@ -118,6 +148,12 @@ class DachSpadzisty:
                            [(g, self.prz_okap, "okap") for g in _polys(cold) if g.area > 1e-6]
             else:
                 P.strefy = [(P.obrys, self.prz, "ciepla")]
+            for ok in pc.get("okna") or []:
+                try:
+                    P.okna.append(OknoPolaciowe(ok, str(ok["id"]), ok.get("symbol"), P.id, rzut_okna(P.okap, P.kat, ok),
+                                                float(ok["szer"]), float(ok["dl"]), P.kat, oslona=ok.get("oslona")))
+                except Exception:  # noqa: BLE001 — jw.
+                    continue
             self.polacie.append(P)
         self.szczyty = [s for s in (raw.get("szczyty") or []) if isinstance(s, dict)]
 
@@ -274,11 +310,9 @@ def solid_between(poly: Polygon, f_top, f_bot):
             V.append((x, y, float(f_bot(x, y))))
         F.append((i1, i1 + 2, i1 + 1))
     rings = [poly.exterior] + list(poly.interiors)
-    for r in rings:
+    for i_r, r in enumerate(rings):          # obwód zewnętrzny CCW, otwory CW — bryła po lewej stronie krawędzi
         c = list(r.coords)
-        ccw = r.is_ccw
-        if r is not poly.exterior:
-            ccw = not ccw
+        ccw = r.is_ccw if i_r == 0 else not r.is_ccw
         for (x1, y1), (x2, y2) in zip(c[:-1], c[1:]):
             if math.hypot(x2 - x1, y2 - y1) < 1e-9:
                 continue

@@ -280,6 +280,15 @@ def _silikat(c, poly, layer, angle=45.0, spacing=2.0, **kw):
 @register("DREWNO_POPRZ", "Drewno — przekrój prostopadły do włókien", "PN-B-01030:2000 poz. 8a")
 def _drewno_poprz(c, poly, layer, **kw):
     mrr = poly.minimum_rotated_rectangle
+    if poly.area < 0.85 * mrr.area and not kw.get("_czesc"):
+        # wielobok scalony (np. belka + przylegająca cienka okładzina): części grubsze niż 1 mm na papierze osobno
+        d = 0.5 * c.k
+        parts = [p for p in polygons_of(poly.buffer(-d, join_style=2).buffer(d, join_style=2).intersection(poly))
+                 if p.area > 1.0 * c.k ** 2]
+        if parts:
+            for p in parts:
+                _drewno_poprz(c, p, layer, _czesc=True)
+            return
     q = np.asarray(mrr.exterior.coords)[:4]
     _emit_lines(c, lines_of(MultiLineString([[q[0], q[2]], [q[1], q[3]]]).intersection(poly)), layer)
     ctr = q.mean(axis=0)

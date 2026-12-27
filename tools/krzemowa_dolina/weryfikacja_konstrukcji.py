@@ -7,11 +7,11 @@ Trzy poziomy kontroli, jeden raport (``projekt/krzemowa_dolina/konstrukcja/``):
    fundamentowa ocieplona, nadproża, belki, podstawy stalowe na trzonach stóp), belek na słupach i ścianach, korony
    ścian pod krokwiami, ściany nośne na płycie (w obrysie, odległość od krawędzi), przenikanie belek i słupów,
    głębokość posadowienia stóp tarasu (przemarzanie — teren projektowany), drewno nad terenem i pomostem; taras
-   zadaszony jako obiekt odrębny (art. 29 ust. 2 pkt 31 lit. b PB): rzut dachu rozłączny z dachem domu, szczelina
-   pomostu przy elewacji, elementy poza obrysem budynku, powierzchnie ≤ 35 m², prześwit pod belkami.
+   zadaszony jako obiekt odrębny (zgłoszenie — art. 29 ust. 1 pkt 22 lit. b PB): dachy bez styku, szczelina pomostu
+   przy elewacji, elementy poza obrysem budynku, dach ≤ 50 m², prześwit pod belkami.
 2. **Zgodność modelu z koncepcją** (skany 11.11.2026: rzut, fundamenty, więźba, przekrój) — ustrój nośny dachu,
-   przekroje, rzędne, podparcia; zmiany wersji 0.3 (audyt przed zgłoszeniem) i 0.4 (taras zadaszony na całą
-   szerokość wg wizualizacji Inwestora) oznaczone „zmiana”.
+   przekroje, rzędne, podparcia; zmiany wersji 0.3–0.6 (w tym uwagi Inwestora z 20.12.2026: dach 30°, ściany
+   wyższe, dom dłuższy o 1 m, taras 4 m) oznaczone „zmiana”.
 3. **Orientacyjne sprawdzenie nośności** ustroju zapisanego w modelu (dach płatwiowo-kleszczowy z koncepcji: krokwie
    8×20 co 0,89, płatwie i słupki odczytane z `belki`/`slupy` wraz z jawnymi podporami; zadaszenie tarasu: krokwie
    8×16, belki B1/B7 na słupach 14×14 na podstawach stalowych, ramy z zastrzałami, kotwienie na ssanie wiatru
@@ -98,14 +98,37 @@ S_K = max(0.007 * A_NPM - 1.4, 0.70)       # strefa 1 śniegowa (PN-EN 1991-1-3 
 V_B0 = 22.0                                # strefa 1 wiatrowa (PN-EN 1991-1-4 NA), A ≤ 300 m
 H_Z = 0.80                                 # głębokość przemarzania — strefa I (PN-81/B-03020, zachodnia Polska)
 QB = 0.5 * 1.25 * V_B0 ** 2 / 1000         # kN/m²
-QP = 2.3 * (max(3.6, 2.0) / 10) ** 0.24 * QB   # kat. terenu II [ZAŁ — zachowawczo; polana w lesie: III], z = 3,6 m
 
 KAT = float(_POL["N"]["kat"])              # połacie domu (model)
 KAT_T = float(_DT["polacie"][0]["kat"])    # zadaszenie tarasu (model)
-MU1 = 0.8                                  # 0° ≤ α ≤ 30° (dom 16°, zadaszenie 5°)
-MU2_T = min(0.8 + 0.8 * ((KAT + KAT_T) / 2) / 30, 1.6)   # zaspa przy krawędzi tylnej zadaszenia (dolina z połacią
-#                                            płd. domu, 5.3.4 przez analogię) [UPR]
+_TG, _TGT = math.tan(math.radians(KAT)), math.tan(math.radians(KAT_T))
+_xy = lambda P: [q[1] for q in P["obrys"]]                # noqa: E731 — współrzędne y obrysu połaci
+L_POL_S = max(_xy(_POL["S"])) - min(_xy(_POL["S"]))        # rzut połaci płd. domu (okap → kalenica)
+D_TAR = max(_xy(_DT["polacie"][0])) - min(_xy(_DT["polacie"][0]))     # głębokość zadaszenia (rzut)
+Z_KALEN = float(_POL["S"]["z_okap"]) + L_POL_S * _TG
+Z_TAR_TYL = float(_DT["polacie"][0]["z_okap"]) + D_TAR * _TGT          # krawędź tylna (górna) zadaszenia
+H_TER = 0.50                               # teren przy budynku i przed tarasem ok. −0,45…−0,50 (najniżej)
+Z_E = Z_KALEN + H_TER                      # wysokość odniesienia — dom (kalenica nad terenem)
+Z_E_T = Z_TAR_TYL + H_TER                  # wysokość odniesienia — wiata (PN-EN 1991-1-4 7.3(8))
+
+
+def q_p(z):
+    """szczytowe ciśnienie prędkości: kat. terenu II [ZAŁ — zachowawczo; polana w lesie: III] (NA, tabl. NA.3)."""
+    return 2.3 * (max(z, 2.0) / 10) ** 0.24 * QB
+
+
+QP, QP_T = q_p(Z_E), q_p(Z_E_T)            # dom / zadaszenie tarasu
+MU1 = 0.8                                  # 0° ≤ α ≤ 30°; płotki przeciwśniegowe na połaci S — μ ≥ 0,8
+# zadaszenie tarasu niżej niż dach domu — PN-EN 1991-1-3 5.3.6: μ₂ = μ_s + μ_w, zanik na długości l_s do μ₁
+H_USK = float(_POL["S"]["z_okap"]) - Z_TAR_TYL             # różnica poziomów okap domu − zadaszenie
+L_S = min(max(2 * H_USK, 5.0), 15.0)
+MU_W = min(max((2 * L_POL_S + D_TAR) / (2 * H_USK), 0.8), max(2.0 * H_USK / S_K, 0.8), 4.0)     # nawiewanie, γ = 2 kN/m³
+MU_S = 0.0 if KAT <= 15 else 2 * (0.5 * MU1 * S_K * L_POL_S) / (L_S * S_K)   # zsuw: 50 % śniegu połaci S (trójkąt na l_s)
+MU2_T = MU_S + MU_W
 PSI0_W = 0.6                               # wiatr — oddziaływanie towarzyszące
+# wiatr na połać 30° (PN-EN 1991-1-4 tabl. 7.4a, θ = 0°): parcie G +0,7 (pas okapu), H +0,4; ssanie H −0,2 (θ = 90°: −0,8)
+CP_D_DACH = float(np.interp(KAT, [15, 30, 45], [0.2, 0.4, 0.6])) + 0.3      # pole H + c_pi = −0,3
+CP_U_DACH = -(0.8 + 0.2)                                                    # θ = 90° pole H + c_pi = +0,2
 
 # --- wiata jednospadowa (PN-EN 1991-1-4 7.3, tabl. 7.6): c_f i c_p,net (maks. dla każdego φ; min. φ = 0; min. φ = 1)
 _CP_WIATA = {0.0: {"cf": (0.2, -0.5, -1.3), "A": (0.5, -0.6, -1.5), "B": (1.8, -1.3, -1.8), "C": (1.1, -1.4, -2.2)},
@@ -182,9 +205,10 @@ SL_SLUP = (0.14, 0.14)                    # słupki pod płatwiami, słupy taras
 SL_NADPR = (0.14, 0.20)                   # nadproża w ścianach szkieletowych [ZAŁ]
 SL_STUD = (0.06, 0.14)                    # słupki ścian 6×14 (warstwa SZKIELET14 v0.3)
 ROZ_SLUPKOW = 0.625                       # rozstaw słupków ścian ≤ 0,625 m (opis materiału SZKIELET14)
+CP_SC = (0.7 + 0.1 * min(max((Z_E / 6.538 - 0.25) / 0.75, 0), 1)) + 0.3   # ściana: strefa D (h/d) z c_pi = −0,3
 T_SZK = _d("SZ1", "SZKIELET14")           # grubość szkieletu (oś ściany = oś szkieletu)
 
-# --- taras v0.4: zastrzały (wizualizacja: 10×10, ramię 0,55 od lica słupa / spodu belki) i pomost (opis tarasu T1) ---
+# --- taras: zastrzały (wizualizacja: 10×10, ramię 0,55 od lica słupa / spodu belki) i pomost (opis tarasu T1) ---
 SL_ZASTRZ = (0.10, 0.10)                  # zastrzały 10×10 C24 [ZAŁ — tylko w wizualizacji, brak w modelu]
 ZASTRZ_AV, ZASTRZ_AH = 0.58, 0.62         # ramię pionowe (węzeł na słupie → spód belki) i poziome (oś słupa → węzeł) [m]
 SL_KONTRLEGAR = (0.05, 0.10)              # kontrlegary 5×10 na sztorc co 0,48 m
@@ -431,6 +455,17 @@ def ozn(b, h):
     return f"{f(b * 100, 0)}×{f(h * 100, 0)}"
 
 
+def rzut_st(e):
+    """rzut stopy: kwadrat b×b albo prostokąt (oś + b/2 poza końce)."""
+    return LineString(e["os"]).buffer(e["b"] / 2, cap_style=3)
+
+
+def wym_st(e):
+    """wymiary stopy w rzucie (wzdłuż x, wzdłuż y) [m]."""
+    x0, y0, x1, y1 = rzut_st(e).bounds
+    return round(x1 - x0, 2), round(y1 - y0, 2)
+
+
 def seg_dist(p, a, c):
     """odległość punktu p od odcinka a–c (rzut) i parametr t ∈ [0, L]."""
     a, c, p = (np.asarray(q, float) for q in (a, c, p))
@@ -475,7 +510,7 @@ class Weryfikacja:
         self.opaski = {fid: e for fid, e in self.fund.items() if e.get("mat") == "XPS300"}
         self.podstawy = {sid: s for sid, s in self.slupy.items() if s["mat"] == "STAL_OCYNK"}
         self.komin = next((s for s in self.slupy.values() if s["mat"] == "STAL_KOMIN"), None)
-        # taras zadaszony (v0.4): słupy drewniane na podstawach stalowych w dwóch rzędach, belki oparte na tych słupach
+        # taras zadaszony: słupy drewniane na podstawach stalowych w dwóch rzędach, belki oparte na tych słupach
         self.tar_sl = sorted((s for s in self.slupy.values() if s["mat"] in KLASA and self.podstawa_pod(s)),
                              key=lambda s: (s["xy"][1], s["xy"][0]))
         ids_t = {s["id"] for s in self.tar_sl}
@@ -685,7 +720,7 @@ class Weryfikacja:
                 ok = tid is not None and st_ is not None and abs(st_["spod"] + st_["h"] - self.trzony[tid]["spod"]) < 0.005
                 K(Kontrola("Słupy", sid, f"Podstawa stalowa {s['przekroj']} — oparcie",
                            f"spód {f(s['z_od'])}" + (f" = wierzch trzonu {tid} ({ozn(self.trzony[tid]['b'], self.trzony[tid]['b'])}); "
-                                                     f"trzon na stopie {tid[:-1]} {ozn(st_['b'], st_['b'])}, spód {f(st_['spod'])}"
+                                                     f"trzon na stopie {tid[:-1]} {ozn(*wym_st(st_))}, spód {f(st_['spod'])}"
                                                      if ok else ""),
                            "trzon → stopa w osi słupa", "OK" if ok else "BŁĄD",
                            "" if ok else "Podstawa stalowa bez trzonu / stopy pod spodem."))
@@ -967,7 +1002,18 @@ class Weryfikacja:
             r = 0.10
             dpl = min(abs(k["xy"][1] - b["os"][0][1]) - b["b"] / 2 - r for b in (self.bS, self.bK, self.bN))
             K(Kontrola("Komin", k["id"], "Odstęp komina od płatwi (rzut)", f"{f(dpl * 100, 0)} cm",
-                       "wg DTR komina (zwykle 5–10 cm)", "OK" if dpl >= 0.10 else "UWAGA"))
+                       "≥ 30 cm od drewna nieosłoniętego (WT 2026 § 277 ust. 4)", "OK" if dpl >= 0.30 - 1e-3 else "UWAGA",
+                       f"Między krokwiami (81 cm w świetle) komin w osi pola: ({f(81 - 2 * r * 100, 0)} − 0)/2 = "
+                       f"{f((0.81 - 2 * r) / 2 * 100, 0)} cm do krokwi — rozstaw krokwi dostosować do komina."))
+        # 1l'. okna połaciowe — w polu między krokwiami (bez wymianów)
+        for p in self.dach.raw["polacie"]:
+            for o in p.get("okna") or []:
+                w_sw = ROZ_KR - SL_KR[0]
+                ok = o["szer"] <= w_sw + 1e-6
+                K(Kontrola("Dach", o["id"], "Okno połaciowe w polu między krokwiami", f"szerokość {f(o['szer'])} m; światło "
+                           f"między krokwiami {f(w_sw)} m", "szer. ≤ światło pola", "OK" if ok else "UWAGA",
+                           f"Układ krokwi z krokwią w x = {f(o['srodek'][0] - ROZ_KR / 2)} i {f(o['srodek'][0] + ROZ_KR / 2)} m; "
+                           "wymiany poprzeczne 8×20 nad i pod oknem." if ok else "Wymiany krokwi — sprawdzić w PT."))
         # 1m. pomost ↔ trzony stóp FP (legary) i podstawy słupów (wsporniki legarów przedniego i tylnego)
         t = self.raw["tarasy"][0]
         z_sp = t["rzedna"] - t["grubosc"]
@@ -1046,7 +1092,7 @@ class Weryfikacja:
             K(Kontrola("Kolizje", "belki/słupy", "Przenikanie elementów (rzut i rzędne)", "brak", "brak przenikania", "OK"))
 
     def kontrole_tarasu(self):
-        """Taras zadaszony jako obiekt odrębny (art. 29 ust. 2 pkt 31 lit. b PB) i jego geometria."""
+        """Taras zadaszony jako obiekt odrębny (zgłoszenie — art. 29 ust. 1 pkt 22 lit. b PB) i jego geometria."""
         K = self.kontrole.append
         G1, G2 = "Taras — zgłoszenie", "Taras — geometria"
         dom = self.dach.obrys_cieply                      # obrys budynku po licach elewacji
@@ -1055,17 +1101,28 @@ class Weryfikacja:
         tar = self.raw["tarasy"]
         pom = [Polygon(t["obrys"]) for t in tar]
         self.tar_geo = {}
-        # a. rzuty dachów rozłączne (z rynną domu)
-        gap = rzut_d.distance(rzut_t)
-        R_RYNNY = 0.14                                    # rynna Ø125 z hakiem przed krawędzią okapu domu [ZAŁ]
-        st = "OK" if gap - R_RYNNY >= 0.02 - 1e-3 else ("UWAGA" if gap > 0 else "BŁĄD")
-        K(Kontrola(G1, f"{self.dach.id}/{self.dach_t.id}", "Dach zadaszenia rozłączny z dachem domu (rzut)",
-                   f"odstęp połaci {f(gap * 100, 1)} cm; po odjęciu rynny Ø125 (≈ {f(R_RYNNY * 100, 0)} cm [ZAŁ]) "
-                   f"{f((gap - R_RYNNY) * 100, 1)} cm", "rozłączne, ≥ 2 cm", st,
-                   f"Krawędź tylna zadaszenia +{f(self.dach_t.z_top(self.x_t0 + 1, self.y_grT - 1e-3), 2)}, okap domu "
-                   f"+{f(float(_POL['S']['z_okap']), 2)} — rynna domu pod krawędzią zadaszenia: czyszczenie od dołu, "
-                   "osłona rynny (siatka) zalecana."))
+        # a. dachy bez styku: zadaszenie pod okapem domu — szczelina pionowa w najwęższym miejscu (krawędź okapu domu)
+        wsp = rzut_d.intersection(rzut_t)
+        ys_ = (wsp.bounds[1], wsp.bounds[3]) if not wsp.is_empty else None
+        if ys_:
+            gap = min(float(self.spod_krokwi(1.0, y)) - float(self.dach_t.z_top(1.0, y))
+                      for y in np.linspace(ys_[0] + 1e-3, ys_[1] - 1e-3, 9))
+            rynna = float(_POL["S"]["z_okap"]) - 0.20 - float(self.dach_t.z_top(1.0, ys_[0] + 1e-3))
+            st = "OK" if gap >= 0.05 else ("UWAGA" if gap > 0 else "BŁĄD")
+            K(Kontrola(G1, f"{self.dach.id}/{self.dach_t.id}", "Dach zadaszenia bez styku z dachem domu (szczelina pod okapem)",
+                       f"zadaszenie wsunięte pod okap domu na {f((ys_[1] - ys_[0]) * 100, 0)} cm; szczelina pionowa min. "
+                       f"{f(gap * 100, 1)} cm; spód rynny Ø125 domu ≈ {f(rynna * 100, 0)} cm nad zadaszeniem [ZAŁ]",
+                       "brak połączenia, ≥ 5 cm", st, "Szczelina osłonięta obróbką mocowaną wyłącznie do ściany domu; "
+                       "czyszczenie rynny z drabiny znad zadaszenia (deskowanie nośne dla obsługi — PT)."))
+        else:
+            gap = rzut_d.distance(rzut_t)
+            K(Kontrola(G1, f"{self.dach.id}/{self.dach_t.id}", "Dach zadaszenia rozłączny z dachem domu (rzut)",
+                       f"odstęp połaci {f(gap * 100, 1)} cm", "rozłączne, ≥ 2 cm", "OK" if gap >= 0.02 - 1e-3 else "BŁĄD"))
+        d_sc = rzut_t.distance(dom)
+        K(Kontrola(G1, self.dach_t.id, "Szczelina krawędzi tylnej zadaszenia przy elewacji", f"{f(d_sc * 100, 1)} cm",
+                   "≥ 2 cm", "OK" if d_sc >= 0.02 - 1e-4 else "BŁĄD"))
         self.tar_geo["odstep_dachow"] = gap
+        self.tar_geo["szczelina_dachu"] = d_sc
         # b. pomost i stopnie przy elewacji
         dmin = min(p.distance(dom) for p in pom)
         K(Kontrola(G1, tar[0]["id"], "Szczelina pomostu przy elewacji (brak połączenia z budynkiem)",
@@ -1076,32 +1133,33 @@ class Weryfikacja:
         el += [(s["id"], self._rzut_el(s, False)) for s in self.tar_sl]
         el += [(pid, self._rzut_el(p, False)) for pid, p in self.podstawy.items()]
         el += [(b["id"], self._rzut_el(b, True)) for b in self.belki_tar]
-        el += [(fid, Point(*self.srodek(e)).buffer(e["b"] / 2, cap_style=3)) for fid, e in
-               list(self.stopy_f.items()) + list(self.trzony.items())]
+        el += [(fid, rzut_st(e)) for fid, e in self.trzony.items()]
         wew = [i for i, g in el if g.intersection(dom).area > 1e-6]
         d_el = min(g.distance(dom) for _i, g in el)
         K(Kontrola(G1, "taras", "Elementy tarasu poza obrysem budynku (rzut)",
-                   f"{len(el)} elementów (pomost, stopnie, dach, słupy, podstawy, belki, stopy); w obrysie: "
+                   f"{len(el)} elementów (pomost, stopnie, dach, słupy, podstawy, belki, trzony); w obrysie: "
                    + (", ".join(wew) if wew else "brak") + f"; najbliżej elewacji {f(d_el * 100, 1)} cm",
                    "żaden element w obrysie budynku", "OK" if not wew else "BŁĄD"))
-        # d. powierzchnie (dach wzdłuż połaci, pomost ze stopniami) ≤ 35 m²
+        # d. powierzchnie: taras > 35 m² powierzchni zabudowy → zgłoszenie, dach ≤ 50 m² (art. 29 ust. 1 pkt 22 lit. b PB)
         P = self.dach_t.polacie[0]
         A_d, A_dr = P.obrys.area / P.cos, P.obrys.area
-        A_p = sum(p.area for p in pom)
+        ster = [t["id"] for t in tar if t["id"] in ("T1", "T2", "T3", "T4")]
+        A_p = sum(p.area for t, p in zip(tar, pom) if t["id"] in ster)
         self.tar_geo.update(A_dach=A_d, A_dach_rzut=A_dr, A_pomost=A_p)
-        for iid, opis, A, uw in ((self.dach_t.id, "Powierzchnia zadaszenia (wzdłuż połaci)", A_d,
-                                  f"rzut {f(A_dr)} m²; {f(self.x_t1 - self.x_t0)} × {f(self.d_T)} m, α = {f(KAT_T, 0)}°"),
-                                 ("T1–T" + str(len(tar)), "Powierzchnia pomostu ze stopniami", A_p,
-                                  " + ".join(f"{t['id']} {f(p.area)}" for t, p in zip(tar, pom)) + " m²")):
-            K(Kontrola(G1, iid, opis + " — art. 29 ust. 2 pkt 31 lit. b PB", f"{f(A)} m² (zapas {f(35 - A)} m²)",
-                       "≤ 35 m²", "OK" if A <= 35 + 1e-6 else "BŁĄD", uw))
+        K(Kontrola(G1, self.dach_t.id, "Powierzchnia dachu tarasu (wzdłuż połaci) — art. 29 ust. 1 pkt 22 lit. b PB",
+                   f"{f(A_d)} m² (zapas {f(50 - A_d)} m²)", "≤ 50 m²", "OK" if A_d <= 50 + 1e-6 else "BŁĄD",
+                   f"rzut {f(A_dr)} m²; {f(self.x_t1 - self.x_t0)} × {f(self.d_T)} m, α = {f(KAT_T, 0)}°"))
+        K(Kontrola(G1, f"{ster[0]}–{ster[-1]}", "Powierzchnia pomostu ze stopniami — tryb formalny",
+                   f"{f(A_p)} m²", "> 35 m² → zgłoszenie (nie zwolnienie z ust. 2 pkt 31)", "OK",
+                   " + ".join(f"{t['id']} {f(p.area)}" for t, p in zip(tar, pom) if t["id"] in ster) + " m²"))
         # e. prześwit pod belkami nad pomostem
         zp = tar[0]["rzedna"]
         hb = [(b["id"], b["spod"] - zp) for b in self.belki_tar]
         hmin = min(h for _i, h in hb)
         K(Kontrola(G2, "/".join(i for i, _h in hb), "Prześwit pod belkami nad pomostem",
-                   "; ".join(f"{i} {f(h)}" for i, h in hb) + " m", "≥ 2,20 m", "OK" if hmin >= 2.20 - 1e-3 else "UWAGA",
-                   f"Zastrzały (brak w modelu) — dolne węzły na słupach +{f(min(b['spod'] for b in self.belki_tar) - ZASTRZ_AV, 2)}"
+                   "; ".join(f"{i} {f(h)}" for i, h in hb) + " m", "≥ 2,20 m [ZAŁ]", "OK" if hmin >= 2.20 - 1e-3 else "UWAGA",
+                   ("" if hmin >= 2.20 - 1e-3 else "Wynika ze szkicu Inwestora (krawędź przednia zadaszenia +2,54, taras 4 m); "
+                    "przejście ≥ 2,0 m zachowane. ") + f"Zastrzały (brak w modelu) — dolne węzły na słupach +{f(min(b['spod'] for b in self.belki_tar) - ZASTRZ_AV, 2)}"
                    f"…+{f(max(b['spod'] for b in self.belki_tar) - ZASTRZ_AV, 2)}, w pasie ≤ {f(ZASTRZ_AH, 2)} m od osi "
                    "słupów (przejście między słupami w świetle zastrzałów)."))
         # f. drewno nad terenem pod pomostem / stopnie (K-B8)
@@ -1134,7 +1192,7 @@ class Weryfikacja:
         for fid, e in self.stopy_f.items():
             if not fid.startswith("FS"):
                 continue
-            g = Point(*self.srodek(e)).buffer(e["b"] / 2, cap_style=3)
+            g = rzut_st(e)
             a = g.distance(rz_fx) if rz_fx is not None else g.distance(self.plyta_poly)
             ov = g.intersection(rz_fo) if rz_fo is not None else None
             ovw = (ov.bounds[3] - ov.bounds[1]) if ov is not None and not ov.is_empty else 0.0
@@ -1162,7 +1220,7 @@ class Weryfikacja:
         for fid in sorted(self.stopy_f, key=lambda k: (k[:2], int(k[2:]))):
             e = self.stopy_f[fid]
             c = self.srodek(e)
-            zmin = self.teren_wokol(c, e["b"] / 2 + 0.30)
+            zmin = self.teren_wokol(c, max(wym_st(e)) / 2 + 0.30)
             D = zmin - e["spod"]
             self.fund_D[fid] = (zmin, D)
             st = "OK" if D >= H_Z - 1e-3 else "BŁĄD"
@@ -1200,11 +1258,11 @@ class Weryfikacja:
         self.sH = MU1 * S_K
 
     def s_tar(self, y):
-        """śnieg na zadaszeniu [kN/m² rzutu]: μ₁ przy okapie → μ₂ przy krawędzi tylnej (zaspa od dachu domu) [UPR]."""
-        t = np.clip((np.asarray(y, float) - self.y_okT) / (self.y_grT - self.y_okT), 0.0, 1.0)
-        return S_K * (MU1 + (MU2_T - MU1) * t)
+        """śnieg na zadaszeniu [kN/m² rzutu]: μ₂ = μ_s + μ_w przy ścianie domu → μ₁ w odległości l_s (PN-EN 1991-1-3 5.3.6)."""
+        d = np.abs(np.asarray(y, float) - self.y_grT)                    # odległość od krawędzi tylnej (ściany domu)
+        return S_K * (MU1 + (MU2_T - MU1) * np.clip(1 - d / L_S, 0.0, 1.0))
 
-    def krokiew(self, pid, nazwa, x_ok, podpory, x_kal, roz, g, s, alfa, sl, klasa="C24", lim=200):
+    def krokiew(self, pid, nazwa, x_ok, podpory, x_kal, roz, g, s, alfa, sl, klasa="C24", lim=200, wd=0.0, wu=0.0):
         """Krokiew ciągła (rzut → długość połaci), obciążenia pionowe na m rzutu; zwraca reakcje na krokiew [kN]."""
         ca = math.cos(math.radians(alfa))
         b, h = sl
@@ -1217,10 +1275,18 @@ class Weryfikacja:
         wyn = Wynik(pid, nazwa, f"{f(b * 100, 0)}×{f(h * 100, 0)} cm co {f(roz)} m", klasa,
                     "belka ciągła: " + " | ".join(f(abs(p - x_ok), 2) for p in sorted(podpory, key=lambda p: abs(p - x_ok)))
                     + f" (rzut od okapu), α = {f(alfa, 1)}°")
+        rW = bel.licz(lambda x: wd * roz * np.ones_like(x)) if wd else None        # wiatr prostopadle do połaci
+        rWu = bel.licz(lambda x: wu * roz * np.ones_like(x)) if wu else None
         sprawdz_zginany(wyn, rG, rS, b, h, klasa, max(np.diff([0] + pod)[1:]) * ca if len(pod) > 1 else Ls * ca, lim,
-                        x_wsp=(pod[0], 0.0), cos_a=1.0)
+                        x_wsp=(pod[0], 0.0), cos_a=1.0, rW=rW, rWu=rWu)
         RG = {p: rG["R"][abs(p - x_ok) / ca] / ca for p in podpory}
         RS = {p: rS["R"][abs(p - x_ok) / ca] / ca for p in podpory}
+        self.RW_kr = {p: (rW["R"][abs(p - x_ok) / ca] * ca if rW else 0.0) for p in podpory}     # składowa pionowa parcia
+        if rWu is not None:
+            Td = max(-(rG["R"][k] + GAM_Q * rWu["R"][k]) for k in rG["R"])
+            wyn.uwagi.append(f"Wiatr na połać: parcie {f(wd)} / ssanie {f(wu)} kN/m² (prostopadle). Łącznik krokwi na "
+                             f"odrywanie: T_d = {f(max(Td, 0.0), 2)} kN" + ("" if Td > 0 else " (ciężar własny równoważy ssanie)")
+                             + "; łączniki krokwiowe i tak na każdej krokwi (pas okapu, naroża).")
         wyn.reakcje = {f"x/y = {f(p)}": (RG[p], RS[p]) for p in podpory}
         self.wyniki.append(wyn)
         return RG, RS, wyn
@@ -1229,14 +1295,18 @@ class Weryfikacja:
         self.obciazenia()
         sl = (SL_KR[0], self.h_kr)
         RG, RS, _ = self.krokiew("KR-1", f"Krokiew dachu głównego {ozn(*sl)}", self.y_okS,
-                                 [self.y2, self.y_pS, self.y_kal], self.y_kal, ROZ_KR, self.gH, self.sH, KAT, sl)
+                                 [self.y2, self.y_pS, self.y_kal], self.y_kal, ROZ_KR, self.gH, self.sH, KAT, sl,
+                                 wd=CP_D_DACH * QP, wu=CP_U_DACH * QP)
         mur, pS, kal = self.y2, self.y_pS, self.y_kal
         qG = {k: RG[k] / ROZ_KR for k in (mur, pS, kal)}
-        qS = {k: RS[k] / ROZ_KR for k in (mur, pS, kal)}
+        # dalej w dół łańcucha: śnieg + towarzyszące parcie wiatru 0,6·W z nawietrznej połaci (k_mod jak dla śniegu) [UPR]
+        qW = {k: self.RW_kr[k] / ROZ_KR for k in (mur, pS, kal)}
+        qS = {k: RS[k] / ROZ_KR + PSI0_W * qW[k] * (0.5 if k == kal else 1.0) for k in (mur, pS, kal)}
         self.qkr = (qG, qS)
         self.wiersze_obc += [
             ("Krokwie dachu głównego → murłata / płatew pośrednia / płatew kalenicowa (jedna strona)",
-             f"G: {f(qG[mur])} / {f(qG[pS])} / {f(qG[kal])}; S: {f(qS[mur])} / {f(qS[pS])} / {f(qS[kal])} kN/m")]
+             f"G: {f(qG[mur])} / {f(qG[pS])} / {f(qG[kal])}; S + 0,6·W: {f(qS[mur])} / {f(qS[pS])} / {f(qS[kal])} kN/m "
+             f"(w tym wiatr 0,6·W: {f(PSI0_W * qW[mur])} / {f(PSI0_W * qW[pS])} / {f(PSI0_W * qW[kal] / 2)})")]
         self.platwie()
         self.slupki()
         self.nadproza()
@@ -1264,13 +1334,13 @@ class Weryfikacja:
         cpu = min(CPN["B"][1], CPN["C"][1])            # ssanie
         rG = bel.licz(lambda y: self.gT * roz + 0 * y)
         rS = bel.licz(lambda y: self.s_tar(y) * roz)
-        rW = bel.licz(lambda y: cpd * QP * roz + 0 * y)
-        rWu = bel.licz(lambda y: cpu * QP * roz + 0 * y)
+        rW = bel.licz(lambda y: cpd * QP_T * roz + 0 * y)
+        rWu = bel.licz(lambda y: cpu * QP_T * roz + 0 * y)
         wyn = Wynik("KR-T", f"Krokiew zadaszenia tarasu {ozn(b, h)} (pas krawędziowy)", f"{ozn(b, h)} cm co {f(roz)} m "
                     f"[model: {PRZ_T}]", "C24",
                     f"na {self.bT7['id']} i {self.bT1['id']}: przęsło {f(yt - yf)} m, wsporniki {f(yf - y0)} (okap) / "
-                    f"{f(y1 - yt)} m (rzut, α = {f(KAT_T, 0)}°); g = {f(self.gT, 3)} kN/m², s = {f(MU1 * S_K)}…"
-                    f"{f(MU2_T * S_K)} kN/m² (μ₁ przy okapie → μ₂ = {f(MU2_T)} przy krawędzi tylnej [UPR]); wiatr "
+                    f"{f(y1 - yt)} m (rzut, α = {f(KAT_T, 0)}°); g = {f(self.gT, 3)} kN/m², s = "
+                    f"{f(float(self.s_tar(y0)))}…{f(MU2_T * S_K)} kN/m² (okap → krawędź tylna, μ₂ = {f(MU2_T)}, l_s = {f(L_S, 1)} m); wiatr "
                     f"c_p,net = +{f(cpd, 1)} / {f(cpu, 1)} (strefy B/C, φ = {f(PHI_WIATA, 0)}) na całej długości "
                     "[ZAŁ — zachowawczo]")
         sprawdz_zginany(wyn, rG, rS, b, h, "C24", yt - yf, 200, x_wsp=(yf, y0), rW=rW, rWu=rWu)
@@ -1300,8 +1370,8 @@ class Weryfikacja:
             return r["R"][yf], r["R"][yt]
         qG, qS = R1(lambda y: self.gT + 0 * y), R1(lambda y: self.s_tar(y))
         poz = {"przód": lambda y: y <= yc, "tył": lambda y: y >= yc}
-        Wd = {k: R1(lambda y, w=w: np.where(w(y), 2 * CF_MAX * QP, 0.0)) for k, w in poz.items()}
-        Wu = {k: R1(lambda y, w=w: np.where(w(y), 2 * CF_MIN * QP, 0.0)) for k, w in poz.items()}
+        Wd = {k: R1(lambda y, w=w: np.where(w(y), 2 * CF_MAX * QP_T, 0.0)) for k, w in poz.items()}
+        Wu = {k: R1(lambda y, w=w: np.where(w(y), 2 * CF_MIN * QP_T, 0.0)) for k, w in poz.items()}
         self.q_tar = {yf: dict(G=qG[0], S=qS[0], W=max(v[0] for v in Wd.values()), Wu=min(v[0] for v in Wu.values())),
                       yt: dict(G=qG[1], S=qS[1], W=max(v[1] for v in Wd.values()), Wu=min(v[1] for v in Wu.values()))}
         a, c = self.q_tar[yf], self.q_tar[yt]
@@ -1407,8 +1477,8 @@ class Weryfikacja:
                  ("tarcie: pokrycie i spód", 2 * A_dach, C_FR_Y),
                  (f"składowa pozioma ssania c_f = {f(CF_MIN, 1)} (α = {f(KAT_T, 0)}°)",
                   A_dach * math.sin(math.radians(KAT_T)), abs(CF_MIN))]
-        Hx = QP * sum(A * c for _n, A, c in skl_x)
-        Hy = QP * sum(A * c for _n, A, c in skl_y)
+        Hx = QP_T * sum(A * c for _n, A, c in skl_x)
+        Hy = QP_T * sum(A * c for _n, A, c in skl_y)
         Nd = sum(GAM_G * n["G"] + GAM_Q * n["S"] for n in self.N_tar.values())
         H_imp = 0.005 * Nd                                    # PN-EN 1995-1-1 5.4.4: φ = 0,005 (h ≤ 5 m)
         n = len(self.sl_f)
@@ -1672,7 +1742,9 @@ class Weryfikacja:
             typ, ref, _wid, _o = self.oparcie(s)
             wyn = Wynik(sid, f"{sid} {nazwa} pod {', '.join(nad)}", f"{ozn(b, h)} cm (model)", "C24",
                         f"przegubowy, L = {f(L)} m ({stopa})")
-            sprawdz_slup(wyn, G, S, b, h, L)
+            zew = _wid is not None and self.prz[self.sciany[_wid]["przegroda"]]["typ"] == "sciana_zewn"
+            MWs = QP * CP_SC * ROZ_SLUPKOW * L ** 2 / 8 if zew else 0.0      # słupek szczytu — pas wiatru jak słupek ściany
+            sprawdz_slup(wyn, G, S, b, h, L, MW=MWs)
             for bid in nad:
                 bb, _hh, kl = self.sek(self.belki[bid])
                 docisk(wyn, G, S, min(bb, b), h, kl, opis=f"Docisk {bid} do słupa")
@@ -1718,8 +1790,8 @@ class Weryfikacja:
             sprawdz_zginany(wyn, rG, rS, b, h, "C24", L, 300)
             self.wyniki.append(wyn)
         # nadproża ścian okapowych z obciążeniem od krokwi (murłata)
-        for oid in ("O0-06", "O0-05"):
-            o = next(x for x in self.otwory if x["id"] == oid)
+        for o in [x for x in self.otwory if x["sciana"] in ("S0-01", "S0-03")]:
+            oid = o["id"]
             L = o["szer"] + 0.14
             bel = Belka(0.0, L, [0.0, L], EI)
             rG = bel.licz(lambda x: qG[self.y2] + b * h * 4.2 + 0 * x)
@@ -1741,7 +1813,7 @@ class Weryfikacja:
         L = self.sciany["S0-03"]["z_do"] - Z_PLYTA
         NG = qG[self.y2] * ROZ_SLUPKOW + G_SCIANA * L * ROZ_SLUPKOW
         NS = qS[self.y2] * ROZ_SLUPKOW
-        w = QP * (0.73 + 0.3)              # parcie netto strefa D z c_pi = −0,3
+        w = QP * CP_SC                     # parcie netto strefa D z c_pi = −0,3
         MW = w * ROZ_SLUPKOW * L ** 2 / 8
         wyn = Wynik("SC-OK", "Słupek ściany okapowej (S0-03) — krokwie + wiatr",
                     f"{ozn(b, h)} co {f(ROZ_SLUPKOW, 3)} m (model: SZKIELET14)", "C24",
@@ -1751,6 +1823,19 @@ class Weryfikacja:
         sprawdz_slup(wyn, NG, NS, b, h, L, MW=MW, h_wyb=h)
         docisk(wyn, NG, NS, h, b, "C24", opis="Docisk słupka do podwaliny")
         self.wyniki.append(wyn)
+        # najwyższy słupek szczytu (obok słupa kalenicowego): wiatr na wysokości od płyty do spodu dachu, ciężar ściany
+        pr = self.sciany["S0-02"]["profil_gorny"]
+        Lg = max(q[1] for q in pr) - ROZ_SLUPKOW * _TG - Z_PLYTA
+        NGg, MWg = G_SCIANA * Lg * ROZ_SLUPKOW, w * ROZ_SLUPKOW * Lg ** 2 / 8
+        wyn = Wynik("SC-SZ", "Słupek ściany szczytowej przy kalenicy (S0-02, S0-04) — wiatr", f"{ozn(b, h)} co "
+                    f"{f(ROZ_SLUPKOW, 3)} m (model: SZKIELET14)", "C24", f"L = {f(Lg)} m (ciągły od podwaliny do krokwi "
+                    f"szczytowej, bez podpory w poziomie sufitu [ZAŁ]); w = {f(w)} kN/m²")
+        sprawdz_slup(wyn, NGg, 0.0, b, h, Lg, MW=MWg, h_wyb=h)
+        EI = DREWNO["C24"]["E"] * 1000 * b * h ** 3 / 12
+        wyn.warunek("Ugięcie od wiatru w ≤ l/200", 5 / 384 * w * ROZ_SLUPKOW * Lg ** 4 / EI * 1000, Lg / 200 * 1000, "mm",
+                    "(7.2), NA [ZAŁ]", nd=1)
+        self.wyniki.append(wyn)
+        self.strop_laz()
         # --- tarcze: PN-EN 1995-1-1 9.2.4.2 (metoda A), OSB/3 jednostronnie, gwoździe na obwodzie arkusza
         t1 = _d("SZ1", "OSB15") * 1000
         FvRk, tryb, fh1, fh2 = gwozdz_FvRk(GW_D, t1, GW_L - t1)
@@ -1805,6 +1890,24 @@ class Weryfikacja:
                              "kotwy podwaliny na ścinanie i kotwy narożne — w PT.")
             self.wyniki.append(wyn)
             self.tarcze.append((opis, A, Fd, Leq, Fd / Leq, FvRd, T_d))
+
+    # ---------------------------------------------------------------- strop nad łazienką (półka techniczna)
+    def strop_laz(self):
+        st = next((x for x in self.raw["stropy"] if x["id"] == "ST2"), None)
+        if st is None:
+            return
+        xs, ys = [q[0] for q in st["obrys"]], [q[1] for q in st["obrys"]]
+        L = min(max(xs) - min(xs), max(ys) - min(ys)) + 0.05
+        b, h, roz = 0.06, 0.10, 0.50
+        g, q = 0.45, 1.50                                     # strop z wełną i okładziną; półka techniczna (centrala, składowanie)
+        EI = DREWNO["C24"]["E"] * 1000 * b * h ** 3 / 12
+        bel = Belka(0.0, L, [0.0, L], EI)
+        rG, rQ = bel.licz(lambda x: g * roz + 0 * x), bel.licz(lambda x: q * roz + 0 * x)
+        wyn = Wynik("ST2", "Belka stropu nad łazienką (półka techniczna)", f"{ozn(b, h)} cm co {f(roz)} m (opis materiału)",
+                    "C24", f"swobodnie podparta L = {f(L)} m (krótszy kierunek) na ściankach działowych z podwaliną; g = {f(g)}, "
+                    f"q = {f(q)} kN/m² [ZAŁ: centrala wentylacyjna, schowek — bez pobytu ludzi]")
+        sprawdz_zginany(wyn, rG, rQ, b, h, "C24", L, 250, psi2=0.8)
+        self.wyniki.append(wyn)
 
     # ---------------------------------------------------------------- taras: pomost (kontrlegary, legary)
     def pomost(self):
@@ -1881,25 +1984,33 @@ class Weryfikacja:
             top = e["spod"] + he
             gl = max(zt - top, 0.0)                                       # grunt nad odsadzkami stopy
 
-            def G_f(B):
-                return g_rk * hp + Bt * Bt * t["h"] * 24.0 + B * B * he * 24.0 + (B * B - Bt * Bt) * gl * GAM_GRUNT
+            Bx, By = wym_st(e)
+            A = Bx * By
 
-            def G_w(B):                                                   # wypór przy ZWG w poziomie terenu [ZAŁ]
-                return G_f(B) - 10.0 * (B * B * he + Bt * Bt * min(gl, t["h"]) + (B * B - Bt * Bt) * gl)
-            B = e["b"]
-            Gk = n["G"] + Gl + G_f(B)
+            def G_f(A_):
+                return g_rk * hp + Bt * Bt * t["h"] * 24.0 + A_ * he * 24.0 + (A_ - Bt * Bt) * gl * GAM_GRUNT
+
+            def G_w(A_):                                                  # wypór przy ZWG w poziomie terenu [ZAŁ]
+                return G_f(A_) - 10.0 * (A_ * he + Bt * Bt * min(gl, t["h"]) + (A_ - Bt * Bt) * gl)
+            Gk = n["G"] + Gl + G_f(A)
             Vd = GAM_G * Gk + GAM_Q * max(n["S"] + PSI0_Q * Ql, PSI0_S * n["S"] + Ql) + GAM_Q * PSI0_W * n["W"]
-            sig = Vd / (B * B)
+            # mimośród: siły poziome ram × wysokość od głowicy podstawy do spodu stopy (bez odporu gruntu) — ψ₀,W = 0,6
+            ram = p_["z_do"] - e["spod"]
+            Vx, Vy, Vxi, Vyi = self.V_tar[sid]
+            ex = (GAM_Q * PSI0_W * Vx + Vxi) * ram / Vd
+            ey = (GAM_Q * PSI0_W * Vy + Vyi) * ram / Vd
+            sig = Vd / max((Bx - 2 * ex) * By, 1e-6) if ex / Bx > ey / By else Vd / max((By - 2 * ey) * Bx, 1e-6)
             W = max(-n["Wu"], 0.0)
             G0 = n["G"] + Gl                                              # nad podstawą (dach, słup, legar)
             N_fund = 0.9 * Gk - GAM_Q * W
-            N_fund_w = 0.9 * (G0 + G_w(B)) - GAM_Q * W
-            Bmin = next((float(x) for x in np.arange(B, 2.001, 0.05) if 0.9 * (G0 + G_f(x)) >= GAM_Q * W), None)
-            Bmin_w = next((float(x) for x in np.arange(B, 2.501, 0.05) if 0.9 * (G0 + G_w(x)) >= GAM_Q * W), None)
+            N_fund_w = 0.9 * (G0 + G_w(A)) - GAM_Q * W
+            Amin = next((float(x) for x in np.arange(A, 4.001, 0.02) if 0.9 * (G0 + G_f(x)) >= GAM_Q * W), None)
+            Amin_w = next((float(x) for x in np.arange(A, 6.001, 0.02) if 0.9 * (G0 + G_w(x)) >= GAM_Q * W), None)
             self.stopy_wyn.append(dict(slup=sid, stopa=fid, trzon=tid, podstawa=pid, teren=zt, spod=e["spod"], D=D, Dmin=H_Z,
-                                       G=Gk, G0=G0, Gf=G_f(B), S=n["S"], Q=Ql, Vd=Vd, sigma=sig, qRd=Q_RD_STOPY,
+                                       G=Gk, G0=G0, Gf=G_f(A), S=n["S"], Q=Ql, Vd=Vd, sigma=sig, qRd=Q_RD_STOPY,
                                        eta=sig / Q_RD_STOPY, W=W, T_kotwy=self.podst[sid]["Td"], T_slup=self.podst[sid]["Ts"],
-                                       N_fund=N_fund, N_fund_w=N_fund_w, Bmin=Bmin, Bmin_w=Bmin_w, wym=(B, he, Bt, t["h"])))
+                                       N_fund=N_fund, N_fund_w=N_fund_w, Amin=Amin, Amin_w=Amin_w, A=A, ex=ex, ey=ey,
+                                       wym=(Bx, By, he, Bt, t["h"])))
         self.stopy_fp = []
         for fid in sorted((k for k in self.stopy_f if k.startswith("FP")), key=lambda k: int(k[2:])):
             e = self.stopy_f[fid]
@@ -1920,11 +2031,14 @@ class Weryfikacja:
                                       sigma=sig, eta=sig / Q_RD_STOPY, wym=(B, e["h"], Bt, t["h"])))
         # zestawienie jako pozycje statyczne (η w tabeli §5.3)
         w1 = max(self.stopy_wyn, key=lambda r: r["eta"])
-        wyn = Wynik("FS", f"Stopy pod słupami tarasu {ozn(w1['wym'][0], w1['wym'][0])} (docisk: {w1['stopa']} pod {w1['slup']})",
-                    f"{ozn(w1['wym'][0], w1['wym'][0])}×{f(w1['wym'][1] * 100, 0)} + trzon {ozn(w1['wym'][2], w1['wym'][2])} [model]",
+        rodz = sorted({r["wym"][:3] for r in self.stopy_wyn}, reverse=True)
+        self.opis_stop = " / ".join(f"{ozn(a_, b_)}×{f(c_ * 100, 0)}" for a_, b_, c_ in rodz)
+        wyn = Wynik("FS", f"Stopy pod słupami tarasu (docisk: {w1['stopa']} pod {w1['slup']})",
+                    f"{self.opis_stop} + trzon {ozn(w1['wym'][3], w1['wym'][3])} [model]",
                     "C25/30", f"V_d = {f(w1['Vd'], 1)} kN (dach, pomost, podstawa, trzon, stopa i grunt); q_Rd = "
                     f"{f(Q_RD_STOPY, 0)} kPa [ZAŁ — brak badań]; ssanie wiaty c_f = {f(CF_MIN, 1)} (φ = {f(PHI_WIATA, 0)})")
-        wyn.warunek("Docisk do podłoża σ_d ≤ q_Rd", w1["sigma"], Q_RD_STOPY, "kPa", "PN-EN 1997-1 [ZAŁ q_Rd]", nd=0)
+        wyn.warunek("Docisk do podłoża σ_d ≤ q_Rd (z mimośrodem od sił poziomych)", w1["sigma"], Q_RD_STOPY, "kPa",
+                    "PN-EN 1997-1 [ZAŁ q_Rd]", nd=0)
         wu = max(self.stopy_wyn, key=lambda r: GAM_Q * r["W"] / (0.9 * r["G"]))
         wyn.warunek(f"Odrywanie stopy {wu['stopa']} (ciężar własny z gruntem): 1,5·W↑ ≤ 0,9·G", GAM_Q * wu["W"], 0.9 * wu["G"],
                     "kN", "PN-EN 1990 (UPL), bez oporu bocznego gruntu", nd=1)
@@ -1933,11 +2047,9 @@ class Weryfikacja:
                     GAM_Q * ww["W"] + ww["N_fund_w"], "kN", "PN-EN 1990 (UPL)", nd=1)
         zle = [r for r in self.stopy_wyn if r["N_fund"] < 0]
         if zle:
-            Bm = max(r["Bmin"] or 9.9 for r in zle)
-            wyn.uwagi.append(f"Ciężar stopy {ozn(w1['wym'][0], w1['wym'][0])} z gruntem nie równoważy ssania pod "
-                             + ", ".join(f"{r['slup']} ({r['stopa']})" for r in zle)
-                             + f" — przy tej samej głębokości i grubości stopa min. {ozn(Bm, Bm)} (bez wyporu); przy wyporze "
-                             f"{ozn(max(r['Bmin_w'] or 9.9 for r in zle), max(r['Bmin_w'] or 9.9 for r in zle))} — §4.2.")
+            Am = max(r["Amin"] or 9.9 for r in zle)
+            wyn.uwagi.append("Ciężar stopy z gruntem nie równoważy ssania pod " + ", ".join(f"{r['slup']} ({r['stopa']})" for r in zle)
+                             + f" — przy tej samej głębokości i grubości rzut stopy min. {f(Am)} m² (bez wyporu) — §4.2.")
         self.wyniki.append(wyn)
         w2 = max(self.stopy_fp, key=lambda r: r["eta"])
         wyn = Wynik("FP", f"Stopy pod legarami pomostu {ozn(w2['wym'][0], w2['wym'][0])} (miarodajna {w2['stopa']})",
@@ -2029,8 +2141,8 @@ class Weryfikacja:
              "OK" if abs(self.h_kr - 0.20) < 1e-6 else "BŁĄD"),
             ("Dach od południa", "dach poprzeczny 16° nad częścią elewacji płd. (więźba, szkic)",
              f"połać płd. domu ciągła; taras zadaszony na całą szerokość (wizualizacja Inwestora) — obiekt odrębny: dach "
-             f"{self.dach_t.id} {f(KAT_T, 0)}° z blachy na rąbek, {f(self.x_t1 - self.x_t0)} × {f(self.d_T)} m, rzut "
-             f"{f(g['odstep_dachow'] * 100, 0)} cm od połaci domu", "zmiana"),
+             f"{self.dach_t.id} {f(KAT_T, 0)}° z blachy na rąbek, {f(self.x_t1 - self.x_t0)} × {f(self.d_T)} m, "
+             f"{f(g['odstep_dachow'] * 100, 1)} cm pod okapem domu, bez styku", "zmiana"),
             ("Ściana C", "rzut: 6 cm; fundamenty: żebro 24 cm + słupki",
              f"{wc['przegroda']} {f(t_c * 100, 1)} cm (nośna, słupki 14×14, OSB/3 — tarcza) na płycie {pl['id']} bez żebra",
              "zmiana" if t_c > 0.07 else "BŁĄD"),
@@ -2041,11 +2153,11 @@ class Weryfikacja:
              + (f"{f(fo[0]['b'], 2)}×{f(fo[0]['h'], 2)} m" if fo else "—") + f"; spód {f(pl['spod'], 3)}; żebra usunięte "
              "(audyt v0.3: mostek liniowy, ISO 13793)", "zmiana"),
             ("Fundamenty słupów od południa", "bloki 24×24×80 C25/30, spód −1,10 (przekrój)",
-             f"stopy {self.stopy_wyn[0]['stopa'][:2]} {ozn(fs['b'], fs['b'])}×{f(fs['h'] * 100, 0)} + trzony "
+             f"stopy {self.stopy_wyn[0]['stopa'][:2]} {self.opis_stop} + trzony "
              f"{ozn(fst['b'], fst['b'])}, spód {f(fs['spod'])}; podstawy stalowe RK 100×100×5; stopy FP "
              f"{ozn(fp['b'], fp['b'])} pod legarami pomostu ({len(self.stopy_fp)} szt.)", "zmiana"),
-            ("Okap / kalenica / kąt", "+2,51 / +3,53 / 16°", f"+{f(z_okap)} / +{f(z_kal)} / {f(KAT, 0)}° (WF 80 nad krokwiami, "
-             "spód krokwi bez zmian)", "OK" if abs(z_okap - 2.51) < 0.01 and abs(z_kal - 3.53) < 0.01 else "zmiana"),
+            ("Okap / kalenica / kąt", "+2,51 / +3,53 / 16°", f"+{f(z_okap)} / +{f(z_kal)} / {f(KAT, 0)}° (uwagi Inwestora z "
+             "20.12.2026: ściany wyższe, dach bardziej stromy)", "zmiana"),
             ("Słupy od południa", "14×14, rozstaw 162 / 109 / 109 / 162 (w świetle), zastrzały",
              f"14×14, {len(self.sl_f)} + {len(self.sl_t)} (rzędy y = {f(self.y_f)} / {f(self.y_t)}), od +"
              + f(self.tar_sl[0]["z_od"]) + " na podstawach stalowych, osie " + " / ".join(f(d) for d in np.diff(xs_f))
@@ -2087,8 +2199,8 @@ class Weryfikacja:
         T = max(self.stopy_wyn, key=lambda r: r["W"])
         zle = [r for r in self.stopy_wyn if r["N_fund"] < 0]
         zle_w = [r for r in self.stopy_wyn if r["N_fund_w"] < 0]
-        Bm = max((r["Bmin"] or 9.9) for r in zle) if zle else None
-        Bw = max((r["Bmin_w"] or 9.9) for r in zle_w) if zle_w else None
+        Am = max((r["Amin"] or 9.9) for r in zle) if zle else None
+        Aw = max((r["Amin_w"] or 9.9) for r in zle_w) if zle_w else None
         kt = W["KT-1"]
         U(Ustalenie("A" if zle else "B", "Ssanie wiatru na zadaszenie tarasu — łańcuch kotwień i stopy (K-B5)",
                     f"Wiata jednospadowa {f(KAT_T, 0)}° przy ścianie domu (φ = {f(PHI_WIATA, 0)}): c_f = {f(CF_MIN, 1)}, "
@@ -2096,13 +2208,13 @@ class Weryfikacja:
                     f"G_k dachu i słupa {f(self.N_tar[T['slup']]['G'], 1)} kN. Krokiew ↔ belka: T_d do "
                     f"{f(max(self.T_kr.values()), 2)} kN; słup ↔ podstawa: T_d do "
                     f"{f(max(max(r['T_slup'], 0) for r in self.stopy_wyn), 1)} kN; kotwy podstawy η = {pct(kt.eta)}. "
-                    + (f"Stopy {ozn(*self.stopy_wyn[0]['wym'][:1] * 2)} z trzonem i gruntem nie równoważą ssania pod "
+                    + (f"Stopy {self.opis_stop} z trzonem i gruntem nie równoważą ssania pod "
                        + ", ".join(r["slup"] for r in zle) + f" (0,9·G − 1,5·W↑ do {f(min(r['N_fund'] for r in zle), 1)} kN)."
                        if zle else "Stopy z trzonem i gruntem równoważą ssanie."),
                     "Ciągły łańcuch kotwień: łączniki krokwiowe na każdej krokwi, B1/B7 ↔ słup (blachy/śruby), słup ↔ "
                     "podstawa (trzpień lub blachy na rozciąganie), podstawa ↔ trzon (kotwy wklejane wg ETA)"
-                    + (f"; stopy pod {', '.join(r['slup'] for r in zle)} powiększyć do min. {ozn(Bm, Bm)}"
-                       + (f" (przy wyporze wody {ozn(Bw, Bw)})" if Bw else "") + " albo uwzględnić opór gruntu (stożek) "
+                    + (f"; stopy pod {', '.join(r['slup'] for r in zle)} powiększyć do min. {f(Am)} m²"
+                       + (f" (przy wyporze wody {f(Aw)} m²)" if Aw else "") + " albo uwzględnić opór gruntu (stożek) "
                        "po opinii geotechnicznej." if zle else "."), "§4.2, §5 poz. KT-1, FS"))
         zs1, zs2 = W["ZS-1"], W["ZS-2"]
         U(Ustalenie("A" if max(zs1.eta, zs2.eta) > 1 else "B", "Zastrzały i krokwie podwójne zadaszenia — brak w modelu",
@@ -2136,19 +2248,20 @@ class Weryfikacja:
             zb = [k for k in zg if k.status != "OK"]
             A_ = self.tar_geo
             U(Ustalenie("A" if any(k.status == "BŁĄD" for k in zb) else "C",
-                        "Taras zadaszony jako obiekt odrębny (art. 29 ust. 2 pkt 31 lit. b PB)",
+                        "Taras zadaszony jako obiekt odrębny — zgłoszenie (art. 29 ust. 1 pkt 22 lit. b PB)",
                         f"Dach {f(A_['A_dach'])} m² wzdłuż połaci (rzut {f(A_['A_dach_rzut'])} m²), pomost ze stopniami "
-                        f"{f(A_['A_pomost'])} m² — oba ≤ 35 m² (zapas {f(35 - max(A_['A_dach'], A_['A_pomost']))} m²); "
-                        f"rzut dachu {f(A_['odstep_dachow'] * 100, 0)} cm od połaci domu, szczelina pomostu "
+                        f"{f(A_['A_pomost'])} m² (> 35 m² — taras wymaga zgłoszenia, dach ≤ 50 m²: zapas "
+                        f"{f(50 - A_['A_dach'])} m²); dach {f(A_['odstep_dachow'] * 100, 1)} cm pod okapem domu bez styku, "
+                        f"szczelina przy elewacji: dach {f(A_['szczelina_dachu'] * 100, 1)} cm, pomost "
                         f"{f(A_['szczelina'] * 100, 1)} cm; żaden element w obrysie budynku."
                         + (" Niespełnione: " + "; ".join(f"{k.id} {k.opis}" for k in zb) + "." if zb else ""),
-                        "Nie powiększać pomostu ani okapów (zapas < 1,5 m²); bez połączeń z budynkiem (rynna, obróbki, "
-                        "pomost) — także w wykonawstwie.", "§2"))
+                        "Nie powiększać dachu tarasu (≤ 50 m²); bez połączeń z budynkiem (rynna, obróbki, pomost) — także w "
+                        "wykonawstwie.", "§2"))
         U(Ustalenie("C", "Śnieg z dachu domu nad zadaszeniem tarasu",
-                    f"Połać płd. domu {f(KAT, 0)}° (> 15°) kończy się 2 cm przed krawędzią zadaszenia, którego krawędź tylna "
-                    "leży wyżej niż okap domu — śnieg zsuwa się do rynny domu i szczeliny, zaspa przy krawędzi tylnej "
-                    f"przyjęta μ₂ = {f(MU2_T)} [UPR].",
-                    "Płotki śniegowe na połaci płd. domu (pas przy okapie), osłona rynny; w PT zaspa wg PN-EN 1991-1-3.",
+                    f"Zadaszenie leży {f(H_USK)} m pod okapem połaci płd. domu ({f(KAT, 0)}° > 15°) — zsuw śniegu i zaspa wg "
+                    f"PN-EN 1991-1-3 5.3.6: μ_s = {f(MU_S)}, μ_w = {f(MU_W)}, μ₂ = {f(MU2_T)} na długości l_s = {f(L_S, 1)} m; "
+                    f"policzone (KR-T {pct(W['KR-T'].eta)}, B7 {pct(W[self.bT7['id']].eta)}).",
+                    "Płotki śniegowe na połaci płd. domu (pas przy okapie), osłona rynny; w PT zaspa także dla śniegu wyjątkowego.",
                     "§5.1, poz. KR-T"))
         nad = [w for w in self.wyniki if w.id.startswith("N-") and "siła skupiona" in w.nazwa]
         if nad:
@@ -2243,9 +2356,9 @@ class Weryfikacja:
              "**Niespełnione: " + ", ".join(f"{w.id} {pct(w.eta)}" for w in zle) + ".**"))
         tg = self.tar_geo
         ts = [Wd[s["id"]].eta for s in self.tar_sl]
-        A(f"3. **Taras zadaszony na całą szerokość (v0.4) — obiekt odrębny od budynku.** Dach {self.dach_t.id} "
-          f"{f(KAT_T, 0)}° {f(tg['A_dach'])} m² wzdłuż połaci i pomost ze stopniami {f(tg['A_pomost'])} m² (≤ 35 m²); rzut "
-          f"dachu {f(tg['odstep_dachow'] * 100, 0)} cm od połaci domu, szczelina pomostu {f(tg['szczelina'] * 100, 1)} cm. "
+        A(f"3. **Taras zadaszony 4 m na całą szerokość — obiekt odrębny od budynku.** Dach {self.dach_t.id} "
+          f"{f(KAT_T, 0)}° {f(tg['A_dach'])} m² wzdłuż połaci (≤ 50 m²), pomost ze stopniami {f(tg['A_pomost'])} m² (zgłoszenie — "
+          f"art. 29 ust. 1 pkt 22 lit. b PB); dach {f(tg['odstep_dachow'] * 100, 1)} cm pod okapem domu, bez styku. "
           f"Ustrój: krokwie 8×16 (η = {pct(Wd['KR-T'].eta)}), belki {self.bT1['id']}/{self.bT7['id']} "
           f"(η = {pct(Wd[self.bT1['id']].eta)} / {pct(Wd[self.bT7['id']].eta)}), {len(self.tar_sl)} słupów 14×14 "
           f"(η ≤ {pct(max(ts))}), zastrzały (η = {pct(Wd['ZS-1'].eta)} / {pct(Wd['ZS-2'].eta)}), podstawy "
@@ -2254,9 +2367,9 @@ class Weryfikacja:
           f"c_f = {f(CF_MIN, 1)} (φ = {f(PHI_WIATA, 0)}) — odrywanie stóp η = {pct(Wd['FS'].warunki[1][3])} (przy wyporze "
           f"wody {pct(Wd['FS'].warunki[2][3])}).")
         Ds = [b_["D"] for b_ in self.stopy_wyn + self.stopy_fp]
-        B_, H_, Bt, _Ht = self.stopy_wyn[0]["wym"]
+        Bt = self.stopy_wyn[0]["wym"][3]
         A(f"4. **Posadowienie:** płyta {self.plyta['id']} ocieplona (XPS pod płytą, opaska przeciwmrozowa) — docisk do XPS "
-          f"η = {pct(Wd['XPS'].eta)}. Taras na stopach {ozn(B_, B_)}×{f(H_ * 100, 0)} z trzonami {ozn(Bt, Bt)} "
+          f"η = {pct(Wd['XPS'].eta)}. Taras na stopach {self.opis_stop} z trzonami {ozn(Bt, Bt)} "
           f"(spód {f(self.stopy_wyn[0]['spod'])}): D = {f(min(Ds))}…{f(max(Ds))} m "
           + ("≥" if min(Ds) >= H_Z - 1e-3 else "<") + f" h_z = {f(H_Z)} m (teren projektowany, zapas "
           f"{round((min(Ds) - H_Z) * 100)}–{round((max(Ds) - H_Z) * 100)} cm), docisk η = {pct(Wd['FS'].warunki[0][3])} "
@@ -2267,22 +2380,25 @@ class Weryfikacja:
           "(przenikanie belek poprzecznych, §2), łańcuch kotwień na ssanie, stolce na nadprożach, kotwy tarcz i opinia "
           "geotechniczna z ZWG (ustalenia B i C).")
         A("")
-        A("### 1.1 Zmiany w modelu w. 0.4 i 0.3 — wpływ na konstrukcję")
+        A("### 1.1 Zmiany w modelu od w. 0.3 — wpływ na konstrukcję")
         A("")
-        A(f"- **v0.4 — taras zadaszony** na całą szerokość elewacji płd. (wizualizacja Inwestora) zamiast dachu "
-          f"poprzecznego: połać płd. domu ciągła; zadaszenie {self.dach_t.id} — dach jednospadowy {f(KAT_T, 0)}° z blachy na "
-          f"rąbek, deskowanie i krokwie 8×16 co {f(ROZ_KR_T)} m ({f(G_TAR, 3)} kN/m² połaci) na belkach "
-          f"{self.bT1['id']} (spód +{f(self.bT1['spod'])}) i {self.bT7['id']} (spód +{f(self.bT7['spod'])}), belki ram "
-          f"skrajnych {'/'.join(b['id'] for b in self.bTp)}; słupy {self.tar_sl[0]['id']}…{self.tar_sl[-1]['id']} 14×14 od "
-          f"+{f(self.tar_sl[0]['z_od'])} na podstawach RK 100×100×5 z trzonów stóp {ozn(B_, B_)} (spód "
-          f"{f(self.stopy_wyn[0]['spod'])}); pomost {f(self.raw['tarasy'][0]['grubosc'] * 100, 1)} cm na legarach w "
-          f"{len(self.R_pomost)} rzędach (stopy FP i wsporniki podstaw). Obiekt bez połączeń z budynkiem — usztywnienie "
-          "wyłącznie zastrzałami.")
+        A(f"- **v0.6 — uwagi Inwestora z 20.12.2026.** Dach domu {f(KAT, 0)}° (dotąd 16°), ściany wyższe o 0,80 m, dom dłuższy "
+          f"o 1,00 m: okap +{f(float(_POL['N']['z_okap']))}, kalenica +{f(self.dach.z_top(1.0, self.y_kal))}, sufit płaski "
+          f"+{f(z_suf)}. Rozpiętości płatwi {f(self.xC - self.xA)} m i {f(self.xD - self.xC)} m; słupki szczytów do "
+          f"{f(max(q[1] for q in self.sciany['S0-02']['profil_gorny']) - Z_PLYTA)} m. Doszły: parcie i ssanie wiatru na połać, "
+          "słupek szczytu na wiatr (SC-SZ), strop nad łazienką (ST2), nadproża wszystkich otworów w ścianach okapowych, "
+          "okna połaciowe w polach między krokwiami (bez wymianów).")
+        A(f"- **v0.6 — taras 4 m**, dach {self.dach_t.id} {f(KAT_T, 0)}° niżej niż okap domu: krokwie 8×16 co {f(ROZ_KR_T)} m "
+          f"({f(G_TAR, 3)} kN/m² połaci) na belkach {self.bT1['id']} (spód +{f(self.bT1['spod'])}) i {self.bT7['id']} (spód "
+          f"+{f(self.bT7['spod'])}), belki poprzeczne {'/'.join(b['id'] for b in self.bTp)}; słupy {self.tar_sl[0]['id']}…"
+          f"{self.tar_sl[-1]['id']} 14×14 od +{f(self.tar_sl[0]['z_od'])} na podstawach RK 100×100×5; stopy {self.opis_stop} "
+          f"(spód {f(self.stopy_wyn[0]['spod'])}); słupy tylne przy ścianie domu, więc stopy tylne wydłużone wzdłuż ściany; śnieg "
+          "z zaspą i zsuwem z dachu domu; pomost na "
+          f"legarach w {len(self.R_pomost)} rzędach. Obiekt bez połączeń z budynkiem — usztywnienie wyłącznie zastrzałami.")
         A(f"- v0.3 — ściana SZ1: płyta WF 160 od zewnątrz zamiast DWD 16, OSB/3 15 mm od wewnątrz jako tarcza, słupki "
           f"{ozn(*SL_STUD)} co ≤ {f(ROZ_SLUPKOW, 3)} m; ciężar z warstw modelu {f(G_SCIANA)} kN/m². Ściana C (SW1) też z OSB/3.")
-        A(f"- v0.3 — dach DSP1: WF 80 nad krokwiami + membrana, kontrłaty 40×60; pokrycie: dachówka ceramiczna płaska "
-          f"zakładkowa {f(G_DACHOWKA)} kN/m² (zamiast karpiówki 0,95 kN/m² — wymaga ≈ 30°). Spód krokwi bez zmian; okap "
-          f"+{f(float(_POL['N']['z_okap']))}, kalenica +{f(self.dach.z_top(1.0, self.y_kal))}. Ciężar dachu: "
+        A(f"- v0.3 — dach DSP1: WF 80 nad krokwiami + membrana, kontrłaty 40×60; pokrycie: dachówka ceramiczna "
+          f"{f(G_DACHOWKA)} kN/m². Ciężar dachu: "
           f"{f(G_DACH, 3)} kN/m² połaci.")
         A(f"- v0.3 — posadowienie: płyta {self.plyta['id']} ŻB {f(self.plyta['h'] * 100, 0)} cm ocieplona (wierzch "
           f"{f(Z_PLYTA, 3)}, XPS 2×10, pospółka 30 cm, opaska XPS) zamiast płyty z żebrami — słupki i ściany stoją "
@@ -2337,18 +2453,19 @@ class Weryfikacja:
         A("")
         A("### 4.2 Stopy tarasu — docisk i odrywanie")
         A("")
-        A(f"Docisk: σ_d = V_d / B² ≤ q_Rd = {f(Q_RD_STOPY, 0)} kPa [ZAŁ — brak badań; do potwierdzenia opinią]; V_d — "
+        A(f"Docisk: σ_d = V_d / A′ ≤ q_Rd = {f(Q_RD_STOPY, 0)} kPa [ZAŁ — brak badań; do potwierdzenia opinią]; V_d — "
           f"zadaszenie (łańcuch §5: krokwie → {self.bT1['id']}/{self.bT7['id']} → słupy), pomost (g + q = {f(Q_POMOST, 1)} "
           f"kN/m²), podstawa, trzon, stopa i grunt nad odsadzkami ({f(GAM_GRUNT, 0)} kN/m³), wiatr ψ₀ = {f(PSI0_W, 1)}. "
           f"Odrywanie: zadaszenie jest wiatą wolnostojącą (PN-EN 1991-1-4 §7.3, dach jednospadowy α = {f(KAT_T, 0)}°) — "
           f"c_f = +{f(CF_MAX, 1)} / {f(CF_MIN, 1)} przy φ = {f(PHI_WIATA, 0)} (ściana domu za zadaszeniem blokuje przepływ "
           f"pod dachem), wypadkowa w d/4 od krawędzi nawietrznej; krokwie — strefy krawędziowe c_p,net B/C; "
-          f"q_p = {f(QP, 3)} kN/m². T_d = 1,5·W↑ − 0,9·G (połączenie słup ↔ podstawa i kotwy w trzonie), stopa: "
-          "0,9·G − 1,5·W↑ (bez i z wyporem wody przy ZWG w poziomie terenu [ZAŁ]); B_min — najmniejsza stopa kwadratowa "
-          "(ta sama głębokość i grubość), przy której 0,9·G ≥ 1,5·W↑.")
+          f"q_p = {f(QP_T, 3)} kN/m². T_d = 1,5·W↑ − 0,9·G (połączenie słup ↔ podstawa i kotwy w trzonie), stopa: "
+          "0,9·G − 1,5·W↑ (bez i z wyporem wody przy ZWG w poziomie terenu [ZAŁ]); A_min — najmniejszy rzut stopy "
+          "(ta sama głębokość i grubość), przy którym 0,9·G ≥ 1,5·W↑. Docisk z mimośrodem od sił poziomych ram (bez odporu "
+          "gruntu na trzonie).")
         A("")
         A("| Słup | Stopa | D [m] | G_k [kN] | S_k; Q_k [kN] | V_d [kN] | σ_d [kPa] | η | W↑_k [kN] | T_d słup [kN] | "
-          "T_d kotwy [kN] | 0,9G − 1,5W↑ [kN] | z wyporem [kN] | B_min [m] (z wyporem) |")
+          "T_d kotwy [kN] | 0,9G − 1,5W↑ [kN] | z wyporem [kN] | A stopy / A_min (z wyporem) [m²] |")
         A("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
 
         def td(v):
@@ -2358,7 +2475,7 @@ class Weryfikacja:
             nfw = f(b['N_fund_w'], 1) if b['N_fund_w'] >= 0 else f"**{f(b['N_fund_w'], 1)}**"
             A(f"| {b['slup']} | {b['stopa']} | {f(b['D'])} | {f(b['G'], 1)} | {f(b['S'], 1)}; {f(b['Q'], 1)} | {f(b['Vd'], 1)} | "
               f"{f(b['sigma'], 0)} | {pct(b['eta'])} | {f(b['W'], 2)} | {td(b['T_slup'])} | {td(b['T_kotwy'])} | {nf} | {nfw} | "
-              f"{f(b['Bmin'] or 0) if b['Bmin'] else '> 2,00'} ({f(b['Bmin_w']) if b['Bmin_w'] else '> 2,50'}) |")
+              f"{f(b['A'])} / {f(b['Amin']) if b['Amin'] else '> 4,00'} ({f(b['Amin_w']) if b['Amin_w'] else '> 6,00'}) |")
         A("")
         A("| Stopa pod legarem | D [m] | G_k [kN] | Q_k [kN] | V_d [kN] | σ_d [kPa] | η |")
         A("|---|---|---|---|---|---|---|")
@@ -2391,9 +2508,11 @@ class Weryfikacja:
         A("| Pozycja | Wartość |")
         A("|---|---|")
         A(f"| Śnieg: strefa 1, A ≈ {f(A_NPM, 0)} m n.p.m. | s_k = {f(S_K)} kN/m²; μ₁ = {f(MU1, 1)} → s = {f(MU1 * S_K, 3)} kN/m²; "
-          f"zadaszenie tarasu {f(KAT_T, 0)}°: μ₁ = {f(MU1, 1)}, przy ścianie domu μ₂ = {f(MU2_T, 2)} → {f(MU2_T * S_K, 3)} "
-          f"kN/m² (zsuw i nawiewanie z dachu domu, liniowo do okapu [UPR]) (PN-EN 1991-1-3 + NA) |")
-        A(f"| Wiatr: strefa 1, v_b,0 = {f(V_B0, 0)} m/s, kat. terenu II [ZAŁ] | q_b = {f(QB, 4)}, q_p(3,6 m) = {f(QP, 3)} kN/m² |")
+          f"zadaszenie tarasu {f(KAT_T, 0)}°: μ₁ = {f(MU1, 1)}, przy ścianie domu μ₂ = μ_s + μ_w = {f(MU_S)} + {f(MU_W)} = "
+          f"{f(MU2_T, 2)} → {f(MU2_T * S_K, 3)} kN/m², zanik na l_s = {f(L_S, 1)} m (dach niższy, 5.3.6) (PN-EN 1991-1-3 + NA) |")
+        A(f"| Wiatr: strefa 1, v_b,0 = {f(V_B0, 0)} m/s, kat. terenu II [ZAŁ] | q_b = {f(QB, 4)}, q_p({f(Z_E)} m) = {f(QP, 3)} kN/m² (dom), "
+          f"q_p({f(Z_E_T)} m) = {f(QP_T, 3)} kN/m² (zadaszenie tarasu) |")
+        A(f"| Wiatr na połać {f(KAT, 0)}° (tabl. 7.4a) | parcie c_pe − c_pi = {f(CP_D_DACH, 1)}, ssanie {f(CP_U_DACH, 1)} |")
         for n, v in WARSTWY_DACH:
             A(f"| Dach główny: {n} | {f(v, 3)} kN/m² |")
         A(f"| **Dach główny razem** | **{f(G_DACH, 3)} kN/m² połaci = {f(self.gH, 3)} kN/m² rzutu** |")
@@ -2517,7 +2636,7 @@ class Weryfikacja:
         A("")
         A("W pierwszej wersji modelu trafny był tylko jego wniosek o zbyt płytkich blokach fundamentowych słupów od "
           "południa. Skorygowano je w wersji 0.2, w wersji 0.3 zastąpiono stopami z trzonami i podstawami stalowymi, a w "
-          "wersji 0.4 — stopami słupów tarasu zadaszonego (§4.2).")
+          "wersjach 0.4–0.6 — stopami słupów tarasu zadaszonego (§4.2).")
         A("")
         A("## 7. Dalsze kroki")
         A("")

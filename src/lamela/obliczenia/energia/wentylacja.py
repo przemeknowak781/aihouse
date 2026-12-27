@@ -301,7 +301,34 @@ def sprawdz_czerpnie_wyrzutnie(m, wc: dict) -> list[tuple[str, str, bool | None]
     d_cw = _odl(cz, wy)
     dz_ = wy[2] - cz[2]
     pion = wc.get("wyrzut", "pionowy") == "pionowy"
-    if pion:
+    if wc.get("typ_wyrzutni") == "scienna":
+        # wyrzutnia w ścianie: WT 2026 § 152 ust. 5–6 (WT 2002 § 152 ust. 9); odległość 10/6 m między czerpnią a wyrzutnią
+        # (WT 2026 § 154 ust. 1, WT 2002 § 152 ust. 10) dotyczy wyłącznie urządzeń na dachu
+        q = Point(wy[:2])
+        sc = min((o.sciana for o in m.otwory() if o.sciana is not None and o.sciana.ext_side is not None),
+                 key=lambda w: w.polygon.distance(q), default=None)
+        laz = [p.polygon for p in m.pomieszczenia() if p.polygon is not None and
+               rodzaj_pomieszczenia(p.nazwa, p.kategoria, p.raw) in ("lazienka", "wc")]
+        d_ok = []
+        for o in m.otwory():
+            if o.sciana is not sc or not (o.typ in ("okno", "fix", "drzwi_przesuwne_HS") or o.raw.get("przeszklone")):
+                continue
+            sm = (o.s0 + o.s1) / 2
+            wn = Point(*sc.pt(sm, -sc.ext_side * (abs(sc.face_t(-sc.ext_side, "all")) + 0.4)))
+            if any(g.buffer(0.05).contains(wn) for g in laz):
+                continue                                             # okno łazienki — ust. 6 pkt 1 (nie jest wymagane)
+            s_w = float((np.asarray(wy[:2]) - np.asarray(sc.p1)) @ np.asarray(sc.u))
+            d_ok.append(max(o.s0 - s_w, s_w - o.s1, 0.0))
+        if d_ok:
+            out.append(("Wyrzutnia ścienna ≥ 3 m w poziomie od okien pokoi i kuchni w tej ścianie (WT 2026 § 152 ust. 5–6)",
+                        f"{fmt(min(d_ok), 2)} m", min(d_ok) >= 3.0 - 1e-9))
+        if dach == "scienna" and sc is not None and sc.polygon.distance(Point(cz[:2])) < 0.6:
+            out.append(("Czerpnia w ścianie wyrzutni: ≥ 1,5 m, nie wyżej niż wyrzutnia (WT 2026 § 152 ust. 5 pkt 5)",
+                        f"{fmt(d_cw, 2)} m; Δz = {fmt(dz_, 2)} m", d_cw >= 1.5 and dz_ >= -1e-9))
+        else:
+            out.append(("Czerpnia poza strumieniem wyrzutni ściennej (WT 2026 § 151 ust. 2; ≥ 3 m [ZAŁ])",
+                        f"{fmt(math.hypot(d_cw, dz_), 2)} m", math.hypot(d_cw, dz_) >= 3.0))
+    elif pion:
         out.append(("Czerpnia–wyrzutnia na dachu ≥ 6 m, wyrzutnia ≥ 1 m wyżej (wyrzut pionowy, WT § 152 ust. 10)",
                     f"{fmt(d_cw, 2)} m; Δz = {fmt(dz_, 2)} m", (d_cw >= 6.0 and dz_ >= 1.0) or bool(wc.get("zestaw_zblokowany"))))
     else:

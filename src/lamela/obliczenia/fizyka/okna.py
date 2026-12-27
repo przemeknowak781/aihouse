@@ -34,9 +34,9 @@ FC_WT = {
     "zaslona_kolorowa": {0.1: (0.42, 0.17), 0.3: (0.57, 0.37), 0.5: (0.77, 0.57)},
     "zaslona_aluminiowa": {0.05: (0.20, 0.08)},
 }
-TYP_DOMYSLNY = {"okno": "okno_PVC_3sz", "fix": "fix_ALU_3sz", "drzwi_przesuwne_HS": "HS_ALU_3sz",
+TYP_DOMYSLNY = {"okno": "okno_PVC_3sz", "okno_polaciowe": "okno_polaciowe_3sz", "fix": "fix_ALU_3sz", "drzwi_przesuwne_HS": "HS_ALU_3sz",
                 "drzwi_zewn": "drzwi_zewn", "brama": "brama_segmentowa", "drzwi": "drzwi_dom_garaz"}
-PRZEZROCZYSTE = ("okno", "fix", "drzwi_przesuwne_HS")
+PRZEZROCZYSTE = ("okno", "fix", "drzwi_przesuwne_HS", "okno_polaciowe")
 
 
 def f_c_wt(typ: str, polozenie: str, tau: float) -> float:
@@ -163,7 +163,8 @@ def u_okna(szer: float, wys: float, dane: DaneStolarki, *, n_kw: int | None = No
     A_f = A_w - A_g
     U = (A_g * dane.U_g + A_f * dane.U_f + l_g * dane.psi_g) / A_w
     r = rola or "okno"
-    Umax = wym("energia", "U_max_okno") if r == "okno" else None
+    Umax = wym("energia", "U_max_okno_polaciowe" if r == "okno_polaciowe" else "U_max_okno") \
+        if r in ("okno", "okno_polaciowe") else None
     Ucel = wym("energia", "U_cel_okno") if r == "okno" else None
     return WynikOkno(dane.symbol, typ, szer, wys, n, A_w, A_g, A_f, l_g, dane.U_g, dane.U_f, dane.psi_g, U, dane.g_n,
                      dane, Umax, Ucel, r)

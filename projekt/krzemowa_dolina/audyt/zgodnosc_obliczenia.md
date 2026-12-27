@@ -1,55 +1,63 @@
-# Obliczenia do audytu zgodności z WT — model v0.4
+# Obliczenia do audytu zgodności z WT — model v0.6
 
-Wygenerowano skryptem `tools/krzemowa_dolina/audyt_przepisy.py` (2026-12-18). Założenia: rama okna 0,08 m na stronę; równonoc 2026-09-23, górowanie 12:51 CEST; 52.27° N, 15.43° E.
+Wygenerowano skryptem `tools/krzemowa_dolina/audyt_przepisy.py` (2026-12-27). Założenia: rama okna 0,08 m na stronę; równonoc 2026-09-23, górowanie 12:51 CEST; 52.27° N, 15.43° E.
 
 ## Wysokości pomieszczeń (§ 67, § 71)
 
 | Nr | Pomieszczenie | Pow. [m²] | h min [m] | h max [m] | h śr. (min+max)/2 [m] | h śr. po powierzchni [m] |
 |---|---|---|---|---|---|---|
-| 0.01 | Pokój dzienny z holem | 21,73 | 2,397 | 2,660 | 2,529 | 2,630 |
-| 0.02 | Kuchnia | 4,98 | 2,393 | 2,660 | 2,527 | 2,584 |
-| 0.03 | Łazienka | 3,80 | 2,392 | 2,660 | 2,526 | 2,582 |
-| 0.04 | Pokój 1 | 8,32 | 2,395 | 2,660 | 2,527 | 2,616 |
-| 0.05 | Pokój 2 | 8,35 | 2,397 | 2,660 | 2,529 | 2,617 |
+| 0.01 | Pokój dzienny z holem | 19,11 | 3,274 | 4,022 | 3,648 | 3,883 |
+| 0.02 | Kuchnia | 7,60 | 3,263 | 4,022 | 3,642 | 3,822 |
+| 0.03 | Łazienka | 3,80 | 2,700 | 2,700 | 2,700 | 2,700 |
+| 0.04 | Pokój 1 | 11,15 | 3,269 | 4,022 | 3,645 | 3,845 |
+| 0.05 | Pokój 2 | 11,19 | 3,274 | 4,022 | 3,648 | 3,849 |
 
 ## Okna — przesłanianie (§ 12) i powierzchnia w świetle ościeżnicy
 
 | Otwór | Symbol | Ściana | Pomieszczenie | Wymiary [m] | A w świetle ościeżnicy [m²] | § 12 | Przeszkoda (d / h) |
 |---|---|---|---|---|---|---|---|
-| O0-01 | OD1 | S0-01 | 0.01 | 1,30 × 2,10 | 2,21 | **niespełniony** | DS2 (zadaszenie tarasu): 0,62 / 2,05 |
-| O0-02 | DZ1 | S0-01 | 0.01 | 1,10 × 2,10 | 0,00 | **niespełniony** | DS2 (zadaszenie tarasu): 0,62 / 2,05 |
-| O0-03 | OK1 | S0-02 | 0.05 | 1,30 × 1,18 | 1,16 | spełniony | — |
-| O0-04 | OK1 | S0-02 | 0.04 | 1,30 × 1,18 | 1,16 | spełniony | — |
+| O0-01 | OK1 | S0-01 | 0.01 | 1,30 × 1,18 | 1,16 | **niespełniony** | DS2 (zadaszenie tarasu): 0,07 / 1,83 |
+| O0-02 | DZ1 | S0-01 | 0.01 | 2,00 × 2,10 | 3,57 | **niespełniony** | DS2 (zadaszenie tarasu): 0,07 / 1,90 |
+| O0-03 | OK1 | S0-01 | 0.05 | 1,30 × 1,18 | 1,16 | **niespełniony** | DS2 (zadaszenie tarasu): 0,07 / 1,83 |
+| O0-04 | OK3 | S0-02 | 0.04 | 1,60 × 1,18 | 1,47 | spełniony | — |
 | O0-05 | OK2 | S0-03 | 0.03 | 0,65 × 1,18 | 0,50 | spełniony | — |
-| O0-06 | OK1 | S0-03 | 0.02 | 1,30 × 1,18 | 1,16 | spełniony | — |
-| O0-07 | OD2 | S0-04 | 0.01 | 1,80 × 2,10 | 3,18 | spełniony | — |
+| O0-06 | OK4 | S0-03 | 0.02 | 2,10 × 0,75 | 1,14 | spełniony | — |
+| O0-07 | DZ2 | S0-04 | 0.01 | 1,10 × 2,10 | 1,82 | spełniony | — |
+| O0-08 | OK1 | S0-04 | 0.02 | 1,30 × 1,18 | 1,16 | spełniony | — |
+| OP-1 | OP1 | połać S | 0.05 | 0,78 × 1,40 | 0,84 | spełniony | — |
+| OP-2 | OP1 | połać S | 0.05 | 0,78 × 1,40 | 0,84 | spełniony | — |
 
 ## Oświetlenie dzienne (§ 53) i nasłonecznienie (§ 56)
 
 | Nr | Pomieszczenie | Pow. [m²] | Okna | ΣA okien [m²] | ΣA okien spełn. § 12 [m²] | A/F (wszystkie) | A/F (§ 12) | Nasłonecznienie [h] |
 |---|---|---|---|---|---|---|---|---|
-| 0.01 | Pokój dzienny z holem | 21,73 | O0-01, O0-07 | 5,39 | 3,18 | 1:4,0 | 1:6,8 | 5,8 |
-| 0.02 | Kuchnia | 4,98 | O0-06 | 1,16 | 1,16 | 1:4,3 | 1:4,3 | 0,0 |
+| 0.01 | Pokój dzienny z holem | 19,11 | O0-01, O0-02, O0-07 | 6,56 | 1,82 | 1:2,9 | 1:10,5 | 7,2 |
+| 0.02 | Kuchnia | 7,60 | O0-06, O0-08 | 2,31 | 2,31 | 1:3,3 | 1:3,3 | 5,5 |
 | 0.03 | Łazienka | 3,80 | O0-05 | 0,50 | 0,50 | 1:7,6 | 1:7,6 | 0,0 |
-| 0.04 | Pokój 1 | 8,32 | O0-04 | 1,16 | 1,16 | 1:7,2 | 1:7,2 | 4,0 |
-| 0.05 | Pokój 2 | 8,35 | O0-03 | 1,16 | 1,16 | 1:7,2 | 1:7,2 | 3,9 |
+| 0.04 | Pokój 1 | 11,15 | O0-04 | 1,47 | 1,47 | 1:7,6 | 1:7,6 | 3,2 |
+| 0.05 | Pokój 2 | 11,19 | O0-03, OP-1, OP-2 | 2,85 | 1,69 | 1:3,9 | 1:6,6 | 8,3 |
 
-Pokój dzienny z kuchnią (przestrzeń otwarta): 26,71 m², okna spełniające § 12: 4,34 m² → 1:6,1.
+Pokój dzienny z kuchnią (przestrzeń otwarta): 26,71 m², okna spełniające § 12: 4,13 m² → 1:6,5.
 
 ## Drzwi (§ 58, § 70, § 74)
 
 | Otwór | Typ | Między | Światło ościeżnicy (szac.) [m] | Otwieranie |
 |---|---|---|---|---|
-| O0-02 | drzwi_zewn | Pokój dzienny z holem | 0,94 × 2,02 | R prawa do_wewn |
-| O0-08 | drzwi | Pokój dzienny z holem / Pokój 2 | 0,80 × 2,00 | R prawa do_wewn |
-| O0-09 | drzwi | Pokój dzienny z holem / Pokój 1 | 0,80 × 2,00 | R lewa do_wewn |
-| O0-10 | drzwi | Łazienka / Pokój dzienny z holem | 0,80 × 2,00 | R lewa na_zewn |
+| O0-02 | drzwi_zewn | Pokój dzienny z holem | 1,84 × 2,02 (2 skrzydła po 0,92) | R prawa do_wewn |
+| O0-07 | drzwi_zewn | Pokój dzienny z holem | 0,94 × 2,02 | R lewa na_zewn |
+| O0-09 | drzwi | Pokój dzienny z holem / Pokój 2 | 0,80 × 2,00 | R prawa do_wewn |
+| O0-10 | drzwi | Pokój dzienny z holem / Pokój 1 | 0,80 × 2,00 | R lewa do_wewn |
+| O0-11 | drzwi | Łazienka / Pokój dzienny z holem | 0,80 × 2,00 | R lewa na_zewn |
 
 ## Stopnie przy wejściu (§ 63–64)
 
 | Element | Wysokość stopnia [m] | Szerokość biegu [m] | Głębokość stopnia [m] |
 |---|---|---|---|
-| T2 | 0,120 | 1,20 | 0,35 |
-| T3 | 0,120 | 1,20 | 0,35 |
-| T4 | 0,120 | 1,20 | 0,35 |
-| teren | 0,130 | — | — |
+| stopnie tarasu (S): T2 | 0,120 | 2,00 | 0,35 |
+| stopnie tarasu (S): T3 | 0,120 | 2,00 | 0,35 |
+| stopnie tarasu (S): T4 | 0,120 | 2,00 | 0,35 |
+| stopnie tarasu (S): teren | 0,131 | — | — |
+| podest i stopnie W: T5 (podest, od progu) | 0,020 | 1,50 | 1,33 |
+| podest i stopnie W: T6 | 0,143 | 1,33 | 0,35 |
+| podest i stopnie W: T7 | 0,144 | 1,33 | 0,35 |
+| podest i stopnie W: teren | 0,143 | — | — |

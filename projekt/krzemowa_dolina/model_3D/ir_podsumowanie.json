@@ -4,54 +4,56 @@
   "column": 26,
   "door_leaf": 5,
   "fence": 1,
-  "footing": 51,
-  "frame": 46,
-  "glass": 7,
-  "insulation": 93,
+  "footing": 63,
+  "frame": 55,
+  "glass": 10,
+  "insulation": 102,
+  "mesh:frame": 32,
+  "mesh:glass": 2,
   "mesh:insulation": 46,
   "mesh:roof": 32,
   "mesh:vehicle": 7,
   "mesh:wall": 67,
-  "pavement": 54,
-  "slab": 11,
-  "terrace": 8,
-  "terrain_triangles": 6924,
-  "wall": 191
+  "pavement": 57,
+  "slab": 12,
+  "terrace": 14,
+  "terrain_triangles": 7460,
+  "wall": 209
  },
  "meta": {
   "dzialka": {
    "obrys": [
     [
-     -23.584,
-     -9.251
+     -18.524,
+     -13.864
     ],
     [
-     19.473,
-     -9.252
+     23.41,
+     -23.636
     ],
     [
-     19.571,
-     2.062
+     26.072,
+     -12.64
     ],
     [
-     15.493,
-     19.55
+     26.069,
+     5.317
     ],
     [
-     9.487,
-     23.282
+     21.067,
+     10.315
     ],
     [
-     -22.434,
-     15.844
+     -11.709,
+     10.315
     ]
    ],
-   "teren_z_budynek": -0.45
+   "teren_z_budynek": -0.574
   },
   "nazwa": "Dom w Krzemowej Dolinie",
-  "wersja": "0.5",
+  "wersja": "0.6",
   "zero_abs": 81.8,
-  "azymut_osi_y": -8.27,
+  "azymut_osi_y": -21.38,
   "kondygnacje": [
    {
     "id": "P0",
@@ -67,12 +69,12 @@
    "otoczenie"
   ],
   "bbox_budynku": [
-   -0.633,
-   -4.923,
+   -1.623,
+   -5.323,
    -0.796,
-   9.375,
+   10.375,
    6.305,
-   4.1
+   5.85
   ],
   "pomieszczenia": [
    {
@@ -81,11 +83,11 @@
     "kond": "P0",
     "xy": [
      2.812,
-     2.145
+     1.726
     ],
     "z": 0.0,
-    "wys": 2.65,
-    "pow": 21.73,
+    "wys": 4.022,
+    "pow": 19.11,
     "kategoria": "podstawowa"
    },
    {
@@ -94,11 +96,11 @@
     "kond": "P0",
     "xy": [
      1.625,
-     5.03
+     5.011
     ],
     "z": 0.0,
-    "wys": 2.66,
-    "pow": 4.98,
+    "wys": 4.022,
+    "pow": 7.6,
     "kategoria": "podstawowa"
    },
    {
@@ -110,7 +112,7 @@
      5.042
     ],
     "z": 0.0,
-    "wys": 2.66,
+    "wys": 2.7,
     "pow": 3.8,
     "kategoria": "pomocnicza"
    },
@@ -119,12 +121,12 @@
     "nazwa": "Pokój 1",
     "kond": "P0",
     "xy": [
-     7.143,
+     7.643,
      4.447
     ],
     "z": 0.0,
-    "wys": 2.66,
-    "pow": 8.32,
+    "wys": 4.022,
+    "pow": 11.15,
     "kategoria": "podstawowa"
    },
    {
@@ -132,12 +134,12 @@
     "nazwa": "Pokój 2",
     "kond": "P0",
     "xy": [
-     7.143,
+     7.643,
      1.55
     ],
     "z": 0.0,
-    "wys": 2.66,
-    "pow": 8.35,
+    "wys": 4.022,
+    "pow": 11.19,
     "kategoria": "podstawowa"
    }
   ],

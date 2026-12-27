@@ -16,7 +16,7 @@ Liczy z modelu wielkości, których wymagają przepisy rozporządzenia w sprawie
 * § 63–64 (§ 68–69) — stopnie schodów zewnętrznych do budynku.
 
 Założenia (jawne): rama okna/ościeżnica 0,08 m na stronę (światło ościeżnicy = światło muru − 2·0,08; jak
-`tools/audyt_wt.py`), drzwi wewnętrzne: światło ościeżnicy = otwór − 0,10 m (szer.) i − 0,05 m (wys.), drzwi zewnętrzne:
+`tools/audyt_wt.py`), okno połaciowe 0,06 m na stronę, drzwi zewnętrzne przeszklone liczone jak okna, drzwi wewnętrzne: światło ościeżnicy = otwór − 0,10 m (szer.) i − 0,05 m (wys.), drzwi zewnętrzne:
 − 0,16 m (szer.) i − 0,08 m (wys.); lokalizacja 52,27° N, 15,43° E (jak wizualizacja); równonoc 23.09.2026.
 Model nie jest zmieniany. Wynik: JSON + Markdown.
 
@@ -31,6 +31,7 @@ import math
 import sys
 from datetime import datetime, timedelta
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import yaml
@@ -45,6 +46,7 @@ from lamela.sun import sun_position  # noqa: E402
 LAT, LON = 52.27, 15.43
 DZIEN_ROWNONOCY = "2026-09-23"
 RAMA_OKNA = 0.08
+RAMA_POLAC = 0.06                  # okno połaciowe
 DRZWI_WEWN = (0.10, 0.05)
 DRZWI_ZEWN = (0.16, 0.08)
 KROK_MIN = 3                       # krok czasu nasłonecznienia [min]
@@ -71,12 +73,19 @@ class Audyt:
         self.OS = self.bm.OS
         self.az_y = float(self.raw["uklad"].get("azymut_osi_y", 0.0))
         self.rooms = [r for r in self.m.pomieszczenia() if r.polygon is not None]
+        self.laz = next((r.polygon for r in self.rooms if r.nazwa == "Łazienka"), None)
+        self.grub = {k: sum(float(w["d"]) for w in v["warstwy"]) for k, v in self.raw["przegrody"].items()
+                     if isinstance(v, dict) and v.get("warstwy")}
         self.przeszkody = self._przeszkody()
 
     # ------------------------------------------------------------------ geometria pomocnicza
     def sufit(self, x, y):
-        """Wysokość w świetle nad posadzką ±0,00 w punkcie (x, y) modelu: skos dachu ciepłego albo sufit płaski."""
-        return min(self.bm.spod_main(y + self.OS), self.bm.Z_SUFIT)
+        """Wysokość w świetle nad posadzką ±0,00 w punkcie (x, y) modelu: skos dachu ciepłego, sufit płaski albo strop
+        łazienki."""
+        h = min(self.bm.spod_main(y + self.OS), self.bm.Z_SUFIT)
+        if self.laz is not None and self.laz.contains(Point(x, y)):
+            h = min(h, self.bm.Z_SUF_LAZ)
+        return h
 
     def _przeszkody(self):
         """Przeszkody 3D: [(nazwa, wielobok w rzucie, z_dol(x, y), z_gora(x, y), drugorzedna_tego_budynku)]."""
@@ -92,7 +101,8 @@ class Audyt:
                     n_in = -n_in
                 tg = math.tan(math.radians(float(p["kat"])))
                 z0 = float(p["z_okap"])
-                gr = 0.44 if d.get("obrys_cieply") else 0.195         # grubość pionowa: dach domu / zadaszenie tarasu
+                sym = (d.get("przegroda_okap") or d["przegroda"]) if d.get("obrys_cieply") else d["przegroda"]
+                gr = self.grub[sym] / math.cos(math.radians(float(p["kat"])))   # grubość pionowa: okap domu / zadaszenie
 
                 def zt(x, y, a=a, n_in=n_in, tg=tg, z0=z0):
                     return z0 + float(np.dot(np.array([x, y]) - a, n_in)) * tg
@@ -105,13 +115,13 @@ class Audyt:
                 else:
                     out.append((f"{d['id']} (zadaszenie tarasu)", pol, zb, zt, False))
         for s in self.raw["slupy"]:
-            if s.get("mat") == "DREWNO_C24" and s["xy"][1] < -0.5:      # słupy tarasu
+            if s.get("mat") == "DREWNO_C24" and s["xy"][1] < -0.3:      # słupy tarasu
                 x, y = s["xy"]
                 out.append((s["id"], box(x - 0.07, y - 0.07, x + 0.07, y + 0.07),
                             (lambda x, y, z=s["z_od"]: z), (lambda x, y, z=s["z_do"]: z), False))
         for b in self.raw["belki"]:
             (x0, y0), (x1, y1) = b["os"]
-            if min(y0, y1) < -0.5:                                       # belki tarasu
+            if min(y0, y1) < -0.3:                                       # belki tarasu
                 ln = LineString([(x0, y0), (x1, y1)]).buffer(b["b"] / 2, cap_style=2)
                 out.append((b["id"], ln, (lambda x, y, z=b["spod"]: z), (lambda x, y, z=b["spod"] + b["h"]: z), False))
         return out
@@ -132,6 +142,31 @@ class Audyt:
             tang = (o.p1 - o.p0) / np.linalg.norm(o.p1 - o.p0)
             res.append(dict(o=o, P=np.asarray(P, float), n=np.asarray(n, float), t=tang, room=room,
                             a=w.pt(o.s0, t_face), b=w.pt(o.s1, t_face)))
+        return res + self.okna_polaciowe()
+
+    def okna_polaciowe(self):
+        """Okna w połaciach: środek na wierzchu pokrycia, normalna w rzucie (w dół połaci), punkty w płaszczyźnie szyby."""
+        res = []
+        for d in self.raw["dachy_spadziste"]:
+            for p in d["polacie"]:
+                if not p.get("okna"):
+                    continue
+                a, b = np.asarray(p["okap"][0], float), np.asarray(p["okap"][1], float)
+                t = (b - a) / np.linalg.norm(b - a)
+                n_in = np.array([-t[1], t[0]])
+                if not Polygon(p["obrys"]).contains(Point(*((a + b) / 2 + n_in * 0.05))):
+                    n_in = -n_in
+                kat = math.radians(float(p["kat"]))
+                for o in p["okna"]:
+                    c = np.asarray(o["srodek"], float)
+                    z = float(p["z_okap"]) + float((c - a) @ n_in) * math.tan(kat)
+                    sz, dl = float(o["szer"]), float(o["dl"])
+                    pts = [np.array([*(c + t * i * (sz / 2 - 0.1) + n_in * j * (dl / 2 - 0.1) * math.cos(kat)),
+                                     z + j * (dl / 2 - 0.1) * math.sin(kat) + 0.05]) for i in (-1, 0, 1) for j in (-1, 0, 1)]
+                    ns = SimpleNamespace(id=o["id"], symbol=o.get("symbol", ""), typ="okno_polaciowe", szer=sz, wys=dl, z0=z,
+                                         z1=z, parapet=None, sciana_id=f"połać {p['id']}", otwieranie=None)
+                    room = next((r for r in self.rooms if r.polygon.contains(Point(*c))), None)
+                    res.append(dict(o=ns, P=c, n=-n_in, t=t, room=room, pts=pts))
         return res
 
     # ------------------------------------------------------------------ § 67, § 71 — wysokości
@@ -185,7 +220,9 @@ class Audyt:
     # ------------------------------------------------------------------ § 53 — oświetlenie dzienne
     @staticmethod
     def pow_osc(o):
-        if o.typ in ("okno", "fix", "drzwi_przesuwne_HS"):
+        if o.typ == "okno_polaciowe":
+            return (o.szer - 2 * RAMA_POLAC) * (o.wys - 2 * RAMA_POLAC)
+        if o.typ in ("okno", "fix", "drzwi_przesuwne_HS") or (getattr(o, "raw", None) or {}).get("przeszklone"):
             return max(o.szer - 2 * RAMA_OKNA, 0) * max(o.wys - 2 * RAMA_OKNA, 0)
         return 0.0                                                        # drzwi pełne — nie doświetlają
 
@@ -227,12 +264,13 @@ class Audyt:
             o = ok["o"]
             if self.pow_osc(o) <= 0:
                 continue
-            a, b = np.asarray(ok["a"], float), np.asarray(ok["b"], float)
-            pts = []
-            for u in np.linspace(0.12, 0.88, 4):
-                for zz in np.linspace(o.z0 + 0.1, o.z1 - 0.1, 4):
-                    xy = a + (b - a) * u
-                    pts.append(np.array([xy[0], xy[1], zz]))
+            pts = ok.get("pts") or []
+            if not pts:
+                a, b = np.asarray(ok["a"], float), np.asarray(ok["b"], float)
+                for u in np.linspace(0.12, 0.88, 4):
+                    for zz in np.linspace(o.z0 + 0.1, o.z1 - 0.1, 4):
+                        xy = a + (b - a) * u
+                        pts.append(np.array([xy[0], xy[1], zz]))
             sl = []
             for c, (az, el) in zip(czasy, pos):
                 if abs((c - gor).total_seconds()) > 5 * 3600 or el <= 0:
@@ -252,7 +290,7 @@ class Audyt:
 
     # ------------------------------------------------------------------ całość
     def licz(self):
-        W = {"wysokosci": self.wysokosci()}
+        W = {"wersja": self.raw["meta"]["wersja"], "wysokosci": self.wysokosci()}
         okna = self.okna()
         O = []
         for ok in okna:
@@ -293,23 +331,27 @@ class Audyt:
             mid = (o.s0 + o.s1) / 2
             r_p = next((r for r in self.rooms if r.polygon.buffer(0.02).contains(Point(*w.pt(mid, w.t_max + 0.35)))), None)
             r_m = next((r for r in self.rooms if r.polygon.buffer(0.02).contains(Point(*w.pt(mid, w.t_min - 0.35)))), None)
-            D.append(dict(id=o.id, symbol=o.symbol, typ=o.typ, szer_osc=o.szer - ds, wys_osc=o.wys - dh,
+            skr = int((o.otwieranie or {}).get("skrzydla", 1) or 1)
+            D.append(dict(id=o.id, symbol=o.symbol, typ=o.typ, szer_osc=o.szer - ds, wys_osc=o.wys - dh, skrzydla=skr,
+                          skrzydlo=(o.szer - ds) / skr,
                           otwieranie=o.otwieranie, pomieszczenia=[r.nazwa for r in (r_p, r_m) if r]))
         W["drzwi"] = D
         # stopnie tarasu (schody zewnętrzne do wejścia)
-        tar = self.raw.get("tarasy", [])
-        st = sorted((t for t in tar if not t.get("pomost")), key=lambda t: -t["rzedna"])
-        pom = next((t for t in tar if t.get("pomost")), None)
+        tar = {t["id"]: t for t in self.raw.get("tarasy", [])}
         stp = []
-        z_prev = pom["rzedna"] if pom else 0.0
-        for t in st:
-            g = Polygon(t["obrys"])
-            x0, y0, x1, y1 = g.bounds
-            stp.append(dict(id=t["id"], h=z_prev - t["rzedna"], szer=x1 - x0, gl=y1 - y0))
-            z_prev = t["rzedna"]
-        if st:
-            ter = self.teren_przy(Polygon(st[-1]["obrys"]))
-            stp.append(dict(id="teren", h=z_prev - ter, szer=None, gl=None))
+        for nazwa, ids in (("stopnie tarasu (S)", ("T1", "T2", "T3", "T4")), ("podest i stopnie W", ("T5", "T6", "T7"))):
+            ids = [k for k in ids if k in tar]
+            z_prev = None
+            for k in ids:
+                x0, y0, x1, y1 = Polygon(tar[k]["obrys"]).bounds
+                if z_prev is not None:
+                    stp.append(dict(id=f"{nazwa}: {k}", h=z_prev - tar[k]["rzedna"], szer=x1 - x0, gl=y1 - y0))
+                elif k == "T5":
+                    stp.append(dict(id=f"{nazwa}: {k} (podest, od progu)", h=-tar[k]["rzedna"], szer=y1 - y0, gl=x1 - x0))
+                z_prev = tar[k]["rzedna"]
+            if ids:
+                stp.append(dict(id=f"{nazwa}: teren", h=z_prev - self.teren_przy(Polygon(tar[ids[-1]]["obrys"])), szer=None,
+                                gl=None))
         W["stopnie"] = stp
         return W
 
@@ -325,7 +367,7 @@ class Audyt:
 
 
 def raport(W) -> str:
-    L = ["# Obliczenia do audytu zgodności z WT — model v0.4", "",
+    L = [f"# Obliczenia do audytu zgodności z WT — model v{W['wersja']}", "",
          f"Wygenerowano skryptem `tools/krzemowa_dolina/audyt_przepisy.py` ({datetime.now():%Y-%m-%d}). "
          f"Założenia: rama okna {f(RAMA_OKNA)} m na stronę; równonoc {DZIEN_ROWNONOCY}, górowanie {W['gorowanie']} CEST; "
          f"{LAT}° N, {LON}° E.", "",
@@ -358,7 +400,8 @@ def raport(W) -> str:
           "|---|---|---|---|---|"]
     for d in W["drzwi"]:
         ow = d["otwieranie"] or {}
-        L.append(f"| {d['id']} | {d['typ']} | {' / '.join(d['pomieszczenia'])} | {f(d['szer_osc'])} × {f(d['wys_osc'])} | "
+        L.append(f"| {d['id']} | {d['typ']} | {' / '.join(d['pomieszczenia'])} | {f(d['szer_osc'])} × {f(d['wys_osc'])}"
+                 f"{' (2 skrzydła po ' + f(d['skrzydlo']) + ')' if d['skrzydla'] > 1 else ''} | "
                  f"{ow.get('rodzaj', '')} {ow.get('strona', '')} {ow.get('kierunek', '')} |")
     L += ["", "## Stopnie przy wejściu (§ 63–64)", "", "| Element | Wysokość stopnia [m] | Szerokość biegu [m] | Głębokość stopnia [m] |",
           "|---|---|---|---|"]

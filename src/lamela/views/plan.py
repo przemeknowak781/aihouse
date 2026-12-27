@@ -881,6 +881,7 @@ class PlanBuilder:
         self.placer.add(box(*axb).difference(box(*ext).buffer(6 * k)), "line", 0.1)
         # stolarka (położenie ograniczone do osi otworu) — przed opisami pomieszczeń
         self.opening_tags()
+        self.roof_windows()
         # pomieszczenia
         self.room_tags()
         # schody — opis n × h × s
@@ -954,6 +955,23 @@ class PlanBuilder:
                                  symbol=str(o.symbol) if o.symbol else None, axis_mm=a_, symbol_shape=shape,
                                  start_mm=1.0)
             self.placer.place(vp, fn, cands, penalty_step=0.3)
+
+    def roof_windows(self):
+        """Okna połaciowe nad pomieszczeniami kondygnacji najwyższej — obrys linią kreskową („nad cięciem”) z opisem."""
+        if self.kid != self.m.kondygnacje[-1].id:
+            return
+        from ..dach_spadzisty import dachy_spadziste
+        vp, k = self.vp, self.vp.k
+        for D in dachy_spadziste(self.m):
+            for P in D.polacie:
+                for o in P.okna:
+                    c = list(o.rzut.exterior.coords)
+                    n0 = len(vp.prims)
+                    vp.polyline(c, "A-NAD-CIECIEM", pen="cienka", lt="KRESKOWA")
+                    for i in (0, 1):
+                        vp.line(c[i], c[i + 2], "A-NAD-CIECIEM", pen="b_cienka", lt="KRESKOWA")
+                    self.placer.add_prims(vp.prims[n0:], w_line=0.5)
+                    opis_okna_polac(vp, self.placer, o, k)
 
     def stair_labels(self):
         vp, k = self.vp, self.vp.k
@@ -1299,6 +1317,20 @@ def draw_plan(vp, ctx: ViewContext, kond: str, opts: dict | None = None) -> Plan
 
 
 # ================================================================================================ rzut dachu
+def opis_okna_polac(vp, placer, o, k):
+    """Oznaczenie okna połaciowego: symbol i wymiary w płaszczyźnie połaci [cm]."""
+    x0, y0, x1, y1 = o.rzut.bounds
+    txt = f"{o.symbol or o.id} {o.szer * 100:.0f}×{o.wys * 100:.0f}"
+    cx, cy = o.srodek
+    w, h = T.width(txt, 1.8) * k, 1.8 * k
+    cands = [((x0 + x1) / 2, y1 + 0.6 * k), ((x0 + x1) / 2, y0 - 0.6 * k - h), (cx, cy - h / 2),
+             (x1 + 0.8 * k + w / 2, cy - h / 2), (x0 - 0.8 * k - w / 2, cy - h / 2)]
+
+    def fn(cv, pos):
+        cv.text(pos, txt, 1.8, 0.0, "center", "baseline", layer="A-OPISY", mask=0.3)
+    placer.place(vp, fn, cands, penalty_step=0.2)
+
+
 def draw_roof_plan(vp, ctx: ViewContext, opts: dict | None = None) -> PlanResult:
     """Rzut dachu: widok z góry całego budynku z usuwaniem linii niewidocznych, spadki do wpustów, wpusty,
     rzędne pokrycia i attyk, osie, wymiary obrysu, znaki przekrojów."""
@@ -1408,6 +1440,10 @@ def draw_roof_plan(vp, ctx: ViewContext, opts: dict | None = None) -> PlanResult
     from ..dach_spadzisty import dachy_spadziste
     for D in dachy_spadziste(m):
         pols = [P for P in D.polacie if not P.obrys.is_empty and P.obrys.area >= 0.5]
+        for P in pols:
+            for o in P.okna:
+                placer.add_lines(o.rzut.exterior, w=1.0, buf_mm=1.5)
+                opis_okna_polac(vp, placer, o, k)
         for P in pols:
             pg, dn = P.obrys, -np.asarray(P.n_in, float)          # dn — w dół połaci (do okapu)
             c = np.asarray(label_point(pg), float)

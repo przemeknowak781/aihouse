@@ -25,7 +25,7 @@ Miesiąc krytyczny: **II**, f_Rsi,max = **0,661**; wartość dopuszczona przez W
 
 | Element | Opis | f_Rsi | Źródło | f_Rsi ≥ 0,720 |
 |:---|:---|---:|:---|:---|
-| POD-0 | przegroda (podloga_grunt), U = 0,12 | 0,970 | 1 − U·0,25 (PN-EN ISO 13788 p. 4.3) | ✔ spełnia |
+| POD-0 | przegroda (podloga_grunt), U = 0,12 | 0,971 | 1 − U·0,25 (PN-EN ISO 13788 p. 4.3) | ✔ spełnia |
 | SZ1 | przegroda (sciana_zewn), U = 0,16 | 0,961 | 1 − U·0,25 (PN-EN ISO 13788 p. 4.3) | ✔ spełnia |
 | DSP1 | przegroda (dach), U = 0,14 | 0,965 | 1 − U·0,25 (PN-EN ISO 13788 p. 4.3) | ✔ spełnia |
 | AUTO-01 | ościeża, nadproża i progi/parapety otworów (obwód otworu) (oscieze) | — | do wyznaczenia — symulacja PN-EN ISO 10211 (mostki2d) | — |
@@ -33,6 +33,7 @@ Miesiąc krytyczny: **II**, f_Rsi,max = **0,661**; wartość dopuszczona przez W
 | AUTO-03 | połączenie ściana zewnętrzna – podłoga na gruncie / płyta fundamentowa (cokół) (sciana_grunt) | — | do wyznaczenia — symulacja PN-EN ISO 10211 (mostki2d) | — |
 | AUTO-04 | połączenie dachu spadzistego ze ścianą zewnętrzną (okap) (dach_spadzisty_okap) | — | do wyznaczenia — symulacja PN-EN ISO 10211 (mostki2d) | — |
 | AUTO-05 | połączenie dachu spadzistego ze ścianą szczytową (krawędź boczna) (dach_spadzisty_szczyt) | — | do wyznaczenia — symulacja PN-EN ISO 10211 (mostki2d) | — |
+| AUTO-06 | osadzenie okna połaciowego w dachu (obwód ościeżnicy) (okno_polaciowe) | — | do wyznaczenia — symulacja PN-EN ISO 10211 (mostki2d) | — |
 
 Dla porównania — klasa wilgotności 3 (PN-EN ISO 13788 zał. A): miesiąc krytyczny 12, f_Rsi,max = 0,800 (informacyjnie; wymaganie WT — φ_i = 50 %).
 
@@ -46,7 +47,7 @@ Dla porównania — klasa wilgotności 3 (PN-EN ISO 13788 zał. A): miesiąc kry
 | Przegroda | Nazwa | Rola | Kondensacja | M_a,max [g/m²] | Wysycha | s_d paroizol. istn. [m] | s_d wym. — brak kondensacji [m] | s_d wym. — kondensacja dopuszczalna [m] | Ocena |
 |:---|:---|:---|---:|---:|---:|---:|---:|---:|:---|
 | SZ1 | Ściana zewnętrzna szkieletowa 40,3 cm: boazeria, r | sciana_zewn | nie | 0 | tak | 3,0 | 0 (nie wymaga) | 0 (nie wymaga) | ✔ spełnia |
-| DSP1 | Dach nad częścią mieszkalną 16°: dachówka, łaty i  | dach | nie | 0 | tak | 50,0 | 0 (nie wymaga) | 0 (nie wymaga) | ✔ spełnia |
+| DSP1 | Dach nad częścią mieszkalną 30°: dachówka, łaty i  | dach | nie | 0 | tak | 50,0 | 0 (nie wymaga) | 0 (nie wymaga) | ✔ spełnia |
 
 ### SZ1 — Ściana zewnętrzna szkieletowa 40,3 cm: boazeria, ruszt instalacyjny 25, OSB/3 15, słupki 6×14 + wełna 14, WF 160, pustka wentylowana 25, deska elewacyjna
 
@@ -64,7 +65,7 @@ Wymagane s_d paroizolacji (po ciepłej stronie izolacji): brak kondensacji — 0
 
 ![Glaser SZ1](glaser_SZ1.png)
 
-### DSP1 — Dach nad częścią mieszkalną 16°: dachówka, łaty i kontrłaty 40, membrana, WF 80, krokwie 8×20 + wełna 20, folia PE, ruszt, boazeria
+### DSP1 — Dach nad częścią mieszkalną 30°: dachówka, łaty i kontrłaty 40, membrana, WF 80, krokwie 8×20 + wełna 20, folia PE, ruszt, boazeria
 
 | Lp. | Warstwa (od wnętrza) | Funkcja | d [cm] | R [m²K/W] | μ | s_d [m] |
 |---:|:---|:---|---:|---:|---:|---:|
@@ -88,4 +89,4 @@ Wymagane s_d paroizolacji (po ciepłej stronie izolacji): brak kondensacji — 0
 * Dane klimatyczne: typowy rok meteorologiczny ISO (PN-EN ISO 15927-4:2007), stacja Poznań (Ławica) (WMO 12330), okres 1971–2000; Ministerstwo Inwestycji i Rozwoju (archiwum) — „Dane do obliczeń energetycznych budynków”, pliki wmo123300iso.zip (godzinowy) i wmo123300iso_stat.txt (statystyki miesięczne); https://www.gov.pl/web/archiwum-inwestycje-rozwoj/dane-do-obliczen-energetycznych-budynkow (pobrano 2026-09-25)
 
 ---
-*Wygenerowano: 2026-12-18 — biblioteka `lamela.obliczenia` (PRZYKŁAD – NIE DO ZŁOŻENIA; dane wyrobów: [DANE PRZYKŁADOWE – FIKCYJNE]).*
+*Wygenerowano: 2026-12-27 — biblioteka `lamela.obliczenia` (PRZYKŁAD – NIE DO ZŁOŻENIA; dane wyrobów: [DANE PRZYKŁADOWE – FIKCYJNE]).*

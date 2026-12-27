@@ -388,7 +388,10 @@ class _Builder:
         m = self.m
         for D in dachy_spadziste(m):
             for P in D.polacie:
+                otw = unary_union([o.rzut for o in P.okna]) if P.okna else None
                 for poly, prz, strefa in P.strefy:
+                    if otw is not None:
+                        poly = max(iter_polys(poly.difference(otw)), key=lambda g: g.area)
                     for j, (mat, o0, o1, w) in enumerate(P.warstwy_pion(prz)):
                         if o1 - o0 < 1e-5:
                             continue
@@ -398,6 +401,9 @@ class _Builder:
                                       dach=D.id, polac=P.id, strefa=strefa, warstwa=j,
                                       part="pokrycie" if j == 0 else ("konstrukcja" if w.konstrukcyjna else "warstwa"),
                                       kat=P.kat, normal=[float(v) for v in P.normal()])
+                if self.ramy:
+                    for o in P.okna:
+                        self._okno_polaciowe(D, P, o)
             for k, sz in enumerate(D.szczyty):
                 try:
                     a = np.asarray(sz["linia"][0], float)
@@ -441,6 +447,40 @@ class _Builder:
                     V, Fc = solid_between(piece, ztop, lambda x, y: z0)
                     self.add_mesh(f"{D.id}-{sz.get('id', k + 1)}", "wall", V, Fc, str(sz["mat"]), level=None,
                                   group="dach", layer=str(sz["mat"]), part="szczyt_dachu", dach=D.id)
+
+    def _okno_polaciowe(self, D, P, o, fw=0.06, wyst=0.045, gl=0.115):
+        """Okno połaciowe: rama wystająca ``wyst`` ponad pokrycie, szyba, obróbka (kołnierz) i okładzina szpalety
+        do spodu dachu. ``gl`` — głębokość ościeżnicy poniżej wierzchu pokrycia."""
+        from .dach_spadzisty import solid_between
+        c = np.asarray(o.rzut.exterior.coords)[:-1]
+        u = np.array([-P.n_in[1], P.n_in[0]])          # wzdłuż okapu
+        n = P.n_in * P.cos                             # w górę połaci — rzut poziomy odcinka długości 1
+        s0 = np.mean(c, axis=0)
+
+        def czworobok(s1, s2, t1, t2):
+            return Polygon([tuple(s0 + u * s + n * t) for s, t in ((s1, t1), (s2, t1), (s2, t2), (s1, t2))]).buffer(0)
+
+        def bryla(kind, poly, o0, o1, mat, **meta):
+            pg = orient(poly, 1.0)
+            V, Fc = solid_between(pg, lambda x, y: P.z_top(x, y) - o0 / P.cos, lambda x, y: P.z_top(x, y) - o1 / P.cos)
+            self.add_mesh(o.id, kind, V, Fc, mat, level=None, group="dach", dach=D.id, polac=P.id, opening=o.id, **meta)
+
+        a, b = o.szer / 2, o.wys / 2
+
+        def ramka(kind, a1, b1, g, o0, o1, mat, **meta):
+            """Cztery listwy obwodowe: na zewnątrz a1 × b1 (połówki), szerokość g do środka."""
+            for q in ((-a1, a1, -b1, -b1 + g), (-a1, a1, b1 - g, b1), (-a1, -a1 + g, -b1 + g, b1 - g),
+                      (a1 - g, a1, -b1 + g, b1 - g)):
+                bryla(kind, czworobok(*q), o0, o1, mat, **meta)
+
+        ramka("frame", a, b, fw, -wyst, 0.0, M_RAMA, part="rama")
+        ramka("frame", a, b, fw, 0.0, gl, M_RAMA, part="oscieznica")      # część zagłębiona w połaci (niewidoczna z zewnątrz)
+        bryla("glass", czworobok(-a + fw, a - fw, -b + fw, b - fw), -wyst + 0.022, -wyst + 0.046, M_SZKLO, part="szyba")
+        ramka("frame", a + 0.09, b + 0.09, 0.09, -0.012, 0.0, M_OBROBKA, part="kolnierz")
+        prz = D.prz
+        d = sum(w.d for w in prz.warstwy) if prz is not None else 0.0
+        if d > gl + 0.01:
+            ramka("frame", a, b, 0.015, gl, d, prz.warstwy[-1].mat, part="szpaleta")
 
     def _split_by_openings(self, w: Sciana, lay, part: Polygon):
         ops = [o for o in w.otwory if min(o.z1, lay.z1) - max(o.z0, lay.z0) > 1e-6]
@@ -545,7 +585,8 @@ class _Builder:
             self.add(oid, "frame", box_st(o.s0 + fw, o.s1 - fw, ta, tb), o.z1 - fw, o.z1, M_RAMA, lvl, opening=oid)
             self.add(oid, "frame", box_st(o.s0 + fw, o.s1 - fw, ta, tb), o.z0, o.z0 + fb, M_RAMA, lvl, opening=oid)
             tm = (ta + tb) / 2
-            if typ == "drzwi_zewn":
+            szkl = typ == "drzwi_zewn" and bool(o.raw.get("przeszklone"))
+            if typ == "drzwi_zewn" and not szkl:
                 self.add(oid, "door_leaf", box_st(o.s0 + fw, o.s1 - fw, tm - 0.035, tm + 0.035), o.z0 + fb,
                          o.z1 - fw, M_DRZWI_ZEWN, lvl, opening=oid)
                 if es is not None:
@@ -557,12 +598,21 @@ class _Builder:
                 continue
             # kwatery i szyby
             nk = o.raw.get("kwatery")
+            if szkl and not _is_num(nk):
+                nk = int((o.otwieranie or {}).get("skrzydla", 2 if o.szer >= 1.5 else 1))
             if not _is_num(nk):
                 pane = {"okno": 1.6, "fix": 3.0, "drzwi_przesuwne_HS": 3.0}.get(typ, 1.6)
                 nk = max(2 if typ == "drzwi_przesuwne_HS" else 1, math.ceil((o.szer - 1e-6) / pane))
             nk = int(nk)
             inner = (o.s1 - fw) - (o.s0 + fw)
             pw = (inner - (nk - 1) * fw) / nk
+            if szkl and es is not None:                       # pochwyty na skrzydłach
+                sl = str((o.otwieranie or {}).get("strona", "lewa"))
+                sh = [o.s0 + fw + pw + fw / 2] if nk > 1 else [o.s1 - fw - 0.02 if sl == "lewa" else o.s0 + fw]
+                for h_ in sh:
+                    t_f = tm + es * 0.035
+                    self.add(oid, "door_leaf", box_st(h_ - 0.01, h_ + 0.02, *sorted((t_f, t_f + es * 0.05))),
+                             o.z0 + 0.95, o.z0 + 1.25, M_STAL_NIERDZ, lvl, opening=oid, part="pochwyt")
             for i in range(nk):
                 a = o.s0 + fw + i * (pw + fw)
                 b = a + pw

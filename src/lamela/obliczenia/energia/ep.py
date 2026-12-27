@@ -309,7 +309,7 @@ def oblicz_ep(ob, went, system: System, *, obc=None, n50: float | None = None, p
         if e.rodzaj != "okno" or e.sasiad != "zewn":
             continue
         wo = ob.okna[e.id]
-        I = k.I(e.azymut, 90.0)
+        I = k.I(e.azymut, e.nachylenie)
         Fsh = np.array(ob.zacienienie[e.id]["F_sh"]) if e.id in ob.zacienienie else np.ones(12)
         g_gl = F_w * (wo.g_n if wo.g_n is not None else 0.5)
         q = wo.C * e.A * I * Fsh * g_gl

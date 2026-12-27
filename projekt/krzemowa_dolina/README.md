@@ -2,15 +2,16 @@
 
 Działka nr **412/189**, obręb Mostki, gm. Lubrza (MPZP: MN1). Budynek mieszkalny jednorodzinny, parterowy, szkieletowy.
 
-**Stan opracowania: wersja 0.5 (2026-12-18).** Model, rysunki AR, PZT, IFC, obliczenia energetyczne,
-wizualizacje i weryfikacja konstrukcyjna uwzględniają korekty po audycie przed zgłoszeniem (v0.3), taras zadaszony
-na całą szerokość elewacji południowej (v0.4) oraz korekty po audycie zgodności z WT 2026 (v0.5 — `audyt/audyt_zgodnosci_v05.md`).
+**Stan opracowania: wersja 0.6 (2026-12-27).** Wprowadzono wszystkie uwagi Inwestora z 20.12.2026 naniesione na rysunki
+v0.5: dłuższy dom, wyższy dach, taras 4 m, koza na środku, nowy układ okien i drzwi, nowe miejsce domu na działce
+(odczyt uwag: [`audyt/uwagi_2012.md`](audyt/uwagi_2012.md), zgodność z przepisami: [`audyt/audyt_v06.md`](audyt/audyt_v06.md)).
 Opracowanie jest modelem koncepcyjnym i nie zastępuje projektu budowlanego ani projektu konstrukcji.
 
-**Zgłoszenie (art. 29 ust. 1 pkt 1 PB).** Z pięciu blokad wskazanych w audycie trzy usunięto w modelu:
-- intensywność zabudowy wynosi 0,051 (wymagane ≥ 0,05);
-- U ściany wynosi 0,156, a U dachu 0,146;
-- EP wynosi 61,0 (wymagane ≤ 70).
+**Zgłoszenie.** Dom: art. 29 ust. 1 pkt 1 PB. Taras zadaszony ma teraz 43,05 m², więc też wymaga zgłoszenia
+(art. 29 ust. 1 pkt 22 lit. b PB) — można złożyć je razem. Warunki, które wcześniej blokowały zgłoszenie, są spełnione:
+- intensywność zabudowy wynosi 0,056 (wymagane ≥ 0,05);
+- U ściany wynosi 0,16, a U dachu 0,14;
+- EP wynosi 64,2 (wymagane ≤ 70).
 
 Do złożenia zgłoszenia brakuje jeszcze:
 - opinii geotechnicznej;
@@ -36,18 +37,33 @@ Szczegóły zawiera [`audyt/korekty_v03.md`](audyt/korekty_v03.md).
 
 | parametr | wartość |
 |---|---|
-| wymiary | 9,29 × 6,54 m po licach elewacji (szkielet i osie jak w v0.2: 9,00 × 6,25 po licach konstrukcji); taras (obiekt odrębny) 9,29 × 3,58 m, zadaszenie 10,21 × 3,30 m |
-| ściany zewn. SZ1 | 40,3 cm: boazeria 20, ruszt instalacyjny 25, OSB/3 15, szkielet 6×14 C24 co ≤ 0,625 m z wełną 14, **WF 160**, pustka wentylowana 25, deska elewacyjna 18 — U = 0,156 |
+| wymiary | 10,29 × 6,54 m po licach elewacji (10,00 × 6,25 po licach konstrukcji); taras (obiekt odrębny) 10,29 × 3,98 m, zadaszenie 11,21 × 4,29 m |
+| ściany zewn. SZ1 | 40,3 cm: boazeria 20, ruszt instalacyjny 25, OSB/3 15, szkielet 6×14 C24 co ≤ 0,625 m z wełną 14, **WF 160**, pustka wentylowana 25, deska elewacyjna 18 — U = 0,16 |
 | ściana C (oś C) | nośna, szkielet 14×14 z OSB/3 (tarcza) — gr. 17,9 cm, podpiera płatwie |
-| dach | dwuspadowy 16°, dachówka ceramiczna płaska zakładkowa (≈ 0,50 kN/m²); WF 80 nadkrokwiowo, krokwie 8×20 z wełną 20 — U = 0,146; okap +2,58, kalenica +3,65; połacie N i S ciągłe (bez koszy) |
-| więźba | płatwiowo-kleszczowa: płatew kalenicowa 12×20 C24, płatwie pośrednie **20×24 GL28h** (±1,19 m od kalenicy), krokwie 8×20 C24 co 0,89 m (wydłużone o 0,144 m); słupki 14×14 w szczytach A, D i w ścianie C, nad oknami szczytów stolce na nadprożach |
-| taras zadaszony | obiekt odrębny (art. 29 ust. 2 pkt 31 lit. b PB): 2 rzędy po 4 słupy 14×14 od +0,13 na stalowych podstawach (oś 1 = rząd przedni, tylny rząd 0,80 m od lica); belki 14×20 (B1 przód, B7 tył; poprzeczne w każdej ramie: B2, B3 skrajne, B8, B9 pośrednie — od słupa tylnego do lica B1); krokwie 8×16 co ≈ 0,64 m, deskowanie, blacha na rąbek czerwonobrązowa, 5°, okap +2,61, krawędź tylna +2,90 (0,16 m przed rynną domu); zastrzały 10×10; pomost 33,25 m² na legarach i stopach 40×40; 3 stopnie z bloków kamiennych 12/35 cm — razem 34,51 m² |
-| sufit | skosy od ścian do płatwi pośrednich, między płatwiami płaski |
-| posadowienie | **płyta fundamentowa ocieplona** ŻB 20 cm na XPS 2×10 i pospółce 30 cm, krawędź XPS 10, opaska przeciwmrozowa XPS 10 × 0,70 m; słupy tarasu na stopach ŻB 100×100×30 z trzonami 30×30 (ciężar na ssanie wiatru), pomost na stopach 40×40 z trzonami 25×25 (spód −1,40) |
-| ±0,00 | **81,80 m n.p.m.**; teren istniejący przy budynku 81,20–81,30, projektowany 81,35 (−0,45) |
-| pomieszczenia | pokój dzienny z holem 21,73 · kuchnia 4,98 · łazienka 3,80 · pokój 1 8,32 · pokój 2 8,35 m² (PU 47,18 m²) |
-| zabudowa / kubatura | budynek 60,72 m² / 202,4 m³ (taras poza Pz i kubaturą budynku); intensywność 0,051; wysokość wg § 6 WT 4,25 m; PBC 1047,79 m² (87,3 %) |
-| instalacje (energia) | pompa ciepła powietrze–woda R290, rekuperacja ≈ 200 m³/h, PV 6 × 430 Wp = 2,58 kWp, zasobnik c.w.u. 150 l; koza jako źródło uzupełniające |
+| dach | dwuspadowy **30°**, dachówka ceramiczna płaska zakładkowa (≈ 0,50 kN/m²); WF 80 nadkrokwiowo, krokwie 8×20 z wełną 20 — U = 0,14; okap +3,25, kalenica +5,40; 2 okna połaciowe 78×140 nad pokojem 2, płotki przeciwśniegowe na połaci S |
+| więźba | płatew kalenicowa 12×20 C24, płatwie pośrednie **20×24 GL28h** (przęsła 5,59 i 4,15 m), krokwie 8×20 C24 co 0,89 m; słupki 14×14 w szczytach A, D i w ścianie C |
+| taras zadaszony | obiekt odrębny, **zgłoszenie**: 2 rzędy po 4 słupy 14×14 na stalowych podstawach; belki podłużne 14×20 (B1, B7), poprzeczne 14×18 (B2, B3, B8, B9); krokwie 8×16 co ≈ 0,64 m, blacha na rąbek czerwonobrązowa, 3°; tylna krawędź 8,5 cm pod okapem domu, bez styku; pomost 40,95 m² + 3 stopnie 12/35 cm = 43,05 m² |
+| pomieszczenia — wysokość | pokoje i kuchnia 3,26–4,02 m (skosy do płatwi pośrednich, między nimi płasko), łazienka 2,70 m z półką techniczną nad stropem |
+| posadowienie | **płyta fundamentowa ocieplona** ŻB 20 cm na XPS 2×10 i pospółce 30 cm, krawędź XPS 10, opaska przeciwmrozowa XPS 10 × 0,70 m; stopy słupów tarasu 125×125×30 (przód), 160×60×30 i 200×60×50 (tył), trzony 30×30; stopy pomostu 40×40 (spód −1,40) |
+| ±0,00 | **81,80 m n.p.m.**; teren istniejący przy budynku 81,2–81,6, projektowany 81,35 (−0,45) |
+| pomieszczenia — powierzchnia | pokój dzienny z holem 19,11 · kuchnia 7,60 · łazienka 3,80 · pokój 1 11,15 · pokój 2 11,19 m² (PU 52,85 m²) |
+| zabudowa / kubatura | budynek 67,26 m² (limit 70) / 293,4 m³; intensywność 0,056; wysokość wg § 6 WT 5,95 m; PBC 1036,63 m² (86,4 %) |
+| położenie | północna część działki, równolegle do drogi 412/15: ściany 4,05 m od granicy N, 12,11 m od W, 17,38 m od S, 11,77 m od E |
+| instalacje (energia) | pompa ciepła powietrze–woda R290, rekuperacja ≈ 200 m³/h (czerpnia na dachu), PV 6 × 430 Wp = 2,58 kWp, zasobnik c.w.u. 150 l; koza jako źródło uzupełniające |
+
+### Zmiany w wersji 0.6 — uwagi Inwestora z 20.12.2026 (2026-12-27)
+Pełna tabela oznaczeń, odczytów i odstępstw jest w `audyt/uwagi_2012.md`. Najważniejsze:
+1. **Dom dłuższy o 1 m** — pokoje po ok. 11,2 m².
+2. **Dach 30° zamiast 16°, ściany wyższe o 0,80 m** — kalenica +5,40 (było +3,65). Kąt zmienia parametr `KAT` w skrypcie modelu.
+3. **Taras 4 m** — dach pod okapem domu; ponad 35 m², więc wymaga zgłoszenia.
+4. **Koza i komin na środku domu** — czerpnia rekuperatora przeniesiona na dach, okładzina niepalna na ściance łazienki.
+5. **Okna i drzwi** — S: okno, drzwi dwuskrzydłowe 200, okno pokoju 2; W: okno kuchni i drzwi 110 otwierane na zewnątrz;
+   N: okno kuchni 210/75; E: tylko okno pokoju 1. Okno E pokoju 2 usunięte, w zamian dwa okna połaciowe (§ 53 WT).
+6. **Nowe miejsce domu na działce** — północna część, przy linii zabudowy. Odległości od granic W i S przekraczają 12 m.
+7. **Skutki:** EP 64,2 (było 61,0), EU 73,3, Φ_HL 2,05 kW, PU 52,85 m², Pz 67,26 m², PBC 86,4 %.
+
+Rozszerzenia silnika `lamela`: okna połaciowe (model, rzuty, elewacje, IFC, energia), drzwi przeszklone, śnieg i wiatr na
+stromszym dachu w weryfikacji, krótkie opisy nawierzchni na planie (`docs/SCHEMAT_MODELU.md`, §3 i §11).
 
 ### Zmiany w wersji 0.5 — audyt zgodności z WT 2026 (2026-12-18)
 Inwestor zauważył, że drzwi WC otwierają się do środka. Pełny audyt projektu według nowych WT (Dz.U. 2026 poz. 1579)
@@ -143,8 +159,8 @@ Wersja 0.2 (2026-12-07, po weryfikacji konstrukcyjnej) wprowadziła:
   spójniki). Bez materiałów roboczych (weryfikacja konstrukcyjna, audyt, korekty zostają w repozytorium), bez odwołań
   do plików i identyfikatorów ustaleń; pola bez danych (inwestor, jednostka projektowa, projektanci) są puste.
   Arkusze generuje się w trybie `wspolne.wydanie: true` (`arkusze.yaml`, `arkusze_pzt.yaml`): bez notki o źródle,
-  kodów materiałów i kolorów hex w legendach, jedna rewizja „0 — wydanie”.
-* **`rysunki/`** — 9 arkuszy (DXF, PDF, PNG; wydanie — rewizja 0) i `tom_widoki.pdf` ze spisem rysunków:
+  kodów materiałów i kolorów hex w legendach; tabela zmian w tabliczce (rew. 0–3).
+* **`rysunki/`** — 9 arkuszy (DXF, PDF, PNG; rewizja 3) i `tom_widoki.pdf` ze spisem rysunków:
   * KD-AR-01…08: rzut parteru, rzut dachu, przekroje A-A i B-B, 4 elewacje (1:50);
   * KD-AR-09: wizualizacje — 3 widoki fotorealistyczne i aksonometria rozwarstwiona.
 
@@ -161,7 +177,7 @@ Wersja 0.2 (2026-12-07, po weryfikacji konstrukcyjnej) wprowadziła:
   * Glaser;
   * ciągłość warstw;
   * wentylacja;
-  * Φ_HL = 1,64 kW;
+  * Φ_HL = 2,05 kW;
   * EP;
   * analiza alternatyw.
 * **`model_3D/`**:
@@ -187,35 +203,24 @@ Skrypt `tools/krzemowa_dolina/weryfikacja_konstrukcji.py` sprawdza model i konce
    - łańcuch reakcji: krokwie → płatwie → słupki → nadproża i fundamenty;
    - warianty płatwi pośrednich.
 
-Wynik dla wersji 0.4 (taras zadaszony):
-* **Kontrole modelu:** 114 OK, 7 uwag, 0 błędów (v0.5). **Pozycje statyczne:** 42, wszystkie spełnione.
+Wynik dla wersji 0.6:
+* **Kontrole modelu:** 125 OK, 8 uwag, 0 błędów. **Pozycje statyczne:** 47, wszystkie spełnione.
 * **Ustalenia:** 0 krytycznych (A), 7 istotnych (B), 6 drobnych (C).
-* **Wykorzystanie — dom:**
-  * płatwie pośrednie GL28h 20×24: η = 38 %;
-  * płatew kalenicowa: 57 %;
-  * krokwie: 9 %;
-  * tarcze OSB/3: 31 % i 19 %;
-  * docisk płyty do XPS: 71 %.
-* **Wykorzystanie — taras** (wiatr: wiata jednospadowa 5° przy ścianie, φ = 1, c_f = +0,4 / −1,4; śnieg: zaspa
-  z dachu domu μ₂ = 1,08 przy krawędzi tylnej):
-  * krokwie 8×16: 26 %; belki B1 / B7: 18 % / 17 %;
-  * słupy 14×14: 77–79 %; zastrzały ram podłużnych 13 %, ram poprzecznych z belkami 46 %;
-  * podstawy stalowe 21 %, kotwy w trzonie 79 % (ssanie: słup–podstawa T_d do 8,4 kN);
-  * stopy 100×100×30: docisk 28 %, odrywanie 55 % (94 % przy wyporze wody z ZWG w poziomie terenu);
-  * nadproże okna W (OD2 180, stolec SL1): 33 %;
-  * stopy pomostu 40×40: 58 %; legary i kontrlegary: 32–57 %.
-* **Zmiany po weryfikacji** (pierwsza wersja zadaszenia miała stopy 50×50 — odrywanie 147 %, 205 % z wyporem):
-  stopy słupów powiększone do 100×100×30, belki poprzeczne w każdej ramie (zamiast krokwi podwójnych w ramach
-  pośrednich — ramy z 95 % na 46 %, słupy z 90 % na 79 %), belki poprzeczne kończą się przy licu B1 (bez przenikania),
-  stopnie kamienne zamiast drewnianych tuż nad terenem.
+* **Wykorzystanie — dom:** płatwie pośrednie GL28h 20×24 41 %; płatew kalenicowa 60 %; krokwie 9 %; słupki szczytu na
+  wiatr 72 %; tarcze OSB/3 60 % i 35 %; docisk płyty do XPS 91 %.
+* **Wykorzystanie — taras** (śnieg z zaspą i zsuwem z dachu domu, wiatr φ = 1): krokwie 8×16 66 %; belki B1 / B7
+  45 % / 49 %; słupy 14×14 ≤ 77 %; zastrzały 14 % / 62 %; kotwy 91 %; docisk stóp 40 %; odrywanie stóp 61 %, a przy wodzie
+  gruntowej w poziomie terenu 99 %; pomost ≤ 55 %, jego stopy 72 %.
+* **Zmiany po weryfikacji:** belki poprzeczne tarasu 14×18 zamiast 14×20 (kolizja z belką tylną), większe stopy tarasu
+  (odrywanie przy wyporze wody wynosiło 125 %).
 
 Do rozstrzygnięcia w projekcie konstrukcji (ustalenia B i C raportu):
 * łańcuch kotwień na ssanie zadaszenia: łączniki krokwiowe, B1/B7 ↔ słup, słup ↔ podstawa, kotwy wklejane wg ETA;
 * zastrzały i belki poprzeczne — zastrzały są tylko w wizualizacji i obliczeniach, bo schemat modelu nie obsługuje
   elementów pochyłych;
 * węzły: belki poprzeczne przy słupach tylnych (kleszcze albo wrąb — w modelu przekroje nachodzą), wieszaki na B1;
-* stopy tylne FS5–FS8 w strefie 1:1 krawędzi płyty domu — wykonać przed nasypem i płytą;
-* płotki przeciwśniegowe na połaci płd. domu (śnieg zsuwa się na zadaszenie i do szczeliny);
+* stopy tylne FS5–FS8 przy krawędzi płyty domu — wykonać przed nasypem i płytą;
+* mocowanie płotków przeciwśniegowych na połaci płd. domu;
 * stolce na nadprożach, kotwy tarcz i rozstaw gwoździ OSB;
 * ścianki S0-07 i S0-08 pod płatwią: szczelina i mocowanie przesuwne;
 * opinia geotechniczna z poziomem wody gruntowej (od niej zależy też wielkość stóp tarasu).
@@ -223,7 +228,8 @@ Do rozstrzygnięcia w projekcie konstrukcji (ustalenia B i C raportu):
 Ogólny silnik `lamela.obliczenia.konstrukcja` dotyczy budynków murowano-żelbetowych i do tego domu się nie stosuje
 (uzasadnienie w §6 raportu). Raport nie zastępuje projektu konstrukcji.
 
-## Audyt zgodności z przepisami (`audyt/audyt_zgodnosci_v05.*`, `audyt/zgodnosc/`)
+## Audyt zgodności z przepisami (`audyt/audyt_zgodnosci_v05.*`, `audyt/audyt_v06.md`, `audyt/zgodnosc/`)
+* `audyt_v06.md` — uzupełnienie po uwagach Inwestora: tryb dla tarasu, wielkości kontrolne v0.6, nowe sprawy do potwierdzenia;
 * `audyt_zgodnosci_v05.md` / `.pdf` — wynik, niezgodności v0.4 i korekty v0.5, sprawy do potwierdzenia i do PAB,
   różnice nowe/dawne WT, aktualizacja MPZP i PB;
 * `zgodnosc/` — załączniki z pełnymi listami (P: pomieszczenia, oświetlenie, wejście, schody; A: zagospodarowanie,
@@ -297,21 +303,19 @@ PYTHONPATH=src python3 tools/krzemowa_dolina/opracowanie_pdf.py      # PDF do pr
    niewysadzinowym. Rzędną trzeba potwierdzić niwelacją obrysu i opinią geotechniczną (pierwszy poziom wodonośny
    ≤ 1 m p.p.t. według ONGEO).
 2. **Taras zadaszony** jest obiektem odrębnym tylko wtedy, gdy na budowie nie powstanie żadne połączenie
-   z budynkiem (ani konstrukcyjne, ani pokrycia). Powierzchnie mają zapas ≈ 1 m² do 35 m² — przy zmianach wymiarów
-   pomostu lub okapów trzeba je sprawdzić ponownie. Powierzchnię zabudowy tarasu liczy się jak dla budynku wg
-   PN-ISO 9836 — rzut pomostu ze stopniami (34,51 m² od v0.5), bez występów dachu. Przy interpretacji ostrej (suma rzutów
-   pomostu i dachu) wychodzi 39,6 m² — wtedy taras wymaga zgłoszenia z art. 29 ust. 1 pkt 22 (dach 33,7 m² ≤ 50 m²),
-   które można złożyć razem ze zgłoszeniem domu; Pz budynku (60,72 m²) się nie zmienia w żadnym wariancie.
-   Interpretację warto potwierdzić w starostwie.
-3. **Położenie domu na działce** jest wstępne: wschodnia, płaska część działki, ściany 8,98 m i więcej od granic, linia
-   zabudowy 4 m od dróg KDW. Pas 15 m z MPZP § 17 nie dotyczy działki, bo na mapie jest tylko kabel nN.
+   z budynkiem (ani konstrukcyjne, ani pokrycia). Od v0.6 wymaga zgłoszenia; granicą jest powierzchnia dachu 50 m²
+   (zapas 1,85 m²). Powierzchnię zabudowy tarasu liczy się jako rzut pomostu ze stopniami, bez występów dachu
+   (PN-ISO 9836) — warto to potwierdzić w starostwie.
+3. **Położenie domu na działce** odczytano ze szkicu Inwestora (prostokąt na planie). Dom stoi 0,85 m na wschód od szkicu,
+   żeby zachować 12 m od granicy W i ominąć stopę skarpy. Ściana N leży 5 cm za linią zabudowy. Pas 15 m z MPZP § 17
+   nie dotyczy działki, bo na mapie jest tylko kabel nN.
 4. **Warunki techniczne.** Model spełnia wymagania nowych WT (Dz.U. 2026 poz. 1579): U, EP, odpady ≥ 10 m od okien,
    izolacja obwodowa R ≥ 2,0. Arkusze i obliczenia z biblioteki `lamela` cytują jednak numerację paragrafów WT z 2002 r.
    (art. 102a PB). W PAB trzeba ją przenumerować albo dołączyć oświadczenie z art. 102a (`audyt/korekty_v03.md` §5).
 5. **Zapasy są małe:**
-   - U dachu 0,146 przy wymaganiu 0,15;
-   - intensywność ma zapas 0,74 m²;
-   - EP bez PV wynosi 99,8.
+   - U dachu 0,14 przy wymaganiu 0,15;
+   - powierzchnia zabudowy ma zapas 2,74 m² do 70 m²;
+   - EP bez PV wynosi 101,0.
 
    Zmiany materiałów trzeba sprawdzać ponownie (`audyt/korekty_v03.md` §6).
 6. **Nie modelowano:**

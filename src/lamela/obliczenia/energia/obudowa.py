@@ -116,13 +116,16 @@ def oblicz_obudowe(m, *, wyniki_symulacji: dict | None = None, wariant_psi: str 
     for e in br.elementy:
         if e.rodzaj in ("okno", "drzwi", "brama"):
             o = e.otwor
-            dane = OK.dane_stolarki(o.symbol, o.typ, stol)
+            typ_o = "okno" if o.raw.get("przeszklone") else o.typ          # drzwi przeszklone — U_w, g jak okno balkonowe
+            dane = OK.dane_stolarki(o.symbol, typ_o, stol)
             rola = None
             if e.rodzaj == "drzwi":
                 rola = "drzwi"
             if e.rodzaj == "brama" or not br.pomieszczenia[e.pom].ogrzewane:
                 rola = "brama" if e.rodzaj == "brama" else "drzwi_nieogrz"
-            wo = OK.u_okna(o.szer, o.wys, dane, n_kw=OK.liczba_kwater(o.typ, o.szer, o.raw.get("kwatery")),
+            elif o.typ == "okno_polaciowe":
+                rola = "okno_polaciowe"
+            wo = OK.u_okna(o.szer, o.wys, dane, n_kw=OK.liczba_kwater(typ_o, o.szer, o.raw.get("kwatery")),
                            rola=rola)
             if rola == "drzwi_nieogrz":
                 wo.U_max = None
@@ -183,7 +186,8 @@ def oblicz_obudowe(m, *, wyniki_symulacji: dict | None = None, wariant_psi: str 
                                           lamele=e.zacienienie.get("lamele"))
             zac[e.id] = r
             F_lato = r["F_sh_lato"]
-        gs.append(OK.sprawdz_g(e.id, wo.symbol, e.azymut, wo.A_w, wo.g_n, wo.U_g, e.otwor.oslona, F_lato))
+        gs.append(OK.sprawdz_g(e.id, wo.symbol, e.azymut, wo.A_w, wo.g_n, wo.U_g, e.otwor.oslona, F_lato,
+                              nachylenie=e.nachylenie))
     if zac:
         zal.dodaj("Zacienienie stałe (okapy — płyty wysunięte, lamele) — F_sh z danych godzinowych TMY Poznań i położenia "
                   "Słońca; model izotropowy nieba, ρ_g = 0,2", ZAL, "PN-EN ISO 52016-1 p. 6.5.13 (idea); lamela.sun")

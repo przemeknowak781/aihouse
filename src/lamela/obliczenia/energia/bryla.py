@@ -25,6 +25,7 @@ import numpy as np
 from shapely.geometry import LineString, Point, Polygon
 from shapely.geometry.polygon import orient
 
+from ...dach_spadzisty import OknoPolaciowe, rzut_okna
 from ..fizyka.okna import Lamele, Okap
 from ..fizyka.u_przegrody import warstwy_stropu
 
@@ -195,6 +196,13 @@ def buduj_bryle(m) -> Bryla:
     dachy_sp = _dachy_spadziste(m, ostrz)
     oslony_dachow = _polacie_jako_okapy(m)
 
+    def z_dachu(p):
+        """Rzędna spodu ciepłego dachu spadzistego nad punktem (None — brak)."""
+        from lamela.dach_spadzisty import dachy_spadziste as _ds
+        v = [D.z_spod(*p) for D in _ds(m) if D.obrys_cieply is not None and D.obrys_cieply.buffer(0.01).contains(Point(tuple(p)))]
+        v = [x for x in v if x is not None]
+        return min(v) if v else None
+
     def h_kond(pm: PomE, kid: str) -> float:
         """Wysokość „od podłogi do podłogi” (wymiary wewnętrzne całkowite); pod dachem — do spodu płyty."""
         k = m.kondygnacja(kid)
@@ -216,6 +224,26 @@ def buduj_bryle(m) -> Bryla:
             return best["spod"] - k.rzedna
         return nxt.rzedna - k.rzedna if nxt else pm.h
 
+    if dachy_sp:                       # pomieszczenia pod połaciami — kubatura z wysokości średniej (skosy + sufity płaskie)
+        for pm in P.values():
+            if pm.kond != kond_ids[-1]:
+                continue
+            pg, z0 = polys[pm.id], m.kondygnacja(pm.kond).rzedna
+            x0, y0, x1, y1 = pg.bounds
+            hs = []
+            for x in np.arange(x0 + 0.05, x1, 0.10):
+                for y in np.arange(y0 + 0.05, y1, 0.10):
+                    pt = Point(x, y)
+                    if not pg.contains(pt):
+                        continue
+                    z = [sl["spod"] for sl in plyty if sl["typ"] == "strop" and sl["spod"] > z0 + 1.0
+                         and sl["poly_full"].contains(pt)]
+                    zd = z_dachu((x, y))
+                    z += [zd] if zd is not None else []
+                    if z:
+                        hs.append(min(z) - z0)
+            if hs:
+                pm.V = pm.A * float(np.mean(hs))
     for pm in P.values():
         pg = polys[pm.id]
         kid = pm.kond
@@ -309,7 +337,14 @@ def buduj_bryle(m) -> Bryla:
                 sb, _ = w.st(xb)
                 s0, s1 = min(sa, sb), max(sa, sb)
                 az = _az(nout[0], nout[1], azy) if sas == "zewn" else None
-                A_wall = dl * H
+                H_w = H
+                if sas == "zewn" and dachy_sp and kid == kond_ids[-1]:
+                    # ściana pod dachem spadzistym: do spodu połaci (średnio na odcinku) — także ponad sufitem płaskim
+                    hs = [z_dachu(xa + (xb - xa) * f + nout * 0.0) for f in np.linspace(0.02, 0.98, 25)]
+                    hs = [h_ for h_ in hs if h_ is not None]
+                    if hs:
+                        H_w = float(np.mean(hs)) - k.rzedna
+                A_wall = dl * H_w
                 # otwory
                 for o in w.otwory:
                     ov = min(o.s1, s1) - max(o.s0, s0)
@@ -319,7 +354,7 @@ def buduj_bryle(m) -> Bryla:
                         continue
                     Ao = o.szer * o.wys
                     A_wall -= Ao
-                    if o.typ in ("okno", "fix", "drzwi_przesuwne_HS"):
+                    if o.typ in ("okno", "fix", "drzwi_przesuwne_HS") or o.raw.get("przeszklone"):
                         rodz, rol = "okno", "okno"
                     elif o.typ == "brama":
                         rodz, rol = "brama", "brama"
@@ -339,7 +374,7 @@ def buduj_bryle(m) -> Bryla:
                 if A_wall < -1e-6:
                     ostrz.append(f"{pm.id}/{w.id}: pole otworów większe od pola ściany")
                 el = Element(eid("W"), "sciana", rola, pm.id, sas, max(A_wall, 0.0), az, 90.0, w.przegroda_kod,
-                             w.przegroda_kod, None, None, w.id, dl, H)
+                             w.przegroda_kod, None, None, w.id, dl, H_w)
                 elems.append(el)
                 pm.elementy.append(el)
                 pm.krawedzie.append({"dl": dl, "sasiad": sas, "sciana": w.id, "zewn": sas == "zewn", "a": xa, "b": xb,
@@ -477,8 +512,21 @@ def buduj_bryle(m) -> Bryla:
                     if inter.area < 0.05:
                         continue
                     A = inter.area / math.cos(math.radians(kat))
-                    el = Element(eid("R"), "dach", "dach", pm.id, "zewn", A, _az(n_out[0], n_out[1], azy), kat,
-                                 ds["przegroda"], ds["przegroda"])
+                    az_p = _az(n_out[0], n_out[1], azy)
+                    for o in pol["_okna"]:                       # okna połaciowe — potrącone z pola dachu
+                        if not inter.contains(Point(tuple(o.srodek))):
+                            continue
+                        Ao = o.szer * o.wys
+                        A -= Ao
+                        ew = Element(eid("OD"), "okno", "okno", pm.id, "zewn", Ao, az_p, kat, o.symbol, otwor=o,
+                                     dlugosc=o.szer, wysokosc=o.wys)
+                        ew.uwagi = f"okno połaciowe {o.id} w połaci {pol.get('id', '?')} ({kat:.1f}°)"
+                        elems.append(ew)
+                        pm.elementy.append(ew)
+                        if pm.ogrzewane:
+                            add_w("okno_polaciowe", 2 * (o.szer + o.wys),
+                                  "osadzenie okna połaciowego w dachu (obwód ościeżnicy)")
+                    el = Element(eid("R"), "dach", "dach", pm.id, "zewn", A, az_p, kat, ds["przegroda"], ds["przegroda"])
                     el.uwagi = f"dach spadzisty {ds['id']} połać {pol.get('id', '?')} ({kat:.1f}°): rzut " \
                                f"{inter.area:.2f} m² / cos α"
                     elems.append(el)
@@ -627,7 +675,15 @@ def _dachy_spadziste(m, ostrz: list) -> list[dict]:
                     n = -n
             else:
                 n = np.array([0.0, -1.0])
-            pols.append((pol, pp, kat, (float(n[0]), float(n[1]))))
+            okna = []
+            for ok in pol.get("okna") or []:
+                try:
+                    rz = rzut_okna(pol["okap"], kat, ok)
+                    okna.append(OknoPolaciowe(ok, str(ok["id"]), ok.get("symbol"), str(pol.get("id")), rz,
+                                              float(ok["szer"]), float(ok["dl"]), kat, oslona=ok.get("oslona")))
+                except Exception:                                # noqa: BLE001 — błędy raportuje walidacja modelu
+                    continue
+            pols.append((dict(pol, _okna=okna), pp, kat, (float(n[0]), float(n[1]))))
         out.append(dict(id=d.get("id"), przegroda=prz, polacie=pols))
     return out
 
