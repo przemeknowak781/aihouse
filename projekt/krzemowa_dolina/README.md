@@ -65,7 +65,8 @@ Szczegóły zawiera [`audyt/korekty_v03.md`](audyt/korekty_v03.md).
 7. **Rekuperator** zostaje; warianty bez niego są w `audyt/uwagi_2012.md`, pkt 2.
 8. **Skutki:** EP 63,3, EU 81,6, Φ_HL 2,21 kW, kubatura 371,9 m³; PU, Pz i PBC bez zmian.
 
-Silnik: opcja arkusza `opcje.osie_bez_opisow` (opis warstw na przekroju nie zasłania kółek osi).
+Silnik: opcje arkusza przekroju `osie_bez_opisow` (opis warstw nie zasłania kółek osi), `osie_do` (kółka osi nad dachem)
+i `wysokosc_pod_skosem` (wysokość pomieszczenia mierzona do sufitu w miejscu wymiaru).
 
 ### Zmiany w wersji 0.6 — uwagi Inwestora z 20.12.2026 (2026-12-27)
 Pełna tabela oznaczeń, odczytów i odstępstw jest w `audyt/uwagi_2012.md`. Najważniejsze:
@@ -274,8 +275,8 @@ dla daty i godziny widoku, z uwzględnieniem obrotu budynku na działce. Teren p
 * `wiz_02_taras.jpg` — taras zadaszony od SE, sierpień, 10:00;
 * `wiz_03_dron_SE.jpg` — z lotu ptaka od SE, czerwiec, 11:30.
 
-Skrypt: `tools/krzemowa_dolina/wizualizacja.py`; tekstury proceduralne generuje `tekstury.py` (m.in. dachówka
-zakładkowa).
+Skrypt: `tools/krzemowa_dolina/wizualizacja.py`; tekstury proceduralne generuje `tekstury.py`. Rąbki blachy na
+dachach są modelowane w skrypcie wizualizacji.
 
 Nawierzchnie, pompa ciepła, osłona na odpady i właz zbiornika pochodzą z modelu działki (PZT). Tylko w wizualizacji są:
 - pojedyncze krokwie zadaszenia tarasu (w modelu warstwa zastępcza) i zastrzały 10×10;
