@@ -245,7 +245,7 @@
           "sprawdzone_lancuchy": 14
         }
       },
-      "czas_s": 4.8,
+      "czas_s": 4.7,
       "png_kontrola": {
         "px": [
           2481,
@@ -492,7 +492,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 1.5,
+      "czas_s": 1.7,
       "png_kontrola": {
         "px": [
           2481,
@@ -758,7 +758,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 3.3,
+      "czas_s": 4.3,
       "png_kontrola": {
         "px": [
           2481,
@@ -851,8 +851,8 @@
         "pole_m2": 0.1693,
         "standardowy": false,
         "tryb": "ekonomiczny",
-        "koszt": 0.1761,
-        "wypelnienie_szac": 0.678,
+        "koszt": 0.1796,
+        "wypelnienie_szac": 0.734,
         "uklad_widokow": "wiersz",
         "skladanie": {
           "zgiecia_pionowe": [
@@ -877,7 +877,7 @@
           "tabliczka_na_wierzchu": true,
           "uwagi": []
         },
-        "czesci_uwag": 1,
+        "czesci_uwag": 2,
         "kolejnosc_czytania": false,
         "znaki_rezerwowane": true,
         "kandydaci": [
@@ -887,7 +887,7 @@
               570,
               297
             ],
-            "koszt": 0.1761,
+            "koszt": 0.1796,
             "pole_m2": 0.1693,
             "skladanie": "dobre"
           },
@@ -922,6 +922,16 @@
             "skladanie": "poprawne"
           },
           {
+            "format": "594×300",
+            "wymiary_mm": [
+              594,
+              300
+            ],
+            "koszt": 0.2647,
+            "pole_m2": 0.1782,
+            "skladanie": "słabe"
+          },
+          {
             "format": "370×610",
             "wymiary_mm": [
               370,
@@ -930,16 +940,6 @@
             "koszt": 0.3348,
             "pole_m2": 0.2257,
             "skladanie": "słabe"
-          },
-          {
-            "format": "370×841",
-            "wymiary_mm": [
-              370,
-              841
-            ],
-            "koszt": 0.3461,
-            "pole_m2": 0.3112,
-            "skladanie": "poprawne"
           }
         ],
         "bloki": [
@@ -971,12 +971,21 @@
             ]
           ],
           [
-            "uwagi[1–9]",
+            "uwagi[1–7]",
             [
-              197.0,
-              24.2,
-              374.0,
-              71.9
+              23.0,
+              15.0,
+              200.0,
+              53.0
+            ]
+          ],
+          [
+            "uwagi[8–9]",
+            [
+              336.0,
+              168.8,
+              513.0,
+              189.7
             ]
           ]
         ],
@@ -1000,12 +1009,12 @@
           "tabliczka: projektant (imię, nazwisko, nr uprawnień) — pole puste do wpisania (tryb puste_pola; § 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 2310,
-          "napisy": 201,
+          "prymitywy": 2312,
+          "napisy": 202,
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 5.9,
+      "czas_s": 5.0,
       "png_kontrola": {
         "px": [
           3367,
@@ -1022,18 +1031,18 @@
         "ok": true
       },
       "wypelnienie": {
-        "wypelnienie": 0.861,
-        "wypelnienie_rys": 0.836,
-        "wypelnienie_skl": 0.721,
-        "wypelnienie_kontur": 0.567,
+        "wypelnienie": 0.911,
+        "wypelnienie_rys": 0.895,
+        "wypelnienie_skl": 0.773,
+        "wypelnienie_kontur": 0.59,
         "pole_arkusza_m2": 0.1693,
         "pole_ramki_m2": 0.1496,
         "pusty_prostokat_mm": [
-          176,
-          74
+          178,
+          56
         ],
         "przyciety_mm": [
-          553,
+          570,
           297
         ],
         "metoda": "tools/metryki_arkuszy.py (analyze_pdf)"
@@ -1256,7 +1265,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 3.1,
+      "czas_s": 2.6,
       "png_kontrola": {
         "px": [
           3189,
@@ -1507,7 +1516,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 3.1,
+      "czas_s": 2.0,
       "png_kontrola": {
         "px": [
           3189,
@@ -1758,7 +1767,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 2.3,
+      "czas_s": 1.6,
       "png_kontrola": {
         "px": [
           3189,
@@ -2009,7 +2018,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 1.8,
+      "czas_s": 1.9,
       "png_kontrola": {
         "px": [
           3189,
@@ -2287,7 +2296,7 @@
       "poprawne": 6,
       "słabe": 0
     },
-    "wypelnienie_wazone": 0.825
+    "wypelnienie_wazone": 0.83
   },
-  "czas_s": 33.2
+  "czas_s": 31.2
 }

@@ -393,6 +393,10 @@ dzialka:
   mpzp: {..., dach_kat: [[0.0, 45.0]], dach: "opis"}   # zakresy kąta dachu [°] do kontroli zgodności (bez — „płaski ≤ 12°”)
 odwodnienia: [{id: NC-W, typ: niecka, linia: [[..]], szer: 1.2, spadek: 0.005, odbiornik: "...", opis: "..."}]
 ```
+Arkusze przekrojów — `opcje`: `osie_bez_opisow: true` (opisy warstw nie zasłaniają kółek osi), `osie_do: rzędna` (kółka osi
+nad dachem widocznym za płaszczyzną cięcia), `wysokosc_pod_skosem: true` (wysokość pomieszczenia mierzona do sufitu w miejscu
+wymiaru, a nie największa z modelu).
+
 Arkusze PZT — opcje: `uwagi_zastap: {"początek uwagi domyślnej": "nowy tekst" | null}` (podmiana / usunięcie uwag
 generatora pisanych dla projektu referencyjnego), `uwagi_dodaj: [...]`. Elewacje: rzut prostopadły do osi budynku
 najbliższej kierunkowi świata (azymut osi zaokrąglony do 90°); opcja arkusza `kierunek: geograficzny` — rzut dokładnie

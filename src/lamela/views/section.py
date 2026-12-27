@@ -496,7 +496,7 @@ class SectionBuilder:
         vp, k, m = self.vp, self.vp.k, self.m
         t = self.sec["t"]
         z0 = self.z_min - 0.4
-        z1 = self.z_max + 0.6
+        z1 = max(self.z_max, float(self.opts.get("osie_do", self.z_max))) + 0.6    # osie_do: rzędna dachu w widoku (opcja)
         pts = []
         if abs(t[1]) > 0.99:           # płaszczyzna wzdłuż y → osie y
             for name, y in (m.osie.get("y") or {}).items():
@@ -535,8 +535,17 @@ class SectionBuilder:
                 fr += [f for f in np.linspace(0.06, 0.94, 23) if min(abs(f - g) for g in fr) > 0.02]
                 cands = [sa + f * (sb - sa) for f in fr]
 
-                def fn(cv, s, zf=zf, hgt=hgt):
-                    dims.dim_v(cv, [zf, zf + hgt], s, s + 0.2, ext="short")
+                hs = {}
+                if self.opts.get("wysokosc_pod_skosem"):       # sufit skośny: wysokość w miejscu wymiaru, najpierw najwyższe
+                    for c in cands:
+                        x = self.cut_region.intersection(LineString([(c, zf + 0.05), (c, zf + hgt + 0.05)]))
+                        if not x.is_empty:                     # pusty przekrój = otwór w suficie (okno połaciowe)
+                            hs[c] = min(hgt, round(x.bounds[1] - zf, 3))
+                    cands = [c for c in cands if c in hs] or cands
+                    cands.sort(key=lambda c: -round(hs.get(c, hgt), 2))
+
+                def fn(cv, s, zf=zf, hgt=hgt, hs=hs):
+                    dims.dim_v(cv, [zf, zf + hs.get(s, hgt)], s, s + 0.2, ext="short")
                 self.placer.place(vp, fn, cands, penalty_step=0.2)
                 # numer i nazwa
                 num = room_label(m, r.id, self.num_mode)

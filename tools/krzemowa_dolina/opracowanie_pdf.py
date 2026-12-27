@@ -385,7 +385,7 @@ def zalacznik_1_md(tab: Tabele, wykres: Path) -> tuple[str, list[str]]:
         L += [f"Współczynnik przenikania ciepła {dop}{grunt} wynosi U = {liczba(U[sym], 3)} W/(m²·K) i nie przekracza "
               f"wartości maksymalnej U~max~ = {liczba(WT_UMAX[sym], 2)} W/(m²·K).", "", ":::", ""]
     L += ["Opór cieplny niewentylowanych warstw powietrza przyjęto zgodnie z PN-EN ISO 6946. Wentylowanej warstwy "
-          "powietrza oraz warstw położonych na zewnątrz niej (deska elewacyjna, łaty i pokrycie dachowe) nie "
+          "powietrza oraz warstw położonych na zewnątrz niej (deska elewacyjna, deskowanie i pokrycie dachowe) nie "
           "uwzględnia się w obliczeniach oporu cieplnego przegrody.", ""]
 
     # stolarka
@@ -409,7 +409,7 @@ def zalacznik_1_md(tab: Tabele, wykres: Path) -> tuple[str, list[str]]:
                  f"{liczba(STOLARKA_UMAX.get(sym[:2], 0.90), 2)} |")
     L += ["", tab("Stolarka okienna i drzwiowa – współczynniki przenikania ciepła"), "",
           "Współczynniki przenikania ciepła okien wyznaczono zgodnie z PN-EN ISO 10077-1 dla oszklenia "
-          "o współczynniku U~g~ = 0,5 W/(m²·K) i ramy o współczynniku U~f~ = 0,9 W/(m²·K), a dla okien połaciowych "
+          "o współczynniku U~g~ = 0,5 W/(m²·K) i ramy o współczynniku U~f~ = 0,95 W/(m²·K), a dla okien połaciowych "
           "odpowiednio 0,6 i 1,3 W/(m²·K). Wymaganie dotyczące "
           "współczynnika przepuszczalności energii całkowitej g ≤ 0,35 dla okien o orientacji wschodniej, "
           "południowej i zachodniej spełnia się z uwzględnieniem urządzeń przeciwsłonecznych (okiennic i markiz okien "

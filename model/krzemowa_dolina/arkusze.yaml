@@ -37,12 +37,12 @@ arkusze:
   tytul: PRZEKRÓJ A-A
   typ: przekroj
   przekroj: A
-  opcje: {osie_bez_opisow: true}
+  opcje: {osie_bez_opisow: true, wysokosc_pod_skosem: true}
 - nr: KD-AR-04
   tytul: PRZEKRÓJ B-B
   typ: przekroj
   przekroj: B
-  opcje: {osie_bez_opisow: true}
+  opcje: {osie_bez_opisow: true, osie_do: 6.606, wysokosc_pod_skosem: true}
 - {nr: KD-AR-05, tytul: ELEWACJA POŁUDNIOWA, typ: elewacja, strona: S}
 - {nr: KD-AR-06, tytul: ELEWACJA PÓŁNOCNA, typ: elewacja, strona: N}
 - {nr: KD-AR-07, tytul: ELEWACJA WSCHODNIA, typ: elewacja, strona: E}

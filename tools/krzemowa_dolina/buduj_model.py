@@ -1091,8 +1091,10 @@ def arkusze() -> dict:
         "arkusze": [
             {"nr": "KD-AR-01", "tytul": "RZUT PARTERU", "typ": "rzut", "kond": "P0"},
             {"nr": "KD-AR-02", "tytul": "RZUT DACHU", "typ": "dach"},
-            {"nr": "KD-AR-03", "tytul": "PRZEKRÓJ A-A", "typ": "przekroj", "przekroj": "A", "opcje": {"osie_bez_opisow": True}},
-            {"nr": "KD-AR-04", "tytul": "PRZEKRÓJ B-B", "typ": "przekroj", "przekroj": "B", "opcje": {"osie_bez_opisow": True}},
+            {"nr": "KD-AR-03", "tytul": "PRZEKRÓJ A-A", "typ": "przekroj", "przekroj": "A",
+             "opcje": {"osie_bez_opisow": True, "wysokosc_pod_skosem": True}},
+            {"nr": "KD-AR-04", "tytul": "PRZEKRÓJ B-B", "typ": "przekroj", "przekroj": "B",
+             "opcje": {"osie_bez_opisow": True, "osie_do": r3(Z_KAL), "wysokosc_pod_skosem": True}},
             {"nr": "KD-AR-05", "tytul": "ELEWACJA POŁUDNIOWA", "typ": "elewacja", "strona": "S"},
             {"nr": "KD-AR-06", "tytul": "ELEWACJA PÓŁNOCNA", "typ": "elewacja", "strona": "N"},
             {"nr": "KD-AR-07", "tytul": "ELEWACJA WSCHODNIA", "typ": "elewacja", "strona": "E"},
