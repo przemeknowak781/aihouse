@@ -10,8 +10,8 @@ Trzy poziomy kontroli, jeden raport (``projekt/krzemowa_dolina/konstrukcja/``):
    zadaszony jako obiekt odrębny (zgłoszenie — art. 29 ust. 1 pkt 22 lit. b PB): dachy bez styku, szczelina pomostu
    przy elewacji, elementy poza obrysem budynku, dach ≤ 50 m², prześwit pod belkami.
 2. **Zgodność modelu z koncepcją** (skany 11.11.2026: rzut, fundamenty, więźba, przekrój) — ustrój nośny dachu,
-   przekroje, rzędne, podparcia; zmiany wersji 0.3–0.6 (w tym uwagi Inwestora z 20.12.2026: dach 30°, ściany
-   wyższe, dom dłuższy o 1 m, taras 4 m) oznaczone „zmiana”.
+   przekroje, rzędne, podparcia; zmiany wersji 0.3–0.7 (w tym uwagi Inwestora z 19–20.12.2026: dach 40° z blachy,
+   ściany wyższe, dom dłuższy o 1 m, taras 4 m) oznaczone „zmiana”.
 3. **Orientacyjne sprawdzenie nośności** ustroju zapisanego w modelu (dach płatwiowo-kleszczowy z koncepcji: krokwie
    8×20 co 0,89, płatwie i słupki odczytane z `belki`/`slupy` wraz z jawnymi podporami; zadaszenie tarasu: krokwie
    8×16, belki B1/B7 na słupach 14×14 na podstawach stalowych, ramy z zastrzałami, kotwienie na ssanie wiatru
@@ -118,7 +118,7 @@ def q_p(z):
 
 
 QP, QP_T = q_p(Z_E), q_p(Z_E_T)            # dom / zadaszenie tarasu
-MU1 = 0.8                                  # 0° ≤ α ≤ 30°; płotki przeciwśniegowe na połaci S — μ ≥ 0,8
+MU1 = 0.8                                  # 5.3.3(4): płotki przeciwśniegowe na okapach — μ ≥ 0,8 także przy α > 30° (bez nich 0,8·(60 − α)/30)
 # zadaszenie tarasu niżej niż dach domu — PN-EN 1991-1-3 5.3.6: μ₂ = μ_s + μ_w, zanik na długości l_s do μ₁
 H_USK = float(_POL["S"]["z_okap"]) - Z_TAR_TYL             # różnica poziomów okap domu − zadaszenie
 L_S = min(max(2 * H_USK, 5.0), 15.0)
@@ -126,7 +126,7 @@ MU_W = min(max((2 * L_POL_S + D_TAR) / (2 * H_USK), 0.8), max(2.0 * H_USK / S_K,
 MU_S = 0.0 if KAT <= 15 else 2 * (0.5 * MU1 * S_K * L_POL_S) / (L_S * S_K)   # zsuw: 50 % śniegu połaci S (trójkąt na l_s)
 MU2_T = MU_S + MU_W
 PSI0_W = 0.6                               # wiatr — oddziaływanie towarzyszące
-# wiatr na połać 30° (PN-EN 1991-1-4 tabl. 7.4a, θ = 0°): parcie G +0,7 (pas okapu), H +0,4; ssanie H −0,2 (θ = 90°: −0,8)
+# wiatr na połać (PN-EN 1991-1-4 tabl. 7.4a, θ = 0°): parcie pola H z interpolacji po kącie; ssanie — θ = 90°, pole H −0,8
 CP_D_DACH = float(np.interp(KAT, [15, 30, 45], [0.2, 0.4, 0.6])) + 0.3      # pole H + c_pi = −0,3
 CP_U_DACH = -(0.8 + 0.2)                                                    # θ = 90° pole H + c_pi = +0,2
 
@@ -151,12 +151,13 @@ CPN = {z: cp_wiata(KAT_T, z) for z in "ABC"}
 C_FR_X, C_FR_Y = 0.04, 0.02   # tarcie (7.5, tabl. 7.10): rąbki i krokwie poprzecznie do wiatru / wzdłuż wiatru
 H_CZOLA = 0.25                # wysokość czoła dachu zadaszenia (krokiew 16 + deskowanie + pokrycie + obróbka) [ZAŁ]
 
-# --- ciężary warstw [kN/m² połaci] (v0.3: dachówka płaska zakładkowa, WF 80 nadkrokwiowo; krokwie 8×20) ---
-G_DACHOWKA = _g_warstwy("DACHOWKA", _d("DSP1", "DACHOWKA"))
-LATY = 0.03 * 0.05 * 4.2 / 0.33            # łaty 30×50 co ok. 0,33 (dachówka płaska zakładkowa) [ZAŁ]
-WARSTWY_DACH = [(f"Dachówka ceramiczna płaska zakładkowa (model: {f(_MAT['DACHOWKA']['ciezar'], 1)} kN/m³ × "
-                 f"{f(_d('DSP1', 'DACHOWKA') * 100, 0)} cm)", G_DACHOWKA),
-                ("Łaty 30×50 co ok. 0,33 + kontrłaty 40×60 co 0,89", LATY + 0.04 * 0.06 * 4.2 / 0.89),
+# --- ciężary warstw [kN/m² połaci] (v0.7: blacha na rąbek na deskowaniu, WF 80 nadkrokwiowo; krokwie 8×20) ---
+G_POKR = sum(_g_warstwy(k, _d("DSP1", k)) for k in ("BLACHA_RAB", "MATA_STR", "DESKOWANIE_P"))     # pokrycie z podkładem
+WARSTWY_DACH = [(f"Blacha stalowa na rąbek stojący (model: {f(_MAT['BLACHA_RAB']['ciezar'], 1)} kN/m³ × "
+                 f"{f(_d('DSP1', 'BLACHA_RAB') * 1000, 0)} mm)", _g_warstwy("BLACHA_RAB", _d("DSP1", "BLACHA_RAB"))),
+                ("Mata strukturalna 8 mm", _g_warstwy("MATA_STR", _d("DSP1", "MATA_STR"))),
+                (f"Deskowanie pełne {f(_d('DSP1', 'DESKOWANIE_P') * 1000, 0)} mm", _g_warstwy("DESKOWANIE_P", _d("DSP1", "DESKOWANIE_P"))),
+                ("Kontrłaty 40×60 co 0,89", 0.04 * 0.06 * 4.2 / 0.89),
                 ("Membrana wysokoparoprzepuszczalna", 0.005),
                 (f"Płyta drzewnowłóknista WF {f(_d('DSP1', 'WF80') * 1000, 0)} mm nadkrokwiowa (model: ρ = "
                  f"{f(_MAT['WF80']['rho'], 0)} kg/m³)", _g_warstwy("WF80", _d("DSP1", "WF80"))),
@@ -204,6 +205,7 @@ SL_PL = (0.12, 0.20)                      # płatwie 12×20 C24 (koncepcja) — 
 SL_SLUP = (0.14, 0.14)                    # słupki pod płatwiami, słupy tarasu
 SL_NADPR = (0.14, 0.20)                   # nadproża w ścianach szkieletowych [ZAŁ]
 SL_STUD = (0.06, 0.14)                    # słupki ścian 6×14 (warstwa SZKIELET14 v0.3)
+L_SL_POJ = 5.0                            # słupki szczytów dłuższe niż 5,0 m — podwójne 2×6×14 (v0.7, ugięcie od wiatru)
 ROZ_SLUPKOW = 0.625                       # rozstaw słupków ścian ≤ 0,625 m (opis materiału SZKIELET14)
 CP_SC = (0.7 + 0.1 * min(max((Z_E / 6.538 - 0.25) / 0.75, 0), 1)) + 0.3   # ściana: strefa D (h/d) z c_pi = −0,3
 T_SZK = _d("SZ1", "SZKIELET14")           # grubość szkieletu (oś ściany = oś szkieletu)
@@ -1038,11 +1040,10 @@ class Weryfikacja:
                    "≥ 35 cm (strefa rozbryzgu)", "OK" if Z_PLYTA - zt_b >= 0.35 - 1e-3 else "UWAGA",
                    "" if Z_PLYTA - zt_b >= 0.35 - 1e-3 else "Obniżyć teren przy budynku albo podnieść płytę."))
         # 1o. ciężar pokrycia i krokwie w modelu
-        g = G_DACHOWKA
-        K(Kontrola("Dach", "DACHOWKA", "Ciężar pokrycia w modelu", f"{f(self.mat['DACHOWKA'].get('ciezar', 0), 1)} kN/m³ × "
-                   f"{f(self.t_dach('DSP1', 'DACHOWKA') * 100, 0)} cm = {f(g)} kN/m²",
-                   "dachówka płaska zakładkowa ≈ 0,45–0,55 kN/m²", "OK" if 0.40 <= g <= 0.65 else "UWAGA",
-                   "" if 0.40 <= g <= 0.65 else "Ciężar pokrycia odbiega od typowego dla dachówki płaskiej zakładkowej."))
+        g = G_POKR
+        K(Kontrola("Dach", "BLACHA_RAB", "Ciężar pokrycia domu w modelu (blacha, mata, deskowanie)", f"{f(g, 3)} kN/m²",
+                   "blacha na rąbek z deskowaniem ≈ 0,15–0,25 kN/m²", "OK" if 0.15 <= g <= 0.25 else "UWAGA",
+                   "" if 0.15 <= g <= 0.25 else "Ciężar pokrycia odbiega od typowego dla blachy na rąbek na deskowaniu."))
         K(Kontrola("Dach", f"DSP1/DSP2/{PRZ_T}", "Wysokość krokwi w warstwach dachu (dom / okapy domu / zadaszenie tarasu)",
                    f"{f(self.h_kr * 100, 0)} / {f(self.h_kr_w * 100, 0)} / {f(self.h_kr_t * 100, 0)} cm",
                    f"{f(SL_KR[1] * 100, 0)} / {f(SL_KR[1] * 100, 0)} cm (więźba koncepcji) / 16 cm (krokwie 8×16)",
@@ -1631,8 +1632,10 @@ class Weryfikacja:
         # nośność stożka betonu grupy 2×2 w trzonie (PN-EN 1992-4 7.2.1.4, beton zarysowany) [ZAŁ]
         c = min(r["c"] for r in self.podst.values())
         hef, s_ = Kt["hef"], Kt["s"]
-        N0 = Kt["k1"] * math.sqrt(Kt["fck"]) * (hef * 1000) ** 1.5 / 1000
-        ccr, scr = 1.5 * hef, 3 * hef
+        # trzon węższy niż stożek (4 krawędzie bliżej niż 1,5·h_ef): h'_ef = max(c/c_cr; s/s_cr)·h_ef — PN-EN 1992-4 7.2.1.4
+        hef1 = max(c / (1.5 * hef), s_ / (3 * hef)) * hef if c < 1.5 * hef else hef
+        N0 = Kt["k1"] * math.sqrt(Kt["fck"]) * (hef1 * 1000) ** 1.5 / 1000
+        ccr, scr = 1.5 * hef1, 3 * hef1
         Ac = (2 * min(c, ccr) + min(s_, scr)) ** 2
         psi_s = min(1.0, 0.7 + 0.3 * c / ccr)
         NRdc = N0 * Ac / scr ** 2 * psi_s / 1.5
@@ -1657,11 +1660,11 @@ class Weryfikacja:
                     f"{ozn(2 * (c + s_ / 2), 2 * (c + s_ / 2))}, odległość od krawędzi c = {f(c * 1000, 0)} mm")
         wyn.warunek("Kotwa skrajna: F_t,Ed ≤ F_t,Rd (stal)", wt[1]["Ft"], FtRd, "kN", "PN-EN 1993-1-8 tabl. 3.4", nd=1)
         wyn.warunek("Grupa: N_Ed ≤ N_Rd,c (stożek betonu)", wg[1]["Ng"], NRdc, "kN",
-                    f"PN-EN 1992-4 (7.1), k₁ = {f(Kt['k1'], 1)}, ψ_s,N = {f(psi_s, 2)}, A_c,N/A⁰_c,N = {f(Ac / scr ** 2, 2)}",
+                    f"PN-EN 1992-4 (7.1) z h'_ef = {f(hef1 * 1000, 0)} mm (wąski trzon), k₁ = {f(Kt['k1'], 1)}, ψ_s,N = {f(psi_s, 2)}, A_c,N/A⁰_c,N = {f(Ac / scr ** 2, 2)}",
                     nd=1)
         wyn.uwagi.append(f"Połączenie słup ↔ podstawa na ssanie: T_d = 1,5·W↑ − 0,9·G do "
                          f"{f(max(max(t['Ts'], 0) for t in self.podst.values()), 1)} kN (blachy/trzpień z łącznikami na "
-                         "rozciąganie). Nośność na wyrywanie (przyczepność) i rozłupanie trzonu — wg ETA kotwy w PT.")
+                         "rozciąganie). Trzon zbroić podłużnie na siłę ssania (przekazanie z kotew na stopę). Nośność na wyrywanie (przyczepność) i rozłupanie trzonu — wg ETA kotwy w PT.")
         self.wyniki.append(wyn)
 
     # ---------------------------------------------------------------- płatwie główne
@@ -1827,12 +1830,18 @@ class Weryfikacja:
         pr = self.sciany["S0-02"]["profil_gorny"]
         Lg = max(q[1] for q in pr) - ROZ_SLUPKOW * _TG - Z_PLYTA
         NGg, MWg = G_SCIANA * Lg * ROZ_SLUPKOW, w * ROZ_SLUPKOW * Lg ** 2 / 8
-        wyn = Wynik("SC-SZ", "Słupek ściany szczytowej przy kalenicy (S0-02, S0-04) — wiatr", f"{ozn(b, h)} co "
+        n_sz = 2 if Lg > L_SL_POJ else 1       # słupki dłuższe niż L_SL_POJ podwójne (nazwa warstwy SZKIELET14 modelu)
+        b = n_sz * b
+        wyn = Wynik("SC-SZ", "Słupek ściany szczytowej przy kalenicy (S0-02, S0-04) — wiatr", (f"{n_sz}×" if n_sz > 1 else "")
+                    + f"{ozn(b / n_sz, h)} co "
                     f"{f(ROZ_SLUPKOW, 3)} m (model: SZKIELET14)", "C24", f"L = {f(Lg)} m (ciągły od podwaliny do krokwi "
                     f"szczytowej, bez podpory w poziomie sufitu [ZAŁ]); w = {f(w)} kN/m²")
         sprawdz_slup(wyn, NGg, 0.0, b, h, Lg, MW=MWg, h_wyb=h)
         EI = DREWNO["C24"]["E"] * 1000 * b * h ** 3 / 12
         wyn.warunek("Ugięcie od wiatru w ≤ l/200", 5 / 384 * w * ROZ_SLUPKOW * Lg ** 4 / EI * 1000, Lg / 200 * 1000, "mm",
+                    "(7.2), NA [ZAŁ]", nd=1)
+        w1 = 5 / 384 * w * ROZ_SLUPKOW * L_SL_POJ ** 4 / (EI / n_sz) * 1000
+        wyn.warunek(f"Ugięcie najdłuższego słupka pojedynczego (l = {f(L_SL_POJ)} m) ≤ l/200", w1, L_SL_POJ / 200 * 1000, "mm",
                     "(7.2), NA [ZAŁ]", nd=1)
         self.wyniki.append(wyn)
         self.strop_laz()
@@ -2157,7 +2166,7 @@ class Weryfikacja:
              f"{ozn(fst['b'], fst['b'])}, spód {f(fs['spod'])}; podstawy stalowe RK 100×100×5; stopy FP "
              f"{ozn(fp['b'], fp['b'])} pod legarami pomostu ({len(self.stopy_fp)} szt.)", "zmiana"),
             ("Okap / kalenica / kąt", "+2,51 / +3,53 / 16°", f"+{f(z_okap)} / +{f(z_kal)} / {f(KAT, 0)}° (uwagi Inwestora z "
-             "20.12.2026: ściany wyższe, dach bardziej stromy)", "zmiana"),
+             "19–20.12.2026: ściany wyższe, dach bardziej stromy)", "zmiana"),
             ("Słupy od południa", "14×14, rozstaw 162 / 109 / 109 / 162 (w świetle), zastrzały",
              f"14×14, {len(self.sl_f)} + {len(self.sl_t)} (rzędy y = {f(self.y_f)} / {f(self.y_t)}), od +"
              + f(self.tar_sl[0]["z_od"]) + " na podstawach stalowych, osie " + " / ".join(f(d) for d in np.diff(xs_f))
@@ -2382,7 +2391,10 @@ class Weryfikacja:
         A("")
         A("### 1.1 Zmiany w modelu od w. 0.3 — wpływ na konstrukcję")
         A("")
-        A(f"- **v0.6 — uwagi Inwestora z 20.12.2026.** Dach domu {f(KAT, 0)}° (dotąd 16°), ściany wyższe o 0,80 m, dom dłuższy "
+        A(f"- **v0.7 — dach domu {f(KAT, 0)}° z blachy** (v0.6: 30° i dachówka): pokrycie z deskowaniem {f(G_POKR, 3)} kN/m² zamiast "
+          f"0,50 kN/m², ściany wyższe o dalsze 0,36 m, zadaszenie tarasu {f(KAT_T, 0)}° zamiast 3°. Lżejszy dach = większe "
+          "znaczenie ssania wiatru; wyższy budynek = większe siły w tarczach ścian.")
+        A(f"- **v0.6 i v0.7 — uwagi Inwestora z 19–20.12.2026.** Dach domu {f(KAT, 0)}° (v0.5: 16°), ściany wyższe o 1,16 m, dom dłuższy "
           f"o 1,00 m: okap +{f(float(_POL['N']['z_okap']))}, kalenica +{f(self.dach.z_top(1.0, self.y_kal))}, sufit płaski "
           f"+{f(z_suf)}. Rozpiętości płatwi {f(self.xC - self.xA)} m i {f(self.xD - self.xC)} m; słupki szczytów do "
           f"{f(max(q[1] for q in self.sciany['S0-02']['profil_gorny']) - Z_PLYTA)} m. Doszły: parcie i ssanie wiatru na połać, "
@@ -2397,8 +2409,8 @@ class Weryfikacja:
           f"legarach w {len(self.R_pomost)} rzędach. Obiekt bez połączeń z budynkiem — usztywnienie wyłącznie zastrzałami.")
         A(f"- v0.3 — ściana SZ1: płyta WF 160 od zewnątrz zamiast DWD 16, OSB/3 15 mm od wewnątrz jako tarcza, słupki "
           f"{ozn(*SL_STUD)} co ≤ {f(ROZ_SLUPKOW, 3)} m; ciężar z warstw modelu {f(G_SCIANA)} kN/m². Ściana C (SW1) też z OSB/3.")
-        A(f"- v0.3 — dach DSP1: WF 80 nad krokwiami + membrana, kontrłaty 40×60; pokrycie: dachówka ceramiczna "
-          f"{f(G_DACHOWKA)} kN/m². Ciężar dachu: "
+        A(f"- v0.3 — dach DSP1: WF 80 nad krokwiami + membrana, kontrłaty 40×60; pokrycie od v0.7: blacha na rąbek na deskowaniu "
+          f"{f(G_POKR, 3)} kN/m². Ciężar dachu: "
           f"{f(G_DACH, 3)} kN/m² połaci.")
         A(f"- v0.3 — posadowienie: płyta {self.plyta['id']} ŻB {f(self.plyta['h'] * 100, 0)} cm ocieplona (wierzch "
           f"{f(Z_PLYTA, 3)}, XPS 2×10, pospółka 30 cm, opaska XPS) zamiast płyty z żebrami — słupki i ściany stoją "
@@ -2612,7 +2624,7 @@ class Weryfikacja:
             A(f"| {opis} | {f(Aw, 1)} | {f(Fd, 1)} | {f(Le, 2)} | {f(q, 2)} | {f(FvRd, 1)} | {pct(Fd / FvRd)} | {f(Td, 1)} |")
         A("")
         A("c_pe,D − c_pe,E = 1,1 [UPR]; siła z wysokości ściany i połowy wysokości dachu przypisana w całości tarczom "
-          "(zachowawczo). Tarcza dachu: WF 80 i dachówka nie tworzą tarczy — wiatrownice / stężenia połaci w PT.")
+          "(zachowawczo). Tarcza dachu: WF 80 na kontrłatach nie tworzy tarczy, deskowania pod blachą nie liczono — wiatrownice / stężenia połaci w PT.")
         A("")
         A("### 5.7 Punkty podparcia na ścianach (stolce, końce płatwi)")
         A("")

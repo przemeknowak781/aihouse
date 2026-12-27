@@ -10,7 +10,7 @@
     "data": "2026-03-21",
     "godz": "12:00"
    },
-   "czas_s": 33.0
+   "czas_s": 23.5
   },
   {
    "plik": "projekt/krzemowa_dolina/model_3D/rendery/b_lotniczy_SW.png",
@@ -21,7 +21,7 @@
     "data": "2026-06-21",
     "godz": "15:00"
    },
-   "czas_s": 25.3
+   "czas_s": 26.3
   },
   {
    "plik": "projekt/krzemowa_dolina/model_3D/rendery/c_ogrod_S_poziom_oczu.png",
@@ -32,7 +32,7 @@
     "data": "2026-06-21",
     "godz": "15:00"
    },
-   "czas_s": 17.5
+   "czas_s": 18.1
   },
   {
    "plik": "projekt/krzemowa_dolina/model_3D/rendery/d_ulica_N.png",
@@ -43,7 +43,7 @@
     "data": "2026-06-21",
     "godz": "19:30"
    },
-   "czas_s": 19.7
+   "czas_s": 20.8
   },
   {
    "plik": "projekt/krzemowa_dolina/model_3D/rendery/e_aksonometria_rozwarstwiona.png",
@@ -54,7 +54,7 @@
     "data": "2026-03-21",
     "godz": "12:00"
    },
-   "czas_s": 19.6
+   "czas_s": 20.0
   },
   {
    "plik": "projekt/krzemowa_dolina/model_3D/rendery/f_elewacja_S_orto.png",
@@ -65,7 +65,7 @@
     "data": "2026-06-21",
     "godz": "15:00"
    },
-   "czas_s": 19.9
+   "czas_s": 20.1
   },
   {
    "plik": "projekt/krzemowa_dolina/model_3D/rendery/g_naslonecznienie_3x3.png",
@@ -143,7 +143,7 @@
    -0.7960000038146973,
    10.475000381469727,
    6.724999904632568,
-   5.849999904632568
+   7.059999942779541
   ],
   "bbox_all": [
    -65.05809783935547,
@@ -151,9 +151,9 @@
    -1.399999976158142,
    53.135101318359375,
    45.31800079345703,
-   5.849999904632568
+   7.059999942779541
   ]
  },
  "konsola_bledy": [],
- "czas_s": 203.1
+ "czas_s": 195.7
 }

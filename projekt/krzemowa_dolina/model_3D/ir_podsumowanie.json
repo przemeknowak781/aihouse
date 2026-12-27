@@ -5,13 +5,13 @@
   "door_leaf": 5,
   "fence": 1,
   "footing": 63,
-  "frame": 55,
-  "glass": 10,
+  "frame": 54,
+  "glass": 9,
   "insulation": 102,
   "mesh:frame": 32,
   "mesh:glass": 2,
   "mesh:insulation": 46,
-  "mesh:roof": 32,
+  "mesh:roof": 40,
   "mesh:vehicle": 7,
   "mesh:wall": 67,
   "pavement": 56,
@@ -51,7 +51,7 @@
    "teren_z_budynek": -0.574
   },
   "nazwa": "Dom w Krzemowej Dolinie",
-  "wersja": "0.6",
+  "wersja": "0.7",
   "zero_abs": 81.8,
   "azymut_osi_y": -21.38,
   "kondygnacje": [
@@ -74,7 +74,7 @@
    -0.796,
    10.375,
    6.305,
-   5.85
+   7.06
   ],
   "pomieszczenia": [
    {
@@ -86,7 +86,7 @@
      1.726
     ],
     "z": 0.0,
-    "wys": 4.022,
+    "wys": 4.889,
     "pow": 19.11,
     "kategoria": "podstawowa"
    },
@@ -99,7 +99,7 @@
      5.011
     ],
     "z": 0.0,
-    "wys": 4.022,
+    "wys": 4.889,
     "pow": 7.6,
     "kategoria": "podstawowa"
    },
@@ -125,7 +125,7 @@
      4.447
     ],
     "z": 0.0,
-    "wys": 4.022,
+    "wys": 4.889,
     "pow": 11.15,
     "kategoria": "podstawowa"
    },
@@ -138,7 +138,7 @@
      1.55
     ],
     "z": 0.0,
-    "wys": 4.022,
+    "wys": 4.889,
     "pow": 11.19,
     "kategoria": "podstawowa"
    }

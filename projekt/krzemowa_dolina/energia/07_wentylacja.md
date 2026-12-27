@@ -8,11 +8,11 @@
 
 | Pom. | Nazwa | Rodzaj | A [m²] | V [m³] | Wywiew min [m³/h] | Wywiew [m³/h] | Nawiew [m³/h] | Transfer [m³/h] | n [h⁻¹] | Podstawa wywiewu |
 |:---|:---|:---|---:|---:|---:|---:|---:|---:|---:|:---|
-| 0.01 | Pokój dzienny z holem | pokoj | 19,1 | 74,3 | 0 | 0 | 37 | 0 | 0,50 | — |
-| 0.02 | Kuchnia | kuchnia | 7,6 | 29,2 | 30 | 30 | 0 | 30 | 1,03 | kuchnia z kuchenką elektryczną, ≤ 3 osób |
+| 0.01 | Pokój dzienny z holem | pokoj | 19,1 | 88,8 | 0 | 0 | 37 | 0 | 0,42 | — |
+| 0.02 | Kuchnia | kuchnia | 7,6 | 34,7 | 30 | 30 | 0 | 30 | 0,86 | kuchnia z kuchenką elektryczną, ≤ 3 osób |
 | 0.03 | Łazienka | lazienka | 3,8 | 10,2 | 50 | 50 | 0 | 50 | 4,88 | łazienka |
-| 0.04 | Pokój 1 | pokoj | 11,2 | 43,0 | 0 | 0 | 22 | 0 | 0,50 | — |
-| 0.05 | Pokój 2 | pokoj | 11,2 | 43,1 | 0 | 0 | 22 | 0 | 0,50 | — |
+| 0.04 | Pokój 1 | pokoj | 11,2 | 51,2 | 0 | 0 | 22 | 0 | 0,42 | — |
+| 0.05 | Pokój 2 | pokoj | 11,2 | 51,3 | 0 | 0 | 22 | 0 | 0,42 | — |
 |  | **Razem** |  |  |  | 80 | 80 | 80 |  |  |  |
 
 Strumień projektowy q = max(Σ nawiewu; Σ wywiewu) = **80 m³/h**; okresowo (kuchnia 120 m³/h) 170 m³/h. Centrala:  — V_nom = 200 m³/h, η_t = 0,85, P_el = SFP·q = 24 W; kanał główny Ø100 mm (v ≤ 3 m/s).
@@ -30,7 +30,7 @@ Strumień projektowy q = max(Σ nawiewu; Σ wywiewu) = **80 m³/h**; okresowo (k
 | Ekoprojekt (UE) 1253/2014: SEC ≤ −20 kWh/(m²·a), by-pass, napęd wielobiegowy | SEC = −38 kWh/(m²·a) (klasa ?) | ✔ spełnia |
 | Czerpnia dachowa ≥ 6 m od wywiewek (WT § 152 ust. 4) | 6,33 m | ✔ spełnia |
 | Wyrzutnia ścienna ≥ 3 m w poziomie od okien pokoi i kuchni w tej ścianie (WT 2026 § 152 ust. 5–6) | 3,10 m | ✔ spełnia |
-| Czerpnia poza strumieniem wyrzutni ściennej (WT 2026 § 151 ust. 2; ≥ 3 m [ZAŁ]) | 4,74 m | ✔ spełnia |
+| Czerpnia poza strumieniem wyrzutni ściennej (WT 2026 § 151 ust. 2; ≥ 3 m [ZAŁ]) | 5,06 m | ✔ spełnia |
 
 * Strumienie w modelu (`went`) nie spełniają minimów lub bilansu — przyjęto bilans projektowy (poniżej); do przeniesienia do modelu.
 

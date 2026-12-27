@@ -412,8 +412,6 @@ class Lib:
 
     def _make(self, k):
         T = self.tex
-        if k == "DACHOWKA":
-            return T(k, "zakladkowa", var=0.06, nstr=1.3)
         if k == "DESKA_ELEW":
             return T(k, "siding", var=0.05, nstr=1.2, spec=0.4)
         if k in ("DESKA_WEW", "SZKIELET5"):
@@ -423,11 +421,11 @@ class Lib:
         if k in ("NAW_DESKA",):
             return T(k, "taras", var=0.10, nstr=1.2)
         if k == "BLACHA_RAB":
-            return self.rabek(k, "#6b352b")
+            return self.rabek(k, "#3b4045")
         if k == "MATA_STR":
             return self.plain(k, "#2c2e30", rough=0.8)
-        if k in ("NAW_PODBUDOWA", "DESKA_CZOLOWA", "KROKWIE_ODK", "KROKWIE_TAR", "DESKOWANIE", "KROKWIE", "LATY", "RUSZT",
-                 "MEMBRANA"):
+        if k in ("NAW_PODBUDOWA", "DESKA_CZOLOWA", "KROKWIE_ODK", "KROKWIE_TAR", "DESKOWANIE", "KROKWIE", "KONTRLATY", "RUSZT",
+                 "DESKOWANIE_P", "MEMBRANA"):
             return T(k, "drewno", var=0.08, tint="#e9d2b8", nstr=0.6)
         if k in ("SZKIELET14", "DWD16", "PUSTKA_WENT", "PAROIZ", "DREWNO_BELKA", "DESKA_ELEW_OBR", "WF160", "WF80",
                  "OSB15", "RUSZT_SC", "WELNA_035", "WYROWNANIE"):
@@ -826,7 +824,7 @@ def meble(lib, path: Path, coll):
             add("BLAT_DAB", poly_mesh(g, lambda x, y: 0.90, 0.04))
             if it.get("gorne"):
                 gu = ln.buffer(0.35 * float(it.get("strona", 1)), single_sided=True, cap_style=2)
-                add("MEBEL_BIALY", poly_mesh(gu, lambda x, y: 2.20, 0.72))
+                add("MEBEL_BIALY", poly_mesh(gu, lambda x, y: 2.27, 0.72))
             continue
         if not it.get("xy") or not it.get("wym"):
             continue

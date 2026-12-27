@@ -11,7 +11,7 @@
 |:---|:---|:---|---:|---:|---:|---:|:---|---:|:---|
 | POD-0 | Podłoga na płycie fundamentowej ocieplonej: deska 1,5, jastrych z ogrzewaniem 5, EPS 3, płyta ŻB 20, folia PE, XPS 2×10, pospółka 30 na geowłókninie | podłoga na gruncie | R_f = 6,95 | 0,000 | 0,12 | 0,30 | ✔ spełnia | 0,20 | ✔ spełnia |
 | SZ1 | Ściana zewnętrzna szkieletowa 40,3 cm: boazeria, ruszt instalacyjny 25, OSB/3 15, słupki 6×14 + wełna 14, WF 160, pustka wentylowana 25, deska elewacyjna | ściana zewnętrzna | 7,07 | 0,015 | 0,16 | 0,20 | ✔ spełnia | 0,15 | ✘ NIE spełnia |
-| DSP1 | Dach nad częścią mieszkalną 30°: dachówka, łaty i kontrłaty 40, membrana, WF 80, krokwie 8×20 + wełna 20, folia PE, ruszt, boazeria | stropodach/dach | 7,28 | 0,004 | 0,14 | 0,15 | ✔ spełnia | 0,12 | ✘ NIE spełnia |
+| DSP1 | Dach nad częścią mieszkalną 40°: blacha na rąbek, mata strukturalna, deskowanie 25, kontrłaty 40, membrana, WF 80, krokwie 8×20 + wełna 20, folia PE, ruszt, boazeria | stropodach/dach | 7,28 | 0,004 | 0,14 | 0,15 | ✔ spełnia | 0,12 | ✘ NIE spełnia |
 
 ### POD-0 — Podłoga na płycie fundamentowej ocieplonej: deska 1,5, jastrych z ogrzewaniem 5, EPS 3, płyta ŻB 20, folia PE, XPS 2×10, pospółka 30 na geowłókninie (podłoga na gruncie)
 
@@ -41,7 +41,7 @@ Kierunek strumienia: poziomo; R_si = 0,13 m²K/W, R_se = 0,13 m²K/W.
 | 1 | Boazeria świerkowa lakierowana (okładzina ścian i sufitów) | konstrukcja | 2,0 | 0,130 | 0,154 | jednorodna |
 | 2 | Ruszt instalacyjny 25 mm (łaty 25×50 co 0,6 m) — pustka niewentylowana na instalacje | pustka | 2,5 | — | 0,180 | pustka_nw — tab. 8 [NZW] |
 | 3 | OSB/3 15 mm, styki na pióro-wpust klejone taśmą — poszycie usztywniające (tarcze ścian), warstwa szczelna powietrznie i paroizolacyjna (sd ≈ 3 m) | paroizolacja | 1,5 | 0,130 | 0,115 | jednorodna |
-| 4 | Szkielet ścian — słupki 6×14 C24 co ≤ 0,625 m (słupy 14×14 pod płatwiami), podwalina i oczep, wełna mineralna 14 cm λ 0,035 | izolacja | 14,0 | WELNA_035: 0,035×78 % / DREWNO_C24: 0,130×22 % | 2,504 | niejednorodna — λ'' = Σ f_q·λ_q (kres dolny) |
+| 4 | Szkielet ścian — słupki 6×14 C24 co ≤ 0,625 m (w szczytach słupki dłuższe niż 5,0 m podwójne 2×6×14; słupy 14×14 pod płatwiami), podwalina i oczep, wełna mineralna 14 cm λ 0,035 | izolacja | 14,0 | WELNA_035: 0,035×78 % / DREWNO_C24: 0,130×22 % | 2,504 | niejednorodna — λ'' = Σ f_q·λ_q (kres dolny) |
 | 5 | Płyta drzewnowłóknista elewacyjna WF 160 mm (λ 0,045, hydrofobizowana) — izolacja i wiatroizolacja, mocowana do słupków | izolacja | 16,0 | 0,045 | 3,556 | jednorodna |
 | 6 | Pustka wentylowana 25 mm (łaty 25×50, siatki na wlocie i wylocie) | pustka | 2,5 | — | 0,000 | pustka_dw — dobrze wentylowana — R_se := R_si, warstwy zewnętrzne pominięte (p. 6.9.4) |
 | 7 | Deska elewacyjna modrzewiowa 18 mm, układ poziomy (szalówka), olejowana | konstrukcja | 1,8 | 0,130 | — | pominieta — poza dobrze wentylowaną warstwą powietrza — pominięta (p. 6.9.4) |
@@ -52,20 +52,22 @@ Poprawki (zał. F): ΔU_g = 0,0025, ΔU_f = 0,0120, ΔU_r = 0,0000 W/(m²K); U_c
 
 **U = 0,16 W/(m²K)**; wymaganie WT: U ≤ 0,20 (✔ spełnia); cel: 0,15 (✘ NIE spełnia). Źródło wymagania: WT zał. 2 pkt 1.1 lp. 1 (t_i ≥ 16 °C) (W-243); cel: R6 3.2 (sprzeczność S-3: R3 0,17) [ZAŁ].
 
-### DSP1 — Dach nad częścią mieszkalną 30°: dachówka, łaty i kontrłaty 40, membrana, WF 80, krokwie 8×20 + wełna 20, folia PE, ruszt, boazeria (stropodach/dach)
+### DSP1 — Dach nad częścią mieszkalną 40°: blacha na rąbek, mata strukturalna, deskowanie 25, kontrłaty 40, membrana, WF 80, krokwie 8×20 + wełna 20, folia PE, ruszt, boazeria (stropodach/dach)
 
 Kierunek strumienia: gora; R_si = 0,10 m²K/W, R_se = 0,10 m²K/W.
 
 | Lp. | Warstwa (od ciepłej strony) | Funkcja | d [cm] | λ [W/(m·K)] | R [m²K/W] | Uwagi |
 |---:|:---|:---|:---|---:|---:|:---|
-| 8 | Boazeria świerkowa lakierowana (okładzina ścian i sufitów) | konstrukcja | 1,5 | 0,130 | 0,115 | jednorodna |
-| 7 | Ruszt 25×50 (pustka instalacyjna) | pustka | 2,5 | — | 0,160 | pustka_nw — tab. 8 [NZW] |
-| 6 | Folia paroizolacyjna PE 0,2 mm (sd ≥ 50 m), sklejana na zakładach i z OSB ścian | paroizolacja | 0,1 | 0,330 | 0,003 | jednorodna |
-| 5 | Krokwie 8×20 cm C24 co 0,89 m + wełna mineralna 20 cm λ 0,033 między krokwiami | izolacja | 20,0 | WELNA_033: 0,033×91 % / DREWNO_C24: 0,130×9 % | 4,793 | niejednorodna — λ'' = Σ f_q·λ_q (kres dolny) |
-| 4 | Płyta drzewnowłóknista nadkrokwiowa WF 80 mm (pióro-wpust, hydrofobizowana, λ 0,045) | izolacja | 8,0 | 0,045 | 1,778 | jednorodna |
-| 3 | Membrana dachowa wysokoparoprzepuszczalna (sd ≈ 0,02 m), klejona — szczelne pokrycie wstępne | hydroizolacja | 0,1 | 0,170 | — | pominieta — membrana — opór cieplny pominięty (grubość rysunkowa) |
-| 2 | Łaty 30×50 i kontrłaty 40×60 (pustka wentylowana 40 mm pod pokryciem) | pustka | 7,0 | — | 0,000 | pustka_dw — dobrze wentylowana — R_se := R_si, warstwy zewnętrzne pominięte (p. 6.9.4) |
-| 1 | Dachówka ceramiczna płaska zakładkowa, czerwona (MPZP § 6), na szczelnym pokryciu wstępnym (WF 80 + membrana), ok. 0,50 kN/m² połaci | pokrycie | 3,0 | 1,000 | — | pominieta — poza dobrze wentylowaną warstwą powietrza — pominięta (p. 6.9.4) |
+| 10 | Boazeria świerkowa lakierowana (okładzina ścian i sufitów) | konstrukcja | 1,5 | 0,130 | 0,115 | jednorodna |
+| 9 | Ruszt 25×50 (pustka instalacyjna) | pustka | 2,5 | — | 0,160 | pustka_nw — tab. 8 [NZW] |
+| 8 | Folia paroizolacyjna PE 0,2 mm (sd ≥ 50 m), sklejana na zakładach i z OSB ścian | paroizolacja | 0,1 | 0,330 | 0,003 | jednorodna |
+| 7 | Krokwie 8×20 cm C24 co 0,89 m + wełna mineralna 20 cm λ 0,033 między krokwiami | izolacja | 20,0 | WELNA_033: 0,033×91 % / DREWNO_C24: 0,130×9 % | 4,793 | niejednorodna — λ'' = Σ f_q·λ_q (kres dolny) |
+| 6 | Płyta drzewnowłóknista nadkrokwiowa WF 80 mm (pióro-wpust, hydrofobizowana, λ 0,045) | izolacja | 8,0 | 0,045 | 1,778 | jednorodna |
+| 5 | Membrana dachowa wysokoparoprzepuszczalna (sd ≈ 0,02 m), klejona — szczelne pokrycie wstępne | hydroizolacja | 0,1 | 0,170 | — | pominieta — membrana — opór cieplny pominięty (grubość rysunkowa) |
+| 4 | Kontrłaty 40×60 (pustka wentylowana 40 mm pod deskowaniem) | pustka | 4,0 | — | 0,000 | pustka_dw — dobrze wentylowana — R_se := R_si, warstwy zewnętrzne pominięte (p. 6.9.4) |
+| 3 | Deskowanie pełne 25 mm pod blachę (na kontrłatach) | konstrukcja | 2,5 | 0,130 | — | pominieta — poza dobrze wentylowaną warstwą powietrza — pominięta (p. 6.9.4) |
+| 2 | Mata strukturalna 8 mm z membraną (odprowadzenie skroplin) | wiatroizolacja | 0,8 | 0,200 | — | pominieta — poza dobrze wentylowaną warstwą powietrza — pominięta (p. 6.9.4) |
+| 1 | Blacha stalowa powlekana 0,6 mm na rąbek stojący, antracyt (odcień szarości — MPZP § 6) | pokrycie | 0,1 | 50,000 | — | pominieta — poza dobrze wentylowaną warstwą powietrza — pominięta (p. 6.9.4) |
 
 Metoda kresów (p. 6.7.2): R'_T = 7,511, R''_T = 7,049, R_T = (R'_T + R''_T)/2 = 7,280 m²K/W, e = 3,2 %.
 

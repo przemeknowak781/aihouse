@@ -9,10 +9,10 @@
  },
  "glb": {
   "plik": "projekt/krzemowa_dolina/model_3D/krzemowa_dolina.glb",
-  "bajty": 1680472,
-  "siatki": 229,
-  "trojkaty": 15530,
-  "wezly": 377,
+  "bajty": 1680688,
+  "siatki": 231,
+  "trojkaty": 15746,
+  "wezly": 379,
   "grupy": [
    "budynek",
    "fundamenty",
@@ -35,8 +35,8 @@
    "projekt/krzemowa_dolina/model_3D/rendery/g_naslonecznienie_3x3.png"
   ],
   "bledy_konsoli": [],
-  "czas_s": 203.1
+  "czas_s": 195.7
  },
- "czas_s": 211.3,
+ "czas_s": 199.4,
  "status": "ok"
 }

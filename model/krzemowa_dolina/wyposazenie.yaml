@@ -8,7 +8,7 @@ wyposazenie:
   - [0.13, 5.862]
   gl: 0.6
   strona: 1
-  gorne: false
+  gorne: true
 - kond: P0
   typ: blat
   linia:

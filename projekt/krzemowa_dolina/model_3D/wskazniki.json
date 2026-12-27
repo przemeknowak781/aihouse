@@ -13,10 +13,10 @@
   "P0": 67.26
  },
  "kubatura_brutto_m3": {
-  "razem": 319.9,
+  "razem": 371.9,
   "skladniki": {
-   "dach_spadzisty": 85.66,
-   "P0": 234.21
+   "dach_spadzisty": 111.8,
+   "P0": 260.11
   }
  },
  "zestawienie_powierzchni": {
@@ -27,7 +27,7 @@
     "nazwa": "Pokój dzienny z holem",
     "kategoria": "podstawowa",
     "pow_netto": 19.11,
-    "wysokosc": 4.022,
+    "wysokosc": 4.889,
     "wsp": 1.0,
     "pow_zaliczona": 19.11,
     "obwod": 18.79,
@@ -39,7 +39,7 @@
     "nazwa": "Kuchnia",
     "kategoria": "podstawowa",
     "pow_netto": 7.6,
-    "wysokosc": 4.022,
+    "wysokosc": 4.889,
     "wsp": 1.0,
     "pow_zaliczona": 7.6,
     "obwod": 11.06,
@@ -63,7 +63,7 @@
     "nazwa": "Pokój 1",
     "kategoria": "podstawowa",
     "pow_netto": 11.15,
-    "wysokosc": 4.022,
+    "wysokosc": 4.889,
     "wsp": 1.0,
     "pow_zaliczona": 11.15,
     "obwod": 13.54,
@@ -75,7 +75,7 @@
     "nazwa": "Pokój 2",
     "kategoria": "podstawowa",
     "pow_netto": 11.19,
-    "wysokosc": 4.022,
+    "wysokosc": 4.889,
     "wsp": 1.0,
     "pow_zaliczona": 11.19,
     "obwod": 13.56,

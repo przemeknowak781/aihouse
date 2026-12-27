@@ -508,6 +508,9 @@ class SectionBuilder:
         for name, s in pts:
             if self.s_min - 0.4 <= s <= self.s_max + 0.4:
                 S.axis_line(vp, (s, z0 - 6 * k), (s, z1 + 6 * k), name, "both")
+                if self.opts.get("osie_bez_opisow"):       # opisy warstw nie zasłaniają kółek osi (opcja arkusza)
+                    for z in (z0 - 11 * k, z1 + 11 * k):
+                        self.placer.add(Point(s, z).buffer(5.5 * k), "text", 1.0)
         self.placer.add_prims(vp.prims[n0:], w_line=0.2)
 
     def rooms(self):

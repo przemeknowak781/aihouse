@@ -47,7 +47,7 @@ Dla porównania — klasa wilgotności 3 (PN-EN ISO 13788 zał. A): miesiąc kry
 | Przegroda | Nazwa | Rola | Kondensacja | M_a,max [g/m²] | Wysycha | s_d paroizol. istn. [m] | s_d wym. — brak kondensacji [m] | s_d wym. — kondensacja dopuszczalna [m] | Ocena |
 |:---|:---|:---|---:|---:|---:|---:|---:|---:|:---|
 | SZ1 | Ściana zewnętrzna szkieletowa 40,3 cm: boazeria, r | sciana_zewn | nie | 0 | tak | 3,0 | 0 (nie wymaga) | 0 (nie wymaga) | ✔ spełnia |
-| DSP1 | Dach nad częścią mieszkalną 30°: dachówka, łaty i  | dach | nie | 0 | tak | 50,0 | 0 (nie wymaga) | 0 (nie wymaga) | ✔ spełnia |
+| DSP1 | Dach nad częścią mieszkalną 40°: blacha na rąbek,  | dach | nie | 0 | tak | 50,0 | 0 (nie wymaga) | 0 (nie wymaga) | ✔ spełnia |
 
 ### SZ1 — Ściana zewnętrzna szkieletowa 40,3 cm: boazeria, ruszt instalacyjny 25, OSB/3 15, słupki 6×14 + wełna 14, WF 160, pustka wentylowana 25, deska elewacyjna
 
@@ -65,7 +65,7 @@ Wymagane s_d paroizolacji (po ciepłej stronie izolacji): brak kondensacji — 0
 
 ![Glaser SZ1](glaser_SZ1.png)
 
-### DSP1 — Dach nad częścią mieszkalną 30°: dachówka, łaty i kontrłaty 40, membrana, WF 80, krokwie 8×20 + wełna 20, folia PE, ruszt, boazeria
+### DSP1 — Dach nad częścią mieszkalną 40°: blacha na rąbek, mata strukturalna, deskowanie 25, kontrłaty 40, membrana, WF 80, krokwie 8×20 + wełna 20, folia PE, ruszt, boazeria
 
 | Lp. | Warstwa (od wnętrza) | Funkcja | d [cm] | R [m²K/W] | μ | s_d [m] |
 |---:|:---|:---|---:|---:|---:|---:|

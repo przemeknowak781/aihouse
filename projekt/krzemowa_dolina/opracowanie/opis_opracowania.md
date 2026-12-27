@@ -78,7 +78,7 @@ działki.
 
 Przed elewacją południową, na całej szerokości budynku, projektuje się przydomowy taras naziemny zadaszony
 o głębokości 4,0 m. Pomost tarasu o wymiarach 10,29 × 3,98 m wraz ze stopniami ma powierzchnię zabudowy 43,05 m².
-Zadaszenie o wymiarach w rzucie 11,21 × 4,29 m i kącie nachylenia połaci 3° ma powierzchnię dachu 48,2 m².
+Zadaszenie o wymiarach w rzucie 11,21 × 4,29 m i kącie nachylenia połaci 6° ma powierzchnię dachu 48,4 m².
 Powierzchnię zabudowy tarasu określono jako rzut pionowy pomostu wraz ze stopniami; występów dachu poza obrysem
 pomostu nie wlicza się do powierzchni zabudowy (PN-ISO 9836).
 
@@ -92,7 +92,7 @@ większej niż 50 m² nie wymaga decyzji o pozwoleniu na budowę, wymaga natomia
 lit. b ustawy – Prawo budowlane).
 
 Zgodnie z § 6 ust. 2 planu miejscowego wymagania dotyczące geometrii dachu nie dotyczą połaci dachowych nad tarasami.
-Pokrycie zadaszenia z blachy w kolorze czerwonobrązowym spełnia wymagania § 6 ust. 1 pkt 1 lit. b planu.
+Pokrycie zadaszenia z blachy w kolorze antracytowym (odcień szarości) spełnia wymagania § 6 ust. 1 pkt 1 lit. b planu.
 
 ### 2.5. Zestawienie powierzchni i wskaźników
 
@@ -103,9 +103,9 @@ Pokrycie zadaszenia z blachy w kolorze czerwonobrązowym spełnia wymagania § 6
 | Powierzchnia zabudowy łącznie z tarasem | 110,31 m² (9,20%) | nie więcej niż 60% |
 | Powierzchnia biologicznie czynna | 1036,63 m² (86,4%) | nie mniej niż 30% |
 | Intensywność zabudowy | 0,056 | od 0,05 do 0,60 |
-| Wysokość zabudowy | 6,38 m | nie więcej niż 12,0 m |
+| Wysokość zabudowy | 7,59 m | nie więcej niż 12,0 m |
 | Liczba kondygnacji nadziemnych | 1 | nie więcej niż 2 |
-| Dach | budynek: dwuspadowy, 30°, pokrycie w kolorze czerwonym; zadaszenie tarasu: jednospadowe, 3°, pokrycie w kolorze czerwonobrązowym | kąt nachylenia połaci nie większy niż 45°, z wyłączeniem połaci nad tarasami; pokrycie w odcieniach czerwieni, brązu, szarości lub czerni |
+| Dach | budynek: dwuspadowy, 40°, pokrycie w kolorze antracytowym; zadaszenie tarasu: jednospadowe, 6°, pokrycie w kolorze antracytowym | kąt nachylenia połaci nie większy niż 45°, z wyłączeniem połaci nad tarasami; pokrycie w odcieniach czerwieni, brązu, szarości lub czerni |
 | Miejsca postojowe | 1 | nie mniej niż 1 |
 
 : Tabela 1. Zestawienie powierzchni i wskaźników zagospodarowania działki
@@ -153,12 +153,13 @@ zachodniej stronie budynku.
 
 Pokój dzienny z otwartą kuchnią i holem stanowi centralną część układu funkcjonalnego i zapewnia dostęp do łazienki
 oraz dwóch pokoi. Pomieszczenia są częściowo otwarte pod połać dachu: sufity skośne od ścian zewnętrznych do płatwi
-pośrednich, a pomiędzy płatwiami płaskie. Wysokość pokoi i kuchni w świetle wynosi od 3,26 m przy ścianach zewnętrznych
-do 4,02 m. Łazienka ma strop na wysokości 2,70 m, nad którym przewidziano półkę techniczną dla urządzeń
+pośrednich, a pomiędzy płatwiami płaskie. Wysokość pokoi i kuchni w świetle wynosi od 3,69 m przy ścianach zewnętrznych
+do 4,89 m. Łazienka ma strop na wysokości 2,70 m, nad którym przewidziano półkę techniczną dla urządzeń
 wentylacyjnych.
 
 Oświetlenie światłem dziennym pokoju 2 zapewniają okno w ścianie południowej i dwa okna połaciowe w południowej połaci
-dachu, a pokoju 1 – okno w ścianie wschodniej.
+dachu, a pokoju 1 – okno w ścianie wschodniej. Kuchnię doświetlają okno w ścianie zachodniej oraz okno stałe
+o wymiarach 210×60 cm w ścianie północnej, umieszczone nad blatem roboczym, pomiędzy blatem a szafkami wiszącymi.
 
 Drzwi do łazienki otwierają się na zewnątrz pomieszczenia i mają w dolnej części otwory o łącznym przekroju nie
 mniejszym niż 0,022 m². Ściany łazienki do wysokości co najmniej 2,0 m, a w strefie natrysku do sufitu, wykłada się
@@ -183,13 +184,13 @@ i wysokość 2,0 m, bez progów.
 | Wymiary zewnętrzne budynku | 10,29 × 6,54 m |
 | Powierzchnia zabudowy | 67,26 m² |
 | Powierzchnia użytkowa | 52,85 m² |
-| Kubatura brutto | 319,9 m³ |
-| Wysokość budynku | 5,95 m |
+| Kubatura brutto | 371,9 m³ |
+| Wysokość budynku | 7,15 m |
 | Liczba kondygnacji | 1 nadziemna |
 | Rzędna ±0,00 | 81,80 m n.p.m. |
-| Rzędna okapu / kalenicy | +3,25 m / +5,40 m |
-| Wysokość pomieszczeń w świetle | pokoje i kuchnia 3,26–4,02 m, łazienka 2,70 m |
-| Kąt nachylenia połaci dachowych | 30° |
+| Rzędna okapu / kalenicy | +3,48 m / +6,61 m |
+| Wysokość pomieszczeń w świetle | pokoje i kuchnia 3,69–4,89 m, łazienka 2,70 m |
+| Kąt nachylenia połaci dachowych | 40° |
 | Kategoria obiektu budowlanego | I |
 
 : Tabela 3. Podstawowe parametry budynku
@@ -200,9 +201,9 @@ dachu.
 
 ### 3.3. Forma architektoniczna i wykończenie zewnętrzne
 
-Budynek o zwartej bryle, na rzucie prostokąta, przekryty dachem dwuspadowym o kącie nachylenia połaci 30°, z kalenicą
+Budynek o zwartej bryle, na rzucie prostokąta, przekryty dachem dwuspadowym o kącie nachylenia połaci 40°, z kalenicą
 równoległą do dłuższego boku budynku. W południowej połaci dachu umieszczono dwa okna połaciowe. Przed elewacją
-południową, na całej jej szerokości, usytuowano taras zadaszony dachem jednospadowym o kącie nachylenia 3°, stanowiący
+południową, na całej jej szerokości, usytuowano taras zadaszony dachem jednospadowym o kącie nachylenia 6°, stanowiący
 obiekt odrębny od budynku (pkt 2.4). Połać zadaszenia opada w kierunku ogrodu, a jej tylna krawędź znajduje się pod
 okapem budynku, bez połączenia z budynkiem.
 
@@ -210,10 +211,10 @@ Przyjęto następujące wykończenie zewnętrzne:
 
 1) elewacje – deska modrzewiowa w układzie poziomym, olejowana;
 2) cokół – tynk mozaikowy w kolorze grafitowym;
-3) pokrycie dachu budynku – dachówka ceramiczna płaska zakładkowa w kolorze czerwonym;
-4) pokrycie zadaszenia tarasu – blacha stalowa powlekana na rąbek stojący w kolorze czerwonobrązowym;
+3) pokrycie dachu budynku – blacha stalowa powlekana na rąbek stojący w kolorze antracytowym;
+4) pokrycie zadaszenia tarasu – blacha stalowa powlekana na rąbek stojący w kolorze antracytowym;
 5) okapy i spód zadaszenia tarasu – deskowanie olejowane na odkrytych krokwiach;
-6) stolarka okienna i drzwiowa – drewniana, lakierowana w kolorze antracytowym; okna w ścianach wschodniej
+6) stolarka okienna i drzwiowa – z PVC, w okleinie w kolorze antracytowym; okna w ścianach wschodniej
    i zachodniej wyposażone w okiennice, okna połaciowe – w markizy zewnętrzne;
 7) rynny i rury spustowe – w kolorze grafitowym;
 8) taras – słupy, belki i zastrzały drewniane, pomost z desek modrzewiowych o powierzchni antypoślizgowej, trzy
@@ -245,7 +246,8 @@ budowlanym.
 ### 4.3. Ściany
 
 Ściany zewnętrzne o grubości 40,3 cm zaprojektowano w konstrukcji szkieletowej z drewna klasy C24, ze słupkami
-o przekroju 6×14 cm w rozstawie nie większym niż 62,5 cm. Szkielet poszyto od strony wewnętrznej płytą OSB/3
+o przekroju 6×14 cm w rozstawie nie większym niż 62,5 cm; w ścianach szczytowych słupki o długości większej niż 5,0 m
+wykonuje się jako podwójne. Szkielet poszyto od strony wewnętrznej płytą OSB/3
 grubości 15 mm, a od strony zewnętrznej docieplono płytą drzewnowłóknistą grubości 160 mm.
 
 Ścianę wewnętrzną nośną, podpierającą płatwie dachu, zaprojektowano w konstrukcji szkieletowej ze słupami
@@ -257,9 +259,10 @@ wełną mineralną akustyczną, obłożone obustronnie boazerią.
 Więźbę dachową zaprojektowano jako płatwiowo-kleszczową. Płatew kalenicową o przekroju 12×20 cm wykonuje się
 z drewna klasy C24, a płatwie pośrednie o przekroju 20×24 cm z drewna klejonego warstwowo klasy GL28h. Krokwie
 o przekroju 8×20 cm z drewna klasy C24 rozmieszczono w rozstawie 0,89 m. Płatwie oparto na słupkach o przekroju
-14×14 cm w ścianach szczytowych i w ścianie wewnętrznej nośnej. Okna połaciowe umieszcza się w polach między krokwiami,
-z wymianami nad i pod oknem. Na połaci południowej, nad okapem, przewiduje się
-płotki przeciwśniegowe chroniące zadaszenie tarasu przed zsuwającym się śniegiem. Do komina prowadzi stałe dojście po
+14×14 cm w ścianach szczytowych i w ścianie wewnętrznej nośnej. Pokrycie z blachy na rąbek stojący układa się na macie
+strukturalnej i pełnym deskowaniu grubości 25 mm, z wentylowaną szczeliną wysokości 40 mm. Okna połaciowe umieszcza się w polach między krokwiami,
+z wymianami nad i pod oknem. Na obu połaciach, nad okapami, przewiduje się płotki przeciwśniegowe mocowane do rąbków
+blachy, chroniące zadaszenie tarasu i otoczenie budynku przed zsuwającym się śniegiem. Do komina prowadzi stałe dojście po
 ławach kominiarskich od okapu północnego; na dachu przewiduje się hak drabinowy i punkty kotwiące do zabezpieczenia
 przed upadkiem z wysokości.
 
@@ -274,8 +277,8 @@ obliczać z uwzględnieniem śniegu zsuwającego się i nawiewanego z wyższego 
 i słupów z podstawami należy wykonać z łącznikami przenoszącymi ssanie wiatru.
 
 Słupy oparto na żelbetowych stopach fundamentowych z trzonami 30×30 cm, posadowionych na głębokości 1,40 m poniżej
-poziomu posadzki parteru. Stopy rzędu przedniego mają wymiary 125×125×30 cm, a rzędu tylnego – 160×60×30 cm (skrajne)
-i 200×60×50 cm (środkowe), z dłuższym bokiem równoległym do ściany budynku. Wymiary stóp wynikają z konieczności
+poziomu posadzki parteru. Stopy rzędu przedniego mają wymiary 125×125×30 cm (skrajne) i 135×135×30 cm (środkowe), a rzędu tylnego –
+160×60×30 cm (skrajne) i 220×60×50 cm (środkowe), z dłuższym bokiem równoległym do ściany budynku. Wymiary stóp wynikają z konieczności
 zrównoważenia ssania wiatru działającego na zadaszenie. Stopy tylnego rzędu, położone przy krawędzi płyty
 fundamentowej budynku, należy wykonać przed wykonaniem nasypu i płyty.
 
@@ -310,11 +313,11 @@ wykonać w projekcie budowlanym.
 ### 4.8. Ochrona przeciwpożarowa
 
 Budynek zalicza się do kategorii zagrożenia ludzi ZL IV i do grupy wysokości niskich. Ściany zewnętrzne z okładziną
-z desek nie są nierozprzestrzeniające ognia, a pokrycie dachu z dachówki ceramicznej przyjęto jako nierozprzestrzeniające
+z desek nie są nierozprzestrzeniające ognia, a pokrycie dachu z blachy stalowej przyjęto jako nierozprzestrzeniające
 ognia (klasa B~ROOF~(t1)). Wymagana odległość takiej ściany od granicy z niezabudowaną działką sąsiednią wynosi 12,0 m;
 odległość ściany zachodniej wynosi 12,11 m, a ściany południowej 17,38 m. Od strony północnej i wschodniej działka
 przylega do dróg wewnętrznych. Odległość budynku od granicy lasu należy ustalić na mapie do celów projektowych.
-Instalacja fotowoltaiczna o mocy 2,58 kWp nie wymaga uzgodnienia z rzeczoznawcą do spraw zabezpieczeń
+Instalacja fotowoltaiczna o mocy 3,44 kWp nie wymaga uzgodnienia z rzeczoznawcą do spraw zabezpieczeń
 przeciwpożarowych.
 
 ## 5. PRZEGRODY ZEWNĘTRZNE I STOLARKA
@@ -322,14 +325,16 @@ przeciwpożarowych.
 | Symbol | Przegroda | Układ warstw od strony wewnętrznej | U [W/(m²·K)] | U~max~ [W/(m²·K)] |
 |:---|:---|:---|---:|---:|
 | SZ1 | Ściana zewnętrzna | boazeria 20 mm, ruszt instalacyjny 25 mm, OSB/3 15 mm, szkielet drewniany z wełną mineralną 140 mm, płyta drzewnowłóknista 160 mm, pustka wentylowana 25 mm, deska elewacyjna 18 mm | 0,16 | 0,20 |
-| DSP1 | Dach | boazeria, ruszt, folia paroizolacyjna, krokwie z wełną mineralną 200 mm (λ ≤ 0,033), płyta drzewnowłóknista 80 mm, membrana wysokoparoprzepuszczalna, kontrłaty i łaty, dachówka ceramiczna | 0,14 | 0,15 |
+| DSP1 | Dach | boazeria, ruszt, folia paroizolacyjna, krokwie z wełną mineralną 200 mm (λ ≤ 0,033), płyta drzewnowłóknista 80 mm, membrana wysokoparoprzepuszczalna, kontrłaty 40 mm, deskowanie 25 mm, mata strukturalna, blacha stalowa na rąbek stojący | 0,14 | 0,15 |
 | POD-0 | Podłoga na gruncie | deska podłogowa 15 mm, jastrych z ogrzewaniem podłogowym 50 mm, EPS 30 mm, płyta żelbetowa 200 mm, folia PE, XPS 200 mm, pospółka 300 mm | 0,12 | 0,30 |
 
 : Tabela 4. Przegrody zewnętrzne
 
-Stolarkę okienną zaprojektowano jako drewnianą, z oszkleniem trzyszybowym, o współczynniku przenikania ciepła
-U~w~ od 0,71 do 0,82 W/(m²·K), a okna połaciowe – U~w~ = 0,97 W/(m²·K). Drzwi zewnętrzne: południowe dwuskrzydłowe
-o wymiarach 200×210 cm i zachodnie jednoskrzydłowe o wymiarach 110×210 cm, przeszklone, U~w~ = 0,71 W/(m²·K).
+Stolarkę okienną zaprojektowano z PVC, z oszkleniem trzyszybowym, o współczynniku przenikania ciepła
+U~w~ od 0,73 do 0,84 W/(m²·K), a okna połaciowe – U~w~ = 0,97 W/(m²·K). Okno kuchenne w ścianie północnej jest
+nieotwierane, z szybą wewnętrzną hartowaną. Drzwi zewnętrzne: południowe tarasowe dwuskrzydłowe o wymiarach 200×210 cm,
+z zamkiem wielopunktowym na klucz, i zachodnie jednoskrzydłowe o wymiarach 110×210 cm, przeszklone,
+U~w~ = 0,72 W/(m²·K).
 W przeszkleniach sięgających posadzki stosuje się szkło bezpieczne. Okiennice ryglowane są od wewnątrz.
 
 Przegrody zewnętrzne spełniają wymagania izolacyjności cieplnej określone w przepisach techniczno-budowlanych.
@@ -357,8 +362,8 @@ na ścianie północnej, w odległości co najmniej 3 m od okna kuchni.
 
 ### 6.3. Instalacja fotowoltaiczna
 
-W zachodniej części południowej połaci dachu budynku projektuje się instalację fotowoltaiczną złożoną z 6 modułów o mocy 430 Wp,
-o łącznej mocy 2,58 kWp.
+W zachodniej części południowej połaci dachu budynku projektuje się instalację fotowoltaiczną złożoną z 8 modułów o mocy 430 Wp,
+o łącznej mocy 3,44 kWp.
 
 ### 6.4. Instalacje wodociągowa, kanalizacyjna i elektryczna
 
@@ -372,12 +377,12 @@ instalacji należy opracować w ramach projektu technicznego.
 | Wielkość | Wartość |
 |:---|---:|
 | Powierzchnia o regulowanej temperaturze powietrza A~f~ | 52,85 m² |
-| Projektowe obciążenie cieplne budynku | 2,05 kW |
-| Wskaźnik rocznego zapotrzebowania na energię użytkową EU | 73,3 kWh/(m²·rok) |
-| Wskaźnik rocznego zapotrzebowania na energię końcową EK | 40,4 kWh/(m²·rok) |
-| Wskaźnik rocznego zapotrzebowania na nieodnawialną energię pierwotną EP | 64,2 kWh/(m²·rok) |
+| Projektowe obciążenie cieplne budynku | 2,21 kW |
+| Wskaźnik rocznego zapotrzebowania na energię użytkową EU | 81,6 kWh/(m²·rok) |
+| Wskaźnik rocznego zapotrzebowania na energię końcową EK | 42,9 kWh/(m²·rok) |
+| Wskaźnik rocznego zapotrzebowania na nieodnawialną energię pierwotną EP | 63,3 kWh/(m²·rok) |
 | Wartość graniczna wskaźnika EP | 70,0 kWh/(m²·rok) |
-| Udział odnawialnych źródeł energii w rocznym zapotrzebowaniu na energię końcową | 73% |
+| Udział odnawialnych źródeł energii w rocznym zapotrzebowaniu na energię końcową | 76% |
 
 : Tabela 5. Charakterystyka energetyczna budynku
 

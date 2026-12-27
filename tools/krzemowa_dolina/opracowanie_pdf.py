@@ -259,7 +259,8 @@ WARSTWY = {
     "RUSZT": "Ruszt – niewentylowana warstwa powietrza", "OSB15": "Płyta OSB/3",
     "WF160": "Płyta drzewnowłóknista", "WF80": "Płyta drzewnowłóknista nadkrokwiowa",
     "PUSTKA_WENT": "Wentylowana warstwa powietrza", "DESKA_ELEW": "Deska elewacyjna modrzewiowa",
-    "DACHOWKA": "Dachówka ceramiczna", "LATY": "Kontrłaty i łaty – wentylowana warstwa powietrza",
+    "BLACHA_RAB": "Blacha stalowa powlekana na rąbek stojący", "MATA_STR": "Mata strukturalna pod blachę",
+    "DESKOWANIE_P": "Deskowanie pełne pod pokrycie", "KONTRLATY": "Kontrłaty – wentylowana warstwa powietrza",
     "MEMBRANA": "Membrana dachowa wysokoparoprzepuszczalna", "PAROIZ": "Folia paroizolacyjna PE",
     "DESKA_POD": "Deska podłogowa", "JASTRYCH": "Jastrych cementowy z ogrzewaniem podłogowym",
     "EPS100": "Polistyren ekspandowany EPS 100", "ZB_C25": "Płyta fundamentowa żelbetowa, beton C25/30",
@@ -268,12 +269,12 @@ WARSTWY = {
     "SZKIELET14": "Słupki drewniane C24 ({drewno}) z wypełnieniem wełną mineralną ({welna})",
     "KROKWIE": "Krokwie drewniane C24 ({drewno}) z wypełnieniem wełną mineralną ({welna})",
 }
-STOLARKA = {"OK": "Okno drewniane, oszklenie trzyszybowe", "OD": "Okno balkonowe drewniane, oszklenie trzyszybowe",
-            "OP": "Okno połaciowe drewniane, oszklenie trzyszybowe",
-            "DZ": "Drzwi zewnętrzne drewniane przeszklone, oszklenie trzyszybowe"}
+STOLARKA = {"OK": "Okno z PVC, oszklenie trzyszybowe", "OD": "Okno balkonowe z PVC, oszklenie trzyszybowe",
+            "OP": "Okno połaciowe z PVC, oszklenie trzyszybowe",
+            "DZ": "Drzwi tarasowe z PVC, oszklenie trzyszybowe"}
 STOLARKA_UMAX = {"OP": 1.10}                         # pozostałe: okna i drzwi przeszklone — 0,90
 WARIANTY = {"A": ("1", "Pompa ciepła powietrze–woda, wentylacja mechaniczna z odzyskiem ciepła, instalacja "
-                       "fotowoltaiczna 2,58 kWp"),
+                       "fotowoltaiczna 3,44 kWp"),
             "A0": ("2", "Pompa ciepła powietrze–woda, wentylacja mechaniczna z odzyskiem ciepła, bez instalacji "
                         "fotowoltaicznej"),
             "B": ("3", "Kocioł gazowy kondensacyjny, wentylacja mechaniczna z odzyskiem ciepła")}
@@ -460,7 +461,7 @@ def zalacznik_1_md(tab: Tabele, wykres: Path) -> tuple[str, list[str]]:
     L += [r("7. Charakterystyka energetyczna"), "",
           "Charakterystykę energetyczną wyznaczono metodą miesięczną dla rozwiązania przyjętego w koncepcji: "
           "ogrzewanie i przygotowanie ciepłej wody użytkowej z pompy ciepła powietrze–woda, wentylacja mechaniczna "
-          "z odzyskiem ciepła oraz instalacja fotowoltaiczna o mocy 2,58 kWp.", "",
+          "z odzyskiem ciepła oraz instalacja fotowoltaiczna o mocy 3,44 kWp.", "",
           "| Wielkość | Wartość |", "|:---|---:|",
           f"| Powierzchnia o regulowanej temperaturze powietrza A~f~ | {liczba(af, 2)} m² |",
           f"| Kubatura netto strefy ogrzewanej | {liczba(wyn['V_netto'], 1)} m³ |",

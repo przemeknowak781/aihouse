@@ -7,13 +7,13 @@ Model: `model/krzemowa_dolina/budynek.yaml` + `model/krzemowa_dolina/dzialka.yam
 | Wielkość | Wartość | Uwagi |
 |:---|:---|:---|
 | A_f (pow. o regulowanej temperaturze) | 52,85 m² |  |
-| Kubatura netto strefy ogrzewanej | 199,8 m³ |  |
-| H_tr / H_ve | 47,6 / 11,0 W/K |  |
-| H_TB (mostki) | 8,7 W/K | Ψ: domyślna |
-| Obciążenie cieplne Φ_HL (θ_e = −18 °C) | 2,05 kW | 38,8 W/m² |
+| Kubatura netto strefy ogrzewanej | 236,3 m³ |  |
+| H_tr / H_ve | 51,5 / 12,3 W/K |  |
+| H_TB (mostki) | 8,9 W/K | Ψ: domyślna |
+| Obciążenie cieplne Φ_HL (θ_e = −18 °C) | 2,21 kW | 41,7 W/m² |
 | Wentylacja — strumień projektowy | 80 m³/h | ✔ spełnia |
-| EU / EK / EP | 73,3 / 40,4 / **64,2** kWh/(m²·rok) | EP_max = 70 — ✔ spełnia |
-| U_oze / E_CO2 | 73,1 % / 0,75 t/rok |  |
+| EU / EK / EP | 81,6 / 42,9 / **63,3** kWh/(m²·rok) | EP_max = 70 — ✔ spełnia |
+| U_oze / E_CO2 | 75,7 % / 0,74 t/rok |  |
 
 ## Zgodność z wymaganiami (WT zał. 2, cele projektu)
 
@@ -22,19 +22,19 @@ Model: `model/krzemowa_dolina/budynek.yaml` + `model/krzemowa_dolina/dzialka.yam
 | U POD-0 (grunt, PN-EN ISO 13370) | 0,12 | ≤ 0,30 | ✔ spełnia | ≤ 0,20: ✔ spełnia |
 | U SZ1 (sciana_zewn) | 0,16 | ≤ 0,20 | ✔ spełnia | ≤ 0,15: ✘ NIE spełnia |
 | U DSP1 (dach) | 0,14 | ≤ 0,15 | ✔ spełnia | ≤ 0,12: ✘ NIE spełnia |
-| U_w OK1 (okno) | 0,73 | ≤ 0,90 | ✔ spełnia | ≤ 0,80: ✔ spełnia |
-| U_w DZ1 (okno) | 0,71 | ≤ 0,90 | ✔ spełnia | ≤ 0,80: ✔ spełnia |
-| U_w DZ2 (okno) | 0,71 | ≤ 0,90 | ✔ spełnia | ≤ 0,80: ✔ spełnia |
-| U_w OK4 (okno) | 0,80 | ≤ 0,90 | ✔ spełnia | ≤ 0,80: ✔ spełnia |
-| U_w OK2 (okno) | 0,82 | ≤ 0,90 | ✔ spełnia | ≤ 0,80: ✘ NIE spełnia |
-| U_w OK3 (okno) | 0,71 | ≤ 0,90 | ✔ spełnia | ≤ 0,80: ✔ spełnia |
+| U_w OK1 (okno) | 0,74 | ≤ 0,90 | ✔ spełnia | ≤ 0,80: ✔ spełnia |
+| U_w DZ1 (okno) | 0,72 | ≤ 0,90 | ✔ spełnia | ≤ 0,80: ✔ spełnia |
+| U_w DZ2 (okno) | 0,72 | ≤ 0,90 | ✔ spełnia | ≤ 0,80: ✔ spełnia |
+| U_w OK4 (okno) | 0,77 | ≤ 0,90 | ✔ spełnia | ≤ 0,80: ✔ spełnia |
+| U_w OK2 (okno) | 0,84 | ≤ 0,90 | ✔ spełnia | ≤ 0,80: ✘ NIE spełnia |
+| U_w OK3 (okno) | 0,73 | ≤ 0,90 | ✔ spełnia | ≤ 0,80: ✔ spełnia |
 | U_w OP1 (okno_polaciowe) | 0,97 | ≤ 1,10 | ✔ spełnia | — |
 | g ≤ 0,35 (okna E/S/W) | 10/10 spełnia | WT zał. 2 pkt 2.1 | ✔ spełnia | — |
 | f_Rsi ≥ f_Rsi,wym | f_wym = 0,720 | WT zał. 2 pkt 2.2 | ✔ spełnia | —; bez danych: 6 węzłów (symulacja) |
 | Kondensacja międzywarstwowa | 2/2 dopuszczalna | WT zał. 2 pkt 2.2.5 | ✔ spełnia | — |
 | Ciągłość warstw (4 linie) | 3/3 przegród | brief § 9 | ✔ spełnia | — |
 | Izolacja obwodowa R ≥ 2,0 | 2,94 | WT zał. 2 pkt 1.4 | ✔ spełnia |  |
-| EP ≤ EP_max | 64,2 | ≤ 70 (WT § 329) | ✔ spełnia | A: PC R290 + PV + rekuperacja |
+| EP ≤ EP_max | 63,3 | ≤ 70 (WT § 329) | ✔ spełnia | A: PC R290 + PV + rekuperacja |
 
 ## Ostrzeżenia geometrii (model)
 
