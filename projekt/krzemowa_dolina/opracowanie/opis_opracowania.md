@@ -65,9 +65,9 @@ Na działce projektuje się:
 
 Budynek usytuowano w północnej części działki, równolegle do granicy z drogą wewnętrzną na działce nr 412/15,
 u podnóża skarpy. Odległość ścian budynku od granic działki wynosi: od granicy północnej 4,05 m, od granicy
-zachodniej 12,11 m, od granicy południowej 17,38 m, od granicy wschodniej nie mniej niż 11,77 m. Okapy dachu znajdują
-się w odległości nie mniejszej niż 3,59 m od granicy północnej, zadaszenie tarasu – 10,62 m, a stopnie tarasu –
-13,23 m od południowej granicy działki. Zachowano nieprzekraczalną linię zabudowy wyznaczoną w planie w odległości
+zachodniej 12,11 m, od granicy południowej 17,38 m, od granicy wschodniej nie mniej niż 11,77 m. Okap dachu budynku
+znajduje się w odległości 3,59 m od granicy północnej. Odległość tarasu od granicy południowej wynosi: zadaszenia –
+13,07 m, stopni – 13,23 m. Zachowano nieprzekraczalną linię zabudowy wyznaczoną w planie w odległości
 4,0 m od dróg wewnętrznych; linię tę przekracza wyłącznie okap dachu, w granicach dopuszczonych planem.
 
 Osłonę pojemników na odpady usytuowano w odległości nie mniejszej niż 10 m od okien i drzwi budynku oraz 3 m od
@@ -119,6 +119,7 @@ Wody opadowe z dachu budynku i z zadaszenia tarasu odprowadza się rurami spusto
 a następnie kolektorem do niecki chłonnej usytuowanej na południowy wschód od budynku. Spływ ze skarpy przejmuje
 niecka trawiasta prowadzona wzdłuż zachodniej i południowej strony budynku. Wody opadowe z nawierzchni odprowadza się
 powierzchniowo na tereny zielone działki.
+
 Wody opadowe zagospodarowuje się w granicach działki, bez zmiany naturalnego spływu na działki sąsiednie i drogi.
 Niecki chłonne wyposaża się w przelew awaryjny kierujący nadmiar wody na teren własny działki, a ich pojemność należy
 sprawdzić w projekcie budowlanym dla opadu ponadnormatywnego.

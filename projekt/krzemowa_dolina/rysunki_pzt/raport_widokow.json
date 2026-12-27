@@ -7,7 +7,7 @@
   "przekroje": {
     "A": {
       "o": [
-        4.372,
+        4.872,
         0.0
       ],
       "patrz": [
@@ -82,7 +82,7 @@
         "standardowy": false,
         "tryb": "ekonomiczny",
         "koszt": 0.2136,
-        "wypelnienie_szac": 0.805,
+        "wypelnienie_szac": 0.81,
         "uklad_widokow": "wiersz",
         "skladanie": {
           "zgiecia_pionowe": [
@@ -127,6 +127,16 @@
             "skladanie": "poprawne"
           },
           {
+            "format": "594×330",
+            "wymiary_mm": [
+              594,
+              330
+            ],
+            "koszt": 0.2288,
+            "pole_m2": 0.196,
+            "skladanie": "słabe"
+          },
+          {
             "format": "610×330",
             "wymiary_mm": [
               610,
@@ -137,13 +147,13 @@
             "skladanie": "słabe"
           },
           {
-            "format": "780×297",
+            "format": "770×297",
             "wymiary_mm": [
-              780,
+              770,
               297
             ],
-            "koszt": 0.2482,
-            "pole_m2": 0.2317,
+            "koszt": 0.245,
+            "pole_m2": 0.2287,
             "skladanie": "poprawne"
           },
           {
@@ -152,7 +162,7 @@
               420,
               594
             ],
-            "koszt": 0.252,
+            "koszt": 0.2495,
             "pole_m2": 0.2495,
             "skladanie": "dobre"
           },
@@ -165,16 +175,6 @@
             "koszt": 0.2595,
             "pole_m2": 0.2495,
             "skladanie": "poprawne"
-          },
-          {
-            "format": "410×610",
-            "wymiary_mm": [
-              410,
-              610
-            ],
-            "koszt": 0.2862,
-            "pole_m2": 0.2501,
-            "skladanie": "słabe"
           }
         ],
         "bloki": [
@@ -184,22 +184,22 @@
               230.0,
               10.0,
               410.0,
-              123.0
+              128.0
             ]
           ],
           [
             "róża i podziałka",
             [
               230.0,
-              128.0,
+              133.0,
               407.0,
-              159.0
+              163.7
             ]
           ],
           [
             "legenda",
             [
-              43.8,
+              47.0,
               83.8,
               224.0,
               209.8
@@ -209,7 +209,7 @@
             "oo",
             [
               230.0,
-              190.4,
+              186.8,
               407.0,
               220.3
             ]
@@ -244,12 +244,12 @@
           "tabliczka: projektant (imię, nazwisko, nr uprawnień) — pole puste do wpisania (tryb puste_pola; § 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 1150,
-          "napisy": 439,
+          "prymitywy": 1177,
+          "napisy": 441,
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 4.0,
+      "czas_s": 9.4,
       "png_kontrola": {
         "px": [
           2481,
@@ -266,15 +266,15 @@
         "ok": true
       },
       "wypelnienie": {
-        "wypelnienie": 0.948,
-        "wypelnienie_rys": 0.941,
-        "wypelnienie_skl": 0.753,
-        "wypelnienie_kontur": 0.729,
+        "wypelnienie": 0.941,
+        "wypelnienie_rys": 0.933,
+        "wypelnienie_skl": 0.867,
+        "wypelnienie_kontur": 0.738,
         "pole_arkusza_m2": 0.1974,
         "pole_ramki_m2": 0.1755,
         "pusty_prostokat_mm": [
           168,
-          42
+          32
         ],
         "przyciety_mm": [
           412,
@@ -337,8 +337,8 @@
         "pole_m2": 0.2911,
         "standardowy": false,
         "tryb": "ekonomiczny",
-        "koszt": 0.3118,
-        "wypelnienie_szac": 0.77,
+        "koszt": 0.3211,
+        "wypelnienie_szac": 0.792,
         "uklad_widokow": "wiersz",
         "skladanie": {
           "zgiecia_pionowe": [
@@ -368,8 +368,8 @@
             "najwęższy pas pośredni 140 mm"
           ]
         },
-        "czesci_uwag": 1,
-        "kolejnosc_czytania": true,
+        "czesci_uwag": 2,
+        "kolejnosc_czytania": false,
         "znaki_rezerwowane": true,
         "kandydaci": [
           {
@@ -378,7 +378,7 @@
               490,
               594
             ],
-            "koszt": 0.3118,
+            "koszt": 0.3211,
             "pole_m2": 0.2911,
             "skladanie": "poprawne"
           },
@@ -430,34 +430,43 @@
               300.0,
               10.0,
               480.0,
-              123.0
+              128.0
             ]
           ],
           [
             "róża i podziałka",
             [
               300.0,
-              128.0,
+              133.0,
               477.0,
-              159.0
+              163.7
             ]
           ],
           [
             "legenda",
             [
-              113.8,
+              117.0,
               48.7,
               294.0,
               148.7
             ]
           ],
           [
-            "uwagi[1–7]",
+            "uwagi[1–3]",
             [
-              300.0,
-              180.4,
-              477.0,
-              244.2
+              23.0,
+              18.9,
+              200.0,
+              43.7
+            ]
+          ],
+          [
+            "uwagi[4–7]",
+            [
+              296.0,
+              169.7,
+              473.0,
+              219.2
             ]
           ]
         ],
@@ -481,12 +490,12 @@
           "tabliczka: projektant (imię, nazwisko, nr uprawnień) — pole puste do wpisania (tryb puste_pola; § 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 1100,
-          "napisy": 469,
+          "prymitywy": 1168,
+          "napisy": 490,
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 2.7,
+      "czas_s": 8.4,
       "png_kontrola": {
         "px": [
           2894,
@@ -503,18 +512,18 @@
         "ok": true
       },
       "wypelnienie": {
-        "wypelnienie": 0.931,
-        "wypelnienie_rys": 0.925,
-        "wypelnienie_skl": 0.727,
-        "wypelnienie_kontur": 0.727,
+        "wypelnienie": 0.98,
+        "wypelnienie_rys": 0.978,
+        "wypelnienie_skl": 0.748,
+        "wypelnienie_kontur": 0.753,
         "pole_arkusza_m2": 0.2911,
         "pole_ramki_m2": 0.264,
         "pusty_prostokat_mm": [
           66,
-          290
+          314
         ],
         "przyciety_mm": [
-          482,
+          490,
           588
         ],
         "metoda": "tools/metryki_arkuszy.py (analyze_pdf)"
@@ -575,7 +584,7 @@
         "standardowy": false,
         "tryb": "ekonomiczny",
         "koszt": 0.3118,
-        "wypelnienie_szac": 0.761,
+        "wypelnienie_szac": 0.769,
         "uklad_widokow": "wiersz",
         "skladanie": {
           "zgiecia_pionowe": [
@@ -607,7 +616,7 @@
         },
         "czesci_uwag": 1,
         "kolejnosc_czytania": true,
-        "znaki_rezerwowane": true,
+        "znaki_rezerwowane": false,
         "kandydaci": [
           {
             "format": "490×594",
@@ -617,16 +626,6 @@
             ],
             "koszt": 0.3118,
             "pole_m2": 0.2911,
-            "skladanie": "poprawne"
-          },
-          {
-            "format": "420×740",
-            "wymiary_mm": [
-              420,
-              740
-            ],
-            "koszt": 0.3329,
-            "pole_m2": 0.3108,
             "skladanie": "poprawne"
           },
           {
@@ -665,9 +664,19 @@
               400,
               841
             ],
-            "koszt": 0.364,
+            "koszt": 0.3604,
             "pole_m2": 0.3364,
             "skladanie": "poprawne"
+          },
+          {
+            "format": "400×891",
+            "wymiary_mm": [
+              400,
+              891
+            ],
+            "koszt": 0.3671,
+            "pole_m2": 0.3564,
+            "skladanie": "dobre"
           }
         ],
         "bloki": [
@@ -677,23 +686,23 @@
               300.0,
               10.0,
               480.0,
-              123.0
+              128.0
             ]
           ],
           [
             "róża i podziałka",
             [
               300.0,
-              128.0,
+              133.0,
               477.0,
-              159.0
+              163.7
             ]
           ],
           [
             "legenda",
             [
-              296.8,
-              472.3,
+              300.0,
+              463.7,
               477.0,
               581.0
             ]
@@ -702,54 +711,54 @@
             "tab_przylacza",
             [
               300.0,
-              417.0,
+              409.2,
               477.0,
-              467.3
+              458.7
             ]
           ],
           [
             "tab_obiekty",
             [
               300.0,
-              372.6,
+              364.7,
               477.0,
-              412.0
+              404.2
             ]
           ],
           [
             "tab_koordynacja",
             [
               300.0,
-              305.2,
+              292.9,
               477.0,
-              367.6
+              359.7
             ]
           ],
           [
             "tab_skrzyzowania",
             [
               300.0,
-              266.1,
+              263.2,
               477.0,
-              295.1
+              287.9
             ]
           ],
           [
             "tab_kolizje",
             [
               300.0,
-              243.7,
+              240.8,
               477.0,
-              261.1
+              258.2
             ]
           ],
           [
             "uwagi[1–7]",
             [
               300.0,
-              174.9,
+              172.0,
               477.0,
-              238.7
+              235.8
             ]
           ]
         ],
@@ -773,12 +782,12 @@
           "tabliczka: projektant (imię, nazwisko, nr uprawnień) — pole puste do wpisania (tryb puste_pola; § 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 794,
-          "napisy": 345,
+          "prymitywy": 801,
+          "napisy": 344,
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 2.8,
+      "czas_s": 5.1,
       "png_kontrola": {
         "px": [
           2894,
@@ -795,14 +804,14 @@
         "ok": true
       },
       "wypelnienie": {
-        "wypelnienie": 0.766,
-        "wypelnienie_rys": 0.746,
-        "wypelnienie_skl": 0.699,
-        "wypelnienie_kontur": 0.672,
+        "wypelnienie": 0.781,
+        "wypelnienie_rys": 0.761,
+        "wypelnienie_skl": 0.706,
+        "wypelnienie_kontur": 0.677,
         "pole_arkusza_m2": 0.2911,
         "pole_ramki_m2": 0.264,
         "pusty_prostokat_mm": [
-          276,
+          278,
           82
         ],
         "przyciety_mm": [
@@ -825,7 +834,7 @@
       "poprawne": 3,
       "słabe": 0
     },
-    "wypelnienie_wazone": 0.873
+    "wypelnienie_wazone": 0.896
   },
-  "czas_s": 12.2
+  "czas_s": 28.2
 }

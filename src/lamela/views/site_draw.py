@@ -1274,7 +1274,8 @@ def _lg_sym(kind):
             slope(sh, (x + 1, y - 0.6), (x + 15, y - 0.6), text="2,0%" if kind == "spadek" else "i", h=H,
                   layer="Z-ODWODNIENIE")
         elif kind == "zero":
-            sh.text((x + 8, y + 0.2), "±0,00=101,65", H, 0, "center", "baseline", "R-LEGENDA")
+            sh.text((x + 8, y + 0.4), "±0,00", H, 0, "center", "baseline", "R-LEGENDA")
+            sh.text((x + 8, y - H - 0.4), "=101,65", H, 0, "center", "baseline", "R-LEGENDA")
         elif kind == "wymiar":
             dim_pts(sh, (x + 1, y - 1.2), (x + 15, y - 1.2), h=H, label="4,30", layer="R-LEGENDA")
         elif kind == "tyczenie":
@@ -1381,16 +1382,17 @@ def legend_items():
     return it
 
 
-def legend_block(used: set, title="LEGENDA", cols=2, order=None, extra=(), h=H):
+def legend_block(used: set, title="LEGENDA", cols=2, order=None, extra=(), h=H, opisy=None):
     """Blok kolumny opisowej: legenda znaków użytych na rysunku (tylko obecne); objaśnienia pismem ``h``
-    (PZT ≥ 2,5 mm — W-312)."""
+    (PZT ≥ 2,5 mm — W-312). ``opisy`` — opisy pozycji zamiast domyślnych ({klucz legendy: tekst})."""
     from ..draft.sheet import wrap
 
     def fn(sh, x, y, w):
         items = legend_items()
         keys = [k_ for k_ in (order or items) if k_ in used and k_ in items]
         keys += [k_ for k_ in items if k_ in used and k_ not in keys]
-        ents = [items[k_] for k_ in keys] + list(extra)
+        op = opisy or {}
+        ents = [(items[k_][0], str(op.get(k_) or items[k_][1])) for k_ in keys] + list(extra)
         with sh.on("R-LEGENDA"):
             sh.text((x, y - 3.5), title, 3.5, style="bold")
         cw = (w - 2.0) / cols

@@ -120,6 +120,8 @@ uzbrojenie:
   projektowane: [{branza, linia: [[..]], opis, dl: 12.5}]
 retencja: {zbiornik: {xy, V: 5.0}, rozsaczanie: {obrys, V: 2.0}}
 obszar_oddzialywania: {opis: "..."}
+opisy_legendy: {taras: "taras naziemny — deski modrzewiowe na legarach"}   # opisy pozycji legendy PZT zamiast domyślnych
+                                               # (klucze: views.site_draw.legend_items)
 ```
 
 ## 4. Reprezentacja pośrednia (IR) — `src/lamela/ir.py`

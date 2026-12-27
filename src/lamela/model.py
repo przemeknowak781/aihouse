@@ -621,7 +621,7 @@ SEKCJE_DZIALKA = {"uklad": "dict", "dzialka": "dict", "sasiedzi": "list", "droga
                   "teren": "dict", "utwardzenia": "list", "zielen": "list", "drzewa": "list", "ogrodzenie": "list",
                   "bramy": "list", "miejsca_postojowe": "list", "odpady": "dict", "uzbrojenie": "dict",
                   "retencja": "dict", "obszar_oddzialywania": "dict", "odwodnienia": "list", "zjazd": "dict",
-                  "mapa": "dict"}
+                  "mapa": "dict", "opisy_legendy": "dict"}
 WYMAGANE_DZIALKA = ("uklad", "dzialka", "teren")
 F_DZ = {
     "sasiedzi": {"nr": (0, "str"), "obrys": (0, "ring?"), "zabudowa": (0, "any"), "opis": (0, "str?"),

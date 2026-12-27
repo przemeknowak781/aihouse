@@ -33,6 +33,8 @@ dzialka:
     dach: 'kąt połaci ≤ 45° (§ 10 pkt 9; nie dotyczy połaci nad tarasami i wejściami — § 6 ust. 2), pokrycie: czerwień, brąz, szarość, czerń (§
       6 ust. 1 pkt 1 lit. b)'
     min_miejsc_postojowych: 1
+opisy_legendy: {rozgraniczajaca: granica działki drogi wewnętrznej (PN-B-01027 poz. 2.5), zjazd: zjazd z drogi wewnętrznej na działce nr 412/7,
+  taras: taras naziemny — deski modrzewiowe na legarach, niecka_chlonna: niecka chłonna — ogród deszczowy}
 droga:
   symbol: 412/7
   nazwa: droga wewnętrzna dz. 412/7 (KDW)
