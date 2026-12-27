@@ -1183,7 +1183,10 @@ def _lg_rect(kind):
     return f
 
 
-def _lg_sym(kind):
+def _lg_sym(kind, zero=101.65):
+    def rz(d):
+        return f"{zero + d:.2f}".replace(".", ",")
+
     def f(sh, x, y):
         from ..draft import symbols as S
         from ..draft.dims import arrowhead, slope
@@ -1264,18 +1267,18 @@ def _lg_sym(kind):
         elif kind == "spot_ist":
             sh.line((x + 2, y), (x + 3.6, y), "Z-RZEDNE", pen=0.18, color="#6b4423")
             sh.line((x + 2.8, y - 0.8), (x + 2.8, y + 0.8), "Z-RZEDNE", pen=0.18, color="#6b4423")
-            sh.text((x + 4.2, y + 0.3), "101,25", H, 0, "left", "baseline", "Z-RZEDNE", style="italic",
+            sh.text((x + 4.2, y + 0.3), rz(-0.40), H, 0, "left", "baseline", "Z-RZEDNE", style="italic",
                     color="#6b4423")
         elif kind == "spot_proj":
             sh.dot((x + 2.8, y), 0.9, "Z-RZEDNE-PROJ")
-            sh.text((x + 4.4, y + 0.3), "101,35", H, 0, "left", "baseline", "Z-RZEDNE-PROJ")
-            sh.rect(x + 3.9, y - 0.4, x + 4.4 + T.width("101,35", H) + 0.5, y + H + 0.9, "Z-RZEDNE-PROJ", pen=0.18)
+            sh.text((x + 4.4, y + 0.3), rz(-0.30), H, 0, "left", "baseline", "Z-RZEDNE-PROJ")
+            sh.rect(x + 3.9, y - 0.4, x + 4.4 + T.width(rz(-0.30), H) + 0.5, y + H + 0.9, "Z-RZEDNE-PROJ", pen=0.18)
         elif kind in ("spadek", "splyw"):
             slope(sh, (x + 1, y - 0.6), (x + 15, y - 0.6), text="2,0%" if kind == "spadek" else "i", h=H,
                   layer="Z-ODWODNIENIE")
         elif kind == "zero":
             sh.text((x + 8, y + 0.4), "±0,00", H, 0, "center", "baseline", "R-LEGENDA")
-            sh.text((x + 8, y - H - 0.4), "=101,65", H, 0, "center", "baseline", "R-LEGENDA")
+            sh.text((x + 8, y - H - 0.4), "=" + rz(0.0), H, 0, "center", "baseline", "R-LEGENDA")
         elif kind == "wymiar":
             dim_pts(sh, (x + 1, y - 1.2), (x + 15, y - 1.2), h=H, label="4,30", layer="R-LEGENDA")
         elif kind == "tyczenie":
@@ -1303,8 +1306,9 @@ def tyczenie_mark(c, p, label=None, layer="Z-TYCZENIE"):
         c.text(P + [2.2, 0.4], label, H, 0, "left", "baseline", layer)
 
 
-def legend_items():
-    """Klucz → (rysowanie symbolu, opis). Kolejność = kolejność w legendzie."""
+def legend_items(zero=101.65):
+    """Klucz → (rysowanie symbolu, opis). Kolejność = kolejność w legendzie. ``zero`` — rzędna ±0,00 [m n.p.m.] do
+    przykładowych rzędnych w symbolach."""
     from .site_data import BRANZE
     it = {
         "mapa_ramka": (_lg_sym("mapa_ramka"), "zasięg podkładu mapowego (mapa do celów projektowych — PRZYKŁADOWA)"),
@@ -1321,7 +1325,7 @@ def legend_items():
                        "obrys wyższych kondygnacji poza obrysem parteru (poz. 1.6 d)"),
         "bud_plyty": (_lg_line(0.7, "PUNKTOWA", layer="Z-BUDYNEK-NAD"),
                       "obrys płyt wspornikowych, okapów i daszku — przewieszenia (poz. 1.6 c)"),
-        "zero": (_lg_sym("zero"), "rzędna ±0,00 (posadzka parteru) w m n.p.m.; w kółku liczba kondygnacji nadziemnych"),
+        "zero": (_lg_sym("zero", zero), "rzędna ±0,00 (posadzka parteru) w m n.p.m.; w kółku liczba kondygnacji nadziemnych"),
         "wejscie": (_lg_sym("wejscie"), "wejście główne do budynku (poz. 1.7)"),
         "wjazd": (_lg_sym("wjazd"), "wjazd do garażu"),
         "zjazd": (_lg_rect("zjazd"), "zjazd z drogi publicznej — wg zezwolenia zarządcy drogi [DO UZUPEŁNIENIA]"),
@@ -1358,8 +1362,8 @@ def legend_items():
         "warstwice": (_lg_line(0.18, color="#8a5a2a", layer="Z-RZEDNE"),
                       "warstwica terenu istniejącego (PN-B-01027 poz. 5.2)"),
         "warstwice_proj": (_lg_line(0.5, layer="Z-RZEDNE-PROJ"), "warstwica terenu projektowanego (poz. 5.2)"),
-        "spot_ist": (_lg_sym("spot_ist"), "rzędna terenu istniejącego [m n.p.m.]"),
-        "spot_proj": (_lg_sym("spot_proj"), "rzędna terenu projektowanego [m n.p.m.]"),
+        "spot_ist": (_lg_sym("spot_ist", zero), "rzędna terenu istniejącego [m n.p.m.]"),
+        "spot_proj": (_lg_sym("spot_proj", zero), "rzędna terenu projektowanego [m n.p.m.]"),
         "spadek": (_lg_sym("spadek"), "spadek nawierzchni [%] — grot w kierunku spadku"),
         "splyw": (_lg_sym("splyw"), "kierunek spływu wód opadowych, spadek terenu [%]"),
         "wymiar": (_lg_sym("wymiar"), "wymiar / odległość w m z dokładnością 0,01 m"),
@@ -1382,13 +1386,14 @@ def legend_items():
     return it
 
 
-def legend_block(used: set, title="LEGENDA", cols=2, order=None, extra=(), h=H, opisy=None):
+def legend_block(used: set, title="LEGENDA", cols=2, order=None, extra=(), h=H, opisy=None, zero=101.65):
     """Blok kolumny opisowej: legenda znaków użytych na rysunku (tylko obecne); objaśnienia pismem ``h``
-    (PZT ≥ 2,5 mm — W-312). ``opisy`` — opisy pozycji zamiast domyślnych ({klucz legendy: tekst})."""
+    (PZT ≥ 2,5 mm — W-312). ``opisy`` — opisy pozycji zamiast domyślnych ({klucz legendy: tekst}); ``zero`` — rzędna ±0,00
+    budynku [m n.p.m.]."""
     from ..draft.sheet import wrap
 
     def fn(sh, x, y, w):
-        items = legend_items()
+        items = legend_items(zero)
         keys = [k_ for k_ in (order or items) if k_ in used and k_ in items]
         keys += [k_ for k_ in items if k_ in used and k_ not in keys]
         op = opisy or {}

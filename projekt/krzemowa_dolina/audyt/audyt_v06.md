@@ -42,3 +42,5 @@
 | E-05 | — | Ściana N u podnóża skarpy, dom bliżej skarpy niż w v0.5 | Opinia geotechniczna: skarpa, woda gruntowa; od poziomu wody zależy wielkość stóp tarasu |
 | E-06 | § 336 | Dach 30°: dojście do komina i punkty kotwiące | Ławy i stopnie kominiarskie w PAB |
 | E-07 | — | Wysokość w świetle pod przednią belką tarasu ok. 2,17 m | Potwierdzić z Inwestorem; większa wysokość wymaga niższego spadku albo podniesienia okapu domu |
+| E-08 | § 53 ust. 2, § 12 | Sam pokój dzienny (19,11 m²) ma okna spełniające § 12 tylko w drzwiach W: 1:10,5 (w v0.5 było 1:6,8). Okna S leżą pod zadaszeniem. Wymaganie jest spełnione wyłącznie razem z otwartą kuchnią, jako jedno pomieszczenie: 1:6,5 | Nie wydzielać kuchni ścianą ani drzwiami. Przy wydzieleniu potrzebne byłoby dodatkowe okno W albo okno połaciowe nad pokojem dziennym (ok. 0,6 m² w świetle) |
+| E-09 | § 22; ustalenie B-10 | Niecka trawiasta NC-W przebiega 1,90 m od ściany W i tarasu (w v0.5: 3,25 m), bo dom stoi bliżej skarpy | Niecka odprowadzająca (nie chłonna): dno ze spadkiem i uszczelnieniem od strony domu; potwierdzić w opinii geotechnicznej |

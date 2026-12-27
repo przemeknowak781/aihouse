@@ -38,7 +38,7 @@ Kierunek strumienia: poziomo; R_si = 0,13 m²K/W, R_se = 0,13 m²K/W.
 
 | Lp. | Warstwa (od ciepłej strony) | Funkcja | d [cm] | λ [W/(m·K)] | R [m²K/W] | Uwagi |
 |---:|:---|:---|:---|---:|---:|:---|
-| 1 | Boazeria świerkowa 20 mm, lakierowana (okładzina ścian i sufitów) | konstrukcja | 2,0 | 0,130 | 0,154 | jednorodna |
+| 1 | Boazeria świerkowa lakierowana (okładzina ścian i sufitów) | konstrukcja | 2,0 | 0,130 | 0,154 | jednorodna |
 | 2 | Ruszt instalacyjny 25 mm (łaty 25×50 co 0,6 m) — pustka niewentylowana na instalacje | pustka | 2,5 | — | 0,180 | pustka_nw — tab. 8 [NZW] |
 | 3 | OSB/3 15 mm, styki na pióro-wpust klejone taśmą — poszycie usztywniające (tarcze ścian), warstwa szczelna powietrznie i paroizolacyjna (sd ≈ 3 m) | paroizolacja | 1,5 | 0,130 | 0,115 | jednorodna |
 | 4 | Szkielet ścian — słupki 6×14 C24 co ≤ 0,625 m (słupy 14×14 pod płatwiami), podwalina i oczep, wełna mineralna 14 cm λ 0,035 | izolacja | 14,0 | WELNA_035: 0,035×78 % / DREWNO_C24: 0,130×22 % | 2,504 | niejednorodna — λ'' = Σ f_q·λ_q (kres dolny) |
@@ -58,7 +58,7 @@ Kierunek strumienia: gora; R_si = 0,10 m²K/W, R_se = 0,10 m²K/W.
 
 | Lp. | Warstwa (od ciepłej strony) | Funkcja | d [cm] | λ [W/(m·K)] | R [m²K/W] | Uwagi |
 |---:|:---|:---|:---|---:|---:|:---|
-| 8 | Boazeria świerkowa 20 mm, lakierowana (okładzina ścian i sufitów) | konstrukcja | 1,5 | 0,130 | 0,115 | jednorodna |
+| 8 | Boazeria świerkowa lakierowana (okładzina ścian i sufitów) | konstrukcja | 1,5 | 0,130 | 0,115 | jednorodna |
 | 7 | Ruszt 25×50 (pustka instalacyjna) | pustka | 2,5 | — | 0,160 | pustka_nw — tab. 8 [NZW] |
 | 6 | Folia paroizolacyjna PE 0,2 mm (sd ≥ 50 m), sklejana na zakładach i z OSB ścian | paroizolacja | 0,1 | 0,330 | 0,003 | jednorodna |
 | 5 | Krokwie 8×20 cm C24 co 0,89 m + wełna mineralna 20 cm λ 0,033 między krokwiami | izolacja | 20,0 | WELNA_033: 0,033×91 % / DREWNO_C24: 0,130×9 % | 4,793 | niejednorodna — λ'' = Σ f_q·λ_q (kres dolny) |

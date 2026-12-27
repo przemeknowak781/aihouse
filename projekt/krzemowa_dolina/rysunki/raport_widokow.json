@@ -245,7 +245,7 @@
           "sprawdzone_lancuchy": 14
         }
       },
-      "czas_s": 15.2,
+      "czas_s": 8.7,
       "png_kontrola": {
         "px": [
           2481,
@@ -492,7 +492,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 4.2,
+      "czas_s": 1.6,
       "png_kontrola": {
         "px": [
           2481,
@@ -650,33 +650,33 @@
             "skladanie": "poprawne"
           },
           {
-            "format": "350×594",
+            "format": "340×594",
             "wymiary_mm": [
-              350,
+              340,
               594
             ],
-            "koszt": 0.2227,
-            "pole_m2": 0.2079,
+            "koszt": 0.2163,
+            "pole_m2": 0.202,
             "skladanie": "poprawne"
           },
           {
-            "format": "350×610",
+            "format": "340×610",
             "wymiary_mm": [
-              350,
+              340,
               610
             ],
-            "koszt": 0.3167,
-            "pole_m2": 0.2135,
+            "koszt": 0.3076,
+            "pole_m2": 0.2074,
             "skladanie": "słabe"
           },
           {
-            "format": "350×841",
+            "format": "340×841",
             "wymiary_mm": [
-              350,
+              340,
               841
             ],
-            "koszt": 0.3274,
-            "pole_m2": 0.2944,
+            "koszt": 0.3181,
+            "pole_m2": 0.2859,
             "skladanie": "poprawne"
           }
         ],
@@ -743,7 +743,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 14.1,
+      "czas_s": 3.7,
       "png_kontrola": {
         "px": [
           3130,
@@ -760,14 +760,14 @@
         "ok": true
       },
       "wypelnienie": {
-        "wypelnienie": 0.859,
-        "wypelnienie_rys": 0.834,
-        "wypelnienie_skl": 0.783,
-        "wypelnienie_kontur": 0.574,
+        "wypelnienie": 0.856,
+        "wypelnienie_rys": 0.829,
+        "wypelnienie_skl": 0.78,
+        "wypelnienie_kontur": 0.573,
         "pole_arkusza_m2": 0.1574,
         "pole_ramki_m2": 0.1385,
         "pusty_prostokat_mm": [
-          194,
+          196,
           40
         ],
         "przyciety_mm": [
@@ -985,12 +985,12 @@
           "tabliczka: projektant (imię, nazwisko, nr uprawnień) — pole puste do wpisania (tryb puste_pola; § 10 rozp.)"
         ],
         "stats": {
-          "prymitywy": 1754,
+          "prymitywy": 1768,
           "napisy": 198,
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 17.6,
+      "czas_s": 5.3,
       "png_kontrola": {
         "px": [
           3367,
@@ -1086,7 +1086,7 @@
         "standardowy": false,
         "tryb": "ekonomiczny",
         "koszt": 0.1735,
-        "wypelnienie_szac": 0.695,
+        "wypelnienie_szac": 0.69,
         "uklad_widokow": "wiersz",
         "skladanie": {
           "zgiecia_pionowe": [
@@ -1241,7 +1241,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 6.0,
+      "czas_s": 2.6,
       "png_kontrola": {
         "px": [
           3189,
@@ -1261,7 +1261,7 @@
         "wypelnienie": 0.725,
         "wypelnienie_rys": 0.676,
         "wypelnienie_skl": 0.721,
-        "wypelnienie_kontur": 0.545,
+        "wypelnienie_kontur": 0.541,
         "pole_arkusza_m2": 0.1604,
         "pole_ramki_m2": 0.1413,
         "pusty_prostokat_mm": [
@@ -1492,7 +1492,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 5.9,
+      "czas_s": 2.2,
       "png_kontrola": {
         "px": [
           3189,
@@ -1512,7 +1512,7 @@
         "wypelnienie": 0.68,
         "wypelnienie_rys": 0.623,
         "wypelnienie_skl": 0.651,
-        "wypelnienie_kontur": 0.528,
+        "wypelnienie_kontur": 0.529,
         "pole_arkusza_m2": 0.1604,
         "pole_ramki_m2": 0.1413,
         "pusty_prostokat_mm": [
@@ -1743,7 +1743,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 11.5,
+      "czas_s": 1.9,
       "png_kontrola": {
         "px": [
           3012,
@@ -1994,7 +1994,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 5.5,
+      "czas_s": 1.9,
       "png_kontrola": {
         "px": [
           3189,
@@ -2225,7 +2225,7 @@
           "sprawdzone_lancuchy": 0
         }
       },
-      "czas_s": 2.5,
+      "czas_s": 1.1,
       "png_kontrola": {
         "px": [
           2402,
@@ -2274,5 +2274,5 @@
     },
     "wypelnienie_wazone": 0.789
   },
-  "czas_s": 101.6
+  "czas_s": 35.5
 }

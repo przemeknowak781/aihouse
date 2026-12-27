@@ -38,7 +38,7 @@ osie:
 kondygnacje:
 - {id: P0, nazwa: Parter, rzedna: 0.0, wys_kondygnacji: 4.037, wys_w_swietle: 4.022, podloga: POD-0}
 materialy:
-  DESKA_WEW: {nazwa: 'Boazeria świerkowa 20 mm, lakierowana (okładzina ścian i sufitów)', lambda: 0.13, rho: 450, cp: 1600, mu: 50, kreskowanie: DREWNO_WZDL,
+  DESKA_WEW: {nazwa: Boazeria świerkowa lakierowana (okładzina ścian i sufitów), lambda: 0.13, rho: 450, cp: 1600, mu: 50, kreskowanie: DREWNO_WZDL,
     kolor: '#e2c79a'}
   RUSZT_SC: {nazwa: 'Ruszt instalacyjny 25 mm (łaty 25×50 co 0,6 m) — pustka niewentylowana na instalacje', lambda: 0.18, rho: 40, cp: 1600, mu: 1,
     kreskowanie: POSPOLKA, kolor: '#cfa979'}
@@ -600,7 +600,7 @@ dachy_spadziste:
       oslona: markiza_polaciowa
   pokrycie: dachówka ceramiczna płaska zakładkowa, czerwona; płotki przeciwśniegowe na okapie płd.
   rynny:
-  - {opis: rynny półokrągłe stalowe Ø125 na okapach N i S; rury spustowe Ø90 w narożnikach do studzienek SD1/SD2 i niecki chłonnej NC-SE (PZT)}
+  - {opis: rynny półokrągłe stalowe Ø125 na okapach N i S; rury spustowe Ø90 w narożnikach do studzienki SD1 i niecki chłonnej NC-SE (PZT)}
 - id: DS2
   nazwa: Zadaszenie tarasu 3°, blacha na rąbek stojący
   przegroda: DSP3
@@ -1456,7 +1456,7 @@ tarasy:
   - [-1.623, 0.821]
   rzedna: -0.163
   grubosc: 0.287
-  nawierzchnia: stopień 1 podestu W — blok kamienny (piaskowiec), wys, 14,3 cm
+  nawierzchnia: stopień 1 podestu W — blok kamienny (piaskowiec), wys. 14,3 cm
   mat_podbudowy: KAMIEN_PLYTY
 - id: T7
   obrys:
@@ -1466,7 +1466,7 @@ tarasy:
   - [-1.623, 0.471]
   rzedna: -0.307
   grubosc: 0.143
-  nawierzchnia: stopień 2 podestu W — blok kamienny (piaskowiec), wys, 14,3 cm
+  nawierzchnia: stopień 2 podestu W — blok kamienny (piaskowiec), wys. 14,3 cm
   mat_podbudowy: KAMIEN_PLYTY
 balustrady: []
 stolarka:

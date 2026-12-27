@@ -9,9 +9,9 @@
  },
  "glb": {
   "plik": "projekt/krzemowa_dolina/model_3D/krzemowa_dolina.glb",
-  "bajty": 1683636,
+  "bajty": 1680472,
   "siatki": 229,
-  "trojkaty": 15538,
+  "trojkaty": 15530,
   "wezly": 377,
   "grupy": [
    "budynek",
@@ -30,11 +30,13 @@
    "projekt/krzemowa_dolina/model_3D/rendery/b_lotniczy_SW.png",
    "projekt/krzemowa_dolina/model_3D/rendery/c_ogrod_S_poziom_oczu.png",
    "projekt/krzemowa_dolina/model_3D/rendery/d_ulica_N.png",
-   "projekt/krzemowa_dolina/model_3D/rendery/e_aksonometria_rozwarstwiona.png"
+   "projekt/krzemowa_dolina/model_3D/rendery/e_aksonometria_rozwarstwiona.png",
+   "projekt/krzemowa_dolina/model_3D/rendery/f_elewacja_S_orto.png",
+   "projekt/krzemowa_dolina/model_3D/rendery/g_naslonecznienie_3x3.png"
   ],
   "bledy_konsoli": [],
-  "czas_s": 104.8
+  "czas_s": 203.1
  },
- "czas_s": 121.5,
+ "czas_s": 211.3,
  "status": "ok"
 }

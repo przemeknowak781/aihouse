@@ -2045,8 +2045,10 @@ class Model:
         per = {}
         total = 0.0
         outl = {k: self.obrys_kondygnacji(k) for k in self._kond}
-        # dachy spadziste: bryła między koroną ścian najwyższej kondygnacji a wierzchem pokrycia (w obrysie ścian);
-        # całka funkcji liniowej po wielokącie = pole × wartość w środku ciężkości
+        # dachy spadziste: bryła między koroną ścian najwyższej kondygnacji (ta sama rzędna, do której niżej liczona jest
+        # kondygnacja) a wierzchem pokrycia, w obrysie ścian; całka funkcji liniowej po wielokącie = pole × wartość
+        # w środku ciężkości. Stropy tej kondygnacji leżące pod połaciami są już objęte bryłą (``pod_dachem``).
+        pod_dachem = None
         try:
             from .dach_spadzisty import dachy_spadziste
             ks = sorted(self._kond.values(), key=lambda k: k.rzedna)
@@ -2055,7 +2057,7 @@ class Model:
                 walls = self.sciany(kt.id)
                 Rt = outl.get(kt.id)
                 if walls and Rt is not None and not Rt.is_empty:
-                    zt = float(np.median([s.z_do for s in walls if not s.profil_gorny] or [s.z_do for s in walls]))
+                    zt = float(np.median([s.z_do for s in walls]))
                     vr = 0.0
                     for D in dachy_spadziste(self):
                         for P in D.polacie:
@@ -2065,6 +2067,7 @@ class Model:
                     if vr > 0:
                         per["dach_spadzisty"] = round(vr, 2)
                         total += vr
+                        pod_dachem = (kt.id, unary_union([P.obrys for D in dachy_spadziste(self) for P in D.polacie]))
         except Exception:  # noqa: BLE001 — kubatura dachu informacyjnie
             pass
         for kid, k in self._kond.items():
@@ -2086,6 +2089,8 @@ class Model:
                 continue
             if sl["typ"] == "strop":
                 kid = sl["nad"]
+                if pod_dachem is not None and kid == pod_dachem[0] and pod_dachem[1].buffer(0.01).contains(sl["poly_full"]):
+                    continue
                 R = outl.get(kid)
                 nxt = self._kond_next(kid) if kid in self._kond else None
                 if nxt is not None and not outl[nxt.id].is_empty:

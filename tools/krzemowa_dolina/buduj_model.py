@@ -84,7 +84,7 @@ def R(pts):
 
 # ------------------------------------------------------------------------------------------------ materiały i przegrody
 MAT = {
-    "DESKA_WEW": {"nazwa": "Boazeria świerkowa 20 mm, lakierowana (okładzina ścian i sufitów)", "lambda": 0.13, "rho": 450,
+    "DESKA_WEW": {"nazwa": "Boazeria świerkowa lakierowana (okładzina ścian i sufitów)", "lambda": 0.13, "rho": 450,
                   "cp": 1600, "mu": 50, "kreskowanie": "DREWNO_WZDL", "kolor": "#e2c79a"},
     "RUSZT_SC": {"nazwa": "Ruszt instalacyjny 25 mm (łaty 25×50 co 0,6 m) — pustka niewentylowana na instalacje",
                  "lambda": 0.18, "rho": 40, "cp": 1600, "mu": 1, "kreskowanie": "POSPOLKA", "kolor": "#cfa979"},
@@ -456,7 +456,7 @@ def budynek() -> dict:
             "obrys_cieply": R([(-DW, -DW), (LX + DW, -DW), (LX + DW, LY + DW), (-DW, LY + DW)]),
             "polacie": pol, "pokrycie": "dachówka ceramiczna płaska zakładkowa, czerwona; płotki przeciwśniegowe na okapie płd.",
             "rynny": [{"opis": "rynny półokrągłe stalowe Ø125 na okapach N i S; rury spustowe Ø90 w narożnikach do "
-                                "studzienek SD1/SD2 i niecki chłonnej NC-SE (PZT)"}]}
+                                "studzienki SD1 i niecki chłonnej NC-SE (PZT)"}]}
     # zadaszenie tarasu — obiekt odrębny: dach jednospadowy 3° (spadek od budynku), tylna krawędź pod okapem domu
     dach_t = {"id": "DS2", "nazwa": "Zadaszenie tarasu 3°, blacha na rąbek stojący",
               "przegroda": "DSP3",
@@ -601,7 +601,7 @@ def budynek() -> dict:
         *[{"id": f"T{6 + k}", "obrys": R([(PW_U0, PW_V0 - ST_GL * (k + 1)), (-DW - 0.02, PW_V0 - ST_GL * (k + 1)),
                                          (-DW - 0.02, PW_V0 - ST_GL * k), (PW_U0, PW_V0 - ST_GL * k)]),
            "rzedna": r3(Z_POMOST - PW_H * (k + 1)), "grubosc": r3(Z_POMOST - PW_H * (k + 1) - Z_TER),
-           "nawierzchnia": f"stopień {k + 1} podestu W — blok kamienny (piaskowiec), wys. {PW_H * 100:.1f} cm".replace(".", ","),
+           "nawierzchnia": f"stopień {k + 1} podestu W — blok kamienny (piaskowiec), wys. " + f"{PW_H * 100:.1f} cm".replace(".", ","),
            "mat_podbudowy": "KAMIEN_PLYTY"} for k in range(2)],
     ]
     balustrady = []      # różnica poziomów pomost–teren 0,48 m < 0,50 m — balustrada niewymagana (teren ≥ −0,50 przy tarasie)
@@ -875,7 +875,8 @@ def linia_zabudowy():
 
 
 def dzialka() -> dict:
-    uE = u_gr_E
+    from shapely.geometry import Polygon
+    from shapely.geometry.polygon import orient
     a = A_DZ
     ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
     t = [round(DOM_SW[0] + ca * OS - sa * OS, 3), round(DOM_SW[1] + sa * OS + ca * OS, 3)]
@@ -897,6 +898,11 @@ def dzialka() -> dict:
         {"id": "U7", "obrys": prost(TAR_U0, TAR_V, TAR_U1, f0 - 0.02), "spadek": 0.02, "etykieta": "",
          "nawierzchnia": "żwir pod pomostem tarasu"},
     ]
+    # dojście kończy się na krawędzi podjazdu i miejsca postojowego (bez zachodzenia na nie)
+    u1, u2 = (next(u for u in utw if u["id"] == i) for i in ("U1", "U2"))
+    czesci = Polygon(u2["obrys"]).difference(Polygon(u1["obrys"]))
+    u2["obrys"] = [[round(x, 2), round(y, 2)]
+                   for x, y in orient(max(getattr(czesci, "geoms", [czesci]), key=lambda g: g.area)).exterior.coords[:-1]]
     kd = {"dn": 110, "material": "PVC-U", "spadek": 0.01}
     return {
         "uklad": {"przesuniecie": t, "obrot": round(a, 3),

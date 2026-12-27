@@ -246,7 +246,7 @@ def view_plan(ctx, spec, scale, opts):
                                                   ("tab_odleglosci", _tab_odleglosci(s)))]
     tb = _tabele(vp, opts, tabs, x_t, top)
     res = SiteResult(site=s, braki=s.braki)
-    res.column_blocks = [("legenda", D.legend_block(used, order=LEGEND_ORDER_PLAN, opisy=s.raw.get("opisy_legendy"))), ("oo", _block_oo(s))] + tb
+    res.column_blocks = [("legenda", D.legend_block(used, order=LEGEND_ORDER_PLAN, opisy=s.raw.get("opisy_legendy"), zero=s.zero_abs)), ("oo", _block_oo(s))] + tb
     res.notes = _zastap_uwagi(_notes_plan(s, W, zj_todo, lab), opts)
     res.dane = dict(wskazniki={k_: v for k_, v in W.items() if k_ not in ("cover", "green")}, okno=wb)
     if lab.failed:
@@ -944,7 +944,7 @@ def view_szczegoly(ctx, spec, scale, opts):
             ("tab_retencja", _tab_retencja(koordynacja(s, opts.get("odleglosci_min"), opts.get("retencja_min")), s))]
     tb = _tabele(vp, opts, tabs, x_t, wb[3])
     res = SiteResult(site=s, braki=s.braki)
-    res.column_blocks = [("legenda", D.legend_block(used, opisy=s.raw.get("opisy_legendy")))] + tb
+    res.column_blocks = [("legenda", D.legend_block(used, opisy=s.raw.get("opisy_legendy"), zero=s.zero_abs))] + tb
     res.notes = _zastap_uwagi(_notes_szczegoly(s, zj_todo), opts)
     if lab.failed:
         ctx.note("PZT-02", f"nie umieszczono {len(lab.failed)} opisów: {[f[0] for f in lab.failed][:8]}")
@@ -1156,7 +1156,7 @@ def view_uzbrojenie(ctx, spec, scale, opts):
             ("tab_kolizje", _tab_kolizje(K))]
     tb = _tabele(vp, opts, tabs, x_t, wb[3], gap=5.0)
     res = SiteResult(site=s, braki=s.braki)
-    res.column_blocks = [("legenda", D.legend_block(used, opisy=s.raw.get("opisy_legendy")))] + tb
+    res.column_blocks = [("legenda", D.legend_block(used, opisy=s.raw.get("opisy_legendy"), zero=s.zero_abs))] + tb
     res.notes = _zastap_uwagi(_notes_uzbrojenie(s, K, zj_todo), opts)
     res.dane = dict(koordynacja=dict(pary=[(r["a"].lit, r["b"].lit, round(r["d"], 3), r["req"], r["ok"])
                                            for r in K["pary"]], kolizje=[c_["opis"] for c_ in kol],

@@ -13,12 +13,10 @@
   "P0": 67.26
  },
  "kubatura_brutto_m3": {
-  "razem": 293.4,
+  "razem": 319.9,
   "skladniki": {
-   "dach_spadzisty": 57.58,
-   "P0": 234.21,
-   "plyta ST1": 0.52,
-   "plyta ST2": 1.06
+   "dach_spadzisty": 85.66,
+   "P0": 234.21
   }
  },
  "zestawienie_powierzchni": {

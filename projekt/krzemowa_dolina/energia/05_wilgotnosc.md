@@ -53,7 +53,7 @@ Dla porównania — klasa wilgotności 3 (PN-EN ISO 13788 zał. A): miesiąc kry
 
 | Lp. | Warstwa (od wnętrza) | Funkcja | d [cm] | R [m²K/W] | μ | s_d [m] |
 |---:|:---|:---|---:|---:|---:|---:|
-| 1 | Boazeria świerkowa 20 mm, lakierowana (o | konstrukcja | 2,0 | 0,154 | 50 | 1,00 |
+| 1 | Boazeria świerkowa lakierowana (okładzin | konstrukcja | 2,0 | 0,154 | 50 | 1,00 |
 | 2 | Ruszt instalacyjny 25 mm (łaty 25×50 co  | pustka | 2,5 | 0,180 | 1 | 0,03 |
 | 3 | OSB/3 15 mm, styki na pióro-wpust klejon | paroizolacja | 1,5 | 0,115 | 200 | 3,00 |
 | 4 | Szkielet ścian — słupki 6×14 C24 co ≤ 0, | izolacja | 14,0 | 2,504 | 2 | 0,28 |
@@ -69,7 +69,7 @@ Wymagane s_d paroizolacji (po ciepłej stronie izolacji): brak kondensacji — 0
 
 | Lp. | Warstwa (od wnętrza) | Funkcja | d [cm] | R [m²K/W] | μ | s_d [m] |
 |---:|:---|:---|---:|---:|---:|---:|
-| 1 | Boazeria świerkowa 20 mm, lakierowana (o | konstrukcja | 1,5 | 0,115 | 50 | 0,75 |
+| 1 | Boazeria świerkowa lakierowana (okładzin | konstrukcja | 1,5 | 0,115 | 50 | 0,75 |
 | 2 | Ruszt 25×50 (pustka instalacyjna) | pustka | 2,5 | 0,160 | 1 | 0,03 |
 | 3 | Folia paroizolacyjna PE 0,2 mm (sd ≥ 50  | paroizolacja | 0,1 | 0,003 | 250 000 | 50,00 |
 | 4 | Krokwie 8×20 cm C24 co 0,89 m + wełna mi | izolacja | 20,0 | 4,793 | 2 | 0,40 |

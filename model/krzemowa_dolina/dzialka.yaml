@@ -260,12 +260,13 @@ utwardzenia:
     i trawnika
 - id: U2
   obrys:
+  - [25.97, 18.0]
+  - [29.99, 22.76]
+  - [29.88, 23.56]
+  - [29.42, 23.95]
   - [25.25, 19.0]
   - [17.07, 15.8]
   - [17.51, 14.68]
-  - [25.97, 18.0]
-  - [30.34, 23.17]
-  - [29.42, 23.95]
   spadek: 0.02
   etykieta: dojście
   nawierzchnia: dojście z miejsca postojowego do stopni tarasu — płyty betonowe 50×50 na podsypce, szer. 1,2 m

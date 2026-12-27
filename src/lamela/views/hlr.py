@@ -303,6 +303,9 @@ def mesh_side_groups(meshes, o, L, *, depth_min=None, depth_max=None, key_fn=Non
             gr.tie = min(gr.tie, -float(P[:, 2].mean()))
             gr.polys.append(pg)
     out = list(groups.values())
+    for g in out:                # czoło warstwy na okapie i nachylony wierzch warstwy pod nią zaczynają się na tej samej
+        if (g.meta or {}).get("polac") is not None and g.key[3] > 0.1:     # głębokości — czoło pionowe jest z przodu
+            g.depth += 5e-4
     _okna_przed_polacia(out, L3)
     for g in out:
         g.finish()

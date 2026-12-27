@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461402.6035185186
+2461402.620150463
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461402.6035185186
+2461402.620150463
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{E11820FC-104C-4C71-99E1-49BCC09EEC13}
+{AC47E20B-9710-47E1-89BB-CA70865894A8}
   9
 $VERSIONGUID
   2
-{BE0AC8F7-CBA3-4CDB-8F2B-7566B98E513E}
+{4A26AFC1-C6EC-43C3-98F1-CEE092339E2F}
   9
 $EXTNAMES
 290
@@ -56561,11 +56561,11 @@ SOLID
  20
 7.052
  10
-8.53075021576198
+8.058285986827162
  20
 7.052
  10
-8.53075021576198
+8.058285986827162
  20
 7.5725
  10
@@ -56661,7 +56661,7 @@ AcDbPolyline
  20
 7.217
  10
-8.490750215761981
+8.018285986827163
  20
 7.217
   0
@@ -58073,11 +58073,11 @@ SOLID
  20
 7.2197
  10
-8.44825021576198
+7.975785986827162
  20
 7.2197
  10
-8.44825021576198
+7.975785986827162
  20
 7.3645
  10
@@ -58113,7 +58113,7 @@ AcDbText
  40
 0.09000000000000001
   1
-Boazeria świerkowa 20 mm, lakierowana (okładzina ścian i sufitów) (strop ST1) 1,5 cm
+Boazeria świerkowa lakierowana (okładzina ścian i sufitów) (strop ST1) 1,5 cm
   7
 PL_ARIAL
  11
@@ -66045,7 +66045,7 @@ AcDbText
  40
 1.8
   1
-15 mm (łazienka: płytki gres); Boazeria świerkowa 20 mm,
+15 mm (łazienka: płytki gres); Boazeria świerkowa lakierowana
   7
 PL_ARIAL
  11
@@ -66079,7 +66079,7 @@ AcDbText
  40
 1.8
   1
-lakierowana (okładzina ścian i sufitów); Deskowanie pełne 25
+(okładzina ścian i sufitów); Deskowanie pełne 25 mm (okapy
   7
 PL_ARIAL
  11
@@ -66113,7 +66113,7 @@ AcDbText
  40
 1.8
   1
-mm (okapy domu, zadaszenie tarasu) — widoczne od spodu,
+domu, zadaszenie tarasu) — widoczne od spodu, olejowane…
   7
 PL_ARIAL
  11
@@ -66147,7 +66147,7 @@ AcDbText
  40
 1.8
   1
-olejowane… — przekrój wzdłuż włókien
+— przekrój wzdłuż włókien
   7
 PL_ARIAL
  11
@@ -71207,13 +71207,13 @@ R-RZUTNIA
 100
 AcDbViewport
  10
-177.1875021576198
+175.95
  20
 171.325
  30
 0.0
  40
-302.3750043152396
+299.9
  41
 199.35
  68
@@ -71221,7 +71221,7 @@ AcDbViewport
  69
 3
  12
-1.12137510788099
+1.059499999999999
  22
 2.73875
  13
@@ -72303,7 +72303,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-27T14:29:04.396570+00:00
+1.4.5 @ 2026-12-27T14:53:01.693760+00:00
   0
 DICTIONARYVAR
   5
@@ -72315,7 +72315,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-27T14:29:04.606152+00:00
+1.4.5 @ 2026-12-27T14:53:01.771046+00:00
   0
 ENDSEC
   0

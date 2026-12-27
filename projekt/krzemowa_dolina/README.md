@@ -47,7 +47,7 @@ Szczegóły zawiera [`audyt/korekty_v03.md`](audyt/korekty_v03.md).
 | posadowienie | **płyta fundamentowa ocieplona** ŻB 20 cm na XPS 2×10 i pospółce 30 cm, krawędź XPS 10, opaska przeciwmrozowa XPS 10 × 0,70 m; stopy słupów tarasu 125×125×30 (przód), 160×60×30 i 200×60×50 (tył), trzony 30×30; stopy pomostu 40×40 (spód −1,40) |
 | ±0,00 | **81,80 m n.p.m.**; teren istniejący przy budynku 81,2–81,6, projektowany 81,35 (−0,45) |
 | pomieszczenia — powierzchnia | pokój dzienny z holem 19,11 · kuchnia 7,60 · łazienka 3,80 · pokój 1 11,15 · pokój 2 11,19 m² (PU 52,85 m²) |
-| zabudowa / kubatura | budynek 67,26 m² (limit 70) / 293,4 m³; intensywność 0,056; wysokość wg § 6 WT 5,95 m; PBC 1036,63 m² (86,4 %) |
+| zabudowa / kubatura | budynek 67,26 m² (limit 70) / 319,9 m³; intensywność 0,056; wysokość wg § 6 WT 5,95 m; PBC 1036,63 m² (86,4 %) |
 | położenie | północna część działki, równolegle do drogi 412/15: ściany 4,05 m od granicy N, 12,11 m od W, 17,38 m od S, 11,77 m od E |
 | instalacje (energia) | pompa ciepła powietrze–woda R290, rekuperacja ≈ 200 m³/h (czerpnia na dachu), PV 6 × 430 Wp = 2,58 kWp, zasobnik c.w.u. 150 l; koza jako źródło uzupełniające |
 
@@ -229,6 +229,7 @@ Ogólny silnik `lamela.obliczenia.konstrukcja` dotyczy budynków murowano-żelbe
 (uzasadnienie w §6 raportu). Raport nie zastępuje projektu konstrukcji.
 
 ## Audyt zgodności z przepisami (`audyt/audyt_zgodnosci_v05.*`, `audyt/audyt_v06.md`, `audyt/zgodnosc/`)
+* `audyt_regresji_v06.md` — porównanie v0.6 z v0.5: silnik na innych projektach, wcześniejsze ustalenia, dokumenty;
 * `audyt_v06.md` — uzupełnienie po uwagach Inwestora: tryb dla tarasu, wielkości kontrolne v0.6, nowe sprawy do potwierdzenia;
 * `audyt_zgodnosci_v05.md` / `.pdf` — wynik, niezgodności v0.4 i korekty v0.5, sprawy do potwierdzenia i do PAB,
   różnice nowe/dawne WT, aktualizacja MPZP i PB;

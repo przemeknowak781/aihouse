@@ -183,7 +183,7 @@ i wysokość 2,0 m, bez progów.
 | Wymiary zewnętrzne budynku | 10,29 × 6,54 m |
 | Powierzchnia zabudowy | 67,26 m² |
 | Powierzchnia użytkowa | 52,85 m² |
-| Kubatura brutto | 293,4 m³ |
+| Kubatura brutto | 319,9 m³ |
 | Wysokość budynku | 5,95 m |
 | Liczba kondygnacji | 1 nadziemna |
 | Rzędna ±0,00 | 81,80 m n.p.m. |
